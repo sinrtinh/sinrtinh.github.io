@@ -29,11 +29,11 @@
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <!-- Fonts -->
+    <!-- Fonts (exact match to original) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="/css/style.css" />
@@ -64,12 +64,12 @@
     <a class="skip" href="#main">Skip to content</a>
 
     <header>
-      <a class="logo" href="/">SINX.PHOTO<small>SAIGON · VIETNAM</small></a>
+      <a class="logo" href="/">SINX.PHOTO<small>SAIGON</small></a>
 
       <nav id="nav" aria-label="Main navigation">
         <div class="portfolio-menu">
           <div class="portfolio-nav-row">
-            <a href="/portfolio/" data-en="Portfolio" data-vi="Bộ sưu tập">Portfolio</a>
+            <a href="/portfolio/" data-en="Portfolio" data-vi="Portfolio">Portfolio</a>
             <button
               type="button"
               id="portfolio-toggle"
@@ -82,17 +82,12 @@
             </button>
           </div>
           <div id="portfolio-options" class="portfolio-options" hidden>
-            <a class="portfolio-group" href="/portfolio/photography/" data-en="Photography" data-vi="Nhiếp ảnh">
-              Photography
-            </a>
-            <a class="portfolio-group video-link" href="/portfolio/videography/" data-en="Videography" data-vi="Phim cưới">
-              Videography
-            </a>
+            <a class="portfolio-group" href="/portfolio/photography/" data-en="Photography" data-vi="Photography">Photography</a>
+            <a class="portfolio-group video-link" href="/portfolio/videography/" data-en="Videography" data-vi="Videography">Videography</a>
           </div>
         </div>
 
-        <a href="/clients/" data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</a>
-        <a href="/international/" data-en="International" data-vi="Khách quốc tế">International</a>
+        <a href="/blog/" data-en="Blog" data-vi="Blog">Blog</a>
 
         <div class="desktop-dropdown" data-dropdown="info">
           <div class="portfolio-nav-row">
@@ -110,13 +105,31 @@
           </div>
           <div id="info-options" class="portfolio-options desktop-dropdown-options" hidden>
             <a href="/about-me/" data-en="About Us" data-vi="Về chúng tôi">About Us</a>
-            <a href="/services/" data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</a>
-            <a href="/blog/" data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</a>
-            <a href="/faq/" data-en="FAQ" data-vi="Hỏi đáp">FAQ</a>
+            <a href="/faq/" data-en="FAQ" data-vi="FAQ">FAQ</a>
           </div>
         </div>
 
         <a href="/contact/" data-en="Contact" data-vi="Liên hệ">Contact</a>
+
+        <div class="desktop-dropdown" data-dropdown="follow">
+          <div class="portfolio-nav-row">
+            <a href="/follow/" data-en="Follow Us" data-vi="Theo dõi">Follow Us</a>
+            <button
+              type="button"
+              class="nav-portfolio desktop-dropdown-toggle"
+              id="follow-toggle"
+              aria-label="Follow links"
+              aria-expanded="false"
+              aria-controls="follow-options"
+            >
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="follow-options" class="portfolio-options desktop-dropdown-options" hidden>
+            <a href="https://www.facebook.com/sinrtinh" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
       </nav>
 
       <div class="tools">
@@ -128,7 +141,7 @@
           aria-expanded="false"
           aria-controls="site-search"
         >
-          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
             <circle cx="10.5" cy="10.5" r="6.5" />
             <path d="m15.5 15.5 5 5" />
           </svg>
@@ -154,7 +167,7 @@
           </div>
           <div class="mobile-nav-group">
             <div class="mobile-portfolio-row">
-              <a href="/portfolio/"><span data-en="Portfolio" data-vi="Bộ sưu tập">Portfolio</span></a>
+              <a href="/portfolio/"><span data-en="Portfolio" data-vi="Portfolio">Portfolio</span></a>
               <button
                 type="button"
                 id="mobile-portfolio-toggle"
@@ -167,22 +180,39 @@
               </button>
             </div>
             <div id="mobile-portfolio-sub" class="mobile-portfolio-sub" hidden>
-              <a href="/portfolio/photography/"><span data-en="Photography" data-vi="Nhiếp ảnh">Photography</span></a>
-              <a href="/portfolio/videography/"><span data-en="Videography" data-vi="Phim cưới">Videography</span></a>
+              <a class="mobile-sub-group" href="/portfolio/photography/"><span data-en="Photography" data-vi="Photography">Photography</span></a>
+              <a class="mobile-sub-group" href="/portfolio/videography/"><span data-en="Videography" data-vi="Videography">Videography</span></a>
             </div>
-            <a href="/clients/"><span data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</span></a>
-            <a href="/international/"><span data-en="International Couples" data-vi="Khách hàng quốc tế">International Couples</span></a>
           </div>
           <div class="mobile-nav-group">
-            <a href="/services/"><span data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</span></a>
-            <a href="/blog/"><span data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</span></a>
+            <a href="/blog/"><span data-en="Blog" data-vi="Blog">Blog</span></a>
+            <a href="/info/"><span data-en="Info" data-vi="Thông tin">Info</span></a>
             <a href="/about-me/"><span data-en="About Us" data-vi="Về chúng tôi">About Us</span></a>
-            <a href="/faq/"><span data-en="FAQ" data-vi="Hỏi đáp">FAQ</span></a>
+            <a href="/faq/"><span data-en="FAQ" data-vi="FAQ">FAQ</span></a>
           </div>
           <div class="mobile-nav-group">
-            <a href="/contact/"><span data-en="Contact &amp; Booking" data-vi="Liên hệ &amp; Đặt lịch">Contact &amp; Booking</span></a>
-            <a href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">Instagram · @sinx.photo</a>
-            <a href="https://www.facebook.com/sinrtinh" target="_blank" rel="noopener noreferrer">Facebook · sinrtinh</a>
+            <a href="/contact/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 7 9-7" />
+              </svg>
+              <span data-en="Contact" data-vi="Liên hệ">Contact</span>
+            </a>
+            <a href="/follow/"><span data-en="Follow Us" data-vi="Theo dõi">Follow Us</span></a>
+            <a href="https://www.facebook.com/sinrtinh" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M14 21v-8h3l.5-3H14V8c0-.9.4-1.5 1.6-1.5H18V3.8a19 19 0 0 0-2.6-.2C12.7 3.6 11 5.2 11 8v2H8v3h3v8z" />
+              </svg>
+              <span data-en="Facebook" data-vi="Facebook">Facebook</span>
+            </a>
+            <a href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                <rect x="3" y="3" width="18" height="18" rx="5" />
+                <circle cx="12" cy="12" r="4" />
+                <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+              </svg>
+              <span data-en="Instagram" data-vi="Instagram">Instagram</span>
+            </a>
           </div>
         </div>
       </nav>
@@ -234,26 +264,26 @@
     <footer>
       <div class="desktop-footer">
         <div>
-          <a class="logo" href="/">SINX.PHOTO<small>SAIGON · VIETNAM</small></a>
+          <a class="logo" href="/">SINX.PHOTO<small>SAIGON</small></a>
           <p class="footer-note" data-en="Documentary Wedding &amp; Couple Photography · Available across Vietnam &amp; Worldwide." data-vi="Nhiếp ảnh Phóng sự Cưới &amp; Cặp đôi · Đồng hành khắp Việt Nam &amp; Quốc tế.">
             Documentary Wedding &amp; Couple Photography · Available across Vietnam &amp; Worldwide.
           </p>
         </div>
         <div>
           <div class="footer-links">
-            <a href="/portfolio/photography/" data-en="Photography" data-vi="Nhiếp ảnh">Photography</a>
-            <a href="/portfolio/videography/" data-en="Videography" data-vi="Phim cưới">Videography</a>
+            <a href="/portfolio/photography/" data-en="Photography" data-vi="Photography">Photography</a>
+            <a href="/portfolio/videography/" data-en="Videography" data-vi="Videography">Videography</a>
             <a href="/clients/" data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</a>
             <a href="/international/" data-en="International" data-vi="Khách quốc tế">International</a>
             <a href="/services/" data-en="Pricing" data-vi="Bảng giá">Pricing</a>
             <a href="/contact/" data-en="Contact" data-vi="Liên hệ">Contact</a>
           </div>
-          <p class="footer-note">© 2026 Sinx Photographer · Saigon, Vietnam</p>
+          <p class="footer-note">© 2026 Sinx Photographer</p>
         </div>
       </div>
 
       <div class="mobile-footer">
-        <a class="mobile-footer-cta" href="/contact/" data-en="MESSAGE US!" data-vi="NHẮN TIN CHO CHÚNG TÔI">MESSAGE US!</a>
+        <a class="mobile-footer-cta" href="/contact/" data-en="MESSAGE US!" data-vi="MESSAGE US!">MESSAGE US!</a>
         <div class="mobile-footer-socials">
           <a href="https://www.facebook.com/sinrtinh" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
             <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
@@ -269,7 +299,7 @@
           </a>
         </div>
         <hr class="mobile-footer-line" />
-        <p class="mobile-footer-brand">SINX.PHOTO · SAIGON</p>
+        <p class="mobile-footer-brand">SINX PHOTO</p>
         <button type="button" class="mobile-back-top" id="mobile-back-top" aria-label="Back to top">
           <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M12 19V5" />

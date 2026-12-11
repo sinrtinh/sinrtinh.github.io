@@ -248,9 +248,7 @@ function pageUrl(path, values = {}) {
    ========================================================================== */
 
 function syncMasthead() {
-  const hero = document.querySelector(".hero");
   document.documentElement.style.setProperty("--masthead-height", masthead.offsetHeight + "px");
-  masthead.classList.toggle("past-hero", !hero || hero.getBoundingClientRect().bottom <= masthead.offsetHeight);
 }
 
 function openGalleryDialog() {
@@ -1647,7 +1645,8 @@ function updateActiveNav() {
       parsed.pathname === "/portfolio/" &&
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
     const isInfoChild =
-      parsed.pathname === "/info/" && (p === "/about-me/" || p === "/faq/" || p === "/services/" || p === "/blog/");
+      parsed.pathname === "/info/" &&
+      (p === "/about-me/" || p === "/faq/" || p === "/services/" || p === "/clients/" || p === "/international/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
