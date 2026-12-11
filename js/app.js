@@ -1,0 +1,2039 @@
+/* ==========================================================================
+   SINX.PHOTO — Application Logic
+   Clean URL routing, EN/VI bilingual engine, Client Gallery (code + favorites),
+   International guide, VND/USD pricing, working inquiry channels, and search.
+   ========================================================================== */
+
+const CFG = window.SINX_CONFIG || {};
+const $ = (id) => document.getElementById(id);
+
+const masthead = document.querySelector("header");
+const portfolioToggle = $("portfolio-toggle");
+const portfolioOptions = $("portfolio-options");
+const desktopDropdowns = [...document.querySelectorAll(".desktop-dropdown")];
+const mobileNav = $("mobile-nav");
+const menuButton = $("menu");
+const mobileMedia = matchMedia("(max-width:900px)");
+const mobilePortfolioToggle = $("mobile-portfolio-toggle");
+const mobilePortfolioSub = $("mobile-portfolio-sub");
+const searchDialog = $("site-search");
+const searchInput = $("search-input");
+const searchResults = $("search-results");
+
+let lang = "en",
+  filter = "all",
+  inquiryText = "",
+  activeBlogId = null,
+  activeStorySlug = null,
+  activeClientCode = null,
+  clientShowOnlyFavs = false,
+  galleryItems = [],
+  galleryIndex = 0,
+  lastAppliedUrl = "",
+  featuredTimer = null,
+  featuredIndex = 0,
+  heroTimer = null,
+  heroIndex = 0,
+  toastTimer = null;
+
+try {
+  const urlLang = new URLSearchParams(location.search).get("lang");
+  if (urlLang === "vi" || urlLang === "en") {
+    lang = urlLang;
+    localStorage.setItem("sinx-language", lang);
+  } else if (localStorage.getItem("sinx-language") === "vi") {
+    lang = "vi";
+  }
+} catch {}
+
+try {
+  const savedCode = sessionStorage.getItem("sinx-client-code");
+  if (savedCode) activeClientCode = savedCode;
+} catch {}
+
+const validPaths = [
+  "/",
+  "/portfolio/",
+  "/portfolio/photography/",
+  "/portfolio/story/",
+  "/portfolio/videography/",
+  "/clients/",
+  "/international/",
+  "/blog/",
+  "/info/",
+  "/about-me/",
+  "/faq/",
+  "/services/",
+  "/contact/",
+  "/follow/",
+];
+
+const routes = {
+  stories: "/portfolio/photography/",
+  story: "/portfolio/story/",
+  clients: "/clients/",
+  international: "/international/",
+  info: "/info/",
+  about: "/about-me/",
+  services: "/services/",
+  contact: "/contact/",
+  faq: "/faq/",
+  blog: "/blog/",
+  follow: "/follow/",
+};
+
+const pageTitles = {
+  "/": {
+    en: "Sinx Photographer | Documentary Wedding & Couple Photography in Saigon",
+    vi: "Sinx Photographer | Nhiếp ảnh Phóng sự Cưới & Cặp đôi tại Sài Gòn",
+  },
+  "/portfolio/": {
+    en: "Portfolio | SINX.PHOTO",
+    vi: "Bộ sưu tập | SINX.PHOTO",
+  },
+  "/portfolio/photography/": {
+    en: "Photography | SINX.PHOTO",
+    vi: "Nhiếp ảnh | SINX.PHOTO",
+  },
+  "/portfolio/story/": {
+    en: "Wedding Story | SINX.PHOTO",
+    vi: "Câu chuyện ảnh | SINX.PHOTO",
+  },
+  "/portfolio/videography/": {
+    en: "Videography | SINX.PHOTO",
+    vi: "Phim cưới | SINX.PHOTO",
+  },
+  "/clients/": {
+    en: "Client Gallery | SINX.PHOTO",
+    vi: "Thư viện ảnh khách hàng | SINX.PHOTO",
+  },
+  "/international/": {
+    en: "For International Couples | SINX.PHOTO",
+    vi: "Dành cho Khách Quốc Tế | SINX.PHOTO",
+  },
+  "/blog/": {
+    en: "Journal & Guides | SINX.PHOTO",
+    vi: "Nhật ký & Cẩm nang | SINX.PHOTO",
+  },
+  "/info/": {
+    en: "Info | SINX.PHOTO",
+    vi: "Thông tin | SINX.PHOTO",
+  },
+  "/about-me/": {
+    en: "About Us | SINX.PHOTO",
+    vi: "Về chúng tôi | SINX.PHOTO",
+  },
+  "/faq/": {
+    en: "FAQ | SINX.PHOTO",
+    vi: "Hỏi đáp | SINX.PHOTO",
+  },
+  "/services/": {
+    en: "Services & Pricing | SINX.PHOTO",
+    vi: "Dịch vụ & Bảng giá | SINX.PHOTO",
+  },
+  "/contact/": {
+    en: "Contact & Booking | SINX.PHOTO",
+    vi: "Liên hệ & Đặt lịch | SINX.PHOTO",
+  },
+  "/follow/": {
+    en: "Follow Us | SINX.PHOTO",
+    vi: "Theo dõi | SINX.PHOTO",
+  },
+};
+
+function escHtml(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function showToast(msg) {
+  const el = $("toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3000);
+}
+
+/* ==========================================================================
+   Photo & Responsive Picture Helpers (Self-Hosted WebP + JPG Fallback)
+   ========================================================================== */
+
+function getPhotoMeta(key) {
+  const photos = CFG.photos || {};
+  return photos[key] || photos["saigon-blossoms"] || { base: "/assets/photos/saigon-blossoms", pos: "50% 45%", posMobile: "50% 45%" };
+}
+
+function pictureMarkup(key, alt, options = {}) {
+  const meta = getPhotoMeta(key);
+  const sizes = options.sizes || "(max-width:900px) 100vw, 50vw";
+  const priority = options.priority ? ' fetchpriority="high"' : "";
+  const extraClass = [options.className || "", options.mono ? "photo-mono" : ""].filter(Boolean).join(" ");
+  const style = `--pos:${meta.pos || "50% 45%"};--pos-mobile:${meta.posMobile || meta.pos || "50% 45%"}`;
+  const textAlt = escHtml(alt || (lang === "vi" ? meta.altVi : meta.altEn) || "");
+
+  return `<picture>
+    <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w, ${meta.base}-2400.webp 2400w" sizes="${sizes}" />
+    <img src="${meta.base}-1600.webp" alt="${textAlt}" loading="eager" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.src='${meta.base}-1600.jpg'" />
+  </picture>`;
+}
+
+function photoDownloadUrl(key) {
+  return getPhotoMeta(key).base + "-1600.jpg";
+}
+
+/* ==========================================================================
+   Routing (Clean URLs on HTTP/HTTPS, Hash Fallback if file://)
+   ========================================================================== */
+
+const isHttp = location.protocol.startsWith("http");
+let currentRoute = { pathname: "/", searchParams: new URLSearchParams(location.search), hash: "" };
+
+function normalizePath(p) {
+  let path = String(p || "/").replace(/\/index\.html$/, "/") || "/";
+  if (!path.startsWith("/")) path = "/" + path;
+  if (path !== "/" && !path.endsWith("/")) path += "/";
+  return path;
+}
+
+function parseInternalUrl(href) {
+  const raw = String(href || "/").trim();
+  if (!raw || raw === "#") return { pathname: "/", searchParams: new URLSearchParams(), hash: "" };
+  if (raw.startsWith("#/")) return parseInternalUrl(raw.slice(1));
+  if (raw.startsWith("#")) {
+    return {
+      pathname: currentRoute.pathname,
+      searchParams: new URLSearchParams(currentRoute.searchParams.toString()),
+      hash: raw,
+    };
+  }
+  const clean = raw.replace(/^https?:\/\/[^/]+/, "");
+  const hashIdx = clean.indexOf("#");
+  const hash = hashIdx >= 0 ? clean.slice(hashIdx) : "";
+  const beforeHash = hashIdx >= 0 ? clean.slice(0, hashIdx) : clean;
+  const qIdx = beforeHash.indexOf("?");
+  const pathPart = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
+  const queryPart = qIdx >= 0 ? beforeHash.slice(qIdx + 1) : "";
+  return { pathname: normalizePath(pathPart), searchParams: new URLSearchParams(queryPart), hash };
+}
+
+if (location.hash && location.hash.startsWith("#/")) {
+  currentRoute = parseInternalUrl(location.hash.slice(1));
+} else if (isHttp) {
+  const initialPath = normalizePath(location.pathname);
+  if (validPaths.includes(initialPath)) {
+    currentRoute = {
+      pathname: initialPath,
+      searchParams: new URLSearchParams(location.search),
+      hash: location.hash || "",
+    };
+  }
+}
+
+function pageUrl(path, values = {}) {
+  const parsed = parseInternalUrl(path);
+  Object.entries(values).forEach(([k, v]) => {
+    if (v !== undefined && v !== null && v !== "") parsed.searchParams.set(k, v);
+  });
+  const qs = parsed.searchParams.toString();
+  const suffix = parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
+  return isHttp ? suffix : "#" + suffix;
+}
+
+/* ==========================================================================
+   Header, Masthead & Gallery Lightbox
+   ========================================================================== */
+
+function syncMasthead() {
+  const hero = document.querySelector(".hero");
+  document.documentElement.style.setProperty("--masthead-height", masthead.offsetHeight + "px");
+  masthead.classList.toggle("past-hero", !hero || hero.getBoundingClientRect().bottom <= masthead.offsetHeight);
+}
+
+function openGalleryDialog() {
+  const dlg = $("gallery");
+  if (!dlg) return;
+  try {
+    if (typeof dlg.showModal === "function") dlg.showModal();
+    else dlg.setAttribute("open", "");
+  } catch {
+    dlg.setAttribute("open", "");
+  }
+}
+
+function closeGalleryDialog() {
+  const dlg = $("gallery");
+  if (!dlg) return;
+  try {
+    if (typeof dlg.close === "function") dlg.close();
+    else dlg.removeAttribute("open");
+  } catch {
+    dlg.removeAttribute("open");
+  }
+}
+
+function getClientFavorites(code) {
+  try {
+    const raw = localStorage.getItem("sinx-favs-" + code);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function setClientFavorites(code, list) {
+  try {
+    localStorage.setItem("sinx-favs-" + code, JSON.stringify(list));
+  } catch {}
+}
+
+function toggleClientFavorite(code, photoId) {
+  const list = getClientFavorites(code);
+  const idx = list.indexOf(photoId);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(photoId);
+  setClientFavorites(code, list);
+  return idx < 0;
+}
+
+function showGallery() {
+  const item = galleryItems[galleryIndex];
+  if (!item) return;
+  const imgEl = $("galleryimg");
+  const meta = getPhotoMeta(item.photo);
+  imgEl.onerror = function () {
+    this.onerror = null;
+    this.src = meta.base + "-1600.jpg";
+  };
+  imgEl.src = meta.base + "-1600.webp";
+  imgEl.alt = (lang === "vi" ? item.descVi : item.descEn) || "";
+  imgEl.className = item.mono ? "photo-mono" : "";
+
+  $("gallerycat").textContent = item.cat || "";
+  $("gallerytitle").textContent = (lang === "vi" ? item.titleVi : item.titleEn) || "";
+  $("gallerydesc").textContent = (lang === "vi" ? item.descVi : item.descEn) || "";
+
+  const clientActions = $("gallery-client-actions");
+  if (item.clientCode && item.photoId) {
+    clientActions.hidden = false;
+    const favBtn = $("gallery-fav");
+    const dlLink = $("gallery-download");
+    const isFav = getClientFavorites(item.clientCode).includes(item.photoId);
+    favBtn.setAttribute("aria-pressed", String(isFav));
+    favBtn.textContent = isFav
+      ? lang === "vi"
+        ? "♥ Đã chọn"
+        : "♥ Selected"
+      : lang === "vi"
+        ? "♡ Chọn ảnh"
+        : "♡ Select photo";
+    favBtn.onclick = () => {
+      toggleClientFavorite(item.clientCode, item.photoId);
+      showGallery();
+      if (currentRoute.pathname === "/clients/") renderClientGalleryGrid();
+    };
+    dlLink.href = photoDownloadUrl(item.photo);
+    dlLink.download = item.photoId + ".jpg";
+  } else {
+    clientActions.hidden = true;
+  }
+}
+
+/* ==========================================================================
+   Hero & Featured Sliders
+   ========================================================================== */
+
+function updateFeaturedMeta() {
+  const caption = $("reel-caption");
+  const count = $("reel-count");
+  const dots = $("reel-dots");
+  const list = CFG.featuredPhotos || [];
+  if (!caption || !count || !dots || !list.length) return;
+  const realIdx = featuredIndex % list.length;
+  const item = list[realIdx];
+  const pad = (n) => String(n).padStart(2, "0");
+  count.textContent = pad(realIdx + 1) + " / " + pad(list.length);
+  caption.textContent = item[lang];
+  dots.querySelectorAll(".reel-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
+}
+
+function bindFeaturedSlider() {
+  if (featuredTimer) {
+    clearInterval(featuredTimer);
+    featuredTimer = null;
+  }
+  const track = $("reel-track");
+  const viewport = $("reel-viewport");
+  const dots = $("reel-dots");
+  const prevBtn = $("reel-prev");
+  const nextBtn = $("reel-next");
+  const list = CFG.featuredPhotos || [];
+  if (!track || !viewport || !dots || !list.length) return;
+
+  const hasMultiple = list.length > 1;
+  featuredIndex = 0;
+  if (prevBtn) prevBtn.hidden = !hasMultiple;
+  if (nextBtn) nextBtn.hidden = !hasMultiple;
+
+  const slides = hasMultiple ? [...list, list[0]] : [...list];
+  track.innerHTML = slides
+    .map(
+      (p, idx) =>
+        `<div class="reel-slide">${pictureMarkup(p.photo, p[lang], {
+          sizes: "(max-width:900px) 100vw, 1280px",
+          eager: idx === 0,
+        })}</div>`,
+    )
+    .join("");
+
+  dots.replaceChildren(
+    ...list.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "reel-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Photo " + (i + 1));
+      dot.onclick = () => {
+        featuredIndex = i;
+        applyTransform(true);
+        startAuto();
+      };
+      return dot;
+    }),
+  );
+
+  function applyTransform(animate) {
+    track.style.transition = animate ? "transform .85s cubic-bezier(.22,1,.36,1)" : "none";
+    track.style.transform = "translateX(-" + featuredIndex * 100 + "%)";
+    updateFeaturedMeta();
+  }
+
+  function stepNext() {
+    if (!hasMultiple) return;
+    if (featuredIndex >= list.length) {
+      featuredIndex = 0;
+      applyTransform(false);
+    }
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        featuredIndex += 1;
+        applyTransform(true);
+      }),
+    );
+  }
+
+  function stepPrev() {
+    if (!hasMultiple) return;
+    if (featuredIndex <= 0) {
+      featuredIndex = list.length;
+      applyTransform(false);
+    }
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        featuredIndex -= 1;
+        applyTransform(true);
+      }),
+    );
+  }
+
+  track.ontransitionend = () => {
+    if (hasMultiple && featuredIndex === list.length) {
+      featuredIndex = 0;
+      applyTransform(false);
+    }
+  };
+
+  function startAuto() {
+    if (featuredTimer) clearInterval(featuredTimer);
+    if (hasMultiple) featuredTimer = setInterval(stepNext, 4200);
+  }
+  function stopAuto() {
+    if (featuredTimer) {
+      clearInterval(featuredTimer);
+      featuredTimer = null;
+    }
+  }
+
+  if (nextBtn)
+    nextBtn.onclick = () => {
+      stepNext();
+      startAuto();
+    };
+  if (prevBtn)
+    prevBtn.onclick = () => {
+      stepPrev();
+      startAuto();
+    };
+  viewport.onmouseenter = stopAuto;
+  viewport.onmouseleave = startAuto;
+
+  applyTransform(false);
+  startAuto();
+}
+
+function bindHeroSlider() {
+  if (heroTimer) {
+    clearInterval(heroTimer);
+    heroTimer = null;
+  }
+  const track = $("hero-track");
+  const dots = $("hero-dots");
+  const list = CFG.featuredPhotos || [];
+  if (!track || !dots || !list.length) return;
+
+  const hasMultiple = list.length > 1;
+  heroIndex = 0;
+  const slides = hasMultiple ? [...list, list[0]] : [...list];
+  track.innerHTML = slides
+    .map(
+      (p, idx) =>
+        `<div class="hero-slide">${pictureMarkup(p.photo, p[lang], {
+          sizes: "100vw",
+          eager: true,
+          priority: idx === 0,
+        })}</div>`,
+    )
+    .join("");
+
+  dots.replaceChildren(
+    ...list.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "hero-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Cover photo " + (i + 1));
+      dot.onclick = () => {
+        heroIndex = i;
+        applyTransform(true);
+        startAuto();
+      };
+      return dot;
+    }),
+  );
+
+  function updateDots() {
+    const realIdx = heroIndex % list.length;
+    dots.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
+  }
+
+  function applyTransform(animate) {
+    track.style.transition = animate ? "transform .9s cubic-bezier(.22,1,.36,1)" : "none";
+    track.style.transform = "translateX(-" + heroIndex * 100 + "%)";
+    updateDots();
+  }
+
+  function stepNext() {
+    if (!hasMultiple) return;
+    if (heroIndex >= list.length) {
+      heroIndex = 0;
+      applyTransform(false);
+    }
+    requestAnimationFrame(() =>
+      requestAnimationFrame(() => {
+        heroIndex += 1;
+        applyTransform(true);
+      }),
+    );
+  }
+
+  track.ontransitionend = () => {
+    if (hasMultiple && heroIndex === list.length) {
+      heroIndex = 0;
+      applyTransform(false);
+    }
+  };
+
+  function startAuto() {
+    if (heroTimer) clearInterval(heroTimer);
+    if (hasMultiple) heroTimer = setInterval(stepNext, 4600);
+  }
+
+  applyTransform(false);
+  startAuto();
+}
+
+/* ==========================================================================
+   Shared Components (Packages, Testimonials, Contact Form)
+   ========================================================================== */
+
+function renderPackagesGrid(targetId) {
+  const el = $(targetId);
+  if (!el) return;
+  const pkgs = CFG.packages || [];
+  el.innerHTML = pkgs
+    .map((pkg) => {
+      const tag = lang === "vi" ? pkg.tagVi : pkg.tagEn;
+      const title = lang === "vi" ? pkg.titleVi : pkg.titleEn;
+      const price = lang === "vi" ? pkg.priceVi : pkg.priceEn;
+      const duration = lang === "vi" ? pkg.durationVi : pkg.durationEn;
+      const desc = lang === "vi" ? pkg.descVi : pkg.descEn;
+      const inc = lang === "vi" ? pkg.includesVi : pkg.includesEn;
+      const cta = lang === "vi" ? "Tư vấn gói này" : "Inquire about this package";
+      return `<article class="service">
+        <div class="service-head">
+          <span class="eyebrow">${escHtml(tag)}</span>
+          <span class="service-price">${escHtml(price)}</span>
+        </div>
+        <h3>${escHtml(title)}</h3>
+        <div class="service-duration">${escHtml(duration)}</div>
+        <p>${escHtml(desc)}</p>
+        <ul class="service-list">${inc.map((item) => `<li>${escHtml(item)}</li>`).join("")}</ul>
+        <button type="button" class="btn light inquiry" data-service="${escHtml(pkg.id)}">${cta}</button>
+      </article>`;
+    })
+    .join("");
+  bindInquiryButtons();
+}
+
+function renderTestimonialsGrid(targetId) {
+  const el = $(targetId);
+  if (!el) return;
+  const list = CFG.testimonials || [];
+  el.innerHTML = list
+    .map(
+      (t) => `<article class="testimonial">
+        <blockquote>“${escHtml(lang === "vi" ? t.quoteVi : t.quoteEn)}”</blockquote>
+        <div class="testimonial-author">
+          ${escHtml(t.couple)}
+          <span class="testimonial-origin">${escHtml(lang === "vi" ? t.originVi : t.originEn)}</span>
+        </div>
+      </article>`,
+    )
+    .join("");
+}
+
+function renderContactChannels(targetId) {
+  const el = $(targetId);
+  if (!el) return;
+  const c = CFG.contact || {};
+  const waBtn = c.whatsapp
+    ? `<a class="btn light btn-sm" href="https://wa.me/${escHtml(c.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
+    : "";
+  const zaloBtn = c.zalo
+    ? `<a class="btn light btn-sm" href="https://zalo.me/${escHtml(c.zalo)}" target="_blank" rel="noopener noreferrer">Zalo</a>`
+    : "";
+  el.innerHTML = `
+    <span class="eyebrow">${lang === "vi" ? "KÊNH LIÊN HỆ TRỰC TIẾP" : "DIRECT CHANNELS"}</span>
+    <a href="mailto:${escHtml(c.email)}">Email · ${escHtml(c.email)}</a>
+    <a href="${escHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram · ${escHtml(c.instagramHandle)}</a>
+    <a href="${escHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook · ${escHtml(c.facebookHandle)}</a>
+    <span class="muted">${escHtml(lang === "vi" ? c.responseTimeVi : c.responseTimeEn)}</span>
+    <div class="channel-pills">
+      <a class="btn light btn-sm" href="${escHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram DM</a>
+      <a class="btn light btn-sm" href="${escHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer">Messenger / FB</a>
+      ${waBtn}
+      ${zaloBtn}
+    </div>`;
+}
+
+function contactFormHtml(preselectedService = "", prefilledNote = "") {
+  const pkgs = CFG.packages || [];
+  const options = pkgs.map((p) => `<option value="${escHtml(p.id)}">${escHtml(lang === "vi" ? p.titleVi : p.titleEn)}</option>`).join("");
+  return `<form id="contactform">
+    <div class="form-grid">
+      <div class="field full">
+        <label for="names">${lang === "vi" ? "Tên hai bạn" : "Your names"}</label>
+        <input id="names" name="names" required placeholder="${lang === "vi" ? "Ví dụ: Linh & Thomas" : "e.g., Hannah & Minh"}" />
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required placeholder="you@example.com" />
+      </div>
+      <div class="field">
+        <label for="phone">${lang === "vi" ? "WhatsApp / Zalo / Điện thoại" : "WhatsApp / Phone (optional)"}</label>
+        <input id="phone" name="phone" type="tel" placeholder="+84 / +1 / +61..." />
+      </div>
+      <div class="field">
+        <label for="date">${lang === "vi" ? "Ngày dự kiến" : "Proposed date"}</label>
+        <input id="date" name="date" type="date" />
+      </div>
+      <div class="field">
+        <label for="service">${lang === "vi" ? "Dịch vụ quan tâm" : "Service"}</label>
+        <select id="service" name="service">
+          ${options}
+          <option value="Videography">${lang === "vi" ? "Quay phim phóng sự cưới" : "Documentary Videography"}</option>
+          <option value="Other">${lang === "vi" ? "Khác / Tư vấn thêm" : "Other / Custom"}</option>
+        </select>
+      </div>
+      <div class="field full">
+        <label for="venue">${lang === "vi" ? "Địa điểm (Sài Gòn, Đà Lạt, Hội An...)" : "Location / Destination in Vietnam"}</label>
+        <input id="venue" name="venue" placeholder="${lang === "vi" ? "Sài Gòn, Hội An, Phú Quốc..." : "Saigon, Hoi An, Da Lat, Phu Quoc..."}" />
+      </div>
+      <div class="field full">
+        <label for="message">${lang === "vi" ? "Câu chuyện & mong muốn của bạn" : "Tell us about your vision"}</label>
+        <textarea id="message" name="message" placeholder="${
+          lang === "vi"
+            ? "Chia sẻ thêm về phong cách hai bạn thích hoặc thời gian bạn có mặt tại Việt Nam..."
+            : "Share your travel dates, style preferences, or whether you'd like Ao Dai recommendations..."
+        }">${escHtml(prefilledNote)}</textarea>
+      </div>
+    </div>
+    <div class="form-actions">
+      <button class="btn" id="submit-inquiry" type="submit">${lang === "vi" ? "Gửi yêu cầu tư vấn" : "Send inquiry"}</button>
+      <button class="btn light" id="copy-inquiry" type="button" hidden>${lang === "vi" ? "Sao chép nội dung" : "Copy message"}</button>
+      <a class="btn light" id="mailto-inquiry" hidden>${lang === "vi" ? "Mở ứng dụng Email" : "Open Email App"}</a>
+    </div>
+    <div id="result" role="status"></div>
+  </form>`;
+}
+
+function bindContactForm() {
+  const form = $("contactform");
+  if (!form) return;
+  const svc = currentRoute.searchParams.get("service");
+  if ($("service") && svc && Array.from($("service").options).some((o) => o.value === svc)) {
+    $("service").value = svc;
+  }
+
+  form.onsubmit = async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const names = data.get("names") || "";
+    const email = data.get("email") || "";
+    const phone = data.get("phone") || "—";
+    const date = data.get("date") || "—";
+    const service = data.get("service") || "";
+    const venue = data.get("venue") || "—";
+    const msg = data.get("message") || "";
+
+    inquiryText = [
+      "SINX.PHOTO — BOOKING INQUIRY",
+      `Names: ${names}`,
+      `Email: ${email}`,
+      `WhatsApp / Phone: ${phone}`,
+      `Proposed Date: ${date}`,
+      `Service: ${service}`,
+      `Location: ${venue}`,
+      `Message:\n${msg}`,
+    ].join("\n");
+
+    const resultEl = $("result");
+    const submitBtn = $("submit-inquiry");
+    const copyBtn = $("copy-inquiry");
+    const mailtoBtn = $("mailto-inquiry");
+    const cfgContact = CFG.contact || {};
+
+    const mailSubject = encodeURIComponent(`[SINX.PHOTO] Inquiry from ${names} — ${service}`);
+    const mailBody = encodeURIComponent(inquiryText);
+    mailtoBtn.href = `mailto:${cfgContact.email || "hello@sinx.photo"}?subject=${mailSubject}&body=${mailBody}`;
+
+    if (cfgContact.web3formsKey) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = lang === "vi" ? "Đang gửi..." : "Sending...";
+      try {
+        const res = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            access_key: cfgContact.web3formsKey,
+            subject: `New Inquiry from ${names} (${service})`,
+            from_name: "SINX.PHOTO Website",
+            replyto: email,
+            names,
+            email,
+            phone,
+            date,
+            service,
+            venue,
+            message: msg,
+          }),
+        });
+        const json = await res.json();
+        if (json.success) {
+          resultEl.className = "is-success";
+          resultEl.textContent =
+            lang === "vi"
+              ? "Cảm ơn hai bạn! Yêu cầu đã được gửi thành công tới Sinx Photographer. Chúng tôi sẽ phản hồi trong vòng 24 giờ."
+              : "Thank you! Your inquiry has been sent to Sinx Photographer. We'll reply within 24 hours.";
+          form.reset();
+        } else {
+          throw new Error("submit failed");
+        }
+      } catch {
+        resultEl.className = "is-error";
+        resultEl.textContent =
+          lang === "vi"
+            ? "Không thể gửi trực tiếp lúc này. Bạn hãy bấm 'Mở ứng dụng Email' hoặc 'Sao chép nội dung' để gửi qua Instagram/WhatsApp nhé."
+            : "Direct sending was unavailable. Please click 'Open Email App' or 'Copy message' to send via Instagram or WhatsApp.";
+        copyBtn.hidden = false;
+        mailtoBtn.hidden = false;
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = lang === "vi" ? "Gửi yêu cầu tư vấn" : "Send inquiry";
+      }
+      return;
+    }
+
+    // No Web3Forms key configured yet: open composed email + offer instant copy
+    resultEl.className = "is-success";
+    resultEl.textContent =
+      lang === "vi"
+        ? "Thông tin đã sẵn sàng! Bạn bấm 'Mở ứng dụng Email' để gửi ngay, hoặc 'Sao chép nội dung' để dán qua Instagram @sinx.photo / Facebook."
+        : "Your inquiry is ready! Click 'Open Email App' to send directly, or 'Copy message' to paste into Instagram @sinx.photo / WhatsApp.";
+    copyBtn.hidden = false;
+    mailtoBtn.hidden = false;
+    copyBtn.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(inquiryText);
+        showToast(lang === "vi" ? "Đã sao chép nội dung tư vấn!" : "Inquiry copied to clipboard!");
+      } catch {
+        showToast(lang === "vi" ? "Hãy mở ứng dụng Email để gửi." : "Use Open Email App to send.");
+      }
+    };
+  };
+}
+
+/* ==========================================================================
+   Page Renderers
+   ========================================================================== */
+
+function renderHome() {
+  $("main").replaceChildren($("tpl-home").content.cloneNode(true));
+  const category = currentRoute.searchParams.get("category");
+  filter = ["all", "couple", "wedding", "pre", "film"].includes(category) ? category : "all";
+
+  if ($("home-intl-photo")) {
+    $("home-intl-photo").innerHTML = pictureMarkup("saigon-riverside", "", { sizes: "(max-width:900px) 100vw, 45vw" });
+  }
+  if ($("home-about-photo")) {
+    $("home-about-photo").innerHTML = pictureMarkup("saigon-balcony", "", { sizes: "(max-width:900px) 100vw, 45vw" });
+  }
+
+  bindHeroSlider();
+  bindFeaturedSlider();
+  bindPortfolioControls();
+  renderPackagesGrid("home-packages-grid");
+  renderTestimonialsGrid("home-testimonials-grid");
+  renderContactChannels("home-contact-channels");
+  if ($("home-contact-form-wrap")) {
+    $("home-contact-form-wrap").innerHTML = contactFormHtml();
+    bindContactForm();
+  }
+}
+
+function renderPortfolioOverview() {
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="PORTFOLIO" data-vi="BỘ SƯU TẬP">PORTFOLIO</span>
+        <h2 data-en="Selected wedding stories &amp; films." data-vi="Những câu chuyện ảnh &amp; phim cưới chọn lọc.">Selected wedding stories &amp; films.</h2>
+        <p class="muted" data-en="Choose Photography or Videography below to explore each dedicated collection." data-vi="Chọn Nhiếp ảnh hoặc Phim cưới bên dưới để xem từng bộ sưu tập riêng biệt.">Choose Photography or Videography below to explore each dedicated collection.</p>
+      </div>
+      <div class="portfolio-choices">
+        <a class="portfolio-choice" href="/portfolio/photography/">
+          <div>
+            <span class="eyebrow">01</span>
+            <h3 data-en="Photography" data-vi="Nhiếp ảnh">Photography</h3>
+            <p class="muted" data-en="Ao Dai couple, Wedding Day, Pre-Wedding &amp; Elopement, and Monochrome stories." data-vi="Bộ ảnh Couple Áo dài, Ngày cưới, Pre-Wedding &amp; Elopement và Đen trắng.">Ao Dai couple, Wedding Day, Pre-Wedding &amp; Elopement, and Monochrome stories.</p>
+          </div>
+          ${pictureMarkup("saigon-blossoms", "Photography")}
+        </a>
+        <a class="portfolio-choice" href="/portfolio/videography/">
+          <div>
+            <span class="eyebrow">02</span>
+            <h3 data-en="Videography" data-vi="Phim cưới">Videography</h3>
+            <p class="muted" data-en="Documentary wedding films focused on real voices, vows, and unscripted movement." data-vi="Phim cưới phóng sự tập trung vào giọng nói thật, lời hẹn ước và chuyển động tự nhiên.">Documentary wedding films focused on real voices, vows, and unscripted movement.</p>
+          </div>
+          ${pictureMarkup("saigon-apartment", "Videography")}
+        </a>
+      </div>
+    </section>
+    <section class="banner">
+      <span class="eyebrow" data-en="READY TO BEGIN?" data-vi="SẴN SÀNG BẮT ĐẦU?">READY TO BEGIN?</span>
+      <h2 data-en="You live it. I'll remember it." data-vi="Hãy cứ yêu. Tôi sẽ lưu giữ.">You live it. I'll remember it.</h2>
+      <p data-en="Tell us about your date and location to receive full sample galleries." data-vi="Hãy chia sẻ ngày dự kiến và địa điểm để chúng tôi gửi thêm các bộ ảnh đầy đủ.">Tell us about your date and location to receive full sample galleries.</p>
+      <a class="btn light" href="/contact/" data-en="Inquire now" data-vi="Liên hệ tư vấn">Inquire now</a>
+    </section>`;
+}
+
+function renderPhotographyPage() {
+  $("main").innerHTML = `
+    <section id="stories" class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="DOCUMENTARY PHOTOGRAPHY" data-vi="NHIẾP ẢNH PHÓNG SỰ">DOCUMENTARY PHOTOGRAPHY</span>
+        <h2 data-en="Photography" data-vi="Nhiếp ảnh">Photography</h2>
+        <p class="muted" data-en="Curated wedding day, Ao Dai couple, pre-wedding &amp; elopement, and monochrome galleries told with honesty." data-vi="Những bộ ảnh phóng sự ngày cưới, cặp đôi áo dài, pre-wedding &amp; elopement và đen trắng đầy cảm xúc.">Curated wedding day, Ao Dai couple, pre-wedding &amp; elopement, and monochrome galleries told with honesty.</p>
+      </div>
+      <div class="filters" id="filters" role="group" aria-label="Photography categories">
+        <button type="button" class="filter" data-filter="all" aria-pressed="false" data-en="All" data-vi="Tất cả">All</button>
+        <button type="button" class="filter" data-filter="couple" aria-pressed="false" data-en="Couple" data-vi="Cặp đôi">Couple</button>
+        <button type="button" class="filter" data-filter="wedding" aria-pressed="false" data-en="Wedding Day" data-vi="Ngày cưới">Wedding Day</button>
+        <button type="button" class="filter" data-filter="pre" aria-pressed="false" data-en="Pre-Wedding &amp; Elopement" data-vi="Pre-Wedding &amp; Elopement">Pre-Wedding &amp; Elopement</button>
+        <button type="button" class="filter" data-filter="film" aria-pressed="false" data-en="Monochrome &amp; Film" data-vi="Đen trắng &amp; Film">Monochrome &amp; Film</button>
+      </div>
+      <div class="stories" id="storygrid"></div>
+    </section>
+    <section class="banner">
+      <span class="eyebrow" data-en="PHOTOGRAPHY INQUIRIES" data-vi="ĐẶT LỊCH CHỤP ẢNH">PHOTOGRAPHY INQUIRIES</span>
+      <h2 data-en="Tell us about your wedding day." data-vi="Chia sẻ với chúng tôi về ngày vui của bạn.">Tell us about your wedding day.</h2>
+      <p data-en="Reach out with your date and location to receive full client galleries and package details." data-vi="Gửi ngày dự kiến và địa điểm để nhận thêm các bộ ảnh đầy đủ và tư vấn gói chụp phù hợp.">Reach out with your date and location to receive full client galleries and package details.</p>
+      <a class="btn light" href="/contact/" data-en="Inquire now" data-vi="Liên hệ tư vấn">Inquire now</a>
+    </section>`;
+  const category = currentRoute.searchParams.get("category");
+  filter = ["all", "couple", "wedding", "pre", "film"].includes(category) ? category : "all";
+  bindPortfolioControls();
+}
+
+function renderStoryPage() {
+  const list = CFG.stories || [];
+  const idParam = currentRoute.searchParams.get("id");
+  const story = list.find((s) => s.slug === idParam) || list[0];
+  if (!story) return;
+  activeStorySlug = story.slug;
+  filter = story.cat;
+
+  $("main").innerHTML = `
+    <section class="section">
+      <button type="button" class="blog-back" id="story-back">${lang === "vi" ? "← Quay lại Nhiếp ảnh" : "← Back to Photography"}</button>
+      <div class="story-header">
+        <p class="story-meta" id="story-meta">${escHtml(lang === "vi" ? story.metaVi : story.metaEn)}</p>
+        <h2 id="story-heading">${escHtml(story[lang])}</h2>
+        <p class="muted" id="story-summary">${escHtml(story[lang === "vi" ? "dv" : "de"])}</p>
+      </div>
+      <div class="story-gallery" id="story-gallery"></div>
+      <div class="story-footer-cta">
+        <div>
+          <span class="eyebrow">${lang === "vi" ? "BƯỚC TIẾP THEO" : "NEXT STEP"}</span>
+          <p class="muted" style="margin:6px 0 0">${
+            lang === "vi"
+              ? "Bạn yêu thích phong cách bộ ảnh này? Hãy chia sẻ ngày dự kiến và câu chuyện của hai bạn."
+              : "Planning a session like this? Share your date and story with us."
+          }</p>
+        </div>
+        <a class="btn" href="/contact/">${lang === "vi" ? "Liên hệ đặt lịch" : "Inquire for your date"}</a>
+      </div>
+    </section>`;
+
+  $("story-back").onclick = () => navigateTo(pageUrl("/portfolio/photography/", { category: story.cat }));
+  renderStoryGallery(story);
+}
+
+function renderStoryGallery(story) {
+  const wrap = $("story-gallery");
+  if (!wrap) return;
+  wrap.replaceChildren(
+    ...story.photos.map((photo, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "story-photo" + (photo.wide ? " wide" : "");
+      btn.innerHTML = pictureMarkup(photo.photo, photo[lang] || story[lang], {
+        sizes: photo.wide ? "(max-width:900px) 100vw, 1280px" : "(max-width:900px) 100vw, 620px",
+        mono: Boolean(photo.mono),
+      });
+      btn.onclick = () => {
+        galleryItems = story.photos.map((p) => ({
+          photo: p.photo,
+          mono: Boolean(p.mono),
+          cat: lang === "vi" ? story.labelVi : story.labelEn,
+          titleEn: story.en,
+          titleVi: story.vi,
+          descEn: p.en,
+          descVi: p.vi,
+        }));
+        galleryIndex = idx;
+        showGallery();
+        openGalleryDialog();
+      };
+      return btn;
+    }),
+  );
+}
+
+function openFilmPreview(startIdx) {
+  const films = CFG.weddingFilms || [];
+  galleryItems = films.map((f) => ({
+    photo: f.photo,
+    cat: (lang === "vi" ? f.tagVi : f.tagEn) + " · " + f.duration,
+    titleEn: f.en,
+    titleVi: f.vi,
+    descEn: f.de + " — Contact us to receive the private full-length HD film link.",
+    descVi: f.dv + " — Liên hệ với chúng tôi để nhận đường dẫn xem phim HD đầy đủ.",
+  }));
+  galleryIndex = startIdx;
+  showGallery();
+  openGalleryDialog();
+}
+
+function renderVideographyList() {
+  const featuredWrap = $("film-featured-wrap");
+  const grid = $("film-grid");
+  const films = CFG.weddingFilms || [];
+  if (!featuredWrap || !grid || !films.length) return;
+  const playIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+
+  const lead = films[0];
+  const featBtn = document.createElement("button");
+  featBtn.type = "button";
+  featBtn.className = "film-featured";
+  featBtn.innerHTML = `
+    ${pictureMarkup(lead.photo, lead[lang], { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
+    <div class="film-featured-overlay">
+      <span class="film-badge">${escHtml(lang === "vi" ? lead.tagVi : lead.tagEn)} · ${lead.duration}</span>
+      <span class="film-play-circle" aria-hidden="true">${playIcon}</span>
+      <div class="film-featured-copy">
+        <span class="eyebrow">${lang === "vi" ? "PHIM NỔI BẬT" : "FEATURED FILM"}</span>
+        <h3>${escHtml(lead[lang])}</h3>
+        <p>${escHtml(lead[lang === "vi" ? "dv" : "de"])}</p>
+      </div>
+    </div>`;
+  featBtn.onclick = () => openFilmPreview(0);
+  featuredWrap.replaceChildren(featBtn);
+
+  grid.replaceChildren(
+    ...films.map((film, idx) => {
+      const card = document.createElement("button");
+      card.type = "button";
+      card.className = "film-card";
+      card.innerHTML = `
+        <div class="film-thumb">
+          ${pictureMarkup(film.photo, film[lang], { sizes: "(max-width:900px) 100vw, 620px" })}
+          <span class="film-play-sm" aria-hidden="true">${playIcon}</span>
+          <span class="film-duration">${film.duration}</span>
+        </div>
+        <span class="eyebrow">${escHtml(lang === "vi" ? film.tagVi : film.tagEn)}</span>
+        <h3>${escHtml(film[lang])}</h3>
+        <p>${escHtml(film[lang === "vi" ? "dv" : "de"])}</p>`;
+      card.onclick = () => openFilmPreview(idx);
+      return card;
+    }),
+  );
+}
+
+function renderVideographyPage() {
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="DOCUMENTARY WEDDING FILMS" data-vi="PHIM PHÓNG SỰ CƯỚI">DOCUMENTARY WEDDING FILMS</span>
+        <h2 data-en="Videography" data-vi="Phim cưới">Videography</h2>
+        <p class="muted" data-en="Honest wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration." data-vi="Những thước phim cưới mộc mạc tập trung vào giọng nói thật, lời hẹn ước và cảm xúc nguyên vẹn trong ngày trọng đại.">Honest wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration.</p>
+      </div>
+      <div id="film-featured-wrap"></div>
+      <div class="film-grid" id="film-grid"></div>
+    </section>
+    <section class="banner">
+      <span class="eyebrow" data-en="PRIVATE FILM REELS" data-vi="XEM PHIM MẪU RIÊNG TƯ">PRIVATE FILM REELS</span>
+      <h2 data-en="Moving memories, honest sound." data-vi="Ký ức chuyển động, âm thanh chân thật.">Moving memories, honest sound.</h2>
+      <p data-en="Share your wedding date and venue to receive private links to our full-length documentary wedding films." data-vi="Hãy nhắn ngày cưới và địa điểm để chúng tôi gửi liên kết xem trọn bộ các phim phóng sự cưới đầy đủ.">Share your wedding date and venue to receive private links to our full-length documentary wedding films.</p>
+      <a class="btn light" href="/contact/?service=Videography" data-en="Request sample films" data-vi="Yêu cầu xem phim mẫu">Request sample films</a>
+    </section>`;
+  renderVideographyList();
+}
+
+/* ==========================================================================
+   Client Gallery Page (Access Code + Favorites + Download + Submit Selection)
+   ========================================================================== */
+
+function findClientGallery(code) {
+  const clean = String(code || "")
+    .trim()
+    .toUpperCase();
+  return (CFG.clientGalleries || []).find((g) => g.code.toUpperCase() === clean) || null;
+}
+
+function renderClientPage() {
+  const urlCode = currentRoute.searchParams.get("code");
+  if (urlCode) activeClientCode = urlCode.trim().toUpperCase();
+  const gallery = activeClientCode ? findClientGallery(activeClientCode) : null;
+
+  if (!gallery) {
+    $("main").innerHTML = `
+      <section class="section">
+        <div class="client-gate">
+          <span class="eyebrow">${lang === "vi" ? "THƯ VIỆN ẢNH RIÊNG TƯ" : "PRIVATE CLIENT ACCESS"}</span>
+          <h2>${lang === "vi" ? "Xem & Chọn ảnh của bạn" : "Client Gallery"}</h2>
+          <p class="muted">${
+            lang === "vi"
+              ? "Nhập mã album do Sinx Photographer cung cấp để xem trọn bộ ảnh, thả tim chọn ảnh in/chỉnh sửa thêm và tải file gốc."
+              : "Enter the private access code provided by Sinx Photographer to view your full story, select favorites, and download high-res files."
+          }</p>
+          <form id="client-code-form" class="client-code-form">
+            <input id="client-code-input" type="text" autocomplete="off" required placeholder="${
+              lang === "vi" ? "Nhập mã album (VD: SINX2026)" : "Access code (e.g., SINX2026)"
+            }" aria-label="Gallery access code" />
+            <button type="submit" class="btn">${lang === "vi" ? "Mở Album" : "Open Gallery"}</button>
+          </form>
+          <p id="client-error" class="client-error" role="alert"></p>
+          <div class="client-sample-hint">
+            <span>${lang === "vi" ? "Bạn là khách hàng mới đang xem thử trải nghiệm?" : "Previewing how we deliver photos to our couples?"}</span><br />
+            <button type="button" class="client-sample-btn" id="open-sample-gallery">${
+              lang === "vi" ? "Mở thử Album mẫu (Mã: SINX2026)" : "Try Sample Gallery (Code: SINX2026)"
+            }</button>
+          </div>
+        </div>
+      </section>`;
+
+    $("client-code-form").onsubmit = (e) => {
+      e.preventDefault();
+      const code = $("client-code-input").value.trim().toUpperCase();
+      const found = findClientGallery(code);
+      if (!found) {
+        $("client-error").textContent =
+          lang === "vi"
+            ? "Không tìm thấy album với mã này. Hãy kiểm tra lại hoặc thử mã mẫu SINX2026."
+            : "No gallery matched that code. Please double-check or try sample code SINX2026.";
+        return;
+      }
+      activeClientCode = found.code;
+      try {
+        sessionStorage.setItem("sinx-client-code", found.code);
+      } catch {}
+      renderClientPage();
+    };
+
+    $("open-sample-gallery").onclick = () => {
+      activeClientCode = "SINX2026";
+      try {
+        sessionStorage.setItem("sinx-client-code", "SINX2026");
+      } catch {}
+      renderClientPage();
+    };
+    return;
+  }
+
+  const favs = getClientFavorites(gallery.code);
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:24px">
+        <span class="eyebrow">${escHtml(lang === "vi" ? gallery.dateVi : gallery.dateEn)}${
+          gallery.isSample ? (lang === "vi" ? " · ALBUM MẪU" : " · SAMPLE GALLERY") : ""
+        }</span>
+        <h2>${escHtml(gallery.couple)} — ${escHtml(lang === "vi" ? gallery.titleVi : gallery.titleEn)}</h2>
+        <p class="muted">${escHtml(lang === "vi" ? gallery.noteVi : gallery.noteEn)}</p>
+      </div>
+
+      <div class="client-toolbar">
+        <div class="client-toolbar-group">
+          <button type="button" class="filter ${!clientShowOnlyFavs ? "active" : ""}" id="client-filter-all">
+            ${lang === "vi" ? "Tất cả" : "All"} (${gallery.photos.length})
+          </button>
+          <button type="button" class="filter ${clientShowOnlyFavs ? "active" : ""}" id="client-filter-favs">
+            ♥ ${lang === "vi" ? "Đã chọn" : "Favorites"} (<span id="client-fav-count">${favs.length}</span>)
+          </button>
+        </div>
+        <div class="client-toolbar-group">
+          <button type="button" class="btn light btn-sm" id="client-download-all">
+            ${lang === "vi" ? "Tải toàn bộ (.zip / Drive)" : "Download All High-Res"}
+          </button>
+          <button type="button" class="btn light btn-sm" id="client-lock">
+            ${lang === "vi" ? "Đổi mã album" : "Switch gallery"}
+          </button>
+        </div>
+      </div>
+
+      <div class="client-grid" id="client-grid"></div>
+
+      <div class="client-selection-box">
+        <div>
+          <span class="eyebrow">${lang === "vi" ? "CHỌN ẢNH IN ALBUM / RETOUCH" : "ALBUM & RETOUCH SELECTION"}</span>
+          <p class="muted" style="margin:6px 0 0" id="client-selection-summary"></p>
+        </div>
+        <div class="client-toolbar-group">
+          <button type="button" class="btn light btn-sm" id="client-copy-favs">
+            ${lang === "vi" ? "Sao chép danh sách mã ảnh" : "Copy selected filenames"}
+          </button>
+          <button type="button" class="btn btn-sm" id="client-send-favs">
+            ${lang === "vi" ? "Gửi danh sách đã chọn cho Sinx" : "Send selection to Sinx"}
+          </button>
+        </div>
+      </div>
+    </section>`;
+
+  $("client-filter-all").onclick = () => {
+    clientShowOnlyFavs = false;
+    renderClientPage();
+  };
+  $("client-filter-favs").onclick = () => {
+    clientShowOnlyFavs = true;
+    renderClientPage();
+  };
+  $("client-lock").onclick = () => {
+    activeClientCode = null;
+    clientShowOnlyFavs = false;
+    try {
+      sessionStorage.removeItem("sinx-client-code");
+    } catch {}
+    renderClientPage();
+  };
+  $("client-download-all").onclick = () => {
+    if (gallery.downloadAllUrl) {
+      window.open(gallery.downloadAllUrl, "_blank", "noopener,noreferrer");
+    } else {
+      showToast(
+        lang === "vi"
+          ? "Album mẫu: bạn có thể tải từng ảnh hoặc gắn link Google Drive gốc trong file config."
+          : "Sample gallery: download individual photos below, or attach your full Google Drive folder link in config.",
+      );
+    }
+  };
+  $("client-copy-favs").onclick = async () => {
+    const selected = getClientFavorites(gallery.code);
+    if (!selected.length) {
+      showToast(lang === "vi" ? "Bạn chưa thả tim tấm ảnh nào." : "Select at least one favorite photo first.");
+      return;
+    }
+    const text = `SINX.PHOTO — ${gallery.couple} (${gallery.code})\nSelected photos (${selected.length}): ${selected.join(", ")}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast(lang === "vi" ? "Đã sao chép danh sách ảnh!" : "Selection copied to clipboard!");
+    } catch {
+      showToast(selected.join(", "));
+    }
+  };
+  $("client-send-favs").onclick = () => {
+    const selected = getClientFavorites(gallery.code);
+    if (!selected.length) {
+      showToast(lang === "vi" ? "Hãy bấm ♥ chọn ít nhất 1 ảnh trước khi gửi." : "Please favorite at least 1 photo first.");
+      return;
+    }
+    const cfgC = CFG.contact || {};
+    const subj = encodeURIComponent(`[SINX.PHOTO] Photo selection for ${gallery.couple} (${gallery.code})`);
+    const body = encodeURIComponent(
+      `Hi Sinx,\n\nWe selected ${selected.length} favorite photos from gallery ${gallery.code}:\n${selected.join("\n")}\n\nThank you!`,
+    );
+    window.location.href = `mailto:${cfgC.email || "hello@sinx.photo"}?subject=${subj}&body=${body}`;
+  };
+
+  renderClientGalleryGrid();
+}
+
+function renderClientGalleryGrid() {
+  const grid = $("client-grid");
+  const gallery = findClientGallery(activeClientCode);
+  if (!grid || !gallery) return;
+
+  const favs = getClientFavorites(gallery.code);
+  const countEl = $("client-fav-count");
+  if (countEl) countEl.textContent = String(favs.length);
+
+  const summaryEl = $("client-selection-summary");
+  if (summaryEl) {
+    summaryEl.textContent = favs.length
+      ? (lang === "vi" ? `Đã chọn ${favs.length} ảnh: ` : `${favs.length} selected: `) + favs.join(", ")
+      : lang === "vi"
+        ? "Chưa có ảnh nào được chọn. Bấm biểu tượng ♡ trên từng ảnh để đánh dấu."
+        : "No photos selected yet. Tap the ♡ icon on any frame to mark your favorites.";
+  }
+
+  const visible = clientShowOnlyFavs ? gallery.photos.filter((p) => favs.includes(p.id)) : gallery.photos;
+  if (!visible.length) {
+    grid.innerHTML = `<p class="muted" style="grid-column:1/-1;padding:30px 0">${
+      lang === "vi" ? "Bạn chưa chọn ảnh yêu thích nào." : "You haven't favorited any photos yet."
+    }</p>`;
+    return;
+  }
+
+  grid.replaceChildren(
+    ...visible.map((item) => {
+      const isFav = favs.includes(item.id);
+      const card = document.createElement("div");
+      card.className = "client-card";
+
+      const openBtn = document.createElement("button");
+      openBtn.type = "button";
+      openBtn.className = "client-card-open";
+      openBtn.innerHTML = pictureMarkup(item.photo, lang === "vi" ? item.captionVi : item.captionEn, {
+        sizes: "(max-width:560px) 100vw, (max-width:900px) 50vw, 420px",
+        mono: Boolean(item.mono),
+      });
+      openBtn.onclick = () => {
+        galleryItems = visible.map((p) => ({
+          photo: p.photo,
+          mono: Boolean(p.mono),
+          clientCode: gallery.code,
+          photoId: p.id,
+          cat: `${gallery.couple} · ${p.id}`,
+          titleEn: gallery.titleEn,
+          titleVi: gallery.titleVi,
+          descEn: p.captionEn,
+          descVi: p.captionVi,
+        }));
+        galleryIndex = visible.findIndex((p) => p.id === item.id);
+        showGallery();
+        openGalleryDialog();
+      };
+
+      const bar = document.createElement("div");
+      bar.className = "client-card-bar";
+      bar.innerHTML = `<span>${escHtml(item.id)}</span>`;
+
+      const actions = document.createElement("div");
+      actions.className = "client-card-actions";
+
+      const favBtn = document.createElement("button");
+      favBtn.type = "button";
+      favBtn.className = "icon-action";
+      favBtn.setAttribute("aria-pressed", String(isFav));
+      favBtn.setAttribute("aria-label", isFav ? "Remove favorite" : "Add favorite");
+      favBtn.innerHTML = isFav ? "♥" : "♡";
+      favBtn.onclick = () => {
+        toggleClientFavorite(gallery.code, item.id);
+        renderClientGalleryGrid();
+      };
+
+      const dlLink = document.createElement("a");
+      dlLink.className = "icon-action";
+      dlLink.href = photoDownloadUrl(item.photo);
+      dlLink.download = item.id + ".jpg";
+      dlLink.setAttribute("aria-label", lang === "vi" ? "Tải ảnh" : "Download photo");
+      dlLink.innerHTML = `<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v12"/><path d="m7 11 5 5 5-5"/><path d="M5 20h14"/></svg>`;
+
+      actions.append(favBtn, dlLink);
+      bar.append(actions);
+      card.append(openBtn, bar);
+      return card;
+    }),
+  );
+}
+
+/* ==========================================================================
+   International Couples Page
+   ========================================================================== */
+
+function renderInternationalPage() {
+  const intl = CFG.international || { destinations: [], steps: [] };
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow">${lang === "vi" ? "DÀNH CHO KHÁCH HÀNG QUỐC TẾ & VIỆT KIỀU" : "FOR INTERNATIONAL COUPLES & TRAVELERS"}</span>
+        <h2>${lang === "vi" ? "Chụp ảnh cưới & Áo Dài tại Việt Nam." : "Capturing your story across Vietnam."}</h2>
+        <p class="muted">${
+          lang === "vi"
+            ? "Bạn đang lên kế hoạch du lịch Việt Nam, về thăm quê hương hay tổ chức destination wedding? Sinx đồng hành trọn vẹn từ khâu tư vấn địa điểm, trang phục áo dài đến khi bạn nhận được album ảnh."
+            : "Whether you're visiting Ho Chi Minh City for a few days, celebrating a heritage Ao Dai session, or planning an intimate destination wedding across Vietnam, we make planning from abroad effortless."
+        }</p>
+      </div>
+
+      <div class="dest-grid">
+        ${intl.destinations
+          .map(
+            (d) => `<article class="dest-card">
+              ${pictureMarkup(d.photo, lang === "vi" ? d.nameVi : d.nameEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+              <div class="dest-card-body">
+                <h3>${escHtml(lang === "vi" ? d.nameVi : d.nameEn)}</h3>
+                <p class="muted" style="margin:0">${escHtml(lang === "vi" ? d.noteVi : d.noteEn)}</p>
+              </div>
+            </article>`,
+          )
+          .join("")}
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:18px">
+          <span class="eyebrow">${lang === "vi" ? "QUY TRÌNH LÀM VIỆC TỪ XA" : "HOW REMOTE BOOKING WORKS"}</span>
+          <h2>${lang === "vi" ? "4 bước đơn giản dù bạn ở bất kỳ đâu." : "Simple, stress-free planning in 4 steps."}</h2>
+        </div>
+        <div class="steps-grid">
+          ${intl.steps
+            .map(
+              (st) => `<article class="step-card">
+                <span class="eyebrow">${escHtml(st.num)}</span>
+                <h3>${escHtml(lang === "vi" ? st.titleVi : st.titleEn)}</h3>
+                <p class="muted">${escHtml(lang === "vi" ? st.descVi : st.descEn)}</p>
+              </article>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span class="eyebrow">${lang === "vi" ? "TƯ VẤN LỊCH TRÌNH MIỄN PHÍ" : "FREE LOCATION & TIMING CONSULTATION"}</span>
+      <h2>${lang === "vi" ? "Hãy chia sẻ ngày bạn đến Việt Nam." : "Tell us when you're visiting Vietnam."}</h2>
+      <p>${
+        lang === "vi"
+          ? "Chúng tôi sẽ gợi ý cung đường chụp đẹp, giờ ánh sáng tốt nhất và hỗ trợ thuê áo dài phù hợp."
+          : "Send us your travel window and preferred city — we'll reply with availability, USD package options, and custom route ideas."
+      }</p>
+      <a class="btn light" href="/contact/?service=Couple%20/%20Ao%20Dai%20Session">${
+        lang === "vi" ? "Nhắn tin ngay" : "Plan your Vietnam shoot"
+      }</a>
+    </section>`;
+}
+
+/* ==========================================================================
+   Blog, Info, About, Services, FAQ, Contact, Follow
+   ========================================================================== */
+
+function renderBlogPage() {
+  const posts = CFG.blogPosts || [];
+  const postParam = currentRoute.searchParams.get("post");
+  activeBlogId = postParam && posts.some((p) => p.id === postParam) ? postParam : null;
+  if (activeBlogId) {
+    const post = posts.find((p) => p.id === activeBlogId);
+    const paragraphs = lang === "vi" ? post.bodyVi : post.bodyEn;
+    $("main").innerHTML = `
+      <section class="section">
+        <article class="blog-article">
+          <button type="button" class="blog-back" id="blog-back">${lang === "vi" ? "← Quay lại Cẩm nang" : "← Back to Journal"}</button>
+          <span class="eyebrow" style="display:block">${escHtml(post.date)}</span>
+          <h2>${escHtml(post[lang])}</h2>
+          ${pictureMarkup(post.img, post[lang], { sizes: "(max-width:900px) 100vw, 820px", mono: Boolean(post.mono) })}
+          ${paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join("")}
+          <div style="margin-top:34px">
+            <a class="btn light" href="/contact/">${lang === "vi" ? "Kể tôi nghe câu chuyện của bạn" : "Tell me your story"}</a>
+          </div>
+        </article>
+      </section>`;
+    $("blog-back").onclick = () => navigateTo("/blog/");
+    return;
+  }
+
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="JOURNAL &amp; GUIDES" data-vi="NHẬT KÝ &amp; CẨM NANG">JOURNAL &amp; GUIDES</span>
+        <h2 data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</h2>
+        <p class="muted" data-en="Stories, light guides, and practical tips for wedding days and Ao Dai sessions in Saigon and beyond." data-vi="Những câu chuyện, gợi ý ánh sáng và kinh nghiệm chụp ảnh tại Sài Gòn cùng nhiều vùng đất khác.">Stories, light guides, and practical tips for wedding days and Ao Dai sessions in Saigon and beyond.</p>
+      </div>
+      <div class="blog-grid" id="blog-grid"></div>
+    </section>`;
+  renderBlogCards();
+}
+
+function renderBlogCards() {
+  const grid = $("blog-grid");
+  const posts = CFG.blogPosts || [];
+  if (!grid) return;
+  grid.replaceChildren(
+    ...posts.map((post) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "blog-card";
+      b.innerHTML = `${pictureMarkup(post.img, post[lang], {
+        sizes: "(max-width:900px) 100vw, 620px",
+        mono: Boolean(post.mono),
+      })}<span class="eyebrow">${escHtml(post.date)}</span><h3>${escHtml(post[lang])}</h3><p>${escHtml(
+        post[lang === "vi" ? "dv" : "de"],
+      )}</p>`;
+      b.onclick = () => navigateTo(pageUrl("/blog/", { post: post.id }));
+      return b;
+    }),
+  );
+}
+
+function renderInfoPage() {
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="INFORMATION" data-vi="THÔNG TIN">INFORMATION</span>
+        <h2 data-en="Everything you need to know." data-vi="Mọi điều bạn cần biết về SINX.PHOTO.">Everything you need to know.</h2>
+        <p class="muted" data-en="Learn more about our documentary approach, packages &amp; pricing, international travel guide, and common questions." data-vi="Tìm hiểu thêm về phong cách phóng sự cưới, các gói dịch vụ, cẩm nang khách quốc tế và giải đáp thắc mắc.">Learn more about our documentary approach, packages &amp; pricing, international travel guide, and common questions.</p>
+      </div>
+      <div class="services-grid">
+        <article class="service">
+          <span class="eyebrow">01</span>
+          <h3 data-en="About Us" data-vi="Về chúng tôi">About Us</h3>
+          <p data-en="The story behind the lens, our documentary mindset, and how we preserve quiet, honest moments." data-vi="Câu chuyện sau ống kính, góc nhìn phóng sự và cách chúng tôi lưu giữ khoảnh khắc chân thật.">The story behind the lens, our documentary mindset, and how we preserve quiet, honest moments.</p>
+          <a class="btn light" href="/about-me/" data-en="Read About Us" data-vi="Xem giới thiệu">Read About Us</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">02</span>
+          <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
+          <p data-en="Transparent starting packages in USD / VND for Saigon couple shoots, pre-weddings, and full wedding days." data-vi="Các gói chụp couple, pre-wedding và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Transparent starting packages in USD / VND for Saigon couple shoots, pre-weddings, and full wedding days.</p>
+          <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">03</span>
+          <h3 data-en="International Couples" data-vi="Khách quốc tế">International Couples</h3>
+          <p data-en="Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking." data-vi="Hướng dẫn chi tiết dành cho các cặp đôi từ nước ngoài về Việt Nam chụp ảnh.">Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking.</p>
+          <a class="btn light" href="/international/" data-en="Open Guide" data-vi="Xem cẩm nang">Open Guide</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">04</span>
+          <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
+          <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX.PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
+          <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
+        </article>
+      </div>
+    </section>`;
+}
+
+function renderAboutPage() {
+  $("main").innerHTML = `
+    <section id="about" class="section about">
+      ${pictureMarkup("saigon-balcony", "Behind the lens at SINX.PHOTO")}
+      <div>
+        <span class="eyebrow" data-en="BEHIND THE LENS" data-vi="SAU ỐNG KÍNH">BEHIND THE LENS</span>
+        <h2 data-en="Present, quiet, and intentional." data-vi="Hiện diện, lặng lẽ và chân thành.">Present, quiet, and intentional.</h2>
+        <p data-en="Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love." data-vi="Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, tận hưởng từng phút giây bên những người thân yêu.">Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.</p>
+        <p class="muted" data-en="Based in Saigon and available across Da Lat, Phu Quoc, Hoi An, and wherever your story takes you — serving both local and international couples in English and Vietnamese." data-vi="Hoạt động tại Sài Gòn và sẵn sàng đồng hành tại Đà Lạt, Phú Quốc, Hội An hay bất cứ nơi nào câu chuyện của hai bạn diễn ra.">Based in Saigon and available across Da Lat, Phu Quoc, Hoi An, and wherever your story takes you — serving both local and international couples in English and Vietnamese.</p>
+        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+          <a href="/contact/" class="btn" data-en="Let's get to know each other" data-vi="Cùng trò chuyện">Let's get to know each other</a>
+          <a href="/portfolio/photography/" class="btn light" data-en="View Photography" data-vi="Xem Nhiếp ảnh">View Photography</a>
+        </div>
+      </div>
+    </section>
+    <section class="section" style="padding-top:0">
+      <div class="about-pillars">
+        <div>
+          <span class="eyebrow">01</span>
+          <h3 data-en="Documentary Eye" data-vi="Góc nhìn phóng sự">Documentary Eye</h3>
+          <p class="muted" data-en="Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments." data-vi="Ghi lại câu chuyện liền mạch, giữ trọn những giọt nước mắt, tiếng cười và những khoảnh khắc lắng đọng.">Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments.</p>
+        </div>
+        <div>
+          <span class="eyebrow">02</span>
+          <h3 data-en="Natural Light" data-vi="Ánh sáng tự nhiên">Natural Light</h3>
+          <p class="muted" data-en="Honest colors and timeless monochrome frames crafted to feel just as warm decades from now." data-vi="Màu sắc trung thực cùng sắc độ đen trắng dịu mắt để nhiều thập kỷ sau nhìn lại vẫn vẹn nguyên cảm xúc.">Honest colors and timeless monochrome frames crafted to feel just as warm decades from now.</p>
+        </div>
+        <div>
+          <span class="eyebrow">03</span>
+          <h3 data-en="Bilingual Care" data-vi="Giao tiếp song ngữ">Bilingual Care</h3>
+          <p class="muted" data-en="Seamless English &amp; Vietnamese coordination for mixed-culture weddings, overseas couples, and visiting travelers." data-vi="Giao tiếp mượt mà cả tiếng Việt và tiếng Anh, đặc biệt thuận tiện cho đám cưới đa văn hóa và khách quốc tế.">Seamless English &amp; Vietnamese coordination for mixed-culture weddings, overseas couples, and visiting travelers.</p>
+        </div>
+      </div>
+    </section>`;
+}
+
+function renderServicesPage() {
+  $("main").innerHTML = `
+    <section id="services" class="services">
+      <div class="section">
+        <div class="page-lead">
+          <span class="eyebrow" data-en="SERVICES &amp; PRICING" data-vi="DỊCH VỤ &amp; BẢNG GIÁ">SERVICES &amp; PRICING</span>
+          <h2 data-en="Every love has its own story." data-vi="Mỗi tình yêu, một cách kể.">Every love has its own story.</h2>
+          <p class="muted" data-en="Transparent starting rates shown in USD (switch to VI in the header for VND rates). Every package includes a private Client Gallery." data-vi="Bảng giá tham khảo tính bằng VND (chuyển sang EN trên thanh menu để xem giá USD). Tất cả các gói đều tặng kèm Thư viện ảnh khách hàng riêng.">Transparent starting rates shown in USD (switch to VI in the header for VND rates). Every package includes a private Client Gallery.</p>
+        </div>
+        <div class="services-grid" id="services-packages-grid"></div>
+      </div>
+    </section>
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="CLIENT REVIEWS" data-vi="CẢM NHẬN KHÁCH HÀNG">CLIENT REVIEWS</span>
+        <h2 data-en="Words from our couples." data-vi="Chia sẻ từ các cặp đôi.">Words from our couples.</h2>
+      </div>
+      <div class="testimonials-grid" id="services-testimonials-grid"></div>
+    </section>`;
+  renderPackagesGrid("services-packages-grid");
+  renderTestimonialsGrid("services-testimonials-grid");
+}
+
+function renderFaqPage() {
+  $("main").innerHTML = `
+    <section id="faq" class="section faq">
+      <span class="eyebrow">FAQ</span>
+      <h2 data-en="A few things you might wonder." data-vi="Những điều bạn có thể muốn biết.">A few things you might wonder.</h2>
+      <p class="muted" style="margin-bottom:32px" data-en="Everything you may want to know before booking your wedding or couple session with SINX.PHOTO." data-vi="Những thông tin cơ bản trước khi đặt lịch chụp cưới hoặc chụp couple cùng SINX.PHOTO.">Everything you may want to know before booking your wedding or couple session with SINX.PHOTO.</p>
+      <details open>
+        <summary data-en="What if we're camera shy?" data-vi="Nếu chúng tôi không quen tạo dáng?">What if we're camera shy?</summary>
+        <p data-en="You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed." data-vi="Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.">You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed.</p>
+      </details>
+      <details>
+        <summary data-en="How do we access our Client Gallery and download full-res files?" data-vi="Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?">How do we access our Client Gallery and download full-res files?</summary>
+        <p data-en="Once your photographs are ready, we send a private code for the Client Gallery page. From there, you can view the story, heart your favorite frames for printing, share with family anywhere in the world, and download full-resolution files." data-vi="Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao.">Once your photographs are ready, we send a private code for the Client Gallery page. From there, you can view the story, heart your favorite frames for printing, share with family anywhere in the world, and download full-resolution files.</p>
+      </details>
+      <details>
+        <summary data-en="Can we plan an Ao Dai session or destination wedding across Vietnam?" data-vi="Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?">Can we plan an Ao Dai session or destination wedding across Vietnam?</summary>
+        <p data-en="Yes! Besides Saigon (Ho Chi Minh City), we regularly travel to Hoi An, Da Nang, Da Lat, and Phu Quoc, and can recommend trusted Ao Dai rental shops and English-speaking makeup artists." data-vi="Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín.">Yes! Besides Saigon (Ho Chi Minh City), we regularly travel to Hoi An, Da Nang, Da Lat, and Phu Quoc, and can recommend trusted Ao Dai rental shops and English-speaking makeup artists.</p>
+      </details>
+      <details>
+        <summary data-en="When will we receive our full gallery?" data-vi="Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?">When will we receive our full gallery?</summary>
+        <p data-en="A curated preview set is shared within 48 hours for couples, and your complete edited online gallery is delivered within 2–5 weeks." data-vi="Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần.">A curated preview set is shared within 48 hours for couples, and your complete edited online gallery is delivered within 2–5 weeks.</p>
+      </details>
+      <details>
+        <summary data-en="How do international clients pay a deposit?" data-vi="Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?">How do international clients pay a deposit?</summary>
+        <p data-en="We accept Wise, PayPal, or direct international bank transfer alongside a clear bilingual agreement." data-vi="Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.">We accept Wise, PayPal, or direct international bank transfer alongside a clear bilingual agreement.</p>
+      </details>
+      <div style="margin-top:42px"><a class="btn" href="/contact/" data-en="Ask us directly" data-vi="Đặt câu hỏi riêng cho chúng tôi">Ask us directly</a></div>
+    </section>`;
+}
+
+function renderContactPage() {
+  $("main").innerHTML = `
+    <section id="contact" class="section contact">
+      <div>
+        <span class="eyebrow" data-en="IT STARTS WITH HELLO" data-vi="BẮT ĐẦU TỪ MỘT LỜI CHÀO">IT STARTS WITH HELLO</span>
+        <h2 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h2>
+        <p data-en="Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours." data-vi="Hãy kể một chút về hai bạn, ngày dự kiến và không gian mà hai bạn mong chờ. Chúng tôi phản hồi song ngữ trong vòng 24 giờ.">Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours.</p>
+        <div class="contact-links" id="page-contact-channels"></div>
+      </div>
+      <div id="page-contact-form-wrap"></div>
+    </section>`;
+  renderContactChannels("page-contact-channels");
+  $("page-contact-form-wrap").innerHTML = contactFormHtml();
+  bindContactForm();
+}
+
+function renderFollowPage() {
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="FOLLOW US" data-vi="THEO DÕI CHÚNG TÔI">FOLLOW US</span>
+        <h2 data-en="Stay close to our latest stories." data-vi="Đồng hành cùng những câu chuyện mới nhất.">Stay close to our latest stories.</h2>
+        <p class="muted" data-en="Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond." data-vi="Cập nhật những bộ ảnh cưới gần đây, khoảnh khắc hậu trường và nhắn tin trực tiếp cùng SINX.PHOTO.">Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond.</p>
+      </div>
+      <div class="portfolio-choices">
+        <a class="portfolio-choice" href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">
+          ${pictureMarkup("saigon-balcony", "SINX.PHOTO on Instagram")}
+          <div>
+            <span class="eyebrow">INSTAGRAM</span>
+            <h3>@sinx.photo</h3>
+            <p class="muted" data-en="Selected frames, monochrome series, and quick direct messages." data-vi="Những khung hình chọn lọc, bộ ảnh đen trắng và kênh nhắn tin nhanh.">Selected frames, monochrome series, and quick direct messages.</p>
+          </div>
+        </a>
+        <a class="portfolio-choice" href="https://www.facebook.com/sinrtinh" target="_blank" rel="noopener noreferrer">
+          ${pictureMarkup("saigon-apartment", "SINX.PHOTO on Facebook")}
+          <div>
+            <span class="eyebrow">FACEBOOK</span>
+            <h3>sinrtinh</h3>
+            <p class="muted" data-en="Full wedding albums, client stories, and seasonal availability updates." data-vi="Các album cưới đầy đủ, chia sẻ từ cặp đôi và lịch chụp theo mùa.">Full wedding albums, client stories, and seasonal availability updates.</p>
+          </div>
+        </a>
+      </div>
+    </section>`;
+}
+
+/* ==========================================================================
+   Portfolio Filters, Navigation & Multilingual Sync
+   ========================================================================== */
+
+function bindPortfolioControls() {
+  if ($("filters")) {
+    $("filters").onclick = (e) => {
+      const b = e.target.closest("[data-filter]");
+      if (b) setFilter(b.dataset.filter);
+    };
+    setFilter(filter);
+  }
+}
+
+function bindInquiryButtons() {
+  document.querySelectorAll(".inquiry").forEach((b) => {
+    b.onclick = () => navigateTo(pageUrl("/contact/", { service: b.dataset.service }));
+  });
+}
+
+function setFilter(value) {
+  filter = value;
+  document.querySelectorAll(".filter").forEach((x) => {
+    const active = x.dataset.filter === value;
+    x.classList.toggle("active", active);
+    x.setAttribute("aria-pressed", String(active));
+  });
+  renderStoryGrid();
+}
+
+function renderStoryGrid() {
+  const grid = $("storygrid");
+  if (!grid) return;
+  const list = CFG.stories || [];
+  const visible = filter === "all" ? list : list.filter((s) => s.cat === filter);
+  grid.replaceChildren(
+    ...visible.map((s) => {
+      const b = document.createElement("button");
+      b.type = "button";
+      b.className = "story";
+      b.innerHTML = `<div class="story-media">${pictureMarkup(s.img, s[lang], {
+        sizes: "(max-width:560px) 100vw, 620px",
+        mono: Boolean(s.mono),
+      })}</div><span class="eyebrow">${escHtml(lang === "vi" ? s.labelVi : s.labelEn)}</span><h3>${escHtml(
+        s[lang],
+      )}</h3><p>${escHtml(s[lang === "vi" ? "dv" : "de"])}</p>`;
+      b.onclick = () => navigateTo(pageUrl("/portfolio/story/", { id: s.slug }));
+      return b;
+    }),
+  );
+}
+
+function updateActiveNav() {
+  document.querySelectorAll('nav a[aria-current="page"]').forEach((a) => a.removeAttribute("aria-current"));
+  document.querySelectorAll('nav a[href^="/"], nav a[href^="#/"]').forEach((a) => {
+    const parsed = parseInternalUrl(a.getAttribute("href"));
+    const p = currentRoute.pathname;
+    const isExact = parsed.pathname === p;
+    const isPortfolioChild =
+      parsed.pathname === "/portfolio/" &&
+      (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
+    const isInfoChild =
+      parsed.pathname === "/info/" && (p === "/about-me/" || p === "/faq/" || p === "/services/" || p === "/blog/");
+    if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
+  });
+}
+
+function renderRoute(scrollTop = true) {
+  if (featuredTimer) {
+    clearInterval(featuredTimer);
+    featuredTimer = null;
+  }
+  if (heroTimer) {
+    clearInterval(heroTimer);
+    heroTimer = null;
+  }
+  const p = currentRoute.pathname;
+  const isHome = p === "/";
+  activeStorySlug = null;
+
+  document.body.classList.toggle("inner-page", !isHome);
+  masthead.classList.toggle("inner-header", !isHome);
+
+  if (p === "/") renderHome();
+  else if (p === "/portfolio/") renderPortfolioOverview();
+  else if (p === "/portfolio/photography/") renderPhotographyPage();
+  else if (p === "/portfolio/story/") renderStoryPage();
+  else if (p === "/portfolio/videography/") renderVideographyPage();
+  else if (p === "/clients/") renderClientPage();
+  else if (p === "/international/") renderInternationalPage();
+  else if (p === "/blog/") renderBlogPage();
+  else if (p === "/info/") renderInfoPage();
+  else if (p === "/about-me/") renderAboutPage();
+  else if (p === "/faq/") renderFaqPage();
+  else if (p === "/services/") renderServicesPage();
+  else if (p === "/contact/") renderContactPage();
+  else if (p === "/follow/") renderFollowPage();
+  else renderHome();
+
+  updateActiveNav();
+  renderLanguageContent();
+  syncMasthead();
+
+  if (currentRoute.hash) {
+    const target = document.querySelector(currentRoute.hash);
+    if (target) {
+      target.scrollIntoView();
+      return;
+    }
+  }
+  if (scrollTop) {
+    window.scrollTo(0, 0);
+    document.documentElement.scrollTop = 0;
+  }
+}
+
+function renderLanguageContent() {
+  document.documentElement.lang = lang;
+  const titleObj = pageTitles[currentRoute.pathname] || pageTitles["/"];
+  document.title = titleObj[lang] || titleObj.en;
+
+  document.querySelectorAll("[data-vi][data-en]").forEach((el) => {
+    el.textContent = el.dataset[lang];
+  });
+  document.querySelectorAll("[data-language]").forEach((b) => {
+    b.setAttribute("aria-pressed", String(b.dataset.language === lang));
+  });
+
+  updateFeaturedMeta();
+  renderStoryGrid();
+  if ($("blog-grid")) renderBlogCards();
+  if ($("film-grid")) renderVideographyList();
+  if ($("home-packages-grid")) renderPackagesGrid("home-packages-grid");
+  if ($("services-packages-grid")) renderPackagesGrid("services-packages-grid");
+  if ($("home-testimonials-grid")) renderTestimonialsGrid("home-testimonials-grid");
+  if ($("services-testimonials-grid")) renderTestimonialsGrid("services-testimonials-grid");
+  if ($("home-contact-channels")) renderContactChannels("home-contact-channels");
+  if ($("page-contact-channels")) renderContactChannels("page-contact-channels");
+  if ($("home-contact-form-wrap")) {
+    $("home-contact-form-wrap").innerHTML = contactFormHtml();
+    bindContactForm();
+  }
+  if ($("page-contact-form-wrap")) {
+    $("page-contact-form-wrap").innerHTML = contactFormHtml();
+    bindContactForm();
+  }
+  if (currentRoute.pathname === "/clients/") renderClientPage();
+  if (currentRoute.pathname === "/international/") renderInternationalPage();
+  if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();
+  if (activeStorySlug && currentRoute.pathname === "/portfolio/story/") renderStoryPage();
+  if ($("gallery") && $("gallery").open) showGallery();
+}
+
+function navigateTo(href, push = true) {
+  const parsed = parseInternalUrl(href);
+  currentRoute = parsed;
+  if (push) {
+    const qs = parsed.searchParams.toString();
+    const targetUrl = (isHttp ? "" : "#") + parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
+    lastAppliedUrl = targetUrl;
+    try {
+      if (isHttp && history && typeof history.pushState === "function") {
+        history.pushState({ route: targetUrl }, "", targetUrl);
+      } else {
+        location.hash = targetUrl;
+      }
+    } catch {}
+  }
+  closeDesktopDropdowns();
+  togglePortfolio(false);
+  setMobileMenu(false);
+  if (!searchDialog.hidden) closeSearch(false);
+  renderRoute(true);
+}
+
+/* ==========================================================================
+   Event Listeners (Dropdowns, Mobile Menu, Search, Lightbox Keyboard)
+   ========================================================================== */
+
+document.querySelectorAll("[data-language]").forEach((b) => {
+  b.onclick = () => {
+    lang = b.dataset.language;
+    try {
+      localStorage.setItem("sinx-language", lang);
+    } catch {}
+    renderLanguageContent();
+  };
+});
+
+function togglePortfolio(open) {
+  portfolioToggle.setAttribute("aria-expanded", String(open));
+  portfolioOptions.hidden = !open;
+}
+function toggleDesktopDropdown(group, open) {
+  group.querySelector("button").setAttribute("aria-expanded", String(open));
+  group.querySelector(".desktop-dropdown-options").hidden = !open;
+}
+function closeDesktopDropdowns(except = null) {
+  desktopDropdowns.forEach((g) => {
+    if (g !== except) toggleDesktopDropdown(g, false);
+  });
+}
+
+desktopDropdowns.forEach((group) => {
+  const button = group.querySelector("button");
+  button.onclick = () => {
+    const open = button.getAttribute("aria-expanded") !== "true";
+    closeDesktopDropdowns(group);
+    togglePortfolio(false);
+    toggleDesktopDropdown(group, open);
+  };
+  group.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => closeDesktopDropdowns()));
+});
+
+portfolioToggle.onclick = () => {
+  closeDesktopDropdowns();
+  togglePortfolio(portfolioOptions.hidden);
+};
+
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".desktop-dropdown")) closeDesktopDropdowns();
+  if (!e.target.closest(".portfolio-menu")) togglePortfolio(false);
+});
+
+const hoverQuery = matchMedia("(min-width:901px) and (hover:hover) and (pointer:fine)");
+let hoverCloseTimer;
+const portfolioGroup = portfolioToggle.closest(".portfolio-menu");
+[portfolioGroup, ...desktopDropdowns].forEach((group) => {
+  group.addEventListener("pointerenter", (e) => {
+    if (!hoverQuery.matches || e.pointerType !== "mouse") return;
+    clearTimeout(hoverCloseTimer);
+    if (group === portfolioGroup) {
+      closeDesktopDropdowns();
+      togglePortfolio(true);
+    } else {
+      togglePortfolio(false);
+      closeDesktopDropdowns(group);
+      toggleDesktopDropdown(group, true);
+    }
+  });
+  group.addEventListener("pointerleave", (e) => {
+    if (!hoverQuery.matches || e.pointerType !== "mouse") return;
+    clearTimeout(hoverCloseTimer);
+    hoverCloseTimer = setTimeout(() => {
+      if (!group.matches(":hover")) {
+        if (group === portfolioGroup) togglePortfolio(false);
+        else toggleDesktopDropdown(group, false);
+      }
+    }, 160);
+  });
+});
+
+function setMobilePortfolio(open) {
+  if (!mobilePortfolioToggle || !mobilePortfolioSub) return;
+  mobilePortfolioToggle.setAttribute("aria-expanded", String(open));
+  mobilePortfolioSub.hidden = !open;
+}
+if (mobilePortfolioToggle) {
+  mobilePortfolioToggle.onclick = () => setMobilePortfolio(mobilePortfolioSub.hidden);
+}
+
+function setInertState(el, state) {
+  if (!el) return;
+  el.inert = state;
+  if (state) el.setAttribute("inert", "");
+  else el.removeAttribute("inert");
+}
+
+function setMobileMenu(open) {
+  const isMobileVisible = mobileMedia.matches || getComputedStyle(menuButton).display !== "none";
+  open = Boolean(open && isMobileVisible);
+  masthead.classList.toggle("menu-open", open);
+  document.body.classList.toggle("mobile-menu-active", open);
+  setInertState(mobileNav, !open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  for (const el of [document.querySelector("main"), document.querySelector("footer"), document.querySelector(".mobile-message")]) {
+    setInertState(el, open);
+  }
+  if (!open) {
+    togglePortfolio(false);
+    setMobilePortfolio(false);
+  }
+}
+
+menuButton.onclick = () => {
+  if (!searchDialog.hidden) closeSearch(false);
+  setMobileMenu(menuButton.getAttribute("aria-expanded") !== "true");
+};
+mobileMedia.addEventListener("change", () => setMobileMenu(false));
+window.addEventListener("pageshow", () => setMobileMenu(false));
+
+document.addEventListener(
+  "click",
+  (e) => {
+    const node = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
+    const a = node ? node.closest('a[href^="/"], a[href^="#/"]') : null;
+    if (!a || a.target === "_blank" || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    navigateTo(a.getAttribute("href"));
+  },
+  true,
+);
+
+window.addEventListener("popstate", (e) => {
+  const target = (e.state && e.state.route) || (isHttp ? location.pathname + location.search : location.hash);
+  if (target) {
+    currentRoute = parseInternalUrl(target);
+    renderRoute(false);
+  }
+});
+
+// Lightbox Events & Keyboard Navigation
+$("gallery").querySelector(".close").onclick = closeGalleryDialog;
+$("gallery").addEventListener("click", (e) => {
+  if (e.target === $("gallery")) closeGalleryDialog();
+});
+$("prev").onclick = () => {
+  if (!galleryItems.length) return;
+  galleryIndex = (galleryIndex + galleryItems.length - 1) % galleryItems.length;
+  showGallery();
+};
+$("next").onclick = () => {
+  if (!galleryItems.length) return;
+  galleryIndex = (galleryIndex + 1) % galleryItems.length;
+  showGallery();
+};
+
+document.addEventListener("keydown", (e) => {
+  if ($("gallery") && $("gallery").open) {
+    if (e.key === "ArrowLeft") $("prev").click();
+    else if (e.key === "ArrowRight") $("next").click();
+    else if (e.key === "Escape") closeGalleryDialog();
+    return;
+  }
+  if (e.key === "Escape") {
+    if (!searchDialog.hidden) closeSearch();
+    if (menuButton.getAttribute("aria-expanded") === "true") setMobileMenu(false);
+    closeDesktopDropdowns();
+    togglePortfolio(false);
+  }
+});
+
+// Search Engine
+const searchPages = [
+  { en: "Client Gallery (Access Code)", vi: "Thư viện ảnh khách hàng (Nhập mã)", path: "/clients/", terms: "client gallery album download password access code ảnh khách hàng tải ảnh" },
+  { en: "For International Couples", vi: "Dành cho Khách Quốc Tế", path: "/international/", terms: "international foreign overseas travel vietnam ao dai saigon hoi an da lat phu quoc khách quốc tế" },
+  { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
+  { en: "Photography Portfolio", vi: "Bộ sưu tập Nhiếp ảnh", path: "/portfolio/photography/", terms: "photography photo wedding couple pre-wedding elopement film monochrome ảnh cưới" },
+  { en: "Videography (Wedding Films)", vi: "Phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer quay phim" },
+  { en: "Journal & Guides (Blog)", vi: "Nhật ký & Cẩm nang", path: "/blog/", terms: "blog guide tips ao dai light nhật ký hướng dẫn" },
+  { en: "About Us", vi: "Về chúng tôi", path: "/about-me/", terms: "about photographer sinx saigon giới thiệu" },
+  { en: "Contact & Booking", vi: "Liên hệ & Đặt lịch", path: "/contact/", terms: "contact book inquiry whatsapp email instagram liên hệ đặt lịch" },
+  { en: "FAQ", vi: "Câu hỏi thường gặp", path: "/faq/", terms: "faq questions answers deposit payment hỏi đáp" },
+];
+
+function getSearchIndex() {
+  const storyItems = (CFG.stories || []).map((s) => ({
+    en: s.en,
+    vi: s.vi,
+    path: pageUrl("/portfolio/story/", { id: s.slug }),
+    terms: `${s.labelEn} ${s.labelVi} ${s.de} ${s.dv}`,
+  }));
+  const postItems = (CFG.blogPosts || []).map((p) => ({
+    en: p.en,
+    vi: p.vi,
+    path: pageUrl("/blog/", { post: p.id }),
+    terms: `blog ${p.date} ${p.de} ${p.dv}`,
+  }));
+  return [...searchPages, ...storyItems, ...postItems];
+}
+
+function normalizeSearch(s) {
+  return String(s || "")
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/đ/g, "d")
+    .trim();
+}
+
+function updateSearch() {
+  const q = normalizeSearch(searchInput.value);
+  const tokens = q.split(/\s+/).filter(Boolean);
+  searchResults.replaceChildren();
+  $("search-hint").hidden = !!q;
+  searchResults.hidden = !q;
+  $("search-status").textContent = "";
+  if (!q) return;
+
+  const results = getSearchIndex().filter((item) =>
+    tokens.every((t) => normalizeSearch(`${item.en} ${item.vi} ${item.terms}`).includes(t)),
+  );
+  $("search-status").textContent = lang === "en" ? `${results.length} results` : `${results.length} kết quả`;
+
+  for (const item of results) {
+    const b = document.createElement("button");
+    b.className = "search-result";
+    b.type = "button";
+    b.textContent = item[lang];
+    b.onclick = () => {
+      closeSearch(false);
+      navigateTo(item.path);
+    };
+    searchResults.append(b);
+  }
+  if (!results.length) {
+    const p = document.createElement("p");
+    p.textContent = lang === "en" ? "No results. Try another keyword." : "Không tìm thấy. Hãy thử từ khóa khác.";
+    searchResults.append(p);
+  }
+}
+
+function closeSearch(restoreFocus = true) {
+  searchDialog.hidden = true;
+  $("search-toggle").setAttribute("aria-expanded", "false");
+  if (restoreFocus) $("search-toggle").focus({ preventScroll: true });
+}
+
+$("search-toggle").onclick = () => {
+  if (!searchDialog.hidden) {
+    closeSearch();
+    return;
+  }
+  togglePortfolio(false);
+  setMobileMenu(false);
+  searchInput.value = "";
+  searchInput.placeholder =
+    lang === "en" ? "Search by location, topic, or client gallery..." : "Tìm theo địa điểm, gói chụp hoặc ảnh khách hàng...";
+  updateSearch();
+  searchDialog.hidden = false;
+  $("search-toggle").setAttribute("aria-expanded", "true");
+  searchInput.focus({ preventScroll: true });
+};
+$("search-close").onclick = () => closeSearch();
+document.addEventListener("click", (e) => {
+  if (!searchDialog.hidden && !searchDialog.contains(e.target) && !$("search-toggle").contains(e.target)) closeSearch(false);
+});
+searchInput.addEventListener("input", updateSearch);
+$("site-search-form").onsubmit = (e) => {
+  e.preventDefault();
+  const first = searchResults.querySelector("button");
+  if (first) first.click();
+};
+
+window.addEventListener("scroll", syncMasthead, { passive: true });
+window.addEventListener("resize", syncMasthead, { passive: true });
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncMasthead).observe(masthead);
+if ($("mobile-back-top")) {
+  $("mobile-back-top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+renderRoute(false);
