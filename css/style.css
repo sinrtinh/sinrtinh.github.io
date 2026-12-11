@@ -184,7 +184,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 17px 5vw;
+  padding: 17px 3.5vw;
   background: transparent;
   color: var(--ink);
   border-bottom: 0;
@@ -253,8 +253,9 @@ header:not(.inner-header) .header-book:hover {
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: clamp(22px, 3vw, 44px);
+  justify-content: space-evenly;
+  gap: 10px;
+  padding-inline: clamp(8px, 2.2vw, 36px);
   font-family: var(--heading);
   font-weight: 600;
   font-size: 13.5px;
@@ -1938,8 +1939,9 @@ footer {
   }
   #nav {
     font-size: 12px;
-    letter-spacing: 1.4px;
-    gap: clamp(10px, 1.5vw, 18px);
+    letter-spacing: 1.2px;
+    gap: 8px;
+    padding-inline: 6px;
   }
   .logo {
     font-size: 19px;
