@@ -180,7 +180,7 @@
       <div class="device hidden" id="wrap-desktop">
         <span class="device-label">PC · Desktop</span>
         <div class="frame-desktop">
-          <iframe id="iframe-desktop" src="/" title="Desktop preview"></iframe>
+          <iframe id="iframe-desktop" title="Desktop preview"></iframe>
         </div>
       </div>
     </div>
@@ -194,6 +194,7 @@
       const btnM = document.getElementById("mode-mobile");
       const btnD = document.getElementById("mode-desktop");
       const btnB = document.getElementById("mode-both");
+      let currentRoute = "/";
 
       function setMode(mode) {
         [btnM, btnD, btnB].forEach((b) => b.classList.remove("active"));
@@ -206,10 +207,12 @@
           btnD.classList.add("active");
           wrapM.classList.add("hidden");
           wrapD.classList.remove("hidden");
+          if (!frameD.getAttribute("src")) frameD.src = currentRoute;
         } else {
           btnB.classList.add("active");
           wrapM.classList.remove("hidden");
           wrapD.classList.remove("hidden");
+          if (!frameD.getAttribute("src")) frameD.src = currentRoute;
         }
       }
 
@@ -219,9 +222,10 @@
 
       document.querySelectorAll("[data-route]").forEach((btn) => {
         btn.onclick = () => {
-          const r = btn.getAttribute("data-route");
-          frameM.src = r;
-          frameD.src = r;
+          currentRoute = btn.getAttribute("data-route");
+          frameM.src = currentRoute;
+          if (!wrapD.classList.contains("hidden")) frameD.src = currentRoute;
+          else frameD.removeAttribute("src");
         };
       });
     </script>
