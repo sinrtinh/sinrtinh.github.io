@@ -15,10 +15,11 @@ window.SINX_CONFIG = {
   },
 
   contact: {
-    // Điền email thật của bạn để nhận booking
-    email: "hello@sinx.photo",
-    // Lấy miễn phí access key tại https://web3forms.com rồi dán vào đây để form gửi thẳng về email
-    // Nếu để trống, form sẽ mở email soạn sẵn + cho phép copy nội dung gửi qua WhatsApp/Zalo/Instagram
+    // Email nhận yêu cầu tư vấn trực tiếp từ website
+    email: "sinx.photo@gmail.com",
+    // Sau lần gửi đầu tiên, FormSubmit gửi email kích hoạt + mã alias ẩn danh (tùy chọn dán vào đây)
+    formsubmitAlias: "",
+    // Tùy chọn thay thế bằng Web3Forms nếu muốn (để trống sẽ gửi thẳng qua FormSubmit về email trên)
     web3formsKey: "",
     // Số WhatsApp dạng quốc tế không có dấu + (VD: "84901234567"). Để trống nếu chưa muốn hiện.
     whatsapp: "",
@@ -27,8 +28,8 @@ window.SINX_CONFIG = {
     zalo: "",
     instagramHandle: "@sinx.photo",
     instagramUrl: "https://www.instagram.com/sinx.photo/",
-    facebookHandle: "sinrtinh",
-    facebookUrl: "https://www.facebook.com/sinrtinh",
+    facebookHandle: "SINX.PHOTO",
+    facebookUrl: "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr",
     responseTimeEn: "Usually replies within 24 hours (ICT · GMT+7)",
     responseTimeVi: "Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)",
   },

@@ -715,20 +715,35 @@ function bindContactForm() {
     const mailtoBtn = $("mailto-inquiry");
     const cfgContact = CFG.contact || {};
 
+    const targetEmail = cfgContact.email || "sinx.photo@gmail.com";
     const mailSubject = encodeURIComponent(`[SINX.PHOTO] Inquiry from ${names} — ${service}`);
     const mailBody = encodeURIComponent(inquiryText);
-    mailtoBtn.href = `mailto:${cfgContact.email || "hello@sinx.photo"}?subject=${mailSubject}&body=${mailBody}`;
-
-    if (cfgContact.web3formsKey) {
-      submitBtn.disabled = true;
-      submitBtn.textContent = lang === "vi" ? "Đang gửi..." : "Sending...";
+    mailtoBtn.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
+    copyBtn.onclick = async () => {
       try {
+        await navigator.clipboard.writeText(inquiryText);
+        showToast(lang === "vi" ? "Đã sao chép nội dung tư vấn!" : "Inquiry copied to clipboard!");
+      } catch {
+        showToast(lang === "vi" ? "Hãy bấm Mở ứng dụng Email để gửi." : "Use Open Email App to send.");
+      }
+    };
+
+    submitBtn.disabled = true;
+    submitBtn.textContent = lang === "vi" ? "Đang gửi..." : "Sending...";
+    copyBtn.hidden = true;
+    mailtoBtn.hidden = true;
+
+    try {
+      let sent = false;
+      let needsActivation = false;
+
+      if (cfgContact.web3formsKey) {
         const res = await fetch("https://api.web3forms.com/submit", {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: cfgContact.web3formsKey,
-            subject: `New Inquiry from ${names} (${service})`,
+            subject: `[SINX.PHOTO] New Inquiry from ${names} (${service})`,
             from_name: "SINX.PHOTO Website",
             replyto: email,
             names,
@@ -741,47 +756,66 @@ function bindContactForm() {
           }),
         });
         const json = await res.json();
-        if (json.success) {
-          resultEl.className = "is-success";
-          resultEl.textContent =
-            lang === "vi"
-              ? "Cảm ơn hai bạn! Yêu cầu đã được gửi thành công tới Sinx Photographer. Chúng tôi sẽ phản hồi trong vòng 24 giờ."
-              : "Thank you! Your inquiry has been sent to Sinx Photographer. We'll reply within 24 hours.";
-          form.reset();
-        } else {
-          throw new Error("submit failed");
+        sent = json.success === true || json.success === "true";
+      } else {
+        const endpointId = cfgContact.formsubmitAlias || targetEmail;
+        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(endpointId)}`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json", Accept: "application/json" },
+          body: JSON.stringify({
+            _subject: `[SINX.PHOTO] Yêu cầu tư vấn từ ${names} — ${service}`,
+            _replyto: email,
+            _template: "table",
+            _captcha: "false",
+            _honey: "",
+            "Tên hai bạn / Names": names,
+            Email: email,
+            "Điện thoại / WhatsApp / Zalo": phone,
+            "Ngày dự kiến / Proposed Date": date,
+            "Dịch vụ / Service": service,
+            "Địa điểm / Location": venue,
+            "Câu chuyện / Message": msg,
+          }),
+        });
+        const json = await res.json();
+        sent = json.success === true || json.success === "true";
+        const errMsg = String(json.message || "").toLowerCase();
+        if (!sent && (errMsg.includes("activat") || errMsg.includes("confirm"))) {
+          needsActivation = true;
         }
-      } catch {
-        resultEl.className = "is-error";
+      }
+
+      if (sent) {
+        resultEl.className = "is-success";
         resultEl.textContent =
           lang === "vi"
-            ? "Không thể gửi trực tiếp lúc này. Bạn hãy bấm 'Mở ứng dụng Email' hoặc 'Sao chép nội dung' để gửi qua Instagram/WhatsApp nhé."
-            : "Direct sending was unavailable. Please click 'Open Email App' or 'Copy message' to send via Instagram or WhatsApp.";
+            ? `Cảm ơn hai bạn! Yêu cầu tư vấn đã được gửi trực tiếp đến ${targetEmail}. Sinx sẽ phản hồi trong vòng 24 giờ.`
+            : `Thank you! Your inquiry has been sent directly to ${targetEmail}. We'll reply within 24 hours.`;
+        form.reset();
+        showToast(lang === "vi" ? "Đã gửi yêu cầu thành công!" : "Inquiry sent successfully!");
+      } else if (needsActivation) {
+        resultEl.className = "is-success";
+        resultEl.textContent =
+          lang === "vi"
+            ? `Email kích hoạt lần đầu vừa được gửi tới ${targetEmail} (hãy kiểm tra Hộp thư đến / Spam và bấm Activate 1 lần duy nhất). Bạn cũng có thể bấm 'Mở ứng dụng Email' bên dưới.`
+            : `First-time form activation email has been sent to ${targetEmail} (please open it and click Activate once). You can also send immediately via 'Open Email App' below.`;
         copyBtn.hidden = false;
         mailtoBtn.hidden = false;
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = lang === "vi" ? "Gửi yêu cầu tư vấn" : "Send inquiry";
+      } else {
+        throw new Error("submit failed");
       }
-      return;
+    } catch {
+      resultEl.className = "is-error";
+      resultEl.textContent =
+        lang === "vi"
+          ? `Không thể kết nối máy chủ gửi mail lúc này. Bạn hãy bấm 'Mở ứng dụng Email' để gửi trực tiếp tới ${targetEmail} hoặc 'Sao chép nội dung' gửi qua Instagram/Facebook nhé.`
+          : `Could not reach the mail relay right now. Click 'Open Email App' to email ${targetEmail} directly, or 'Copy message' for Instagram/Facebook.`;
+      copyBtn.hidden = false;
+      mailtoBtn.hidden = false;
+    } finally {
+      submitBtn.disabled = false;
+      submitBtn.textContent = lang === "vi" ? "Gửi yêu cầu tư vấn" : "Send inquiry";
     }
-
-    // No Web3Forms key configured yet: open composed email + offer instant copy
-    resultEl.className = "is-success";
-    resultEl.textContent =
-      lang === "vi"
-        ? "Thông tin đã sẵn sàng! Bạn bấm 'Mở ứng dụng Email' để gửi ngay, hoặc 'Sao chép nội dung' để dán qua Instagram @sinx.photo / Facebook."
-        : "Your inquiry is ready! Click 'Open Email App' to send directly, or 'Copy message' to paste into Instagram @sinx.photo / WhatsApp.";
-    copyBtn.hidden = false;
-    mailtoBtn.hidden = false;
-    copyBtn.onclick = async () => {
-      try {
-        await navigator.clipboard.writeText(inquiryText);
-        showToast(lang === "vi" ? "Đã sao chép nội dung tư vấn!" : "Inquiry copied to clipboard!");
-      } catch {
-        showToast(lang === "vi" ? "Hãy mở ứng dụng Email để gửi." : "Use Open Email App to send.");
-      }
-    };
   };
 }
 
@@ -1181,18 +1215,53 @@ function renderClientPage() {
       showToast(selected.join(", "));
     }
   };
-  $("client-send-favs").onclick = () => {
+  $("client-send-favs").onclick = async () => {
     const selected = getClientFavorites(gallery.code);
     if (!selected.length) {
       showToast(lang === "vi" ? "Hãy bấm ♥ chọn ít nhất 1 ảnh trước khi gửi." : "Please favorite at least 1 photo first.");
       return;
     }
     const cfgC = CFG.contact || {};
-    const subj = encodeURIComponent(`[SINX.PHOTO] Photo selection for ${gallery.couple} (${gallery.code})`);
-    const body = encodeURIComponent(
-      `Hi Sinx,\n\nWe selected ${selected.length} favorite photos from gallery ${gallery.code}:\n${selected.join("\n")}\n\nThank you!`,
-    );
-    window.location.href = `mailto:${cfgC.email || "hello@sinx.photo"}?subject=${subj}&body=${body}`;
+    const targetEmail = cfgC.email || "sinx.photo@gmail.com";
+    const sendBtn = $("client-send-favs");
+    const origText = sendBtn.textContent;
+    sendBtn.disabled = true;
+    sendBtn.textContent = lang === "vi" ? "Đang gửi..." : "Sending...";
+    try {
+      const endpointId = cfgC.formsubmitAlias || targetEmail;
+      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(endpointId)}`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          _subject: `[SINX.PHOTO] Danh sách chọn ảnh — ${gallery.couple} (${gallery.code})`,
+          _template: "table",
+          _captcha: "false",
+          "Cặp đôi / Couple": gallery.couple,
+          "Mã album / Code": gallery.code,
+          "Số lượng / Count": String(selected.length),
+          "Ảnh đã chọn / Selected": selected.join(", "),
+        }),
+      });
+      const json = await res.json();
+      if (json.success === true || json.success === "true") {
+        showToast(
+          lang === "vi"
+            ? `Đã gửi ${selected.length} ảnh đã chọn đến ${targetEmail}!`
+            : `Sent ${selected.length} selected photos to ${targetEmail}!`,
+        );
+        return;
+      }
+      throw new Error("fallback");
+    } catch {
+      const subj = encodeURIComponent(`[SINX.PHOTO] Photo selection for ${gallery.couple} (${gallery.code})`);
+      const body = encodeURIComponent(
+        `Hi Sinx,\n\nWe selected ${selected.length} favorite photos from gallery ${gallery.code}:\n${selected.join("\n")}\n\nThank you!`,
+      );
+      window.location.href = `mailto:${targetEmail}?subject=${subj}&body=${body}`;
+    } finally {
+      sendBtn.disabled = false;
+      sendBtn.textContent = origText;
+    }
   };
 
   renderClientGalleryGrid();
@@ -1558,6 +1627,11 @@ function renderContactPage() {
 }
 
 function renderFollowPage() {
+  const c = CFG.contact || {};
+  const fbUrl = c.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr";
+  const fbHandle = c.facebookHandle || "SINX.PHOTO";
+  const igUrl = c.instagramUrl || "https://www.instagram.com/sinx.photo/";
+  const igHandle = c.instagramHandle || "@sinx.photo";
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead">
@@ -1566,19 +1640,19 @@ function renderFollowPage() {
         <p class="muted" data-en="Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond." data-vi="Cập nhật những bộ ảnh cưới gần đây, khoảnh khắc hậu trường và nhắn tin trực tiếp cùng SINX.PHOTO.">Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond.</p>
       </div>
       <div class="portfolio-choices">
-        <a class="portfolio-choice" href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">
+        <a class="portfolio-choice" href="${escHtml(igUrl)}" target="_blank" rel="noopener noreferrer">
           ${pictureMarkup("saigon-balcony", "SINX.PHOTO on Instagram")}
           <div>
             <span class="eyebrow">INSTAGRAM</span>
-            <h3>@sinx.photo</h3>
+            <h3>${escHtml(igHandle)}</h3>
             <p class="muted" data-en="Selected frames, monochrome series, and quick direct messages." data-vi="Những khung hình chọn lọc, bộ ảnh đen trắng và kênh nhắn tin nhanh.">Selected frames, monochrome series, and quick direct messages.</p>
           </div>
         </a>
-        <a class="portfolio-choice" href="https://www.facebook.com/sinrtinh" target="_blank" rel="noopener noreferrer">
+        <a class="portfolio-choice" href="${escHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">
           ${pictureMarkup("saigon-apartment", "SINX.PHOTO on Facebook")}
           <div>
             <span class="eyebrow">FACEBOOK</span>
-            <h3>sinrtinh</h3>
+            <h3>${escHtml(fbHandle)}</h3>
             <p class="muted" data-en="Full wedding albums, client stories, and seasonal availability updates." data-vi="Các album cưới đầy đủ, chia sẻ từ cặp đôi và lịch chụp theo mùa.">Full wedding albums, client stories, and seasonal availability updates.</p>
           </div>
         </a>
