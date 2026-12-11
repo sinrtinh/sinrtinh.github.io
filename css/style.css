@@ -62,6 +62,10 @@ button {
   cursor: pointer;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 img {
   display: block;
   width: 100%;
