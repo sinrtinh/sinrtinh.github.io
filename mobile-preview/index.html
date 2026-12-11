@@ -174,7 +174,7 @@
       <div class="device" id="wrap-mobile">
         <span class="device-label">Mobile · 390 × 844</span>
         <div class="frame-mobile">
-          <iframe id="iframe-mobile" src="/" title="Mobile preview"></iframe>
+          <iframe id="iframe-mobile" src="/?v=20261211d" title="Mobile preview"></iframe>
         </div>
       </div>
       <div class="device hidden" id="wrap-desktop">
@@ -194,7 +194,14 @@
       const btnM = document.getElementById("mode-mobile");
       const btnD = document.getElementById("mode-desktop");
       const btnB = document.getElementById("mode-both");
-      let currentRoute = "/";
+      const cacheBust = "?v=" + Date.now();
+      let currentRoute = "/" + cacheBust;
+
+      frameM.src = currentRoute;
+
+      function withBust(r) {
+        return r + (r.includes("?") ? "&" : "?") + "v=" + Date.now();
+      }
 
       function setMode(mode) {
         [btnM, btnD, btnB].forEach((b) => b.classList.remove("active"));
@@ -222,7 +229,7 @@
 
       document.querySelectorAll("[data-route]").forEach((btn) => {
         btn.onclick = () => {
-          currentRoute = btn.getAttribute("data-route");
+          currentRoute = withBust(btn.getAttribute("data-route"));
           frameM.src = currentRoute;
           if (!wrapD.classList.contains("hidden")) frameD.src = currentRoute;
           else frameD.removeAttribute("src");
