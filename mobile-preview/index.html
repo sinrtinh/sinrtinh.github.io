@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <title>Xem trước Mobile &amp; PC | SINX.PHOTO</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      :root {
+        --bg: #1e221d;
+        --panel: #272d25;
+        --line: #3e463b;
+        --text: #f5f3ec;
+        --muted: #b7beb0;
+        --accent: #d4dac9;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        min-height: 100vh;
+        background: var(--bg);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+        display: flex;
+        flex-direction: column;
+      }
+      .bar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 20px;
+        background: var(--panel);
+        border-bottom: 1px solid var(--line);
+      }
+      .title {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1.5px;
+        text-transform: uppercase;
+      }
+      .title small {
+        display: block;
+        font-weight: 400;
+        letter-spacing: 0.4px;
+        text-transform: none;
+        color: var(--muted);
+        margin-top: 2px;
+      }
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+      }
+      button,
+      a.btn {
+        border: 1px solid var(--line);
+        background: transparent;
+        color: var(--text);
+        padding: 8px 14px;
+        font-size: 12.5px;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      button.active {
+        background: var(--text);
+        color: var(--bg);
+        border-color: var(--text);
+        font-weight: 600;
+      }
+      button:hover,
+      a.btn:hover {
+        border-color: var(--accent);
+      }
+      .stage {
+        flex: 1;
+        display: flex;
+        justify-content: center;
+        align-items: flex-start;
+        gap: 28px;
+        padding: 24px 16px 40px;
+        overflow: auto;
+      }
+      .device {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 10px;
+      }
+      .device-label {
+        font-size: 11.5px;
+        letter-spacing: 1.4px;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+      .frame-mobile {
+        width: 390px;
+        height: 844px;
+        border: 10px solid #111411;
+        border-radius: 34px;
+        overflow: hidden;
+        background: #f8f6f0;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+      .frame-desktop {
+        width: min(1280px, 95vw);
+        height: 780px;
+        border: 8px solid #111411;
+        border-radius: 12px;
+        overflow: hidden;
+        background: #f8f6f0;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+      }
+      .stage.both .frame-desktop {
+        width: 960px;
+        height: 844px;
+      }
+      iframe {
+        width: 100%;
+        height: 100%;
+        border: 0;
+        background: #f8f6f0;
+      }
+      .hidden {
+        display: none !important;
+      }
+      @media (max-width: 1380px) {
+        .stage.both {
+          flex-direction: column;
+          align-items: center;
+        }
+        .stage.both .frame-desktop {
+          width: min(1024px, 95vw);
+          height: 700px;
+        }
+      }
+      @media (max-width: 440px) {
+        .frame-mobile {
+          width: 100%;
+          border-width: 4px;
+          border-radius: 18px;
+          height: 80vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bar">
+      <div class="title">
+        SINX.PHOTO · Trình xem PC &amp; Mobile
+        <small>Tương tác trực tiếp mọi nút, Client Gallery (mã SINX2026), EN/VI</small>
+      </div>
+      <div class="controls">
+        <button type="button" id="mode-mobile" class="active">Mobile (390×844)</button>
+        <button type="button" id="mode-desktop">PC (Desktop)</button>
+        <button type="button" id="mode-both">Song song PC + Mobile</button>
+        <button type="button" data-route="/">Trang chủ</button>
+        <button type="button" data-route="/clients/">Client Gallery</button>
+        <button type="button" data-route="/international/">Khách quốc tế</button>
+        <button type="button" data-route="/services/">Bảng giá</button>
+        <a class="btn" href="/">Mở toàn màn hình ↗</a>
+      </div>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="device" id="wrap-mobile">
+        <span class="device-label">Mobile · 390 × 844</span>
+        <div class="frame-mobile">
+          <iframe id="iframe-mobile" src="/" title="Mobile preview"></iframe>
+        </div>
+      </div>
+      <div class="device hidden" id="wrap-desktop">
+        <span class="device-label">PC · Desktop</span>
+        <div class="frame-desktop">
+          <iframe id="iframe-desktop" src="/" title="Desktop preview"></iframe>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      const stage = document.getElementById("stage");
+      const wrapM = document.getElementById("wrap-mobile");
+      const wrapD = document.getElementById("wrap-desktop");
+      const frameM = document.getElementById("iframe-mobile");
+      const frameD = document.getElementById("iframe-desktop");
+      const btnM = document.getElementById("mode-mobile");
+      const btnD = document.getElementById("mode-desktop");
+      const btnB = document.getElementById("mode-both");
+
+      function setMode(mode) {
+        [btnM, btnD, btnB].forEach((b) => b.classList.remove("active"));
+        stage.classList.toggle("both", mode === "both");
+        if (mode === "mobile") {
+          btnM.classList.add("active");
+          wrapM.classList.remove("hidden");
+          wrapD.classList.add("hidden");
+        } else if (mode === "desktop") {
+          btnD.classList.add("active");
+          wrapM.classList.add("hidden");
+          wrapD.classList.remove("hidden");
+        } else {
+          btnB.classList.add("active");
+          wrapM.classList.remove("hidden");
+          wrapD.classList.remove("hidden");
+        }
+      }
+
+      btnM.onclick = () => setMode("mobile");
+      btnD.onclick = () => setMode("desktop");
+      btnB.onclick = () => setMode("both");
+
+      document.querySelectorAll("[data-route]").forEach((btn) => {
+        btn.onclick = () => {
+          const r = btn.getAttribute("data-route");
+          frameM.src = r;
+          frameD.src = r;
+        };
+      });
+    </script>
+  </body>
+</html>

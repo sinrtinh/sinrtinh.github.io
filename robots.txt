@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /clients/
+Disallow: /mobile-preview/
+Disallow: /ban-goc/
 
-Sitemap: https://sinx.photo/sitemap.xml
+Sitemap: https://sinrtinh.github.io/sitemap.xml

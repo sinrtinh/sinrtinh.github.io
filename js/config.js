@@ -10,7 +10,7 @@ window.SINX_CONFIG = {
     name: "SINX.PHOTO",
     fullName: "Sinx Photographer",
     city: "Saigon, Vietnam",
-    domain: "https://sinx.photo",
+    domain: "https://sinrtinh.github.io",
     copyrightYear: "2026",
   },
 
