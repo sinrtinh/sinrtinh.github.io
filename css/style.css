@@ -184,7 +184,7 @@ header {
   align-items: center;
   justify-content: space-between;
   gap: 20px;
-  padding: 17px 3.5vw;
+  padding: 17px max(3.5vw, env(safe-area-inset-right, 0px)) 17px max(3.5vw, env(safe-area-inset-left, 0px));
   background: transparent;
   color: var(--ink);
   border-bottom: 0;
@@ -1934,7 +1934,7 @@ footer {
 
 @media (max-width: 1120px) {
   header {
-    padding-inline: 2.5vw;
+    padding-inline: max(2.2vw, env(safe-area-inset-left, 0px)) max(2.2vw, env(safe-area-inset-right, 0px));
     gap: 10px;
   }
   #nav {
@@ -1960,7 +1960,89 @@ footer {
   }
 }
 
-@media (max-width: 900px) {
+/* Keep the 5 horizontal PC tabs evenly spread on iPhone landscape (~812–956px) and iPad (768px+) */
+@media (min-width: 768px) and (max-width: 960px) {
+  header {
+    padding: 12px max(18px, env(safe-area-inset-right, 0px)) 12px max(18px, env(safe-area-inset-left, 0px));
+    gap: 8px;
+  }
+  .logo {
+    font-size: 16px;
+    letter-spacing: 0.6px;
+  }
+  .logo small {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+    margin-top: 3px;
+  }
+  #nav {
+    font-size: 10.5px;
+    letter-spacing: 0.7px;
+    gap: 4px;
+    padding-inline: 2px;
+  }
+  .portfolio-nav-row {
+    gap: 2px;
+  }
+  .nav-portfolio {
+    min-width: 18px;
+    padding: 2px;
+  }
+  .chevron {
+    width: 5.5px;
+    height: 5.5px;
+  }
+  .tools {
+    gap: 5px;
+  }
+  .search-toggle {
+    width: 30px;
+    height: 30px;
+  }
+  .search-toggle svg {
+    width: 19px;
+    height: 19px;
+  }
+  .header-language {
+    font-size: 10.5px;
+  }
+  .header-book {
+    padding: 8px 10px;
+    min-height: 34px;
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+}
+
+/* Fit hero headline & buttons cleanly when viewing on short phone landscape screens */
+@media (max-height: 520px) and (min-width: 560px) {
+  .hero {
+    min-height: 100svh;
+    height: 100svh;
+  }
+  .hero-content {
+    padding: calc(var(--masthead-height) + 12px) max(5vw, env(safe-area-inset-left, 0px)) 34px;
+  }
+  .hero h1 {
+    font-size: clamp(26px, 4.4vw, 42px);
+    margin: 8px 0 10px;
+    line-height: 1.15;
+  }
+  .hero p {
+    font-size: 14px;
+    margin: 8px 0 14px;
+  }
+  .hero-actions .btn {
+    padding: 9px 16px;
+    min-height: 38px;
+    font-size: 11px;
+  }
+  .hero-dots {
+    bottom: 12px;
+  }
+}
+
+@media (max-width: 767px) {
   html,
   body {
     width: 100%;

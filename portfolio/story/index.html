@@ -2,7 +2,12 @@
 <html lang="en">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <script>
+      if (new URLSearchParams(location.search).get("view") === "desktop") {
+        document.querySelector('meta[name="viewport"]').content = "width=1366";
+      }
+    </script>
     <title>Wedding Story | SINX.PHOTO</title>
     <meta name="description" content="Full photography story from SINX.PHOTO in Saigon, Vietnam." />
     <meta
@@ -33,7 +38,7 @@
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css?v=20261211c" />
+    <link rel="stylesheet" href="/css/style.css?v=20261211e" />
 
     <!-- Structured Data for Google (Local & International Discovery) -->
     <script type="application/ld+json">
@@ -576,7 +581,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20261211c"></script>
-    <script src="/js/app.js?v=20261211c"></script>
+    <script src="/js/config.js?v=20261211e"></script>
+    <script src="/js/app.js?v=20261211e"></script>
   </body>
 </html>

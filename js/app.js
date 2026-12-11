@@ -13,7 +13,7 @@ const portfolioOptions = $("portfolio-options");
 const desktopDropdowns = [...document.querySelectorAll(".desktop-dropdown")];
 const mobileNav = $("mobile-nav");
 const menuButton = $("menu");
-const mobileMedia = matchMedia("(max-width:900px)");
+const mobileMedia = matchMedia("(max-width:767px)");
 const mobilePortfolioToggle = $("mobile-portfolio-toggle");
 const mobilePortfolioSub = $("mobile-portfolio-sub");
 const searchDialog = $("site-search");
@@ -238,6 +238,9 @@ function pageUrl(path, values = {}) {
   Object.entries(values).forEach(([k, v]) => {
     if (v !== undefined && v !== null && v !== "") parsed.searchParams.set(k, v);
   });
+  if (currentRoute.searchParams.get("view") === "desktop" && !parsed.searchParams.has("view")) {
+    parsed.searchParams.set("view", "desktop");
+  }
   const qs = parsed.searchParams.toString();
   const suffix = parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
   return isHttp ? suffix : "#" + suffix;
@@ -1739,6 +1742,9 @@ function renderLanguageContent() {
 
 function navigateTo(href, push = true) {
   const parsed = parseInternalUrl(href);
+  if (currentRoute.searchParams.get("view") === "desktop" && !parsed.searchParams.has("view")) {
+    parsed.searchParams.set("view", "desktop");
+  }
   currentRoute = parsed;
   if (push) {
     const qs = parsed.searchParams.toString();
@@ -1808,7 +1814,7 @@ document.addEventListener("click", (e) => {
   if (!e.target.closest(".portfolio-menu")) togglePortfolio(false);
 });
 
-const hoverQuery = matchMedia("(min-width:901px) and (hover:hover) and (pointer:fine)");
+const hoverQuery = matchMedia("(min-width:768px) and (hover:hover) and (pointer:fine)");
 let hoverCloseTimer;
 const portfolioGroup = portfolioToggle.closest(".portfolio-menu");
 [portfolioGroup, ...desktopDropdowns].forEach((group) => {
