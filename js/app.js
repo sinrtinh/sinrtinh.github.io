@@ -25,10 +25,15 @@ let lang = "en",
   inquiryText = "",
   activeBlogId = null,
   activeStorySlug = null,
+  activeStorySet = "all",
+  storyShowOnlyFavs = false,
   activeClientCode = null,
   clientShowOnlyFavs = false,
   galleryItems = [],
   galleryIndex = 0,
+  slideshowTimer = null,
+  slideshowRunning = false,
+  lastMasonryCols = 0,
   lastAppliedUrl = "",
   featuredTimer = null,
   featuredIndex = 0,
@@ -259,7 +264,7 @@ function pageUrl(path, values = {}) {
 function syncMasthead() {
   const h = masthead.offsetHeight;
   document.documentElement.style.setProperty("--masthead-height", h + "px");
-  const hero = $("home");
+  const hero = $("home") || $("px-cover");
   if (hero && !masthead.classList.contains("inner-header")) {
     const pastHero = hero.getBoundingClientRect().bottom <= h + 8;
     masthead.classList.toggle("past-hero", pastHero);
@@ -270,7 +275,67 @@ function syncMasthead() {
   }
 }
 
-function openGalleryDialog() {
+const LB_ICON_PLAY = '<polygon points="6 4 20 12 6 20 6 4" />';
+const LB_ICON_PAUSE = '<rect x="6" y="4" width="4" height="16" /><rect x="14" y="4" width="4" height="16" />';
+
+function stopSlideshow() {
+  if (slideshowTimer) {
+    clearInterval(slideshowTimer);
+    slideshowTimer = null;
+  }
+  slideshowRunning = false;
+  const bar = $("lb-progress");
+  if (bar) bar.classList.remove("active", "running");
+  const btn = $("gallery-slideshow");
+  if (btn) {
+    btn.classList.remove("lb-playing");
+    btn.setAttribute("aria-pressed", "false");
+    const svg = btn.querySelector("svg");
+    if (svg) svg.innerHTML = LB_ICON_PLAY;
+    const lbl = btn.querySelector(".lb-tool-label");
+    if (lbl) lbl.textContent = lang === "vi" ? "Trình chiếu" : "Slideshow";
+  }
+}
+
+function restartSlideshowBar() {
+  const bar = $("lb-progress");
+  if (!bar) return;
+  bar.classList.add("active");
+  bar.classList.remove("running");
+  void bar.offsetWidth;
+  bar.classList.add("running");
+}
+
+function startSlideshow() {
+  if (!galleryItems.length || galleryItems.length <= 1) return;
+  stopSlideshow();
+  slideshowRunning = true;
+  const btn = $("gallery-slideshow");
+  if (btn) {
+    btn.classList.add("lb-playing");
+    btn.setAttribute("aria-pressed", "true");
+    const svg = btn.querySelector("svg");
+    if (svg) svg.innerHTML = LB_ICON_PAUSE;
+    const lbl = btn.querySelector(".lb-tool-label");
+    if (lbl) lbl.textContent = lang === "vi" ? "Tạm dừng" : "Pause";
+  }
+  restartSlideshowBar();
+  slideshowTimer = setInterval(() => {
+    if (!$("gallery") || !$("gallery").open) {
+      stopSlideshow();
+      return;
+    }
+    galleryIndex = (galleryIndex + 1) % galleryItems.length;
+    showGallery();
+  }, 3600);
+}
+
+function toggleSlideshow() {
+  if (slideshowRunning) stopSlideshow();
+  else startSlideshow();
+}
+
+function openGalleryDialog(autoSlideshow = false) {
   const dlg = $("gallery");
   if (!dlg) return;
   try {
@@ -279,9 +344,11 @@ function openGalleryDialog() {
   } catch {
     dlg.setAttribute("open", "");
   }
+  if (autoSlideshow) startSlideshow();
 }
 
 function closeGalleryDialog() {
+  stopSlideshow();
   const dlg = $("gallery");
   if (!dlg) return;
   try {
@@ -316,6 +383,30 @@ function toggleClientFavorite(code, photoId) {
   return idx < 0;
 }
 
+function getStoryFavorites(slug) {
+  try {
+    const raw = localStorage.getItem("sinx-story-favs-" + slug);
+    return raw ? JSON.parse(raw) : [];
+  } catch {
+    return [];
+  }
+}
+
+function setStoryFavorites(slug, list) {
+  try {
+    localStorage.setItem("sinx-story-favs-" + slug, JSON.stringify(list));
+  } catch {}
+}
+
+function toggleStoryFavorite(slug, photoId) {
+  const list = getStoryFavorites(slug);
+  const idx = list.indexOf(photoId);
+  if (idx >= 0) list.splice(idx, 1);
+  else list.push(photoId);
+  setStoryFavorites(slug, list);
+  return idx < 0;
+}
+
 function showGallery() {
   const item = galleryItems[galleryIndex];
   if (!item) return;
@@ -329,34 +420,80 @@ function showGallery() {
   imgEl.alt = (lang === "vi" ? item.descVi : item.descEn) || "";
   imgEl.className = item.mono ? "photo-mono" : "";
 
+  const pad = (n) => String(n).padStart(2, "0");
+  if ($("gallerycount")) {
+    $("gallerycount").textContent = `${pad(galleryIndex + 1)} / ${pad(galleryItems.length)}`;
+  }
   $("gallerycat").textContent = item.cat || "";
   $("gallerytitle").textContent = (lang === "vi" ? item.titleVi : item.titleEn) || "";
   $("gallerydesc").textContent = (lang === "vi" ? item.descVi : item.descEn) || "";
 
-  const clientActions = $("gallery-client-actions");
-  if (item.clientCode && item.photoId) {
-    clientActions.hidden = false;
-    const favBtn = $("gallery-fav");
-    const dlLink = $("gallery-download");
-    const isFav = getClientFavorites(item.clientCode).includes(item.photoId);
-    favBtn.setAttribute("aria-pressed", String(isFav));
-    favBtn.textContent = isFav
-      ? lang === "vi"
-        ? "♥ Đã chọn"
-        : "♥ Selected"
-      : lang === "vi"
-        ? "♡ Chọn ảnh"
-        : "♡ Select photo";
-    favBtn.onclick = () => {
-      toggleClientFavorite(item.clientCode, item.photoId);
-      showGallery();
-      if (currentRoute.pathname === "/clients/") renderClientGalleryGrid();
-    };
-    dlLink.href = photoDownloadUrl(item.photo);
-    dlLink.download = item.photoId + ".jpg";
-  } else {
-    clientActions.hidden = true;
+  const multi = galleryItems.length > 1;
+  if ($("prev")) $("prev").hidden = !multi;
+  if ($("next")) $("next").hidden = !multi;
+
+  const slideBtn = $("gallery-slideshow");
+  if (slideBtn) {
+    slideBtn.hidden = !multi;
+    const lbl = slideBtn.querySelector(".lb-tool-label");
+    if (lbl) lbl.textContent = slideshowRunning ? (lang === "vi" ? "Tạm dừng" : "Pause") : lang === "vi" ? "Trình chiếu" : "Slideshow";
   }
+
+  const favBtn = $("gallery-fav");
+  const dlLink = $("gallery-download");
+  const isClient = Boolean(item.clientCode && item.photoId);
+  const isStory = Boolean(item.storySlug && item.photoId);
+
+  if (favBtn) {
+    if (isClient || isStory) {
+      favBtn.hidden = false;
+      const isFav = isClient
+        ? getClientFavorites(item.clientCode).includes(item.photoId)
+        : getStoryFavorites(item.storySlug).includes(item.photoId);
+      favBtn.setAttribute("aria-pressed", String(isFav));
+      const favLbl = favBtn.querySelector(".lb-tool-label");
+      if (favLbl) {
+        favLbl.textContent = isFav
+          ? lang === "vi"
+            ? "Đã thích"
+            : "Saved"
+          : lang === "vi"
+            ? "Yêu thích"
+            : "Favorite";
+      }
+      favBtn.onclick = () => {
+        if (isClient) {
+          toggleClientFavorite(item.clientCode, item.photoId);
+          showGallery();
+          if (currentRoute.pathname === "/clients/") renderClientGalleryGrid();
+        } else if (isStory) {
+          const added = toggleStoryFavorite(item.storySlug, item.photoId);
+          showGallery();
+          if (currentRoute.pathname === "/portfolio/story/") {
+            const st = (CFG.stories || []).find((s) => s.slug === item.storySlug);
+            if (st) renderStoryGallery(st);
+          }
+          showToast(added ? (lang === "vi" ? "Đã lưu vào ảnh yêu thích ♥" : "Saved to favorites ♥") : lang === "vi" ? "Đã bỏ khỏi ảnh yêu thích" : "Removed from favorites");
+        }
+      };
+    } else {
+      favBtn.hidden = true;
+    }
+  }
+
+  if (dlLink) {
+    if (isClient) {
+      dlLink.hidden = false;
+      dlLink.href = photoDownloadUrl(item.photo);
+      dlLink.download = item.photoId + ".jpg";
+      const dlLbl = dlLink.querySelector(".lb-tool-label");
+      if (dlLbl) dlLbl.textContent = lang === "vi" ? "Tải ảnh" : "Download";
+    } else {
+      dlLink.hidden = true;
+    }
+  }
+
+  if (slideshowRunning) restartSlideshowBar();
 }
 
 /* ==========================================================================
@@ -1105,69 +1242,327 @@ function renderPhotographyPage() {
   bindPortfolioControls();
 }
 
+function parseAspectRatio(aspectStr) {
+  if (!aspectStr) return 1.5;
+  const parts = String(aspectStr)
+    .split("/")
+    .map((n) => parseFloat(n.trim()));
+  if (parts.length === 2 && parts[0] > 0 && parts[1] > 0) return parts[0] / parts[1];
+  return 1.5;
+}
+
+function getMasonryColumnCount() {
+  return window.innerWidth >= 1024 ? 3 : 2;
+}
+
+function buildStoryGalleryItems(story, photos) {
+  return photos.map((p, idx) => ({
+    photo: p.photo,
+    photoId: p.id || `${story.slug}-${idx + 1}`,
+    storySlug: story.slug,
+    mono: Boolean(p.mono || story.mono),
+    cat: lang === "vi" ? story.labelVi : story.labelEn,
+    titleEn: story.en,
+    titleVi: story.vi,
+    descEn: p.en,
+    descVi: p.vi,
+  }));
+}
+
 function renderStoryPage() {
   const list = CFG.stories || [];
   const idParam = currentRoute.searchParams.get("id");
   const story = list.find((s) => s.slug === idParam) || list[0];
   if (!story) return;
+
+  if (activeStorySlug !== story.slug) {
+    activeStorySet = "all";
+    storyShowOnlyFavs = false;
+  }
   activeStorySlug = story.slug;
   filter = story.cat;
 
+  const storyIdx = list.findIndex((s) => s.slug === story.slug);
+  const nextStory = list.length > 1 ? list[(storyIdx + 1) % list.length] : null;
+  const sets = [
+    { id: "all", en: "All", vi: "Tất cả" },
+    ...(story.sets || []),
+  ];
+
+  const coverDate = lang === "vi" ? story.dateVi || story.metaVi : story.dateEn || story.metaEn;
+  const setTabsHtml = sets
+    .map(
+      (s) =>
+        `<button type="button" class="px-set-btn${activeStorySet === s.id ? " active" : ""}" data-set="${escHtml(s.id)}">${escHtml(
+          lang === "vi" ? s.vi : s.en,
+        )}</button>`,
+    )
+    .join("");
+
   $("main").innerHTML = `
-    <section class="section">
-      <button type="button" class="blog-back" id="story-back">${lang === "vi" ? "← Quay lại Nhiếp ảnh" : "← Back to Photography"}</button>
-      <div class="story-header">
-        <p class="story-meta" id="story-meta">${escHtml(lang === "vi" ? story.metaVi : story.metaEn)}</p>
-        <h2 id="story-heading">${escHtml(story[lang])}</h2>
-        <p class="muted" id="story-summary">${escHtml(story[lang === "vi" ? "dv" : "de"])}</p>
+    <section id="px-cover" class="px-cover">
+      <div class="px-cover-bg">
+        ${pictureMarkup(story.img, story[lang], { sizes: "100vw", eager: true, priority: true, mono: Boolean(story.mono) })}
       </div>
-      <div class="story-gallery" id="story-gallery"></div>
+      <div class="px-cover-center">
+        <span class="px-cover-eyebrow">${escHtml(lang === "vi" ? story.labelVi : story.labelEn)}</span>
+        <h1 class="px-cover-title" id="story-heading">${escHtml(story[lang])}</h1>
+        <p class="px-cover-date" id="story-meta">${escHtml(coverDate || "")}</p>
+        <p class="px-cover-summary" id="story-summary">${escHtml(story[lang === "vi" ? "dv" : "de"])}</p>
+        <button type="button" class="px-cover-cta" id="px-view-gallery">
+          <span>${lang === "vi" ? "Xem bộ ảnh" : "View Gallery"}</span>
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </div>
+      <div class="px-cover-foot">
+        <button type="button" class="px-cover-back" id="story-back">${lang === "vi" ? "← Quay lại Nhiếp ảnh" : "← Back to Photography"}</button>
+        <span class="px-cover-credit">SINX PHOTO · SAIGON</span>
+      </div>
+    </section>
+
+    <div class="px-bar" id="px-bar">
+      <div class="px-bar-inner">
+        <div class="px-bar-left">
+          <span class="px-bar-title">${escHtml(story[lang])}</span>
+          <div class="px-sets" id="px-sets" role="tablist" aria-label="Gallery sets">${setTabsHtml}</div>
+        </div>
+        <div class="px-actions">
+          <button type="button" class="px-action-btn" id="px-fav-filter" aria-pressed="${String(storyShowOnlyFavs)}" aria-label="Favorites">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span id="px-fav-count">0</span>
+            <span class="px-action-label">${lang === "vi" ? "Đã thích" : "Favorites"}</span>
+          </button>
+          <button type="button" class="px-action-btn" id="px-slideshow" aria-label="Slideshow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span class="px-action-label">${lang === "vi" ? "Trình chiếu" : "Slideshow"}</span>
+          </button>
+          <button type="button" class="px-action-btn" id="px-share" aria-label="Share gallery">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="18" cy="5" r="3" />
+              <circle cx="6" cy="12" r="3" />
+              <circle cx="18" cy="19" r="3" />
+              <line x1="8.59" y1="13.51" x2="15.42" y2="17.49" />
+              <line x1="15.41" y1="6.51" x2="8.59" y2="10.49" />
+            </svg>
+            <span class="px-action-label">${lang === "vi" ? "Chia sẻ" : "Share"}</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <section class="px-gallery-wrap" id="px-gallery-anchor">
+      <div id="story-gallery"></div>
       <div class="story-footer-cta">
         <div>
           <span class="eyebrow">${lang === "vi" ? "BƯỚC TIẾP THEO" : "NEXT STEP"}</span>
           <p class="muted" style="margin:6px 0 0">${
             lang === "vi"
               ? "Bạn yêu thích phong cách bộ ảnh này? Hãy chia sẻ ngày dự kiến và câu chuyện của hai bạn."
-              : "Planning a session like this? Share your date and story with us."
+              : "Love the feeling of this gallery? Share your date and story with us."
           }</p>
         </div>
-        <a class="btn" href="/contact/">${lang === "vi" ? "Liên hệ đặt lịch" : "Inquire for your date"}</a>
+        <div class="story-footer-actions">
+          ${
+            nextStory
+              ? `<button type="button" class="btn light" id="px-next-story">${
+                  lang === "vi" ? `Bộ ảnh tiếp: ${escHtml(nextStory.vi)} →` : `Next story: ${escHtml(nextStory.en)} →`
+                }</button>`
+              : ""
+          }
+          <a class="btn" href="/contact/">${lang === "vi" ? "Liên hệ đặt lịch" : "Inquire for your date"}</a>
+        </div>
       </div>
     </section>`;
 
   $("story-back").onclick = () => navigateTo(pageUrl("/portfolio/photography/", { category: story.cat }));
+  $("px-view-gallery").onclick = () => {
+    const anchor = $("px-bar") || $("px-gallery-anchor");
+    if (anchor) {
+      const y = anchor.getBoundingClientRect().top + window.scrollY - masthead.offsetHeight;
+      window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
+    }
+  };
+
+  $("px-sets").onclick = (e) => {
+    const btn = e.target.closest("[data-set]");
+    if (!btn) return;
+    activeStorySet = btn.dataset.set;
+    storyShowOnlyFavs = false;
+    $("px-sets")
+      .querySelectorAll(".px-set-btn")
+      .forEach((b) => b.classList.toggle("active", b.dataset.set === activeStorySet));
+    renderStoryGallery(story);
+  };
+
+  $("px-fav-filter").onclick = () => {
+    storyShowOnlyFavs = !storyShowOnlyFavs;
+    renderStoryGallery(story);
+  };
+
+  $("px-slideshow").onclick = () => {
+    const photos = getVisibleStoryPhotos(story);
+    const listToPlay = photos.length ? photos : story.photos || [];
+    if (!listToPlay.length) return;
+    galleryItems = buildStoryGalleryItems(story, listToPlay);
+    galleryIndex = 0;
+    showGallery();
+    openGalleryDialog(true);
+  };
+
+  $("px-share").onclick = async () => {
+    const shareUrl = `${(CFG.brand && CFG.brand.domain) || location.origin}/portfolio/story/?id=${encodeURIComponent(story.slug)}`;
+    const shareTitle = `${story[lang]} — SINX PHOTO`;
+    if (navigator.share) {
+      try {
+        await navigator.share({ title: shareTitle, url: shareUrl });
+        return;
+      } catch {}
+    }
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast(lang === "vi" ? "Đã sao chép liên kết bộ ảnh!" : "Gallery link copied!");
+    } catch {
+      showToast(shareUrl);
+    }
+  };
+
+  if (nextStory && $("px-next-story")) {
+    $("px-next-story").onclick = () => navigateTo(pageUrl("/portfolio/story/", { id: nextStory.slug }));
+  }
+
   renderStoryGallery(story);
+  syncMasthead();
+}
+
+function getVisibleStoryPhotos(story) {
+  const all = story.photos || [];
+  const favs = getStoryFavorites(story.slug);
+  return all.filter((p, idx) => {
+    const pid = p.id || `${story.slug}-${idx + 1}`;
+    const setOk = activeStorySet === "all" || p.set === activeStorySet;
+    const favOk = !storyShowOnlyFavs || favs.includes(pid);
+    return setOk && favOk;
+  });
 }
 
 function renderStoryGallery(story) {
   const wrap = $("story-gallery");
   if (!wrap) return;
-  wrap.replaceChildren(
-    ...story.photos.map((photo, idx) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      btn.className = "story-photo" + (photo.wide ? " wide" : "");
-      btn.innerHTML = pictureMarkup(photo.photo, photo[lang] || story[lang], {
-        sizes: photo.wide ? "(max-width:900px) 100vw, 1280px" : "(max-width:900px) 100vw, 620px",
-        mono: Boolean(photo.mono),
-      });
-      btn.onclick = () => {
-        galleryItems = story.photos.map((p) => ({
-          photo: p.photo,
-          mono: Boolean(p.mono),
-          cat: lang === "vi" ? story.labelVi : story.labelEn,
-          titleEn: story.en,
-          titleVi: story.vi,
-          descEn: p.en,
-          descVi: p.vi,
-        }));
-        galleryIndex = idx;
-        showGallery();
-        openGalleryDialog();
+
+  const favs = getStoryFavorites(story.slug);
+  const favBtn = $("px-fav-filter");
+  const favCount = $("px-fav-count");
+  if (favCount) favCount.textContent = String(favs.length);
+  if (favBtn) {
+    favBtn.setAttribute("aria-pressed", String(storyShowOnlyFavs));
+    favBtn.classList.toggle("has-favs", favs.length > 0);
+  }
+
+  const visiblePhotos = getVisibleStoryPhotos(story);
+  if (!visiblePhotos.length) {
+    wrap.innerHTML = `
+      <div class="px-empty">
+        <p>${
+          storyShowOnlyFavs
+            ? lang === "vi"
+              ? "Bạn chưa thả tim tấm ảnh nào trong bộ này. Hãy bấm biểu tượng ♥ trên ảnh để lưu lại."
+              : "No favorite photos saved yet. Tap the ♥ icon on any photograph to save it here."
+            : lang === "vi"
+              ? "Chưa có ảnh trong mục này."
+              : "No photographs in this set yet."
+        }</p>
+        <button type="button" class="btn light" id="px-reset-view">${lang === "vi" ? "Xem toàn bộ ảnh" : "Show all photos"}</button>
+      </div>`;
+    if ($("px-reset-view")) {
+      $("px-reset-view").onclick = () => {
+        activeStorySet = "all";
+        storyShowOnlyFavs = false;
+        if ($("px-sets")) {
+          $("px-sets")
+            .querySelectorAll(".px-set-btn")
+            .forEach((b) => b.classList.toggle("active", b.dataset.set === "all"));
+        }
+        renderStoryGallery(story);
       };
-      return btn;
-    }),
-  );
+    }
+    return;
+  }
+
+  const numCols = getMasonryColumnCount();
+  lastMasonryCols = numCols;
+  const masonry = document.createElement("div");
+  masonry.className = "px-masonry";
+  const cols = [];
+  const colHeights = [];
+  for (let c = 0; c < numCols; c++) {
+    const colEl = document.createElement("div");
+    colEl.className = "px-col";
+    cols.push(colEl);
+    colHeights.push(0);
+    masonry.append(colEl);
+  }
+
+  visiblePhotos.forEach((photo, idx) => {
+    const pid = photo.id || `${story.slug}-${idx + 1}`;
+    const isFav = favs.includes(pid);
+    const meta = getPhotoMeta(photo.photo);
+    const aspectStyle = photo.aspect ? `--tile-aspect:${photo.aspect};` : "";
+    const posStyle = photo.pos ? `--tile-pos:${photo.pos};` : meta.pos ? `--tile-pos:${meta.pos};` : "";
+    const imgClass = `px-tile-img${photo.aspect ? " has-aspect" : ""}${photo.mono || story.mono ? " photo-mono" : ""}`;
+    const sizes = numCols === 3 ? "(max-width:1023px) 50vw, 33vw" : "50vw";
+
+    const tile = document.createElement("div");
+    tile.className = "px-tile";
+    tile.innerHTML = `
+      <button type="button" class="px-tile-open" aria-label="${escHtml(photo[lang] || story[lang])}">
+        <picture>
+          <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w" sizes="${sizes}" />
+          <img
+            class="${imgClass}"
+            src="${meta.base}-1600.jpg"
+            alt="${escHtml(photo[lang] || story[lang])}"
+            style="${aspectStyle}${posStyle}"
+            loading="${idx < 4 ? "eager" : "lazy"}"
+            decoding="async"
+          />
+        </picture>
+      </button>
+      <button type="button" class="px-tile-fav" aria-pressed="${String(isFav)}" aria-label="${isFav ? "Remove favorite" : "Favorite photo"}">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+        </svg>
+      </button>`;
+
+    tile.querySelector(".px-tile-open").onclick = () => {
+      galleryItems = buildStoryGalleryItems(story, visiblePhotos);
+      galleryIndex = idx;
+      showGallery();
+      openGalleryDialog(false);
+    };
+
+    tile.querySelector(".px-tile-fav").onclick = (e) => {
+      e.stopPropagation();
+      const added = toggleStoryFavorite(story.slug, pid);
+      renderStoryGallery(story);
+      showToast(added ? (lang === "vi" ? "Đã lưu vào ảnh yêu thích ♥" : "Saved to favorites ♥") : lang === "vi" ? "Đã bỏ khỏi ảnh yêu thích" : "Removed from favorites");
+    };
+
+    // Place into the shortest column for true left-to-right balanced Pixieset masonry
+    let shortest = 0;
+    for (let c = 1; c < numCols; c++) {
+      if (colHeights[c] < colHeights[shortest]) shortest = c;
+    }
+    cols[shortest].append(tile);
+    colHeights[shortest] += 1 / parseAspectRatio(photo.aspect);
+  });
+
+  wrap.replaceChildren(masonry);
 }
 
 function openFilmPreview(startIdx) {
@@ -1919,15 +2314,20 @@ function renderStoryGrid() {
   const visible = filter === "all" ? list : list.filter((s) => s.cat === filter);
   grid.replaceChildren(
     ...visible.map((s) => {
+      const count = (s.photos || []).length;
+      const countLabel = lang === "vi" ? `${count} ảnh` : `${count} photos`;
+      const openBadge = lang === "vi" ? "Xem bộ ảnh →" : "Open gallery →";
       const b = document.createElement("button");
       b.type = "button";
       b.className = "story";
       b.innerHTML = `<div class="story-media">${pictureMarkup(s.img, s[lang], {
         sizes: "(max-width:560px) 100vw, 620px",
         mono: Boolean(s.mono),
-      })}</div><span class="eyebrow">${escHtml(lang === "vi" ? s.labelVi : s.labelEn)}</span><h3>${escHtml(
-        s[lang],
-      )}</h3><p>${escHtml(s[lang === "vi" ? "dv" : "de"])}</p>`;
+      })}<span class="story-media-badge">${openBadge}</span></div><div class="story-meta-row"><span class="eyebrow">${escHtml(
+        lang === "vi" ? s.labelVi : s.labelEn,
+      )}</span><span class="story-count">${countLabel}</span></div><h3>${escHtml(s[lang])}</h3><p>${escHtml(
+        s[lang === "vi" ? "dv" : "de"],
+      )}</p>`;
       b.onclick = () => navigateTo(pageUrl("/portfolio/story/", { id: s.slug }));
       return b;
     }),
@@ -1969,12 +2369,13 @@ function renderRoute(scrollTop = true) {
     cleanupHeroDrag();
     cleanupHeroDrag = null;
   }
+  stopSlideshow();
   const p = currentRoute.pathname;
-  const isHome = p === "/";
-  activeStorySlug = null;
+  const hasFullCover = p === "/" || p === "/portfolio/story/";
+  if (p !== "/portfolio/story/") activeStorySlug = null;
 
-  document.body.classList.toggle("inner-page", !isHome);
-  masthead.classList.toggle("inner-header", !isHome);
+  document.body.classList.toggle("inner-page", !hasFullCover);
+  masthead.classList.toggle("inner-header", !hasFullCover);
 
   if (p === "/") renderHome();
   else if (p === "/portfolio/") renderPortfolioOverview();
@@ -2291,11 +2692,15 @@ window.addEventListener("popstate", (e) => {
   }
 });
 
-// Lightbox Events & Keyboard Navigation
+// Lightbox Events, Touch Swipe, Slideshow & Keyboard Navigation
 $("gallery").querySelector(".close").onclick = closeGalleryDialog;
 $("gallery").addEventListener("click", (e) => {
-  if (e.target === $("gallery")) closeGalleryDialog();
+  if (e.target === $("gallery") || e.target === $("lb-stage")) closeGalleryDialog();
 });
+$("gallery").addEventListener("close", stopSlideshow);
+if ($("gallery-slideshow")) {
+  $("gallery-slideshow").onclick = toggleSlideshow;
+}
 $("prev").onclick = () => {
   if (!galleryItems.length) return;
   galleryIndex = (galleryIndex + galleryItems.length - 1) % galleryItems.length;
@@ -2307,11 +2712,41 @@ $("next").onclick = () => {
   showGallery();
 };
 
+if ($("lb-stage")) {
+  let lbStartX = 0;
+  let lbStartY = 0;
+  $("lb-stage").addEventListener(
+    "touchstart",
+    (e) => {
+      if (e.touches.length !== 1) return;
+      lbStartX = e.touches[0].clientX;
+      lbStartY = e.touches[0].clientY;
+    },
+    { passive: true },
+  );
+  $("lb-stage").addEventListener(
+    "touchend",
+    (e) => {
+      if (!e.changedTouches.length || galleryItems.length <= 1) return;
+      const dx = e.changedTouches[0].clientX - lbStartX;
+      const dy = e.changedTouches[0].clientY - lbStartY;
+      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) $("next").click();
+        else $("prev").click();
+      }
+    },
+    { passive: true },
+  );
+}
+
 document.addEventListener("keydown", (e) => {
   if ($("gallery") && $("gallery").open) {
     if (e.key === "ArrowLeft") $("prev").click();
     else if (e.key === "ArrowRight") $("next").click();
-    else if (e.key === "Escape") closeGalleryDialog();
+    else if (e.key === " ") {
+      e.preventDefault();
+      toggleSlideshow();
+    } else if (e.key === "Escape") closeGalleryDialog();
     return;
   }
   if (e.key === "Escape") {
@@ -2485,6 +2920,10 @@ function handleViewportResize() {
   syncMasthead();
   positionSearchBox();
   syncMobileHeroHeight(false);
+  if (currentRoute.pathname === "/portfolio/story/" && activeStorySlug && getMasonryColumnCount() !== lastMasonryCols) {
+    const st = (CFG.stories || []).find((s) => s.slug === activeStorySlug);
+    if (st) renderStoryGallery(st);
+  }
 }
 
 window.addEventListener("scroll", syncMasthead, { passive: true });

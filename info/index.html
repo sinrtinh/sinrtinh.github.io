@@ -57,7 +57,7 @@
         pointer-events: auto;
       }
     </style>
-    <link rel="stylesheet" href="/css/style.css?v=20261213n" />
+    <link rel="stylesheet" href="/css/style.css?v=20261213o" />
     <noscript><style>.sinx-loader { display: none !important; }</style></noscript>
 
     <!-- Structured Data for Google (Local & International Discovery) -->
@@ -629,31 +629,59 @@
       </section>
     </template>
 
-    <dialog id="gallery">
-      <div class="dialog-media">
-        <button type="button" class="close" aria-label="Close gallery">×</button>
-        <img id="galleryimg" alt="" />
-      </div>
-      <div class="dialog-copy">
-        <span class="eyebrow" id="gallerycat"></span>
-        <h2 id="gallerytitle"></h2>
-        <p id="gallerydesc"></p>
-        <div class="dialog-nav">
-          <div class="dialog-nav-group">
-            <button type="button" id="prev" data-en="← Previous" data-vi="← Ảnh trước">← Previous</button>
-            <button type="button" id="next" data-en="Next →" data-vi="Ảnh sau →">Next →</button>
-          </div>
-          <div class="dialog-nav-group" id="gallery-client-actions" hidden>
-            <button type="button" id="gallery-fav" aria-pressed="false"></button>
-            <a id="gallery-download" download="" data-en="Download photo" data-vi="Tải ảnh này">Download photo</a>
-          </div>
+    <dialog id="gallery" aria-label="Full-screen photo viewer">
+      <div class="lb-progress" id="lb-progress"><i></i></div>
+      <div class="lb-top">
+        <div class="lb-meta">
+          <span class="lb-count" id="gallerycount">01 / 01</span>
+          <h2 class="lb-title" id="gallerytitle"></h2>
         </div>
+        <div class="lb-tools">
+          <button type="button" class="lb-tool-btn" id="gallery-slideshow" aria-pressed="false" aria-label="Toggle slideshow">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polygon points="6 4 20 12 6 20 6 4" />
+            </svg>
+            <span class="lb-tool-label">Slideshow</span>
+          </button>
+          <button type="button" class="lb-tool-btn" id="gallery-fav" aria-pressed="false" hidden aria-label="Favorite photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+            </svg>
+            <span class="lb-tool-label">Favorite</span>
+          </button>
+          <a class="lb-tool-btn" id="gallery-download" download="" hidden aria-label="Download photo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span class="lb-tool-label">Download</span>
+          </a>
+          <button type="button" class="close" aria-label="Close gallery">×</button>
+        </div>
+      </div>
+      <div class="lb-stage" id="lb-stage">
+        <button type="button" class="lb-arrow lb-prev" id="prev" aria-label="Previous photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <img id="galleryimg" alt="" />
+        <button type="button" class="lb-arrow lb-next" id="next" aria-label="Next photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+      <div class="lb-foot">
+        <span class="eyebrow" id="gallerycat"></span>
+        <p id="gallerydesc"></p>
       </div>
     </dialog>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20261213n"></script>
-    <script src="/js/app.js?v=20261213n"></script>
+    <script src="/js/config.js?v=20261213o"></script>
+    <script src="/js/app.js?v=20261213o"></script>
   </body>
 </html>
