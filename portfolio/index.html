@@ -38,7 +38,27 @@
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/css/style.css?v=20261213a" />
+    <style>
+      .sinx-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #f8f6f0;
+        color: #252b24;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .sinx-loader.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="/css/style.css?v=20261213b" />
+    <noscript><style>.sinx-loader { display: none !important; }</style></noscript>
 
     <!-- Structured Data for Google (Local & International Discovery) -->
     <script type="application/ld+json">
@@ -63,6 +83,14 @@
     </script>
   </head>
   <body>
+    <div id="sinx-loader" class="sinx-loader is-visible is-animating" aria-hidden="true">
+      <div class="sinx-loader-inner">
+        <span class="sinx-loader-wordmark">SINX.PHOTO</span>
+        <span class="sinx-loader-sub">SAIGON</span>
+        <span class="sinx-loader-bar"><i></i></span>
+      </div>
+    </div>
+
     <a class="skip" href="#main">Skip to content</a>
 
     <header>
@@ -557,7 +585,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20261213a"></script>
-    <script src="/js/app.js?v=20261213a"></script>
+    <script src="/js/config.js?v=20261213b"></script>
+    <script src="/js/app.js?v=20261213b"></script>
   </body>
 </html>

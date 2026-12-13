@@ -1812,29 +1812,94 @@ function renderLanguageContent() {
   if ($("gallery") && $("gallery").open) showGallery();
 }
 
+const sinxLoader = $("sinx-loader");
+const LOADER_DURATION_MS = 1000;
+let loaderSwapTimer = null;
+let loaderHideTimer = null;
+
+function restartLoaderBar() {
+  if (!sinxLoader) return;
+  sinxLoader.classList.remove("is-animating");
+  void sinxLoader.offsetWidth;
+  sinxLoader.classList.add("is-animating");
+}
+
+function hideSinxLoader() {
+  if (!sinxLoader) return;
+  sinxLoader.classList.remove("is-visible");
+  sinxLoader.setAttribute("aria-hidden", "true");
+}
+
+function showInitialSinxLoader() {
+  if (!sinxLoader) return;
+  clearTimeout(loaderSwapTimer);
+  clearTimeout(loaderHideTimer);
+  sinxLoader.classList.add("is-visible");
+  sinxLoader.setAttribute("aria-hidden", "false");
+  restartLoaderBar();
+  loaderHideTimer = setTimeout(hideSinxLoader, LOADER_DURATION_MS);
+}
+
+function transitionWithSinxLogo(onSwap) {
+  if (!sinxLoader) {
+    onSwap();
+    return;
+  }
+  clearTimeout(loaderSwapTimer);
+  clearTimeout(loaderHideTimer);
+  sinxLoader.classList.add("is-visible");
+  sinxLoader.setAttribute("aria-hidden", "false");
+  restartLoaderBar();
+  loaderSwapTimer = setTimeout(() => {
+    onSwap();
+  }, 160);
+  loaderHideTimer = setTimeout(hideSinxLoader, LOADER_DURATION_MS);
+}
+
+function routeKey(r) {
+  return [
+    r.pathname,
+    r.searchParams.get("id") || "",
+    r.searchParams.get("post") || "",
+    r.searchParams.get("category") || "",
+  ].join("|");
+}
+
 function navigateTo(href, push = true) {
   const parsed = parseInternalUrl(href);
   if (currentRoute.searchParams.get("view") === "desktop" && !parsed.searchParams.has("view")) {
     parsed.searchParams.set("view", "desktop");
   }
-  currentRoute = parsed;
-  if (push) {
-    const qs = parsed.searchParams.toString();
-    const targetUrl = (isHttp ? "" : "#") + parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
-    lastAppliedUrl = targetUrl;
-    try {
-      if (isHttp && history && typeof history.pushState === "function") {
-        history.pushState({ route: targetUrl }, "", targetUrl);
-      } else {
-        location.hash = targetUrl;
-      }
-    } catch {}
-  }
+  const samePage = routeKey(parsed) === routeKey(currentRoute) && !parsed.hash;
+
   closeDesktopDropdowns();
   togglePortfolio(false);
   setMobileMenu(false);
   if (!searchDialog.hidden) closeSearch(false);
-  renderRoute(true);
+
+  const applyNavigation = () => {
+    currentRoute = parsed;
+    if (push) {
+      const qs = parsed.searchParams.toString();
+      const targetUrl = (isHttp ? "" : "#") + parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
+      lastAppliedUrl = targetUrl;
+      try {
+        if (isHttp && history && typeof history.pushState === "function") {
+          history.pushState({ route: targetUrl }, "", targetUrl);
+        } else {
+          location.hash = targetUrl;
+        }
+      } catch {}
+    }
+    renderRoute(true);
+  };
+
+  if (samePage) {
+    window.scrollTo({ top: 0, behavior: "smooth" });
+    return;
+  }
+
+  transitionWithSinxLogo(applyNavigation);
 }
 
 /* ==========================================================================
@@ -1968,8 +2033,16 @@ document.addEventListener(
 window.addEventListener("popstate", (e) => {
   const target = (e.state && e.state.route) || (isHttp ? location.pathname + location.search : location.hash);
   if (target) {
-    currentRoute = parseInternalUrl(target);
-    renderRoute(false);
+    const nextRoute = parseInternalUrl(target);
+    if (routeKey(nextRoute) !== routeKey(currentRoute)) {
+      transitionWithSinxLogo(() => {
+        currentRoute = nextRoute;
+        renderRoute(false);
+      });
+    } else {
+      currentRoute = nextRoute;
+      renderRoute(false);
+    }
   }
 });
 
@@ -2114,3 +2187,4 @@ if ($("mobile-back-top")) {
 }
 
 renderRoute(false);
+showInitialSinxLoader();
