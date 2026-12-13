@@ -2583,6 +2583,36 @@ footer {
     color: var(--ink);
   }
 
+  .mobile-social-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+    width: 100%;
+    margin-top: 6px;
+  }
+
+  .mobile-nav-group a.mobile-social-icon {
+    width: 44px;
+    height: 44px;
+    min-height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    color: var(--ink);
+    transition: background-color 0.2s, color 0.2s;
+  }
+
+  .mobile-nav-group a.mobile-social-icon:hover,
+  .mobile-nav-group a.mobile-social-icon:active {
+    background: rgba(37, 43, 36, 0.08);
+    color: var(--olive);
+  }
+
+  .mobile-nav-group a.mobile-social-icon svg {
+    width: 21px;
+    height: 21px;
+  }
+
   body.mobile-menu-active {
     overflow: hidden;
   }
