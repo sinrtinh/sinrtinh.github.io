@@ -2158,6 +2158,32 @@ function updateSearch() {
   }
 }
 
+function positionSearchBox() {
+  if (!searchDialog || searchDialog.hidden) return;
+  const toggle = $("search-toggle");
+  if (!toggle || !masthead) return;
+  if (window.innerWidth <= 767) {
+    searchDialog.style.left = "";
+    searchDialog.style.right = "";
+    searchDialog.style.top = "";
+    searchDialog.style.width = "";
+    return;
+  }
+  const headerRect = masthead.getBoundingClientRect();
+  const btnRect = toggle.getBoundingClientRect();
+  const toolsEl = masthead.querySelector(".tools");
+  const toolsRect = toolsEl ? toolsEl.getBoundingClientRect() : null;
+  const maxRight = toolsRect ? Math.min(toolsRect.right, window.innerWidth - 16) : window.innerWidth - 16;
+  const boxWidth = Math.min(320, Math.max(toolsRect ? Math.round(toolsRect.width) : 300, 300), window.innerWidth - 32);
+  const desiredLeft = Math.round(btnRect.left - 10);
+  const left = Math.max(16, Math.min(desiredLeft, Math.round(maxRight - boxWidth)));
+  const top = Math.round(btnRect.bottom - headerRect.top + 6);
+  searchDialog.style.left = `${left - Math.round(headerRect.left)}px`;
+  searchDialog.style.right = "auto";
+  searchDialog.style.top = `${top}px`;
+  searchDialog.style.width = `${boxWidth}px`;
+}
+
 function closeSearch(restoreFocus = true) {
   searchDialog.hidden = true;
   $("search-toggle").setAttribute("aria-expanded", "false");
@@ -2169,13 +2195,15 @@ $("search-toggle").onclick = () => {
     closeSearch();
     return;
   }
+  closeDesktopDropdowns();
   togglePortfolio(false);
   setMobileMenu(false);
   searchInput.value = "";
   searchInput.placeholder =
-    lang === "en" ? "Search by location, topic, or client gallery..." : "Tìm theo địa điểm, gói chụp hoặc ảnh khách hàng...";
+    lang === "en" ? "Search Saigon, Ao Dai..." : "Tìm Sài Gòn, áo dài...";
   updateSearch();
   searchDialog.hidden = false;
+  positionSearchBox();
   $("search-toggle").setAttribute("aria-expanded", "true");
   searchInput.focus({ preventScroll: true });
 };
@@ -2190,12 +2218,53 @@ $("site-search-form").onsubmit = (e) => {
   if (first) first.click();
 };
 
+let lastMobileHeroWidth = 0;
+
+function syncMobileHeroHeight(force = false) {
+  const root = document.documentElement;
+  const w = window.innerWidth;
+  const h = window.innerHeight;
+  const isMobilePortrait = w <= 767 && h >= w;
+  const isIOS =
+    /iP(hone|ad|od)/.test(navigator.userAgent) ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+
+  if (!isMobilePortrait || !isIOS) {
+    root.style.removeProperty("--mobile-hero-h");
+    root.style.removeProperty("--hero-bottom-offset");
+    lastMobileHeroWidth = 0;
+    return;
+  }
+
+  if (!force && lastMobileHeroWidth === w) return;
+  lastMobileHeroWidth = w;
+
+  const screenPortraitH = Math.max(window.screen.height || 0, window.screen.width || 0);
+  const fullH = Math.max(h, screenPortraitH - 20);
+  const bottomOffset = Math.max(0, fullH - h);
+  root.style.setProperty("--mobile-hero-h", `${fullH}px`);
+  root.style.setProperty("--hero-bottom-offset", `${bottomOffset}px`);
+}
+
+function handleViewportResize() {
+  syncMasthead();
+  positionSearchBox();
+  syncMobileHeroHeight(false);
+}
+
 window.addEventListener("scroll", syncMasthead, { passive: true });
-window.addEventListener("resize", syncMasthead, { passive: true });
+window.addEventListener("resize", handleViewportResize, { passive: true });
+window.addEventListener("orientationchange", () => {
+  setTimeout(() => {
+    syncMobileHeroHeight(true);
+    positionSearchBox();
+  }, 240);
+});
 if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncMasthead).observe(masthead);
 if ($("mobile-back-top")) {
   $("mobile-back-top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+syncMobileHeroHeight(true);
 renderRoute(false);
 showInitialSinxLoader();
