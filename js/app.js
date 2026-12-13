@@ -41,6 +41,8 @@ let lang = "en",
   heroTimer = null,
   heroIndex = 0,
   cleanupHeroDrag = null,
+  cleanupInstagramFeed = null,
+  liveInstagramPosts = null,
   toastTimer = null;
 
 try {
@@ -1153,6 +1155,311 @@ function bindContactForm() {
 }
 
 /* ==========================================================================
+   Homepage Instagram Auto-Gliding Feed Band (Directly Above Footer)
+   ========================================================================== */
+
+function getInstagramPosts(igCfg) {
+  if (Array.isArray(liveInstagramPosts) && liveInstagramPosts.length) {
+    return liveInstagramPosts;
+  }
+  return Array.isArray(igCfg.posts) ? igCfg.posts : [];
+}
+
+function instagramBadgeIcon(type) {
+  if (type === "carousel") {
+    return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <rect x="7" y="7" width="13" height="13" rx="2" />
+      <path d="M4 15V5a2 2 0 0 1 2-2h10" />
+    </svg>`;
+  }
+  if (type === "reel") {
+    return `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+      <polygon points="8 5 19 12 8 19 8 5" />
+    </svg>`;
+  }
+  return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+    <rect x="3" y="3" width="18" height="18" rx="5" />
+    <circle cx="12" cy="12" r="4" />
+    <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+  </svg>`;
+}
+
+function instagramCardMarkup(post, profileUrl) {
+  const url = post.url || profileUrl;
+  const caption = (lang === "vi" ? post.captionVi : post.captionEn) || post.caption || "";
+  const openLabel = lang === "vi" ? "Xem trên Instagram ↗" : "View on Instagram ↗";
+  const posStyle = post.pos ? `--ig-pos:${post.pos};` : "";
+  const monoClass = post.mono ? "photo-mono" : "";
+
+  let mediaHtml = "";
+  if (post.imageUrl) {
+    mediaHtml = `<img src="${escHtml(post.imageUrl)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="lazy" decoding="async" />`;
+  } else {
+    const meta = getPhotoMeta(post.photo);
+    mediaHtml = `<picture>
+      <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w" sizes="(max-width:767px) 48vw, 290px" />
+      <img src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="lazy" decoding="async" />
+    </picture>`;
+  }
+
+  return `<a class="ig-card" href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" aria-label="${escHtml(caption || "Open Instagram post")}">
+    ${mediaHtml}
+    <span class="ig-badge" aria-hidden="true">${instagramBadgeIcon(post.type)}</span>
+    <div class="ig-overlay">
+      ${caption ? `<p class="ig-caption">${escHtml(caption)}</p>` : ""}
+      <span class="ig-open-hint">${openLabel}</span>
+    </div>
+  </a>`;
+}
+
+function bindInstagramAutoGlide(viewport, track, count, prevBtn, nextBtn) {
+  if (!viewport || !track || !count) return () => {};
+  const reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const speed = 34; // calm editorial glide in px/s
+  let offset = 0;
+  let paused = false;
+  let rafId = null;
+  let lastTime = 0;
+  let resumeTimer = null;
+  let nudgeAnim = null;
+  let lastSwipeAt = 0;
+
+  function getLoopWidth() {
+    const cloneStart = track.children[count];
+    if (cloneStart && cloneStart.offsetLeft > 0) return cloneStart.offsetLeft;
+    return track.scrollWidth / 2;
+  }
+
+  function wrapOffset(val) {
+    const loopW = getLoopWidth();
+    if (!loopW) return 0;
+    return ((val % loopW) + loopW) % loopW;
+  }
+
+  function applyOffset() {
+    track.style.transform = `translate3d(${-offset.toFixed(2)}px, 0, 0)`;
+  }
+
+  function stepByCard(direction) {
+    const first = track.children[0];
+    const gap = parseFloat(getComputedStyle(track).gap) || 10;
+    const distance = (first ? first.offsetWidth : 260) + gap;
+    const startVal = offset;
+    const startTs = performance.now();
+    const duration = 420;
+    nudgeAnim = { startVal, delta: direction * distance, startTs, duration };
+    clearTimeout(resumeTimer);
+    paused = true;
+    resumeTimer = setTimeout(() => {
+      paused = false;
+    }, 1800);
+  }
+
+  function tick(now) {
+    if (!lastTime) lastTime = now;
+    const dt = Math.min(0.06, Math.max(0, (now - lastTime) / 1000));
+    lastTime = now;
+
+    if (nudgeAnim) {
+      const t = Math.min(1, (now - nudgeAnim.startTs) / nudgeAnim.duration);
+      const ease = 1 - Math.pow(1 - t, 3);
+      offset = wrapOffset(nudgeAnim.startVal + nudgeAnim.delta * ease);
+      applyOffset();
+      if (t >= 1) nudgeAnim = null;
+    } else if (!paused && !reducedMotion && document.visibilityState === "visible") {
+      offset = wrapOffset(offset + speed * dt);
+      applyOffset();
+    }
+    rafId = requestAnimationFrame(tick);
+  }
+
+  const onEnter = () => {
+    paused = true;
+  };
+  const onLeave = () => {
+    paused = false;
+  };
+  const onFocusIn = () => {
+    paused = true;
+  };
+  const onFocusOut = () => {
+    paused = false;
+  };
+
+  let dragging = false;
+  let lockAxis = null;
+  let startX = 0;
+  let startY = 0;
+  let startOffset = 0;
+
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1) return;
+    clearTimeout(resumeTimer);
+    nudgeAnim = null;
+    paused = true;
+    dragging = true;
+    lockAxis = null;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    startOffset = offset;
+  };
+
+  const onTouchMove = (e) => {
+    if (!dragging || !e.touches.length) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (!lockAxis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        lockAxis = "y";
+        dragging = false;
+        resumeTimer = setTimeout(() => {
+          paused = false;
+        }, 600);
+        return;
+      }
+      lockAxis = "x";
+    }
+    if (lockAxis === "x") {
+      if (e.cancelable) e.preventDefault();
+      offset = wrapOffset(startOffset - dx);
+      applyOffset();
+      lastSwipeAt = Date.now();
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    lockAxis = null;
+    clearTimeout(resumeTimer);
+    resumeTimer = setTimeout(() => {
+      paused = false;
+    }, 1100);
+  };
+
+  const onClickGuard = (e) => {
+    if (Date.now() - lastSwipeAt < 180) {
+      e.preventDefault();
+    }
+  };
+
+  viewport.addEventListener("mouseenter", onEnter);
+  viewport.addEventListener("mouseleave", onLeave);
+  viewport.addEventListener("focusin", onFocusIn);
+  viewport.addEventListener("focusout", onFocusOut);
+  viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+  viewport.addEventListener("touchmove", onTouchMove, { passive: false });
+  viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+  viewport.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  track.addEventListener("click", onClickGuard);
+
+  if (prevBtn) prevBtn.onclick = () => stepByCard(-1);
+  if (nextBtn) nextBtn.onclick = () => stepByCard(1);
+
+  rafId = requestAnimationFrame(tick);
+
+  return () => {
+    if (rafId) cancelAnimationFrame(rafId);
+    clearTimeout(resumeTimer);
+    viewport.removeEventListener("mouseenter", onEnter);
+    viewport.removeEventListener("mouseleave", onLeave);
+    viewport.removeEventListener("focusin", onFocusIn);
+    viewport.removeEventListener("focusout", onFocusOut);
+    viewport.removeEventListener("touchstart", onTouchStart);
+    viewport.removeEventListener("touchmove", onTouchMove);
+    viewport.removeEventListener("touchend", onTouchEnd);
+    viewport.removeEventListener("touchcancel", onTouchEnd);
+    track.removeEventListener("click", onClickGuard);
+  };
+}
+
+function renderHomeInstagram() {
+  if (cleanupInstagramFeed) {
+    cleanupInstagramFeed();
+    cleanupInstagramFeed = null;
+  }
+  const igCfg = CFG.instagramFeed || {};
+  const profileUrl = igCfg.profileUrl || (CFG.contact && CFG.contact.instagramUrl) || "https://www.instagram.com/sinx.photo/";
+  const handle = igCfg.handle || (CFG.contact && CFG.contact.instagramHandle) || "@sinx.photo";
+  const posts = getInstagramPosts(igCfg);
+  if (!posts.length) return;
+
+  let section = $("home-instagram");
+  if (!section) {
+    section = document.createElement("section");
+    section.id = "home-instagram";
+    section.className = "ig-band";
+    section.setAttribute("aria-label", "Instagram posts");
+    $("main").append(section);
+  }
+
+  const doubled = [...posts, ...posts];
+  section.innerHTML = `
+    <div class="ig-head">
+      <div class="ig-head-left">
+        <span class="eyebrow" data-en="ON INSTAGRAM" data-vi="TRÊN INSTAGRAM">${lang === "vi" ? "TRÊN INSTAGRAM" : "ON INSTAGRAM"}</span>
+        <a class="ig-handle-link" href="${escHtml(profileUrl)}" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="5" />
+            <circle cx="12" cy="12" r="4" />
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+          <span>${escHtml(handle)}</span>
+        </a>
+      </div>
+      <a class="ig-follow-link" href="${escHtml(profileUrl)}" target="_blank" rel="noopener noreferrer">
+        <span data-en="Follow ${escHtml(handle)}" data-vi="Theo dõi ${escHtml(handle)}">${
+          lang === "vi" ? `Theo dõi ${escHtml(handle)}` : `Follow ${escHtml(handle)}`
+        }</span>
+        <span aria-hidden="true">→</span>
+      </a>
+    </div>
+    <div class="ig-viewport" id="ig-viewport">
+      <div class="ig-track" id="ig-track">${doubled.map((p) => instagramCardMarkup(p, profileUrl)).join("")}</div>
+      <button type="button" class="ig-arrow ig-prev" id="ig-prev" aria-label="Previous Instagram post">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M15 18l-6-6 6-6" />
+        </svg>
+      </button>
+      <button type="button" class="ig-arrow ig-next" id="ig-next" aria-label="Next Instagram post">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M9 6l6 6-6 6" />
+        </svg>
+      </button>
+    </div>`;
+
+  cleanupInstagramFeed = bindInstagramAutoGlide($("ig-viewport"), $("ig-track"), posts.length, $("ig-prev"), $("ig-next"));
+
+  // Optional automatic live Instagram sync if a Behold.so JSON feed URL is configured
+  if (igCfg.feedJsonUrl && !liveInstagramPosts) {
+    fetch(igCfg.feedJsonUrl)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        const rawList = Array.isArray(data) ? data : data && Array.isArray(data.posts) ? data.posts : [];
+        const mapped = rawList
+          .filter((item) => item && (item.mediaUrl || item.thumbnailUrl) && item.permalink)
+          .slice(0, 12)
+          .map((item, idx) => ({
+            id: item.id || "ig-live-" + idx,
+            imageUrl: item.mediaType === "VIDEO" && item.thumbnailUrl ? item.thumbnailUrl : item.mediaUrl || item.thumbnailUrl,
+            url: item.permalink,
+            type: item.mediaType === "CAROUSEL_ALBUM" ? "carousel" : item.mediaType === "VIDEO" ? "reel" : "photo",
+            captionEn: item.prunedCaption || item.caption || "",
+            captionVi: item.prunedCaption || item.caption || "",
+          }));
+        if (mapped.length) {
+          liveInstagramPosts = mapped;
+          if (currentRoute.pathname === "/" && $("home-instagram")) {
+            renderHomeInstagram();
+          }
+        }
+      })
+      .catch(() => {});
+  }
+}
+
+/* ==========================================================================
    Page Renderers
    ========================================================================== */
 
@@ -1177,6 +1484,11 @@ function renderHome() {
     $("home-contact-form-wrap").innerHTML = contactFormHtml();
     bindContactForm();
   }
+  const igSection = document.createElement("section");
+  igSection.id = "home-instagram";
+  igSection.className = "ig-band";
+  igSection.setAttribute("aria-label", "Instagram posts");
+  $("main").append(igSection);
 }
 
 function renderPortfolioOverview() {
@@ -2361,6 +2673,10 @@ function renderRoute(scrollTop = true) {
     cleanupHeroDrag();
     cleanupHeroDrag = null;
   }
+  if (cleanupInstagramFeed) {
+    cleanupInstagramFeed();
+    cleanupInstagramFeed = null;
+  }
   stopSlideshow();
   const p = currentRoute.pathname;
   const hasFullCover = p === "/" || p === "/portfolio/story/";
@@ -2432,6 +2748,7 @@ function renderLanguageContent() {
     $("page-contact-form-wrap").innerHTML = contactFormHtml();
     bindContactForm();
   }
+  if ($("home-instagram")) renderHomeInstagram();
   if (currentRoute.pathname === "/clients/") renderClientPage();
   if (currentRoute.pathname === "/international/") renderInternationalPage();
   if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();

@@ -881,4 +881,91 @@ window.SINX_CONFIG = {
       ],
     },
   ],
+
+  /**
+   * Dải bài đăng Instagram tự động lướt ngang ở cuối trang chủ (ngay trên footer).
+   * - Muốn tự động đồng bộ bài viết mới nhất từ Instagram @sinx.photo: tạo feed miễn phí tại https://behold.so rồi dán link JSON vào `feedJsonUrl`.
+   * - Hoặc chỉnh trực tiếp danh sách `posts` bên dưới: thay `url` bằng đường dẫn từng bài viết cụ thể (VD: https://www.instagram.com/p/XXXXX/).
+   */
+  instagramFeed: {
+    handle: "@sinx.photo",
+    profileUrl: "https://www.instagram.com/sinx.photo/",
+    feedJsonUrl: "",
+    posts: [
+      {
+        id: "ig-01",
+        photo: "saigon-blossoms",
+        pos: "54% 40%",
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "carousel",
+        captionEn: "Red Ao Dai & spring blossoms along the Saigon River.",
+        captionVi: "Tà áo dài đỏ giữa lối hoa mùa xuân ven sông Sài Gòn.",
+      },
+      {
+        id: "ig-02",
+        photo: "saigon-apartment",
+        pos: "50% 35%",
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "photo",
+        captionEn: "Unscripted morning light beneath classic Saigon balconies.",
+        captionVi: "Ánh sáng buổi sớm dưới những dãy ban công chung cư xưa.",
+      },
+      {
+        id: "ig-03",
+        photo: "saigon-balcony",
+        pos: "60% 42%",
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "carousel",
+        captionEn: "Blue timber shutters and quiet heritage corners in District 1.",
+        captionVi: "Ô cửa gỗ xanh và góc bình yên giữa lòng phố cũ Sài Gòn.",
+      },
+      {
+        id: "ig-04",
+        photo: "saigon-riverside",
+        pos: "38% 42%",
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "photo",
+        captionEn: "Hand in hand as late afternoon softens over the skyline.",
+        captionVi: "Nắm tay nhau khi nắng cuối chiều dịu lại bên bờ sông.",
+      },
+      {
+        id: "ig-05",
+        photo: "saigon-blossoms",
+        pos: "64% 38%",
+        mono: true,
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "photo",
+        captionEn: "35mm analog film grain — honest gestures that never age.",
+        captionVi: "Hạt ảnh analog film 35mm — những cử chỉ mộc mạc vượt thời gian.",
+      },
+      {
+        id: "ig-06",
+        photo: "saigon-apartment",
+        pos: "46% 40%",
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "carousel",
+        captionEn: "From Vietnamese traditional tea ceremony to late evening toasts.",
+        captionVi: "Từ lễ gia tiên truyền thống buổi sáng đến tiệc tối ấm cúng.",
+      },
+      {
+        id: "ig-07",
+        photo: "saigon-balcony",
+        pos: "54% 46%",
+        mono: true,
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "photo",
+        captionEn: "Quiet geometry & honest emotions — SINX PHOTO Saigon.",
+        captionVi: "Nhịp điệu ánh sáng & cảm xúc chân thật — SINX PHOTO Sài Gòn.",
+      },
+      {
+        id: "ig-08",
+        photo: "saigon-riverside",
+        pos: "30% 44%",
+        url: "https://www.instagram.com/sinx.photo/",
+        type: "carousel",
+        captionEn: "Destination couples & Ao Dai stories across Vietnam.",
+        captionVi: "Đồng hành cùng các cặp đôi và bộ ảnh Áo Dài khắp Việt Nam.",
+      },
+    ],
+  },
 };
