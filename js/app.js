@@ -838,7 +838,6 @@ function renderHome() {
   bindHeroSlider();
   bindFeaturedSlider();
   bindPortfolioControls();
-  renderPackagesGrid("home-packages-grid");
   renderTestimonialsGrid("home-testimonials-grid");
   renderContactChannels("home-contact-channels");
   if ($("home-contact-form-wrap")) {
@@ -1793,7 +1792,6 @@ function renderLanguageContent() {
   renderStoryGrid();
   if ($("blog-grid")) renderBlogCards();
   if ($("film-grid")) renderVideographyList();
-  if ($("home-packages-grid")) renderPackagesGrid("home-packages-grid");
   if ($("services-packages-grid")) renderPackagesGrid("services-packages-grid");
   if ($("home-testimonials-grid")) renderTestimonialsGrid("home-testimonials-grid");
   if ($("services-testimonials-grid")) renderTestimonialsGrid("services-testimonials-grid");
