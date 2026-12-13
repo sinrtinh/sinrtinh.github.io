@@ -253,7 +253,17 @@ function pageUrl(path, values = {}) {
    ========================================================================== */
 
 function syncMasthead() {
-  document.documentElement.style.setProperty("--masthead-height", masthead.offsetHeight + "px");
+  const h = masthead.offsetHeight;
+  document.documentElement.style.setProperty("--masthead-height", h + "px");
+  const hero = $("home");
+  if (hero && !masthead.classList.contains("inner-header")) {
+    const pastHero = hero.getBoundingClientRect().bottom <= h + 8;
+    masthead.classList.toggle("past-hero", pastHero);
+    masthead.classList.toggle("is-scrolled", window.scrollY > 8);
+  } else {
+    masthead.classList.remove("past-hero");
+    masthead.classList.toggle("is-scrolled", window.scrollY > 8);
+  }
 }
 
 function openGalleryDialog() {

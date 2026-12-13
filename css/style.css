@@ -178,11 +178,14 @@ picture {
 }
 
 /* ==========================================================================
-   Header / Masthead (Clean non-sticky header, no bottom divider line)
+   Header / Masthead (Always-visible fixed header, no bottom divider line)
    ========================================================================== */
 
 header {
-  position: relative;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 40;
   display: flex;
   align-items: center;
@@ -192,21 +195,44 @@ header {
   background: transparent;
   color: var(--ink);
   border-bottom: 0;
+  transition: color 0.28s ease;
 }
 
-header:not(.inner-header) {
+header::before {
+  content: "";
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
   background: transparent;
-  border-bottom: 0;
+  box-shadow: none;
+  transition:
+    background-color 0.28s ease,
+    box-shadow 0.28s ease;
+}
+
+header:not(.inner-header):not(.past-hero) {
   color: #fff;
 }
 
-header.inner-header {
-  position: relative;
+header.inner-header::before {
   background: var(--paper);
+}
+
+header.past-hero,
+header.inner-header.is-scrolled {
+  color: var(--ink);
+}
+
+header.past-hero::before,
+header.inner-header.is-scrolled::before {
+  background: rgba(248, 246, 240, 0.94);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 4px 20px rgba(27, 33, 26, 0.06);
+}
+
+header.inner-header {
   color: var(--ink);
   border-bottom: 0;
 }
@@ -229,24 +255,24 @@ header.inner-header {
   margin-top: 5px;
 }
 
-header:not(.inner-header) > .logo,
-header:not(.inner-header) > #nav > a,
-header:not(.inner-header) .portfolio-nav-row > a,
-header:not(.inner-header) .nav-portfolio,
-header:not(.inner-header) .header-language,
-header:not(.inner-header) .search-toggle,
-header:not(.inner-header) .menu {
+header:not(.inner-header):not(.past-hero) > .logo,
+header:not(.inner-header):not(.past-hero) > #nav > a,
+header:not(.inner-header):not(.past-hero) .portfolio-nav-row > a,
+header:not(.inner-header):not(.past-hero) .nav-portfolio,
+header:not(.inner-header):not(.past-hero) .header-language,
+header:not(.inner-header):not(.past-hero) .search-toggle,
+header:not(.inner-header):not(.past-hero) .menu {
   color: #fff;
   text-shadow: 0 1px 5px rgba(0, 0, 0, 0.55);
 }
 
-header:not(.inner-header) .header-book {
+header:not(.inner-header):not(.past-hero) .header-book {
   background: transparent;
   color: #fff;
   border-color: rgba(255, 255, 255, 0.78);
 }
 
-header:not(.inner-header) .header-book:hover {
+header:not(.inner-header):not(.past-hero) .header-book:hover {
   background: #fff;
   color: var(--ink);
   border-color: #fff;
@@ -431,7 +457,7 @@ nav a[aria-current="page"] {
   text-underline-offset: 4px;
 }
 
-header:not(.inner-header) .header-language button[aria-pressed="true"] {
+header:not(.inner-header):not(.past-hero) .header-language button[aria-pressed="true"] {
   color: #fff;
 }
 
@@ -558,14 +584,15 @@ header:not(.inner-header) .header-language button[aria-pressed="true"] {
   pointer-events: none;
 }
 
-header:not(.inner-header) .search-hint {
+header:not(.inner-header):not(.past-hero) .search-hint {
   color: rgba(255, 255, 255, 0.96);
   text-shadow:
     0 1px 4px rgba(0, 0, 0, 0.9),
     0 2px 12px rgba(0, 0, 0, 0.72);
 }
 
-header.inner-header .search-hint {
+header.inner-header .search-hint,
+header.past-hero .search-hint {
   color: var(--muted);
   text-shadow: none;
 }
@@ -826,6 +853,7 @@ header.inner-header .search-hint {
 
 .inner-page main {
   min-height: 66vh;
+  padding-top: var(--masthead-height);
 }
 
 .inner-page main > .section:first-child {
@@ -2408,8 +2436,16 @@ footer {
     right: 0;
     background: var(--paper) !important;
     color: var(--ink) !important;
-    border-bottom: 1px solid var(--line) !important;
+    border-bottom: 0 !important;
+    box-shadow: none !important;
     z-index: 60;
+  }
+
+  header.menu-open::before {
+    background: var(--paper) !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
   }
 
   header.menu-open > .logo {
