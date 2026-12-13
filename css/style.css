@@ -325,7 +325,7 @@ nav a[aria-current="page"] {
   position: absolute;
   top: 100%;
   left: -15px;
-  min-width: 190px;
+  min-width: 235px;
   background: var(--paper);
   color: var(--ink);
   border: 1px solid var(--line);
@@ -362,6 +362,21 @@ nav a[aria-current="page"] {
   letter-spacing: 1.7px;
 }
 
+.portfolio-options .portfolio-sub-item {
+  min-height: 36px;
+  padding: 8px 18px 8px 30px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.2px;
+  color: var(--muted);
+}
+
+.portfolio-options .portfolio-sub-item:hover,
+.portfolio-options .portfolio-sub-item:focus-visible,
+.portfolio-options .portfolio-sub-item[aria-current="page"] {
+  color: var(--ink);
+}
+
 .portfolio-options a:hover,
 .portfolio-options a:focus-visible {
   background: #e8e9e0;
@@ -370,6 +385,7 @@ nav a[aria-current="page"] {
 
 .portfolio-options .video-link {
   border-top: 1px solid var(--line);
+  margin-top: 4px;
 }
 
 .tools {
@@ -2553,6 +2569,18 @@ footer {
     text-transform: uppercase;
     color: var(--ink);
     min-height: 40px;
+  }
+
+  .mobile-portfolio-sub .mobile-sub-item {
+    font: 500 11.5px/1.3 var(--heading);
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: var(--muted);
+    min-height: 34px;
+  }
+
+  .mobile-portfolio-sub .mobile-sub-item[aria-current="page"] {
+    color: var(--ink);
   }
 
   body.mobile-menu-active {
