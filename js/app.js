@@ -349,34 +349,33 @@ function showGallery() {
    Hero & Featured Sliders
    ========================================================================== */
 
-function attachHorizontalSwipe(container, track, { getIndex, setIndex, normalizeEdge, applyTransform, stopAuto, startAuto }) {
+function attachTouchSwipe(container, track, { getIndex, setIndex, normalizeEdge, applyTransform, stopAuto, startAuto }) {
   let dragging = false;
   let lockAxis = null;
   let startX = 0;
   let startY = 0;
   let deltaX = 0;
   let startTime = 0;
-  let lastTouchTime = 0;
-  let suppressClickUntil = 0;
 
   const isInteractive = (target) =>
     Boolean(target && target.closest && target.closest("a, button, input, select, textarea, .hero-dots, .reel-dots"));
 
-  function begin(x, y) {
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1 || isInteractive(e.target)) return;
     stopAuto();
     normalizeEdge();
     dragging = true;
     lockAxis = null;
-    startX = x;
-    startY = y;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
     deltaX = 0;
     startTime = Date.now();
-  }
+  };
 
-  function move(x, y, e) {
-    if (!dragging) return;
-    const dx = x - startX;
-    const dy = y - startY;
+  const onTouchMove = (e) => {
+    if (!dragging || !e.touches.length) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
     if (!lockAxis) {
       if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
       if (Math.abs(dy) > Math.abs(dx)) {
@@ -386,21 +385,19 @@ function attachHorizontalSwipe(container, track, { getIndex, setIndex, normalize
         return;
       }
       lockAxis = "x";
-      container.classList.add("is-dragging");
     }
     if (lockAxis === "x") {
-      if (e && e.cancelable) e.preventDefault();
+      if (e.cancelable) e.preventDefault();
       const width = container.clientWidth || window.innerWidth || 1;
       deltaX = Math.max(-width * 0.92, Math.min(width * 0.92, dx));
       track.style.transition = "none";
       track.style.transform = `translate3d(calc(${-getIndex() * 100}% + ${deltaX}px), 0, 0)`;
     }
-  }
+  };
 
-  function finish() {
+  const onTouchEnd = () => {
     if (!dragging) return;
     dragging = false;
-    container.classList.remove("is-dragging");
     if (lockAxis === "x") {
       const width = container.clientWidth || window.innerWidth || 1;
       const elapsed = Math.max(1, Date.now() - startTime);
@@ -410,64 +407,22 @@ function attachHorizontalSwipe(container, track, { getIndex, setIndex, normalize
         setIndex(getIndex() + (deltaX < 0 ? 1 : -1));
       }
       applyTransform(true, 0.55);
-      suppressClickUntil = Date.now() + 80;
     }
     lockAxis = null;
     deltaX = 0;
     startAuto();
-  }
+  };
 
-  const onMouseDown = (e) => {
-    if (e.button !== 0 || Date.now() - lastTouchTime < 500 || isInteractive(e.target)) return;
-    e.preventDefault();
-    begin(e.clientX, e.clientY);
-  };
-  const onMouseMove = (e) => move(e.clientX, e.clientY, e);
-  const onMouseUp = () => finish();
-  const onTouchStart = (e) => {
-    if (e.touches.length !== 1 || isInteractive(e.target)) return;
-    lastTouchTime = Date.now();
-    begin(e.touches[0].clientX, e.touches[0].clientY);
-  };
-  const onTouchMove = (e) => {
-    if (!dragging || !e.touches.length) return;
-    move(e.touches[0].clientX, e.touches[0].clientY, e);
-  };
-  const onTouchEnd = () => {
-    lastTouchTime = Date.now();
-    finish();
-  };
-  const onClickCapture = (e) => {
-    if (Date.now() < suppressClickUntil) {
-      e.preventDefault();
-      e.stopPropagation();
-    }
-  };
-  const onDragStart = (e) => e.preventDefault();
-
-  container.addEventListener("mousedown", onMouseDown);
-  window.addEventListener("mousemove", onMouseMove);
-  window.addEventListener("mouseup", onMouseUp);
-  window.addEventListener("blur", onMouseUp);
   container.addEventListener("touchstart", onTouchStart, { passive: true });
   container.addEventListener("touchmove", onTouchMove, { passive: false });
   container.addEventListener("touchend", onTouchEnd, { passive: true });
   container.addEventListener("touchcancel", onTouchEnd, { passive: true });
-  container.addEventListener("click", onClickCapture, true);
-  container.addEventListener("dragstart", onDragStart);
 
   return () => {
-    container.classList.remove("is-dragging");
-    container.removeEventListener("mousedown", onMouseDown);
-    window.removeEventListener("mousemove", onMouseMove);
-    window.removeEventListener("mouseup", onMouseUp);
-    window.removeEventListener("blur", onMouseUp);
     container.removeEventListener("touchstart", onTouchStart);
     container.removeEventListener("touchmove", onTouchMove);
     container.removeEventListener("touchend", onTouchEnd);
     container.removeEventListener("touchcancel", onTouchEnd);
-    container.removeEventListener("click", onClickCapture, true);
-    container.removeEventListener("dragstart", onDragStart);
   };
 }
 
@@ -552,24 +507,34 @@ function bindFeaturedSlider() {
 
   function stepNext() {
     if (!hasMultiple) return;
-    normalizeEdge();
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        featuredIndex += 1;
-        applyTransform(true);
-      }),
-    );
+    if (featuredIndex >= list.length) {
+      normalizeEdge();
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          featuredIndex = Math.min(featuredIndex + 1, list.length + 1);
+          applyTransform(true, 0.7);
+        }),
+      );
+      return;
+    }
+    featuredIndex += 1;
+    applyTransform(true, 0.7);
   }
 
   function stepPrev() {
     if (!hasMultiple) return;
-    normalizeEdge();
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        featuredIndex -= 1;
-        applyTransform(true);
-      }),
-    );
+    if (featuredIndex <= 1) {
+      normalizeEdge();
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          featuredIndex = Math.max(featuredIndex - 1, 0);
+          applyTransform(true, 0.7);
+        }),
+      );
+      return;
+    }
+    featuredIndex -= 1;
+    applyTransform(true, 0.7);
   }
 
   track.ontransitionend = (e) => {
@@ -602,7 +567,7 @@ function bindFeaturedSlider() {
   viewport.onmouseleave = startAuto;
 
   if (hasMultiple) {
-    cleanupFeaturedDrag = attachHorizontalSwipe(viewport, track, {
+    cleanupFeaturedDrag = attachTouchSwipe(viewport, track, {
       getIndex: () => featuredIndex,
       setIndex: (v) => {
         featuredIndex = v;
@@ -630,11 +595,16 @@ function bindHeroSlider() {
   const heroSection = $("home");
   const track = $("hero-track");
   const dots = $("hero-dots");
+  const prevBtn = $("hero-prev");
+  const nextBtn = $("hero-next");
   const list = CFG.featuredPhotos || [];
   if (!track || !dots || !list.length) return;
 
   const hasMultiple = list.length > 1;
   heroIndex = hasMultiple ? 1 : 0;
+  if (prevBtn) prevBtn.hidden = !hasMultiple;
+  if (nextBtn) nextBtn.hidden = !hasMultiple;
+
   const slides = hasMultiple ? [list[list.length - 1], ...list, list[0]] : [...list];
   track.innerHTML = slides
     .map(
@@ -686,13 +656,34 @@ function bindHeroSlider() {
 
   function stepNext() {
     if (!hasMultiple) return;
-    normalizeEdge();
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        heroIndex += 1;
-        applyTransform(true);
-      }),
-    );
+    if (heroIndex >= list.length) {
+      normalizeEdge();
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          heroIndex = Math.min(heroIndex + 1, list.length + 1);
+          applyTransform(true, 0.72);
+        }),
+      );
+      return;
+    }
+    heroIndex += 1;
+    applyTransform(true, 0.72);
+  }
+
+  function stepPrev() {
+    if (!hasMultiple) return;
+    if (heroIndex <= 1) {
+      normalizeEdge();
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          heroIndex = Math.max(heroIndex - 1, 0);
+          applyTransform(true, 0.72);
+        }),
+      );
+      return;
+    }
+    heroIndex -= 1;
+    applyTransform(true, 0.72);
   }
 
   track.ontransitionend = (e) => {
@@ -711,8 +702,21 @@ function bindHeroSlider() {
     }
   }
 
+  if (prevBtn) {
+    prevBtn.onclick = () => {
+      stepPrev();
+      startAuto();
+    };
+  }
+  if (nextBtn) {
+    nextBtn.onclick = () => {
+      stepNext();
+      startAuto();
+    };
+  }
+
   if (hasMultiple && heroSection) {
-    cleanupHeroDrag = attachHorizontalSwipe(heroSection, track, {
+    cleanupHeroDrag = attachTouchSwipe(heroSection, track, {
       getIndex: () => heroIndex,
       setIndex: (v) => {
         heroIndex = v;
