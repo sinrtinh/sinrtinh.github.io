@@ -1956,20 +1956,34 @@ footer {
   pointer-events: auto;
 }
 
+.sinx-loader.is-leaving {
+  opacity: 0;
+  visibility: visible;
+  pointer-events: none;
+  transition: opacity 0.55s var(--ease);
+}
+
 .sinx-loader-inner {
   display: flex;
   flex-direction: column;
   align-items: center;
   text-align: center;
   padding: 24px;
-  transform: translateY(6px);
+  transform: scale(0.96);
   opacity: 0;
-  transition: transform 0.35s var(--ease), opacity 0.35s ease;
+  will-change: transform, opacity;
+  transition: transform 0.35s var(--ease), opacity 0.3s ease;
 }
 
 .sinx-loader.is-visible .sinx-loader-inner {
-  transform: translateY(0);
+  transform: scale(1);
   opacity: 1;
+}
+
+.sinx-loader.is-leaving .sinx-loader-inner {
+  transform: scale(1.3);
+  opacity: 0;
+  transition: transform 0.55s var(--ease), opacity 0.48s ease;
 }
 
 .sinx-loader-wordmark {
@@ -2000,6 +2014,11 @@ footer {
   margin-top: 22px;
   background: var(--line);
   overflow: hidden;
+  transition: opacity 0.25s ease;
+}
+
+.sinx-loader.is-leaving .sinx-loader-bar {
+  opacity: 0;
 }
 
 .sinx-loader-bar i {

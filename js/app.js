@@ -1814,8 +1814,16 @@ function renderLanguageContent() {
 
 const sinxLoader = $("sinx-loader");
 const LOADER_DURATION_MS = 1000;
+const LOADER_EXIT_MS = 560;
 let loaderSwapTimer = null;
 let loaderHideTimer = null;
+let loaderCleanupTimer = null;
+
+function clearLoaderTimers() {
+  clearTimeout(loaderSwapTimer);
+  clearTimeout(loaderHideTimer);
+  clearTimeout(loaderCleanupTimer);
+}
 
 function restartLoaderBar() {
   if (!sinxLoader) return;
@@ -1826,14 +1834,17 @@ function restartLoaderBar() {
 
 function hideSinxLoader() {
   if (!sinxLoader) return;
-  sinxLoader.classList.remove("is-visible");
+  sinxLoader.classList.add("is-leaving");
   sinxLoader.setAttribute("aria-hidden", "true");
+  loaderCleanupTimer = setTimeout(() => {
+    sinxLoader.classList.remove("is-visible", "is-leaving", "is-animating");
+  }, LOADER_EXIT_MS);
 }
 
 function showInitialSinxLoader() {
   if (!sinxLoader) return;
-  clearTimeout(loaderSwapTimer);
-  clearTimeout(loaderHideTimer);
+  clearLoaderTimers();
+  sinxLoader.classList.remove("is-leaving");
   sinxLoader.classList.add("is-visible");
   sinxLoader.setAttribute("aria-hidden", "false");
   restartLoaderBar();
@@ -1845,8 +1856,8 @@ function transitionWithSinxLogo(onSwap) {
     onSwap();
     return;
   }
-  clearTimeout(loaderSwapTimer);
-  clearTimeout(loaderHideTimer);
+  clearLoaderTimers();
+  sinxLoader.classList.remove("is-leaving");
   sinxLoader.classList.add("is-visible");
   sinxLoader.setAttribute("aria-hidden", "false");
   restartLoaderBar();
