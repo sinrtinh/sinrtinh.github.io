@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SINX.PHOTO — Application Logic
+   SINX PHOTO — Application Logic
    Clean URL routing, EN/VI bilingual engine, Client Gallery (code + favorites),
    International guide, VND/USD pricing, working inquiry channels, and search.
    ========================================================================== */
@@ -32,8 +32,10 @@ let lang = "en",
   lastAppliedUrl = "",
   featuredTimer = null,
   featuredIndex = 0,
+  cleanupFeaturedDrag = null,
   heroTimer = null,
   heroIndex = 0,
+  cleanupHeroDrag = null,
   toastTimer = null;
 
 try {
@@ -88,56 +90,56 @@ const pageTitles = {
     vi: "Sinx Photographer | Nhiếp ảnh Phóng sự Cưới & Cặp đôi tại Sài Gòn",
   },
   "/portfolio/": {
-    en: "Portfolio | SINX.PHOTO",
-    vi: "Bộ sưu tập | SINX.PHOTO",
+    en: "Portfolio | SINX PHOTO",
+    vi: "Bộ sưu tập | SINX PHOTO",
   },
   "/portfolio/photography/": {
-    en: "Photography | SINX.PHOTO",
-    vi: "Nhiếp ảnh | SINX.PHOTO",
+    en: "Photography | SINX PHOTO",
+    vi: "Nhiếp ảnh | SINX PHOTO",
   },
   "/portfolio/story/": {
-    en: "Wedding Story | SINX.PHOTO",
-    vi: "Câu chuyện ảnh | SINX.PHOTO",
+    en: "Wedding Story | SINX PHOTO",
+    vi: "Câu chuyện ảnh | SINX PHOTO",
   },
   "/portfolio/videography/": {
-    en: "Videography | SINX.PHOTO",
-    vi: "Phim cưới | SINX.PHOTO",
+    en: "Videography | SINX PHOTO",
+    vi: "Phim cưới | SINX PHOTO",
   },
   "/clients/": {
-    en: "Client Gallery | SINX.PHOTO",
-    vi: "Thư viện ảnh khách hàng | SINX.PHOTO",
+    en: "Client Gallery | SINX PHOTO",
+    vi: "Thư viện ảnh khách hàng | SINX PHOTO",
   },
   "/international/": {
-    en: "For International Couples | SINX.PHOTO",
-    vi: "Dành cho Khách Quốc Tế | SINX.PHOTO",
+    en: "For International Couples | SINX PHOTO",
+    vi: "Dành cho Khách Quốc Tế | SINX PHOTO",
   },
   "/blog/": {
-    en: "Journal & Guides | SINX.PHOTO",
-    vi: "Nhật ký & Cẩm nang | SINX.PHOTO",
+    en: "Journal & Guides | SINX PHOTO",
+    vi: "Nhật ký & Cẩm nang | SINX PHOTO",
   },
   "/info/": {
-    en: "Info | SINX.PHOTO",
-    vi: "Thông tin | SINX.PHOTO",
+    en: "Info | SINX PHOTO",
+    vi: "Thông tin | SINX PHOTO",
   },
   "/about-me/": {
-    en: "About Us | SINX.PHOTO",
-    vi: "Về chúng tôi | SINX.PHOTO",
+    en: "About Us | SINX PHOTO",
+    vi: "Về chúng tôi | SINX PHOTO",
   },
   "/faq/": {
-    en: "FAQ | SINX.PHOTO",
-    vi: "Hỏi đáp | SINX.PHOTO",
+    en: "FAQ | SINX PHOTO",
+    vi: "Hỏi đáp | SINX PHOTO",
   },
   "/services/": {
-    en: "Services & Pricing | SINX.PHOTO",
-    vi: "Dịch vụ & Bảng giá | SINX.PHOTO",
+    en: "Services & Pricing | SINX PHOTO",
+    vi: "Dịch vụ & Bảng giá | SINX PHOTO",
   },
   "/contact/": {
-    en: "Contact & Booking | SINX.PHOTO",
-    vi: "Liên hệ & Đặt lịch | SINX.PHOTO",
+    en: "Contact & Booking | SINX PHOTO",
+    vi: "Liên hệ & Đặt lịch | SINX PHOTO",
   },
   "/follow/": {
-    en: "Follow Us | SINX.PHOTO",
-    vi: "Theo dõi | SINX.PHOTO",
+    en: "Follow Us | SINX PHOTO",
+    vi: "Theo dõi | SINX PHOTO",
   },
 };
 
@@ -347,13 +349,135 @@ function showGallery() {
    Hero & Featured Sliders
    ========================================================================== */
 
+function attachHorizontalSwipe(container, track, { getIndex, setIndex, normalizeEdge, applyTransform, stopAuto, startAuto }) {
+  let dragging = false;
+  let lockAxis = null;
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let startTime = 0;
+  let lastTouchTime = 0;
+  let suppressClickUntil = 0;
+
+  const isInteractive = (target) =>
+    Boolean(target && target.closest && target.closest("a, button, input, select, textarea, .hero-dots, .reel-dots"));
+
+  function begin(x, y) {
+    stopAuto();
+    normalizeEdge();
+    dragging = true;
+    lockAxis = null;
+    startX = x;
+    startY = y;
+    deltaX = 0;
+    startTime = Date.now();
+  }
+
+  function move(x, y, e) {
+    if (!dragging) return;
+    const dx = x - startX;
+    const dy = y - startY;
+    if (!lockAxis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        lockAxis = "y";
+        dragging = false;
+        startAuto();
+        return;
+      }
+      lockAxis = "x";
+      container.classList.add("is-dragging");
+    }
+    if (lockAxis === "x") {
+      if (e && e.cancelable) e.preventDefault();
+      const width = container.clientWidth || window.innerWidth || 1;
+      deltaX = Math.max(-width * 0.92, Math.min(width * 0.92, dx));
+      track.style.transition = "none";
+      track.style.transform = `translate3d(calc(${-getIndex() * 100}% + ${deltaX}px), 0, 0)`;
+    }
+  }
+
+  function finish() {
+    if (!dragging) return;
+    dragging = false;
+    container.classList.remove("is-dragging");
+    if (lockAxis === "x") {
+      const width = container.clientWidth || window.innerWidth || 1;
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = Math.abs(deltaX) / elapsed;
+      const threshold = Math.min(80, width * 0.14);
+      if (Math.abs(deltaX) > threshold || (Math.abs(deltaX) > 26 && velocity > 0.32)) {
+        setIndex(getIndex() + (deltaX < 0 ? 1 : -1));
+      }
+      applyTransform(true, 0.55);
+      suppressClickUntil = Date.now() + 80;
+    }
+    lockAxis = null;
+    deltaX = 0;
+    startAuto();
+  }
+
+  const onMouseDown = (e) => {
+    if (e.button !== 0 || Date.now() - lastTouchTime < 500 || isInteractive(e.target)) return;
+    e.preventDefault();
+    begin(e.clientX, e.clientY);
+  };
+  const onMouseMove = (e) => move(e.clientX, e.clientY, e);
+  const onMouseUp = () => finish();
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1 || isInteractive(e.target)) return;
+    lastTouchTime = Date.now();
+    begin(e.touches[0].clientX, e.touches[0].clientY);
+  };
+  const onTouchMove = (e) => {
+    if (!dragging || !e.touches.length) return;
+    move(e.touches[0].clientX, e.touches[0].clientY, e);
+  };
+  const onTouchEnd = () => {
+    lastTouchTime = Date.now();
+    finish();
+  };
+  const onClickCapture = (e) => {
+    if (Date.now() < suppressClickUntil) {
+      e.preventDefault();
+      e.stopPropagation();
+    }
+  };
+  const onDragStart = (e) => e.preventDefault();
+
+  container.addEventListener("mousedown", onMouseDown);
+  window.addEventListener("mousemove", onMouseMove);
+  window.addEventListener("mouseup", onMouseUp);
+  window.addEventListener("blur", onMouseUp);
+  container.addEventListener("touchstart", onTouchStart, { passive: true });
+  container.addEventListener("touchmove", onTouchMove, { passive: false });
+  container.addEventListener("touchend", onTouchEnd, { passive: true });
+  container.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  container.addEventListener("click", onClickCapture, true);
+  container.addEventListener("dragstart", onDragStart);
+
+  return () => {
+    container.classList.remove("is-dragging");
+    container.removeEventListener("mousedown", onMouseDown);
+    window.removeEventListener("mousemove", onMouseMove);
+    window.removeEventListener("mouseup", onMouseUp);
+    window.removeEventListener("blur", onMouseUp);
+    container.removeEventListener("touchstart", onTouchStart);
+    container.removeEventListener("touchmove", onTouchMove);
+    container.removeEventListener("touchend", onTouchEnd);
+    container.removeEventListener("touchcancel", onTouchEnd);
+    container.removeEventListener("click", onClickCapture, true);
+    container.removeEventListener("dragstart", onDragStart);
+  };
+}
+
 function updateFeaturedMeta() {
   const caption = $("reel-caption");
   const count = $("reel-count");
   const dots = $("reel-dots");
   const list = CFG.featuredPhotos || [];
   if (!caption || !count || !dots || !list.length) return;
-  const realIdx = featuredIndex % list.length;
+  const realIdx = list.length > 1 ? (featuredIndex - 1 + list.length) % list.length : 0;
   const item = list[realIdx];
   const pad = (n) => String(n).padStart(2, "0");
   count.textContent = pad(realIdx + 1) + " / " + pad(list.length);
@@ -366,6 +490,10 @@ function bindFeaturedSlider() {
     clearInterval(featuredTimer);
     featuredTimer = null;
   }
+  if (cleanupFeaturedDrag) {
+    cleanupFeaturedDrag();
+    cleanupFeaturedDrag = null;
+  }
   const track = $("reel-track");
   const viewport = $("reel-viewport");
   const dots = $("reel-dots");
@@ -375,17 +503,17 @@ function bindFeaturedSlider() {
   if (!track || !viewport || !dots || !list.length) return;
 
   const hasMultiple = list.length > 1;
-  featuredIndex = 0;
+  featuredIndex = hasMultiple ? 1 : 0;
   if (prevBtn) prevBtn.hidden = !hasMultiple;
   if (nextBtn) nextBtn.hidden = !hasMultiple;
 
-  const slides = hasMultiple ? [...list, list[0]] : [...list];
+  const slides = hasMultiple ? [list[list.length - 1], ...list, list[0]] : [...list];
   track.innerHTML = slides
     .map(
       (p, idx) =>
         `<div class="reel-slide">${pictureMarkup(p.photo, p[lang], {
           sizes: "(max-width:900px) 100vw, 1280px",
-          eager: idx === 0,
+          eager: idx <= 1,
         })}</div>`,
     )
     .join("");
@@ -397,7 +525,7 @@ function bindFeaturedSlider() {
       dot.className = "reel-dot" + (i === 0 ? " active" : "");
       dot.setAttribute("aria-label", "Photo " + (i + 1));
       dot.onclick = () => {
-        featuredIndex = i;
+        featuredIndex = hasMultiple ? i + 1 : 0;
         applyTransform(true);
         startAuto();
       };
@@ -405,18 +533,26 @@ function bindFeaturedSlider() {
     }),
   );
 
-  function applyTransform(animate) {
-    track.style.transition = animate ? "transform .85s cubic-bezier(.22,1,.36,1)" : "none";
-    track.style.transform = "translateX(-" + featuredIndex * 100 + "%)";
+  function applyTransform(animate, durationSec = 0.85) {
+    track.style.transition = animate ? `transform ${durationSec}s cubic-bezier(.22,1,.36,1)` : "none";
+    track.style.transform = `translate3d(-${featuredIndex * 100}%, 0, 0)`;
     updateFeaturedMeta();
+  }
+
+  function normalizeEdge() {
+    if (!hasMultiple) return;
+    if (featuredIndex >= list.length + 1) {
+      featuredIndex = 1;
+      applyTransform(false);
+    } else if (featuredIndex <= 0) {
+      featuredIndex = list.length;
+      applyTransform(false);
+    }
   }
 
   function stepNext() {
     if (!hasMultiple) return;
-    if (featuredIndex >= list.length) {
-      featuredIndex = 0;
-      applyTransform(false);
-    }
+    normalizeEdge();
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         featuredIndex += 1;
@@ -427,10 +563,7 @@ function bindFeaturedSlider() {
 
   function stepPrev() {
     if (!hasMultiple) return;
-    if (featuredIndex <= 0) {
-      featuredIndex = list.length;
-      applyTransform(false);
-    }
+    normalizeEdge();
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         featuredIndex -= 1;
@@ -439,11 +572,9 @@ function bindFeaturedSlider() {
     );
   }
 
-  track.ontransitionend = () => {
-    if (hasMultiple && featuredIndex === list.length) {
-      featuredIndex = 0;
-      applyTransform(false);
-    }
+  track.ontransitionend = (e) => {
+    if (e && e.target !== track) return;
+    normalizeEdge();
   };
 
   function startAuto() {
@@ -470,6 +601,19 @@ function bindFeaturedSlider() {
   viewport.onmouseenter = stopAuto;
   viewport.onmouseleave = startAuto;
 
+  if (hasMultiple) {
+    cleanupFeaturedDrag = attachHorizontalSwipe(viewport, track, {
+      getIndex: () => featuredIndex,
+      setIndex: (v) => {
+        featuredIndex = v;
+      },
+      normalizeEdge,
+      applyTransform,
+      stopAuto,
+      startAuto,
+    });
+  }
+
   applyTransform(false);
   startAuto();
 }
@@ -479,21 +623,26 @@ function bindHeroSlider() {
     clearInterval(heroTimer);
     heroTimer = null;
   }
+  if (cleanupHeroDrag) {
+    cleanupHeroDrag();
+    cleanupHeroDrag = null;
+  }
+  const heroSection = $("home");
   const track = $("hero-track");
   const dots = $("hero-dots");
   const list = CFG.featuredPhotos || [];
   if (!track || !dots || !list.length) return;
 
   const hasMultiple = list.length > 1;
-  heroIndex = 0;
-  const slides = hasMultiple ? [...list, list[0]] : [...list];
+  heroIndex = hasMultiple ? 1 : 0;
+  const slides = hasMultiple ? [list[list.length - 1], ...list, list[0]] : [...list];
   track.innerHTML = slides
     .map(
       (p, idx) =>
         `<div class="hero-slide">${pictureMarkup(p.photo, p[lang], {
           sizes: "100vw",
           eager: true,
-          priority: idx === 0,
+          priority: idx === (hasMultiple ? 1 : 0),
         })}</div>`,
     )
     .join("");
@@ -505,7 +654,7 @@ function bindHeroSlider() {
       dot.className = "hero-dot" + (i === 0 ? " active" : "");
       dot.setAttribute("aria-label", "Cover photo " + (i + 1));
       dot.onclick = () => {
-        heroIndex = i;
+        heroIndex = hasMultiple ? i + 1 : 0;
         applyTransform(true);
         startAuto();
       };
@@ -514,22 +663,30 @@ function bindHeroSlider() {
   );
 
   function updateDots() {
-    const realIdx = heroIndex % list.length;
+    const realIdx = hasMultiple ? (heroIndex - 1 + list.length) % list.length : 0;
     dots.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
   }
 
-  function applyTransform(animate) {
-    track.style.transition = animate ? "transform .9s cubic-bezier(.22,1,.36,1)" : "none";
-    track.style.transform = "translateX(-" + heroIndex * 100 + "%)";
+  function applyTransform(animate, durationSec = 0.9) {
+    track.style.transition = animate ? `transform ${durationSec}s cubic-bezier(.22,1,.36,1)` : "none";
+    track.style.transform = `translate3d(-${heroIndex * 100}%, 0, 0)`;
     updateDots();
+  }
+
+  function normalizeEdge() {
+    if (!hasMultiple) return;
+    if (heroIndex >= list.length + 1) {
+      heroIndex = 1;
+      applyTransform(false);
+    } else if (heroIndex <= 0) {
+      heroIndex = list.length;
+      applyTransform(false);
+    }
   }
 
   function stepNext() {
     if (!hasMultiple) return;
-    if (heroIndex >= list.length) {
-      heroIndex = 0;
-      applyTransform(false);
-    }
+    normalizeEdge();
     requestAnimationFrame(() =>
       requestAnimationFrame(() => {
         heroIndex += 1;
@@ -538,16 +695,33 @@ function bindHeroSlider() {
     );
   }
 
-  track.ontransitionend = () => {
-    if (hasMultiple && heroIndex === list.length) {
-      heroIndex = 0;
-      applyTransform(false);
-    }
+  track.ontransitionend = (e) => {
+    if (e && e.target !== track) return;
+    normalizeEdge();
   };
 
   function startAuto() {
     if (heroTimer) clearInterval(heroTimer);
     if (hasMultiple) heroTimer = setInterval(stepNext, 4600);
+  }
+  function stopAuto() {
+    if (heroTimer) {
+      clearInterval(heroTimer);
+      heroTimer = null;
+    }
+  }
+
+  if (hasMultiple && heroSection) {
+    cleanupHeroDrag = attachHorizontalSwipe(heroSection, track, {
+      getIndex: () => heroIndex,
+      setIndex: (v) => {
+        heroIndex = v;
+      },
+      normalizeEdge,
+      applyTransform,
+      stopAuto,
+      startAuto,
+    });
   }
 
   applyTransform(false);
@@ -699,7 +873,7 @@ function bindContactForm() {
     const msg = data.get("message") || "";
 
     inquiryText = [
-      "SINX.PHOTO — BOOKING INQUIRY",
+      "SINX PHOTO — BOOKING INQUIRY",
       `Names: ${names}`,
       `Email: ${email}`,
       `WhatsApp / Phone: ${phone}`,
@@ -716,7 +890,7 @@ function bindContactForm() {
     const cfgContact = CFG.contact || {};
 
     const targetEmail = cfgContact.email || "sinx.photo@gmail.com";
-    const mailSubject = encodeURIComponent(`[SINX.PHOTO] Inquiry from ${names} — ${service}`);
+    const mailSubject = encodeURIComponent(`[SINX PHOTO] Inquiry from ${names} — ${service}`);
     const mailBody = encodeURIComponent(inquiryText);
     mailtoBtn.href = `mailto:${targetEmail}?subject=${mailSubject}&body=${mailBody}`;
     copyBtn.onclick = async () => {
@@ -743,8 +917,8 @@ function bindContactForm() {
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
             access_key: cfgContact.web3formsKey,
-            subject: `[SINX.PHOTO] New Inquiry from ${names} (${service})`,
-            from_name: "SINX.PHOTO Website",
+            subject: `[SINX PHOTO] New Inquiry from ${names} (${service})`,
+            from_name: "SINX PHOTO Website",
             replyto: email,
             names,
             email,
@@ -763,7 +937,7 @@ function bindContactForm() {
           method: "POST",
           headers: { "Content-Type": "application/json", Accept: "application/json" },
           body: JSON.stringify({
-            _subject: `[SINX.PHOTO] Yêu cầu tư vấn từ ${names} — ${service}`,
+            _subject: `[SINX PHOTO] Yêu cầu tư vấn từ ${names} — ${service}`,
             _replyto: email,
             _template: "table",
             _captcha: "false",
@@ -1206,7 +1380,7 @@ function renderClientPage() {
       showToast(lang === "vi" ? "Bạn chưa thả tim tấm ảnh nào." : "Select at least one favorite photo first.");
       return;
     }
-    const text = `SINX.PHOTO — ${gallery.couple} (${gallery.code})\nSelected photos (${selected.length}): ${selected.join(", ")}`;
+    const text = `SINX PHOTO — ${gallery.couple} (${gallery.code})\nSelected photos (${selected.length}): ${selected.join(", ")}`;
     try {
       await navigator.clipboard.writeText(text);
       showToast(lang === "vi" ? "Đã sao chép danh sách ảnh!" : "Selection copied to clipboard!");
@@ -1232,7 +1406,7 @@ function renderClientPage() {
         method: "POST",
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
-          _subject: `[SINX.PHOTO] Danh sách chọn ảnh — ${gallery.couple} (${gallery.code})`,
+          _subject: `[SINX PHOTO] Danh sách chọn ảnh — ${gallery.couple} (${gallery.code})`,
           _template: "table",
           _captcha: "false",
           "Cặp đôi / Couple": gallery.couple,
@@ -1252,7 +1426,7 @@ function renderClientPage() {
       }
       throw new Error("fallback");
     } catch {
-      const subj = encodeURIComponent(`[SINX.PHOTO] Photo selection for ${gallery.couple} (${gallery.code})`);
+      const subj = encodeURIComponent(`[SINX PHOTO] Photo selection for ${gallery.couple} (${gallery.code})`);
       const body = encodeURIComponent(
         `Hi Sinx,\n\nWe selected ${selected.length} favorite photos from gallery ${gallery.code}:\n${selected.join("\n")}\n\nThank you!`,
       );
@@ -1488,7 +1662,7 @@ function renderInfoPage() {
     <section class="section">
       <div class="page-lead">
         <span class="eyebrow" data-en="INFORMATION" data-vi="THÔNG TIN">INFORMATION</span>
-        <h2 data-en="Everything you need to know." data-vi="Mọi điều bạn cần biết về SINX.PHOTO.">Everything you need to know.</h2>
+        <h2 data-en="Everything you need to know." data-vi="Mọi điều bạn cần biết về SINX PHOTO.">Everything you need to know.</h2>
         <p class="muted" data-en="Learn more about our documentary approach, packages &amp; pricing, international travel guide, and common questions." data-vi="Tìm hiểu thêm về phong cách phóng sự cưới, các gói dịch vụ, cẩm nang khách quốc tế và giải đáp thắc mắc.">Learn more about our documentary approach, packages &amp; pricing, international travel guide, and common questions.</p>
       </div>
       <div class="services-grid">
@@ -1513,7 +1687,7 @@ function renderInfoPage() {
         <article class="service">
           <span class="eyebrow">04</span>
           <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
-          <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX.PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
+          <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
           <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
         </article>
       </div>
@@ -1523,7 +1697,7 @@ function renderInfoPage() {
 function renderAboutPage() {
   $("main").innerHTML = `
     <section id="about" class="section about">
-      ${pictureMarkup("saigon-balcony", "Behind the lens at SINX.PHOTO")}
+      ${pictureMarkup("saigon-balcony", "Behind the lens at SINX PHOTO")}
       <div>
         <span class="eyebrow" data-en="BEHIND THE LENS" data-vi="SAU ỐNG KÍNH">BEHIND THE LENS</span>
         <h2 data-en="Present, quiet, and intentional." data-vi="Hiện diện, lặng lẽ và chân thành.">Present, quiet, and intentional.</h2>
@@ -1584,7 +1758,7 @@ function renderFaqPage() {
     <section id="faq" class="section faq">
       <span class="eyebrow">FAQ</span>
       <h2 data-en="A few things you might wonder." data-vi="Những điều bạn có thể muốn biết.">A few things you might wonder.</h2>
-      <p class="muted" style="margin-bottom:32px" data-en="Everything you may want to know before booking your wedding or couple session with SINX.PHOTO." data-vi="Những thông tin cơ bản trước khi đặt lịch chụp cưới hoặc chụp couple cùng SINX.PHOTO.">Everything you may want to know before booking your wedding or couple session with SINX.PHOTO.</p>
+      <p class="muted" style="margin-bottom:32px" data-en="Everything you may want to know before booking your wedding or couple session with SINX PHOTO." data-vi="Những thông tin cơ bản trước khi đặt lịch chụp cưới hoặc chụp couple cùng SINX PHOTO.">Everything you may want to know before booking your wedding or couple session with SINX PHOTO.</p>
       <details open>
         <summary data-en="What if we're camera shy?" data-vi="Nếu chúng tôi không quen tạo dáng?">What if we're camera shy?</summary>
         <p data-en="You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed." data-vi="Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.">You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed.</p>
@@ -1628,7 +1802,7 @@ function renderContactPage() {
 function renderFollowPage() {
   const c = CFG.contact || {};
   const fbUrl = c.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr";
-  const fbHandle = c.facebookHandle || "SINX.PHOTO";
+  const fbHandle = c.facebookHandle || "SINX PHOTO";
   const igUrl = c.instagramUrl || "https://www.instagram.com/sinx.photo/";
   const igHandle = c.instagramHandle || "@sinx.photo";
   $("main").innerHTML = `
@@ -1636,11 +1810,11 @@ function renderFollowPage() {
       <div class="page-lead">
         <span class="eyebrow" data-en="FOLLOW US" data-vi="THEO DÕI CHÚNG TÔI">FOLLOW US</span>
         <h2 data-en="Stay close to our latest stories." data-vi="Đồng hành cùng những câu chuyện mới nhất.">Stay close to our latest stories.</h2>
-        <p class="muted" data-en="Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond." data-vi="Cập nhật những bộ ảnh cưới gần đây, khoảnh khắc hậu trường và nhắn tin trực tiếp cùng SINX.PHOTO.">Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond.</p>
+        <p class="muted" data-en="Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond." data-vi="Cập nhật những bộ ảnh cưới gần đây, khoảnh khắc hậu trường và nhắn tin trực tiếp cùng SINX PHOTO.">Recent weddings, Ao Dai sessions, and direct messages from Saigon and beyond.</p>
       </div>
       <div class="portfolio-choices">
         <a class="portfolio-choice" href="${escHtml(igUrl)}" target="_blank" rel="noopener noreferrer">
-          ${pictureMarkup("saigon-balcony", "SINX.PHOTO on Instagram")}
+          ${pictureMarkup("saigon-balcony", "SINX PHOTO on Instagram")}
           <div>
             <span class="eyebrow">INSTAGRAM</span>
             <h3>${escHtml(igHandle)}</h3>
@@ -1648,7 +1822,7 @@ function renderFollowPage() {
           </div>
         </a>
         <a class="portfolio-choice" href="${escHtml(fbUrl)}" target="_blank" rel="noopener noreferrer">
-          ${pictureMarkup("saigon-apartment", "SINX.PHOTO on Facebook")}
+          ${pictureMarkup("saigon-apartment", "SINX PHOTO on Facebook")}
           <div>
             <span class="eyebrow">FACEBOOK</span>
             <h3>${escHtml(fbHandle)}</h3>
@@ -1732,9 +1906,17 @@ function renderRoute(scrollTop = true) {
     clearInterval(featuredTimer);
     featuredTimer = null;
   }
+  if (cleanupFeaturedDrag) {
+    cleanupFeaturedDrag();
+    cleanupFeaturedDrag = null;
+  }
   if (heroTimer) {
     clearInterval(heroTimer);
     heroTimer = null;
+  }
+  if (cleanupHeroDrag) {
+    cleanupHeroDrag();
+    cleanupHeroDrag = null;
   }
   const p = currentRoute.pathname;
   const isHome = p === "/";

@@ -1,5 +1,5 @@
 /* ==========================================================================
-   SINX.PHOTO — Documentary Wedding & Couple Photography (Saigon, Vietnam)
+   SINX PHOTO — Documentary Wedding & Couple Photography (Saigon, Vietnam)
    Clean, deduplicated stylesheet preserving the warm paper & olive identity.
    ========================================================================== */
 
@@ -629,6 +629,14 @@ header.inner-header .search-hint {
   color: #fff;
   background: #2b3129;
   overflow: hidden;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.hero.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .hero-slider {
@@ -658,6 +666,9 @@ header.inner-header .search-hint {
   height: 100%;
   object-fit: cover;
   object-position: var(--pos, 50% 42%);
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
 }
 
 .hero::after {
@@ -674,6 +685,12 @@ header.inner-header .search-hint {
   z-index: 2;
   padding: calc(var(--masthead-height) + 4vw) 7vw max(6vw, 76px);
   max-width: 900px;
+}
+
+.hero-content a,
+.hero-content button,
+.hero-dots button {
+  cursor: pointer;
 }
 
 .hero .eyebrow {
@@ -807,6 +824,14 @@ header.inner-header .search-hint {
   width: 100%;
   overflow: hidden;
   background: var(--paper-alt);
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.reel-viewport.is-dragging {
+  cursor: grabbing;
+  user-select: none;
+  -webkit-user-select: none;
 }
 
 .reel-track {
@@ -824,6 +849,9 @@ header.inner-header .search-hint {
 .reel-slide img {
   aspect-ratio: 16 / 10;
   object-position: var(--pos, 50% 45%);
+  -webkit-user-drag: none;
+  user-select: none;
+  pointer-events: none;
 }
 
 .reel-arrow {
@@ -1998,7 +2026,7 @@ footer {
 }
 
 /* ==========================================================================
-   Brand Page-Load & Page-Transition Splash (1 second SINX.PHOTO reveal)
+   Brand Page-Load & Page-Transition Splash (1 second SINX PHOTO reveal)
    ========================================================================== */
 
 .sinx-loader {

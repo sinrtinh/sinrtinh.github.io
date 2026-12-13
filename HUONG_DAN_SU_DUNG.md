@@ -1,4 +1,4 @@
-# Hướng dẫn quản lý & đưa website SINX.PHOTO lên mạng
+# Hướng dẫn quản lý & đưa website SINX PHOTO lên mạng
 
 Website đã được tách gọn gàng, mọi thông tin nội dung nằm tập trung ở 1 file duy nhất: `js/config.js`.
 

@@ -1,5 +1,5 @@
 /**
- * SINX.PHOTO — Cấu hình trung tâm (Central Site Configuration)
+ * SINX PHOTO — Cấu hình trung tâm (Central Site Configuration)
  *
  * Bạn chỉ cần chỉnh thông tin liên hệ, ảnh, bảng giá, đánh giá khách hàng
  * và album riêng cho khách tại file này — không cần đụng vào code giao diện.
@@ -7,7 +7,7 @@
 
 window.SINX_CONFIG = {
   brand: {
-    name: "SINX.PHOTO",
+    name: "SINX PHOTO",
     fullName: "Sinx Photographer",
     city: "Saigon, Vietnam",
     domain: "https://sinrtinh.github.io",
@@ -28,7 +28,7 @@ window.SINX_CONFIG = {
     zalo: "",
     instagramHandle: "@sinx.photo",
     instagramUrl: "https://www.instagram.com/sinx.photo/",
-    facebookHandle: "SINX.PHOTO",
+    facebookHandle: "SINX PHOTO",
     facebookUrl: "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr",
     responseTimeEn: "Usually replies within 24 hours (ICT · GMT+7)",
     responseTimeVi: "Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)",
