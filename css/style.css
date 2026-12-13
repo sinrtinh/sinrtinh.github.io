@@ -1942,25 +1942,26 @@ footer {
   z-index: 9999;
   display: grid;
   place-items: center;
+  overflow: hidden;
   background: var(--paper);
   color: var(--ink);
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
-  transition: opacity 0.28s ease, visibility 0.28s ease;
 }
 
 .sinx-loader.is-visible {
   opacity: 1;
   visibility: visible;
   pointer-events: auto;
+  transition: opacity 0.22s ease;
 }
 
 .sinx-loader.is-leaving {
-  opacity: 0;
   visibility: visible;
   pointer-events: none;
-  transition: opacity 0.55s var(--ease);
+  transition: none;
+  animation: sinxCurtainFade 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .sinx-loader-inner {
@@ -1972,18 +1973,16 @@ footer {
   transform: scale(0.96);
   opacity: 0;
   will-change: transform, opacity;
+}
+
+.sinx-loader.is-visible:not(.is-leaving) .sinx-loader-inner {
+  transform: scale(1);
+  opacity: 1;
   transition: transform 0.35s var(--ease), opacity 0.3s ease;
 }
 
-.sinx-loader.is-visible .sinx-loader-inner {
-  transform: scale(1);
-  opacity: 1;
-}
-
 .sinx-loader.is-leaving .sinx-loader-inner {
-  transform: scale(1.3);
-  opacity: 0;
-  transition: transform 0.55s var(--ease), opacity 0.48s ease;
+  animation: sinxLogoZoomOut 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .sinx-loader-wordmark {
@@ -2014,7 +2013,7 @@ footer {
   margin-top: 22px;
   background: var(--line);
   overflow: hidden;
-  transition: opacity 0.25s ease;
+  transition: opacity 0.2s ease;
 }
 
 .sinx-loader.is-leaving .sinx-loader-bar {
@@ -2040,6 +2039,36 @@ footer {
   }
   100% {
     transform: scaleX(1);
+  }
+}
+
+@keyframes sinxLogoZoomOut {
+  0% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  38% {
+    transform: scale(1.18);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.44);
+    opacity: 0;
+  }
+}
+
+@keyframes sinxCurtainFade {
+  0% {
+    background-color: rgba(248, 246, 240, 1);
+    opacity: 1;
+  }
+  98% {
+    background-color: rgba(248, 246, 240, 0);
+    opacity: 1;
+  }
+  100% {
+    background-color: rgba(248, 246, 240, 0);
+    opacity: 0;
   }
 }
 

@@ -1814,7 +1814,7 @@ function renderLanguageContent() {
 
 const sinxLoader = $("sinx-loader");
 const LOADER_DURATION_MS = 1000;
-const LOADER_EXIT_MS = 560;
+const LOADER_EXIT_MS = 640;
 let loaderSwapTimer = null;
 let loaderHideTimer = null;
 let loaderCleanupTimer = null;
