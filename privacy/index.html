@@ -1,0 +1,648 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <script>
+      if (new URLSearchParams(location.search).get("view") === "desktop") {
+        document.querySelector('meta[name="viewport"]').content = "width=1366";
+      }
+    </script>
+    <title>Privacy Policy | SINX PHOTO</title>
+    <meta
+      name="description"
+      content="Sinx Photographer (SINX PHOTO) — Documentary wedding, Ao Dai couple, pre-wedding, and intimate elopement photography based in Saigon, Vietnam. Bilingual EN/VI service for local and international couples."
+    />
+    <meta
+      name="keywords"
+      content="Saigon wedding photographer, Ho Chi Minh City couple photographer, Ao Dai photoshoot Saigon, Vietnam destination wedding photographer, documentary wedding photography Vietnam, chụp phóng sự cưới Sài Gòn"
+    />
+    <link rel="canonical" href="https://sinrtinh.github.io/privacy/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <!-- Open Graph / Social Sharing -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="SINX PHOTO" />
+    <meta property="og:title" content="Sinx Photographer | Documentary Wedding &amp; Couple Stories in Vietnam" />
+    <meta
+      property="og:description"
+      content="Unscripted moments, honest emotions. Documentary wedding, Ao Dai couple, and elopement photography based in Saigon, Vietnam."
+    />
+    <meta property="og:url" content="https://sinrtinh.github.io/" />
+    <meta property="og:image" content="https://sinrtinh.github.io/assets/og-cover.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <!-- Fonts (exact match to original) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;1,400&family=Montserrat:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .sinx-loader {
+        position: fixed;
+        inset: 0;
+        z-index: 9999;
+        display: grid;
+        place-items: center;
+        background: #f8f6f0;
+        color: #252b24;
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+      }
+      .sinx-loader.is-visible {
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+      }
+    </style>
+    <link rel="stylesheet" href="/css/style.css?v=20261213l" />
+    <noscript><style>.sinx-loader { display: none !important; }</style></noscript>
+
+    <!-- Structured Data for Google (Local & International Discovery) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "ProfessionalService",
+        "name": "SINX PHOTO — Sinx Photographer",
+        "description": "Documentary wedding, Ao Dai couple, pre-wedding, and elopement photography based in Saigon (Ho Chi Minh City), Vietnam.",
+        "url": "https://sinrtinh.github.io/",
+        "image": "https://sinrtinh.github.io/assets/og-cover.jpg",
+        "priceRange": "$$",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Ho Chi Minh City",
+          "addressRegion": "Saigon",
+          "addressCountry": "VN"
+        },
+        "areaServed": ["Ho Chi Minh City", "Da Lat", "Hoi An", "Da Nang", "Phu Quoc", "Vietnam", "Southeast Asia"],
+        "availableLanguage": ["English", "Vietnamese"],
+        "sameAs": ["https://www.instagram.com/sinx.photo/", "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr"]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="sinx-loader" class="sinx-loader is-visible is-animating" aria-hidden="true">
+      <div class="sinx-loader-inner">
+        <span class="sinx-loader-wordmark">SINX PHOTO</span>
+        <span class="sinx-loader-sub">SAIGON</span>
+        <span class="sinx-loader-bar"><i></i></span>
+      </div>
+    </div>
+
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header>
+      <a class="logo" href="/">SINX PHOTO<small>SAIGON</small></a>
+
+      <nav id="nav" aria-label="Main navigation">
+        <div class="portfolio-menu">
+          <div class="portfolio-nav-row">
+            <a href="/portfolio/" data-en="Portfolio" data-vi="Portfolio">Portfolio</a>
+            <button
+              type="button"
+              id="portfolio-toggle"
+              class="nav-portfolio"
+              aria-label="Portfolio categories"
+              aria-expanded="false"
+              aria-controls="portfolio-options"
+            >
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="portfolio-options" class="portfolio-options" hidden>
+            <a class="portfolio-group" href="/portfolio/photography/" data-en="Photography" data-vi="Photography">Photography</a>
+            <a class="portfolio-sub-item" href="/portfolio/photography/?category=couple" data-en="Couple" data-vi="Cặp đôi">Couple</a>
+            <a class="portfolio-sub-item" href="/portfolio/photography/?category=wedding" data-en="Wedding Day" data-vi="Ngày cưới">Wedding Day</a>
+            <a class="portfolio-sub-item" href="/portfolio/photography/?category=pre" data-en="Pre-Wedding &amp; Elopement" data-vi="Pre-Wedding &amp; Elopement">Pre-Wedding &amp; Elopement</a>
+            <a class="portfolio-sub-item" href="/portfolio/photography/?category=film" data-en="Analog Film" data-vi="Analog Film">Analog Film</a>
+            <a class="portfolio-group video-link" href="/portfolio/videography/" data-en="Videography" data-vi="Videography">Videography</a>
+          </div>
+        </div>
+
+        <a href="/blog/" data-en="Blog" data-vi="Blog">Blog</a>
+
+        <div class="desktop-dropdown" data-dropdown="info">
+          <div class="portfolio-nav-row">
+            <a href="/info/" data-en="Info" data-vi="Thông tin">Info</a>
+            <button
+              type="button"
+              class="nav-portfolio desktop-dropdown-toggle"
+              id="info-toggle"
+              aria-label="Info pages"
+              aria-expanded="false"
+              aria-controls="info-options"
+            >
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="info-options" class="portfolio-options desktop-dropdown-options" hidden>
+            <a href="/about-me/" data-en="About Us" data-vi="Về chúng tôi">About Us</a>
+            <a href="/faq/" data-en="FAQ" data-vi="FAQ">FAQ</a>
+          </div>
+        </div>
+
+        <a href="/contact/" data-en="Contact" data-vi="Liên hệ">Contact</a>
+
+        <div class="desktop-dropdown" data-dropdown="follow">
+          <div class="portfolio-nav-row">
+            <a href="/follow/" data-en="Follow Us" data-vi="Theo dõi">Follow Us</a>
+            <button
+              type="button"
+              class="nav-portfolio desktop-dropdown-toggle"
+              id="follow-toggle"
+              aria-label="Follow links"
+              aria-expanded="false"
+              aria-controls="follow-options"
+            >
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+          </div>
+          <div id="follow-options" class="portfolio-options desktop-dropdown-options" hidden>
+            <a href="https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">Facebook</a>
+            <a href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">Instagram</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="tools">
+        <button
+          type="button"
+          id="search-toggle"
+          class="search-toggle"
+          aria-label="Search / Tìm kiếm"
+          aria-expanded="false"
+          aria-controls="site-search"
+        >
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+            <circle cx="10.5" cy="10.5" r="6.5" />
+            <path d="m15.5 15.5 5 5" />
+          </svg>
+        </button>
+
+        <div class="header-language" role="group" aria-label="Language / Ngôn ngữ">
+          <button type="button" data-language="en" aria-pressed="true" lang="en">EN</button>
+          <span aria-hidden="true">/</span>
+          <button type="button" data-language="vi" aria-pressed="false" lang="vi">VI</button>
+        </div>
+
+        <a class="btn header-book" href="/contact/" data-en="Inquire" data-vi="Đặt lịch">Inquire</a>
+
+        <button type="button" class="menu" id="menu" aria-label="Menu" aria-expanded="false" aria-controls="mobile-nav">
+          <span class="menu-lines" aria-hidden="true"><i></i><i></i><i></i></span>
+        </button>
+      </div>
+
+      <nav id="mobile-nav" class="mobile-nav" aria-label="Mobile navigation" inert>
+        <div class="mobile-nav-content">
+          <div class="mobile-nav-group">
+            <a href="/"><span data-en="Home" data-vi="Trang chủ">Home</span></a>
+          </div>
+          <div class="mobile-nav-group">
+            <div class="mobile-portfolio-row">
+              <a href="/portfolio/"><span data-en="Portfolio" data-vi="Portfolio">Portfolio</span></a>
+              <button
+                type="button"
+                id="mobile-portfolio-toggle"
+                class="mobile-portfolio-toggle"
+                aria-label="Toggle portfolio categories"
+                aria-expanded="false"
+                aria-controls="mobile-portfolio-sub"
+              >
+                <span class="chevron" aria-hidden="true"></span>
+              </button>
+            </div>
+            <div id="mobile-portfolio-sub" class="mobile-portfolio-sub" hidden>
+              <a class="mobile-sub-group" href="/portfolio/photography/"><span data-en="Photography" data-vi="Photography">Photography</span></a>
+              <a class="mobile-sub-item" href="/portfolio/photography/?category=couple"><span data-en="Couple" data-vi="Cặp đôi">Couple</span></a>
+              <a class="mobile-sub-item" href="/portfolio/photography/?category=wedding"><span data-en="Wedding Day" data-vi="Ngày cưới">Wedding Day</span></a>
+              <a class="mobile-sub-item" href="/portfolio/photography/?category=pre"><span data-en="Pre-Wedding &amp; Elopement" data-vi="Pre-Wedding &amp; Elopement">Pre-Wedding &amp; Elopement</span></a>
+              <a class="mobile-sub-item" href="/portfolio/photography/?category=film"><span data-en="Analog Film" data-vi="Analog Film">Analog Film</span></a>
+              <a class="mobile-sub-group" href="/portfolio/videography/"><span data-en="Videography" data-vi="Videography">Videography</span></a>
+            </div>
+          </div>
+          <div class="mobile-nav-group">
+            <a href="/blog/"><span data-en="Blog" data-vi="Blog">Blog</span></a>
+            <a href="/about-me/"><span data-en="About Us" data-vi="Về chúng tôi">About Us</span></a>
+            <a href="/faq/"><span data-en="FAQ" data-vi="FAQ">FAQ</span></a>
+          </div>
+          <div class="mobile-nav-group">
+            <a href="/contact/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="3" y="5" width="18" height="14" rx="2" />
+                <path d="m3 7 9 7 9-7" />
+              </svg>
+              <span data-en="Contact" data-vi="Liên hệ">Contact</span>
+            </a>
+            <a href="/follow/"><span data-en="Follow Us" data-vi="Theo dõi">Follow Us</span></a>
+            <div class="mobile-social-row">
+              <a
+                class="mobile-social-icon"
+                href="https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+              >
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M14 21v-8h3l.5-3H14V8c0-.9.4-1.5 1.6-1.5H18V3.8a19 19 0 0 0-2.6-.2C12.7 3.6 11 5.2 11 8v2H8v3h3v8z" />
+                </svg>
+              </a>
+              <a
+                class="mobile-social-icon"
+                href="https://www.instagram.com/sinx.photo/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+                  <rect x="3" y="3" width="18" height="18" rx="5" />
+                  <circle cx="12" cy="12" r="4" />
+                  <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                </svg>
+              </a>
+            </div>
+          </div>
+        </div>
+      </nav>
+
+      <div id="site-search" class="site-search" role="region" aria-label="Search / Tìm kiếm" hidden>
+        <div class="search-inner">
+          <div class="search-row">
+            <form id="site-search-form">
+              <div class="search-input-wrap">
+                <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+                  <circle cx="10.5" cy="10.5" r="6.5" />
+                  <path d="m15.5 15.5 5 5" />
+                </svg>
+                <input id="search-input" type="search" autocomplete="off" placeholder="Search by location, topic, or client gallery..." aria-label="Search website" />
+              </div>
+            </form>
+            <button type="button" id="search-close" class="search-close" aria-label="Close search / Đóng tìm kiếm">×</button>
+          </div>
+          <p
+            id="search-hint"
+            class="search-hint"
+            data-en="Try: Saigon, Ao Dai, client gallery, pricing, international, elopement, analog film."
+            data-vi="Thử tìm: Sài Gòn, áo dài, ảnh khách hàng, bảng giá, khách quốc tế, elopement, analog film."
+          >
+            Try: Saigon, Ao Dai, client gallery, pricing, international, elopement, analog film.
+          </p>
+          <div id="search-status" class="search-status" aria-live="polite"></div>
+          <div id="search-results" class="search-results" hidden></div>
+        </div>
+      </div>
+    </header>
+
+    <a
+      class="mobile-message"
+      id="floating-msg"
+      href="https://www.instagram.com/sinx.photo/"
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Message SINX PHOTO"
+    >
+      <svg viewBox="0 0 24 24" width="23" height="23" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-3.6-.8L4 21l1.8-4.8a8.5 8.5 0 1 1 15.2-4.7Z" />
+        <path d="M8 11.5h.1m4 0h.1m4 0h.1" stroke-width="2.4" />
+      </svg>
+    </a>
+
+    <main id="main"></main>
+
+    <footer>
+      <div class="desktop-footer">
+        <div class="footer-brand-col">
+          <a class="logo" href="/">SINX PHOTO<small>SAIGON</small></a>
+          <p class="footer-note" data-en="Documentary Wedding &amp; Couple Photography · Available across Vietnam &amp; Worldwide." data-vi="Nhiếp ảnh Phóng sự Cưới &amp; Cặp đôi · Đồng hành khắp Việt Nam &amp; Quốc tế.">
+            Documentary Wedding &amp; Couple Photography · Available across Vietnam &amp; Worldwide.
+          </p>
+          <p class="footer-copy">© 2026 Sinx photo. All rights reserved. · <a href="/privacy/">Privacy Policy</a></p>
+        </div>
+        <div class="footer-contact-list" aria-label="Contact channels">
+          <span class="footer-contact-label">Email</span>
+          <a class="footer-contact-value" href="mailto:sinx.photo@gmail.com">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="5" width="18" height="14" rx="2" />
+              <path d="m3 7 9 7 9-7" />
+            </svg>
+            <span>sinx.photo@gmail.com</span>
+          </a>
+          <span class="footer-contact-label">Facebook</span>
+          <a class="footer-contact-value" href="https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M14 21v-8h3l.5-3H14V8c0-.9.4-1.5 1.6-1.5H18V3.8a19 19 0 0 0-2.6-.2C12.7 3.6 11 5.2 11 8v2H8v3h3v8z" />
+            </svg>
+            <span>SINX PHOTO</span>
+          </a>
+          <span class="footer-contact-label">Instagram</span>
+          <a class="footer-contact-value" href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span>@sinx.photo</span>
+          </a>
+          <span class="footer-contact-label">WhatsApp</span>
+          <a class="footer-contact-value" href="https://wa.me/84358969306" target="_blank" rel="noopener noreferrer">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 8.8 8.8 0 0 1-3.9-.9L4 20.5l1.4-4.4A8.5 8.5 0 1 1 21 11.5Z" />
+              <path d="M9.6 8.8c.2-.4.4-.4.7-.4h.5c.2 0 .4.1.5.4l.7 1.6c.1.2.1.5-.1.7l-.5.6c-.1.2-.1.4 0 .6.4.8 1.2 1.6 2.1 2 .2.1.4.1.6-.1l.6-.6c.2-.2.5-.2.7-.1l1.5.7c.3.1.4.3.4.5v.5c0 .4-.3.9-.9 1.1-.6.2-1.9.1-3.6-.8-1.7-.9-3.1-2.4-3.8-4-.7-1.5-.5-2.6-.3-2.7Z" />
+            </svg>
+            <span>+84 358 969 306</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="mobile-footer">
+        <a class="mobile-footer-cta" href="/contact/" data-en="MESSAGE US!" data-vi="MESSAGE US!">MESSAGE US!</a>
+        <div class="mobile-footer-socials">
+          <a href="https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="M14 21v-8h3l.5-3H14V8c0-.9.4-1.5 1.6-1.5H18V3.8a19 19 0 0 0-2.6-.2C12.7 3.6 11 5.2 11 8v2H8v3h3v8z" />
+            </svg>
+          </a>
+          <a href="https://www.instagram.com/sinx.photo/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+            <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+          </a>
+        </div>
+        <hr class="mobile-footer-line" />
+        <p class="mobile-footer-brand">SINX PHOTO</p>
+        <p class="mobile-footer-copy">© 2026 Sinx photo. All rights reserved. · <a href="/privacy/">Privacy Policy</a></p>
+        <button type="button" class="mobile-back-top" id="mobile-back-top" aria-label="Back to top">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="m6 11 6-6 6 6" />
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <template id="tpl-home">
+      <section id="home" class="hero">
+        <div class="hero-slider" id="hero-slider" aria-label="Cover photography showcase">
+          <div class="hero-track" id="hero-track"></div>
+        </div>
+        <div class="hero-content">
+          <span class="eyebrow" data-en="DOCUMENTARY WEDDING PHOTOGRAPHY · SAIGON, VIETNAM" data-vi="NHIẾP ẢNH PHÓNG SỰ CƯỚI · SÀI GÒN, VIỆT NAM">
+            DOCUMENTARY WEDDING PHOTOGRAPHY · SAIGON, VIETNAM
+          </span>
+          <h1 data-en="For all that remains." data-vi="Những điều còn mãi.">For all that remains.</h1>
+          <p
+            data-en="Unscripted moments. Honest emotions. Documentary wedding &amp; Ao Dai couple stories across Saigon and Vietnam."
+            data-vi="Những khoảnh khắc không sắp đặt. Những cảm xúc chân thật. Lưu giữ câu chuyện cưới và cặp đôi tại Sài Gòn cùng khắp Việt Nam."
+          >
+            Unscripted moments. Honest emotions. Documentary wedding &amp; Ao Dai couple stories across Saigon and Vietnam.
+          </p>
+          <div class="hero-actions">
+            <a href="/portfolio/photography/" class="btn light" data-en="Explore the stories" data-vi="Khám phá bộ ảnh">Explore the stories</a>
+            <a href="/clients/" class="btn light" data-en="Client Gallery" data-vi="Xem ảnh khách hàng">Client Gallery</a>
+          </div>
+        </div>
+        <button type="button" class="hero-arrow hero-prev" id="hero-prev" aria-label="Previous cover photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button type="button" class="hero-arrow hero-next" id="hero-next" aria-label="Next cover photo">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Cover photo slides"></div>
+      </section>
+
+      <section class="section intro">
+        <div>
+          <span class="eyebrow" data-en="THE ART OF REMEMBERING" data-vi="MỘT GÓC NHÌN CHÂN THẬT">THE ART OF REMEMBERING</span>
+          <h2 data-en="More than photographs. A way to remember." data-vi="Không chỉ là ảnh cưới. Là cách chúng ta nhớ.">
+            More than photographs. A way to remember.
+          </h2>
+        </div>
+        <p
+          class="muted"
+          data-en="From the first quiet touch to unexpected tears, beauty lives in the smallest details. Whether you're celebrating in Saigon or traveling to Vietnam from abroad, I document your day as it naturally unfolds."
+          data-vi="Từ cái nắm tay đầu tiên đến những giọt nước mắt bất ngờ, vẻ đẹp nằm trong những điều giản dị nhất. Dù ngày vui diễn ra tại Sài Gòn hay bạn từ phương xa trở về Việt Nam, tôi ghi lại trọn vẹn cảm xúc một cách tự nhiên và sâu lắng."
+        >
+          From the first quiet touch to unexpected tears, beauty lives in the smallest details. Whether you're celebrating in Saigon or traveling to Vietnam from abroad, I document your day as it naturally unfolds.
+        </p>
+      </section>
+
+      <section id="featured-reel" class="section featured-reel" aria-label="Featured frames">
+        <div class="featured-reel-head">
+          <span class="eyebrow" data-en="FEATURED MOMENTS · SAIGON" data-vi="KHOẢNH KHẮC NỔI BẬT · SÀI GÒN">FEATURED MOMENTS · SAIGON</span>
+          <span class="featured-reel-count" id="reel-count">01 / 04</span>
+        </div>
+        <div class="reel-viewport" id="reel-viewport">
+          <div class="reel-track" id="reel-track"></div>
+          <button type="button" class="reel-arrow reel-prev" id="reel-prev" aria-label="Previous photo">‹</button>
+          <button type="button" class="reel-arrow reel-next" id="reel-next" aria-label="Next photo">›</button>
+        </div>
+        <div class="reel-bar">
+          <p class="reel-caption" id="reel-caption"></p>
+          <div class="reel-dots" id="reel-dots" role="tablist" aria-label="Slide navigation"></div>
+        </div>
+      </section>
+
+      <section id="stories" class="section" style="padding-top: 20px">
+        <div class="section-top">
+          <div>
+            <span class="eyebrow" data-en="PORTFOLIO · PHOTOGRAPHY" data-vi="BỘ SƯU TẬP · NHIẾP ẢNH">PORTFOLIO · PHOTOGRAPHY</span>
+            <h2 data-en="Selected Stories" data-vi="Những câu chuyện chọn lọc">Selected Stories</h2>
+          </div>
+          <a class="section-link" href="/portfolio/photography/" data-en="View all galleries →" data-vi="Xem toàn bộ ảnh →">View all galleries →</a>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Photography categories">
+          <button type="button" class="filter active" data-filter="all" aria-pressed="true" data-en="All" data-vi="Tất cả">All</button>
+          <button type="button" class="filter" data-filter="couple" aria-pressed="false" data-en="Couple" data-vi="Cặp đôi">Couple</button>
+          <button type="button" class="filter" data-filter="wedding" aria-pressed="false" data-en="Wedding Day" data-vi="Ngày cưới">Wedding Day</button>
+          <button type="button" class="filter" data-filter="pre" aria-pressed="false" data-en="Pre-Wedding &amp; Elopement" data-vi="Pre-Wedding &amp; Elopement">
+            Pre-Wedding &amp; Elopement
+          </button>
+          <button type="button" class="filter" data-filter="film" aria-pressed="false" data-en="Analog Film" data-vi="Analog Film">
+            Analog Film
+          </button>
+        </div>
+        <div class="stories" id="storygrid"></div>
+      </section>
+
+      <section class="intl-band">
+        <div class="section intl-grid">
+          <div>
+            <span class="eyebrow" data-en="FOR INTERNATIONAL COUPLES" data-vi="DÀNH CHO KHÁCH HÀNG QUỐC TẾ">FOR INTERNATIONAL COUPLES</span>
+            <h2 data-en="Visiting Vietnam? Let's tell your story here." data-vi="Đến Việt Nam du lịch hoặc tổ chức cưới?">
+              Visiting Vietnam? Let's tell your story here.
+            </h2>
+            <p
+              class="muted"
+              data-en="We specialize in welcoming overseas couples and destination celebrations — from traditional Ao Dai portraits in Old Saigon to sunrise elopements in Hoi An, Da Lat, and Phu Quoc."
+              data-vi="Chúng tôi đồng hành cùng các cặp đôi Việt kiều và du khách quốc tế — từ bộ ảnh áo dài truyền thống giữa phố cũ Sài Gòn đến elopement tại Hội An, Đà Lạt và Phú Quốc."
+            >
+              We specialize in welcoming overseas couples and destination celebrations — from traditional Ao Dai portraits in Old Saigon to sunrise elopements in Hoi An, Da Lat, and Phu Quoc.
+            </p>
+            <ul class="intl-highlights">
+              <li data-en="Fluent bilingual communication (English &amp; Vietnamese)" data-vi="Giao tiếp song ngữ Anh – Việt mượt mà">
+                Fluent bilingual communication (English &amp; Vietnamese)
+              </li>
+              <li data-en="Curated Ao Dai rental, hair &amp; makeup, and route recommendations" data-vi="Hỗ trợ gợi ý thuê áo dài, makeup và lên lịch trình địa điểm">
+                Curated Ao Dai rental, hair &amp; makeup, and route recommendations
+              </li>
+              <li data-en="Easy remote booking (Wise / PayPal) &amp; worldwide online gallery delivery" data-vi="Đặt lịch từ xa tiện lợi &amp; giao ảnh qua thư viện online toàn cầu">
+                Easy remote booking (Wise / PayPal) &amp; worldwide online gallery delivery
+              </li>
+            </ul>
+            <a href="/international/" class="btn light" data-en="International Guide &amp; Locations" data-vi="Xem cẩm nang cho khách quốc tế">
+              International Guide &amp; Locations
+            </a>
+          </div>
+          <div id="home-intl-photo"></div>
+        </div>
+      </section>
+
+      <section id="about" class="section about">
+        <div id="home-about-photo"></div>
+        <div>
+          <span class="eyebrow" data-en="BEHIND THE LENS" data-vi="SAU ỐNG KÍNH">BEHIND THE LENS</span>
+          <h2 data-en="Present, quiet, and intentional." data-vi="Hiện diện, lặng lẽ và chân thành.">
+            Present, quiet, and intentional.
+          </h2>
+          <p
+            data-en="Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love."
+            data-vi="Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, sống chậm lại và tận hưởng từng phút giây bên người thương."
+          >
+            Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.
+          </p>
+          <p
+            class="muted"
+            data-en="Based in Saigon and available across Vietnam — Da Lat, Hoi An, Phu Quoc, Ha Long — and worldwide."
+            data-vi="Hoạt động tại Sài Gòn và sẵn sàng đồng hành khắp Việt Nam — Đà Lạt, Hội An, Phú Quốc, Hạ Long — cùng các điểm đến quốc tế."
+          >
+            Based in Saigon and available across Vietnam — Da Lat, Hoi An, Phu Quoc, Ha Long — and worldwide.
+          </p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap; margin-top: 24px">
+            <a href="/contact/" class="btn" data-en="Let's get to know each other" data-vi="Cùng trò chuyện">Let's get to know each other</a>
+            <a href="/about-me/" class="btn light" data-en="Our approach" data-vi="Tìm hiểu thêm">Our approach</a>
+          </div>
+        </div>
+      </section>
+
+      <section id="testimonials" class="services">
+        <div class="section">
+          <div class="page-lead">
+            <span class="eyebrow" data-en="KIND WORDS" data-vi="CẢM NHẬN TỪ CÁC CẶP ĐÔI">KIND WORDS</span>
+            <h2 data-en="Stories from couples near &amp; far." data-vi="Lời nhắn từ những cặp đôi đã đồng hành.">
+              Stories from couples near &amp; far.
+            </h2>
+          </div>
+          <div class="testimonials-grid" id="home-testimonials-grid"></div>
+        </div>
+      </section>
+
+      <section class="banner">
+        <span class="eyebrow" data-en="A LITTLE LESS POSING, A LITTLE MORE LIVING." data-vi="ÍT TẠO DÁNG HƠN, TẬN HƯỞNG NHIỀU HƠN.">
+          A LITTLE LESS POSING, A LITTLE MORE LIVING.
+        </span>
+        <h2 data-en="You live it. I'll remember it." data-vi="Hãy cứ yêu. Tôi sẽ lưu giữ.">You live it. I'll remember it.</h2>
+        <p
+          data-en="The day goes by so quickly. The feeling deserves to last a lifetime."
+          data-vi="Một ngày trôi qua rất nhanh. Nhưng cảm xúc ấy xứng đáng được giữ lại thật lâu."
+        >
+          The day goes by so quickly. The feeling deserves to last a lifetime.
+        </p>
+        <a class="btn light" href="/contact/" data-en="Tell me your story" data-vi="Kể tôi nghe câu chuyện của bạn">
+          Tell me your story
+        </a>
+      </section>
+
+      <section id="faq" class="section faq">
+        <span class="eyebrow" data-en="FREQUENTLY ASKED QUESTIONS" data-vi="CÂU HỎI THƯỜNG GẶP">FREQUENTLY ASKED QUESTIONS</span>
+        <h2 data-en="A few things you might wonder." data-vi="Những điều bạn có thể muốn biết.">
+          A few things you might wonder.
+        </h2>
+        <details>
+          <summary data-en="What if we're camera shy?" data-vi="Nếu chúng tôi không quen tạo dáng thì sao?">
+            What if we're camera shy?
+          </summary>
+          <p
+            data-en="You don't need to know how to pose. Documentary photography focuses on natural interaction, walking, talking, and gentle guidance only when it feels helpful."
+            data-vi="Hai bạn hoàn toàn không cần biết tạo dáng. Phong cách phóng sự tập trung vào tương tác tự nhiên và chỉ hướng dẫn nhẹ nhàng khi thật sự cần."
+          >
+            You don't need to know how to pose. Documentary photography focuses on natural interaction, walking, talking, and gentle guidance only when it feels helpful.
+          </p>
+        </details>
+        <details>
+          <summary data-en="How do we access and download our finished photos?" data-vi="Khách hàng xem và tải ảnh hoàn thiện bằng cách nào?">
+            How do we access and download our finished photos?
+          </summary>
+          <p
+            data-en="Each couple receives a private access code for our Client Gallery page. You can view your full story online, favorite images for printing or extra retouching, share with family abroad, and download high-resolution files."
+            data-vi="Mỗi cặp đôi sẽ nhận một mã truy cập riêng tại mục Ảnh khách hàng trên website. Hai bạn có thể xem trọn bộ ảnh, thả tim chọn ảnh cần in/chỉnh thêm, chia sẻ cho người thân ở xa và tải file độ phân giải cao."
+          >
+            Each couple receives a private access code for our Client Gallery page. You can view your full story online, favorite images for printing or extra retouching, share with family abroad, and download high-resolution files.
+          </p>
+        </details>
+        <details>
+          <summary data-en="We're visiting Vietnam from abroad — can you help plan locations and Ao Dai?" data-vi="Chúng tôi ở nước ngoài về Việt Nam, bạn có hỗ trợ lịch trình và thuê áo dài không?">
+            We're visiting Vietnam from abroad — can you help plan locations and Ao Dai?
+          </summary>
+          <p
+            data-en="Yes! We regularly photograph overseas couples in Saigon, Hoi An, Da Lat, and Phu Quoc. We'll suggest quiet timings, scenic routes, and trusted local Ao Dai rental and makeup partners."
+            data-vi="Chắc chắn rồi! Chúng tôi thường xuyên chụp cho các cặp đôi quốc tế và Việt kiều tại Sài Gòn, Hội An, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý lịch trình, địa chỉ thuê áo dài và makeup uy tín."
+          >
+            Yes! We regularly photograph overseas couples in Saigon, Hoi An, Da Lat, and Phu Quoc. We'll suggest quiet timings, scenic routes, and trusted local Ao Dai rental and makeup partners.
+          </p>
+        </details>
+      </section>
+
+      <section id="contact" class="section contact">
+        <div>
+          <span class="eyebrow" data-en="IT STARTS WITH HELLO" data-vi="BẮT ĐẦU TỪ MỘT LỜI CHÀO">IT STARTS WITH HELLO</span>
+          <h2 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h2>
+          <p
+            data-en="Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours."
+            data-vi="Hãy kể một chút về hai bạn, ngày dự kiến và không gian mà hai bạn mong muốn. Chúng tôi phản hồi bằng tiếng Việt hoặc tiếng Anh trong vòng 24 giờ."
+          >
+            Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours.
+          </p>
+          <div class="contact-links" id="home-contact-channels"></div>
+        </div>
+        <div id="home-contact-form-wrap"></div>
+      </section>
+    </template>
+
+    <dialog id="gallery">
+      <div class="dialog-media">
+        <button type="button" class="close" aria-label="Close gallery">×</button>
+        <img id="galleryimg" alt="" />
+      </div>
+      <div class="dialog-copy">
+        <span class="eyebrow" id="gallerycat"></span>
+        <h2 id="gallerytitle"></h2>
+        <p id="gallerydesc"></p>
+        <div class="dialog-nav">
+          <div class="dialog-nav-group">
+            <button type="button" id="prev" data-en="← Previous" data-vi="← Ảnh trước">← Previous</button>
+            <button type="button" id="next" data-en="Next →" data-vi="Ảnh sau →">Next →</button>
+          </div>
+          <div class="dialog-nav-group" id="gallery-client-actions" hidden>
+            <button type="button" id="gallery-fav" aria-pressed="false"></button>
+            <a id="gallery-download" download="" data-en="Download photo" data-vi="Tải ảnh này">Download photo</a>
+          </div>
+        </div>
+      </div>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script src="/js/config.js?v=20261213l"></script>
+    <script src="/js/app.js?v=20261213l"></script>
+  </body>
+</html>

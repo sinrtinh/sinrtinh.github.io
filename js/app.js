@@ -141,6 +141,10 @@ const pageTitles = {
     en: "Follow Us | SINX PHOTO",
     vi: "Theo dõi | SINX PHOTO",
   },
+  "/privacy/": {
+    en: "Privacy Policy | SINX PHOTO",
+    vi: "Chính sách bảo mật | SINX PHOTO",
+  },
 };
 
 function escHtml(str) {
@@ -796,6 +800,9 @@ function renderContactChannels(targetId) {
   const el = $(targetId);
   if (!el) return;
   const c = CFG.contact || {};
+  const waLink = c.whatsapp
+    ? `<a href="https://wa.me/${escHtml(c.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp · ${escHtml(c.whatsappDisplay || "+" + c.whatsapp)}</a>`
+    : "";
   const waBtn = c.whatsapp
     ? `<a class="btn light btn-sm" href="https://wa.me/${escHtml(c.whatsapp)}" target="_blank" rel="noopener noreferrer">WhatsApp</a>`
     : "";
@@ -807,6 +814,7 @@ function renderContactChannels(targetId) {
     <a href="mailto:${escHtml(c.email)}">Email · ${escHtml(c.email)}</a>
     <a href="${escHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram · ${escHtml(c.instagramHandle)}</a>
     <a href="${escHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook · ${escHtml(c.facebookHandle)}</a>
+    ${waLink}
     <span class="muted">${escHtml(lang === "vi" ? c.responseTimeVi : c.responseTimeEn)}</span>
     <div class="channel-pills">
       <a class="btn light btn-sm" href="${escHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram DM</a>
@@ -1847,6 +1855,33 @@ function renderFollowPage() {
     </section>`;
 }
 
+function renderPrivacyPage() {
+  const c = CFG.contact || {};
+  const email = c.email || "sinx.photo@gmail.com";
+  $("main").innerHTML = `
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow" data-en="PRIVACY POLICY" data-vi="CHÍNH SÁCH BẢO MẬT">PRIVACY POLICY</span>
+        <h2 data-en="Your privacy &amp; photographs matter." data-vi="Quyền riêng tư &amp; hình ảnh của bạn luôn được tôn trọng.">Your privacy &amp; photographs matter.</h2>
+        <p class="muted" data-en="Effective 2026 · SINX PHOTO (Saigon, Vietnam)" data-vi="Hiệu lực từ 2026 · SINX PHOTO (Sài Gòn, Việt Nam)">Effective 2026 · SINX PHOTO (Saigon, Vietnam)</p>
+      </div>
+      <div class="faq-list">
+        <div class="faq-item">
+          <h3 data-en="1. Information you share with us" data-vi="1. Thông tin bạn cung cấp">1. Information you share with us</h3>
+          <p class="muted" data-en="When you send an inquiry through our contact form, email, WhatsApp, Instagram, or Facebook, we collect only the details you choose to share (such as your names, email address, phone/WhatsApp number, event date, and location) solely to respond to your booking request and plan your session." data-vi="Khi bạn gửi yêu cầu tư vấn qua biểu mẫu liên hệ, email, WhatsApp, Instagram hoặc Facebook, chúng tôi chỉ tiếp nhận những thông tin bạn chủ động cung cấp (tên, email, số điện thoại/WhatsApp, ngày và địa điểm chụp) nhằm phản hồi và chuẩn bị cho buổi chụp của bạn.">When you send an inquiry through our contact form, email, WhatsApp, Instagram, or Facebook, we collect only the details you choose to share (such as your names, email address, phone/WhatsApp number, event date, and location) solely to respond to your booking request and plan your session.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-en="2. Private client galleries &amp; photo usage" data-vi="2. Thư viện ảnh riêng tư &amp; quyền sử dụng ảnh">2. Private client galleries &amp; photo usage</h3>
+          <p class="muted" data-en="Private client galleries are accessible only with your dedicated access code. Your favorite selections are stored locally in your browser until you send them to us. We never sell or share your personal details with third parties, and we respect all client privacy preferences regarding portfolio publication." data-vi="Thư viện ảnh khách hàng chỉ mở bằng mã truy cập riêng. Danh sách ảnh yêu thích được lưu trực tiếp trên trình duyệt của bạn cho đến khi bạn gửi về cho chúng tôi. Chúng tôi không bao giờ bán hay chia sẻ dữ liệu cá nhân cho bên thứ ba và luôn tôn trọng yêu cầu riêng tư về việc đăng tải hình ảnh.">Private client galleries are accessible only with your dedicated access code. Your favorite selections are stored locally in your browser until you send them to us. We never sell or share your personal details with third parties, and we respect all client privacy preferences regarding portfolio publication.</p>
+        </div>
+        <div class="faq-item">
+          <h3 data-en="3. Questions or removal requests" data-vi="3. Liên hệ hoặc yêu cầu gỡ bỏ dữ liệu">3. Questions or removal requests</h3>
+          <p class="muted" data-en="If you would like to update or remove any personal information or gallery photographs, simply email us directly at ${escHtml(email)}." data-vi="Nếu bạn muốn cập nhật hoặc yêu cầu xóa thông tin cá nhân hay hình ảnh đã đăng tải, vui lòng gửi email trực tiếp về ${escHtml(email)}.">If you would like to update or remove any personal information or gallery photographs, simply email us directly at ${escHtml(email)}.</p>
+        </div>
+      </div>
+    </section>`;
+}
+
 /* ==========================================================================
    Portfolio Filters, Navigation & Multilingual Sync
    ========================================================================== */
@@ -1955,6 +1990,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/services/") renderServicesPage();
   else if (p === "/contact/") renderContactPage();
   else if (p === "/follow/") renderFollowPage();
+  else if (p === "/privacy/") renderPrivacyPage();
   else renderHome();
 
   updateActiveNav();

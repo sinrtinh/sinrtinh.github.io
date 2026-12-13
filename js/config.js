@@ -22,8 +22,8 @@ window.SINX_CONFIG = {
     // Tùy chọn thay thế bằng Web3Forms nếu muốn (để trống sẽ gửi thẳng qua FormSubmit về email trên)
     web3formsKey: "",
     // Số WhatsApp dạng quốc tế không có dấu + (VD: "84901234567"). Để trống nếu chưa muốn hiện.
-    whatsapp: "",
-    whatsappDisplay: "+84 ··· ··· ···",
+    whatsapp: "84358969306",
+    whatsappDisplay: "+84 358 969 306",
     // Số Zalo (VD: "0901234567"). Để trống nếu chưa muốn hiện.
     zalo: "",
     instagramHandle: "@sinx.photo",

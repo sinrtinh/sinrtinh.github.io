@@ -2005,7 +2005,7 @@ dialog img {
 footer {
   background: #202820;
   color: #f0eee7;
-  padding: 52px 6vw 64px;
+  padding: 52px 6vw 60px;
   font-size: 14px;
 }
 
@@ -2015,29 +2015,77 @@ footer {
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
-  gap: 28px;
+  gap: 32px;
   flex-wrap: wrap;
 }
 
-.footer-links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px 18px;
-  font-family: var(--heading);
-  font-size: 12px;
-  letter-spacing: 1.4px;
-  text-transform: uppercase;
-}
-
-.footer-links a:hover {
-  text-decoration: underline;
-  text-underline-offset: 5px;
+.footer-brand-col {
+  max-width: 520px;
 }
 
 .footer-note {
-  font-size: 12.5px;
+  font-size: 13px;
   color: #b7c0b0;
-  margin: 10px 0 0;
+  margin: 12px 0 0;
+}
+
+.footer-copy {
+  margin: 14px 0 0;
+  font: 300 11.5px/1.6 var(--heading);
+  letter-spacing: 0.3px;
+  color: #9ea897;
+}
+
+.footer-copy a {
+  color: inherit;
+  transition: color 0.2s;
+}
+
+.footer-copy a:hover {
+  color: #f0eee7;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.footer-contact-list {
+  display: grid;
+  grid-template-columns: auto auto;
+  gap: 10px 20px;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.footer-contact-label {
+  font: 500 10.5px/1.4 var(--heading);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #9ea897;
+  text-align: right;
+}
+
+.footer-contact-value {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font: 400 13px/1.45 var(--heading);
+  letter-spacing: 0.4px;
+  color: #f0eee7;
+  transition: color 0.2s;
+}
+
+.footer-contact-value svg {
+  width: 15px;
+  height: 15px;
+  flex: none;
+  opacity: 0.82;
+}
+
+.footer-contact-value:hover {
+  color: #ffffff;
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 .mobile-footer {
@@ -2788,10 +2836,29 @@ footer {
   }
 
   .mobile-footer-brand {
-    margin: 0 0 42px;
-    font: 600 13px/1.4 var(--serif);
-    letter-spacing: 3.5px;
+    margin: 0 0 10px;
+    font: 700 15px/1.3 var(--heading);
+    letter-spacing: 3.2px;
     text-transform: uppercase;
+    color: var(--ink-deep);
+  }
+
+  .mobile-footer-copy {
+    margin: 0 0 28px;
+    font: 300 11px/1.6 var(--heading);
+    letter-spacing: 0.2px;
+    color: var(--muted);
+  }
+
+  .mobile-footer-copy a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .mobile-footer-copy a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
 
   .mobile-back-top {
