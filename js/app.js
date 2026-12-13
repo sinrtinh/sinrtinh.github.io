@@ -964,8 +964,16 @@ function renderContactChannels(targetId) {
 }
 
 function contactFormHtml(preselectedService = "", prefilledNote = "") {
-  const pkgs = CFG.packages || [];
-  const options = pkgs.map((p) => `<option value="${escHtml(p.id)}">${escHtml(lang === "vi" ? p.titleVi : p.titleEn)}</option>`).join("");
+  const serviceOptions = [
+    { value: "Couple", en: "Couple", vi: "Cặp đôi" },
+    { value: "Wedding Day", en: "Wedding Day", vi: "Ngày cưới" },
+    { value: "Pre-Wedding & Elopement", en: "Pre-Wedding & Elopement", vi: "Pre-Wedding & Elopement" },
+    { value: "Analog Film", en: "Analog Film", vi: "Analog Film" },
+    { value: "Other", en: "Other", vi: "Khác" },
+  ];
+  const options = serviceOptions
+    .map((opt) => `<option value="${escHtml(opt.value)}">${escHtml(lang === "vi" ? opt.vi : opt.en)}</option>`)
+    .join("");
   return `<form id="contactform">
     <div class="form-grid">
       <div class="field full">
@@ -988,8 +996,6 @@ function contactFormHtml(preselectedService = "", prefilledNote = "") {
         <label for="service">${lang === "vi" ? "Dịch vụ quan tâm" : "Service"}</label>
         <select id="service" name="service">
           ${options}
-          <option value="Videography">${lang === "vi" ? "Quay phim phóng sự cưới" : "Documentary Videography"}</option>
-          <option value="Other">${lang === "vi" ? "Khác / Tư vấn thêm" : "Other / Custom"}</option>
         </select>
       </div>
       <div class="field full">
@@ -1017,9 +1023,21 @@ function contactFormHtml(preselectedService = "", prefilledNote = "") {
 function bindContactForm() {
   const form = $("contactform");
   if (!form) return;
-  const svc = currentRoute.searchParams.get("service");
-  if ($("service") && svc && Array.from($("service").options).some((o) => o.value === svc)) {
-    $("service").value = svc;
+  const rawSvc = (currentRoute.searchParams.get("service") || "").trim();
+  const serviceAliasMap = {
+    "Couple / Ao Dai Session": "Couple",
+    couple: "Couple",
+    "Wedding day": "Wedding Day",
+    wedding: "Wedding Day",
+    "Pre-wedding": "Pre-Wedding & Elopement",
+    Elopement: "Pre-Wedding & Elopement",
+    pre: "Pre-Wedding & Elopement",
+    film: "Analog Film",
+    Videography: "Other",
+  };
+  const mappedSvc = serviceAliasMap[rawSvc] || rawSvc;
+  if ($("service") && mappedSvc && Array.from($("service").options).some((o) => o.value === mappedSvc)) {
+    $("service").value = mappedSvc;
   }
 
   form.onsubmit = async (e) => {
