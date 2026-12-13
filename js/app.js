@@ -2174,7 +2174,7 @@ function positionSearchBox() {
   const toolsEl = masthead.querySelector(".tools");
   const toolsRect = toolsEl ? toolsEl.getBoundingClientRect() : null;
   const maxRight = toolsRect ? Math.min(toolsRect.right, window.innerWidth - 16) : window.innerWidth - 16;
-  const boxWidth = Math.min(320, Math.max(toolsRect ? Math.round(toolsRect.width) : 300, 300), window.innerWidth - 32);
+  const boxWidth = Math.min(420, Math.max(toolsRect ? Math.round(toolsRect.width) : 420, 420), window.innerWidth - 32);
   const desiredLeft = Math.round(btnRect.left - 10);
   const left = Math.max(16, Math.min(desiredLeft, Math.round(maxRight - boxWidth)));
   const top = Math.round(btnRect.bottom - headerRect.top + 6);
@@ -2200,7 +2200,7 @@ $("search-toggle").onclick = () => {
   setMobileMenu(false);
   searchInput.value = "";
   searchInput.placeholder =
-    lang === "en" ? "Search Saigon, Ao Dai..." : "Tìm Sài Gòn, áo dài...";
+    lang === "en" ? "Search by location, topic, or client gallery..." : "Tìm theo địa điểm, gói chụp hoặc ảnh khách hàng...";
   updateSearch();
   searchDialog.hidden = false;
   positionSearchBox();
