@@ -112,11 +112,7 @@ window.SINX_CONFIG = {
       vi: "Áo dài đỏ giữa phố cũ Sài Gòn",
       de: "An afternoon wandering from blossom-lined riverside paths to quiet vintage apartment balconies.",
       dv: "Một buổi chiều thong thả từ lối hoa bên sông đến những ban công chung cư xưa bình yên.",
-      sets: [
-        { id: "highlights", en: "Highlights", vi: "Nổi bật" },
-        { id: "blossoms", en: "Blossom Walk", vi: "Lối hoa" },
-        { id: "old-saigon", en: "Old Saigon", vi: "Phố cũ" },
-      ],
+      sets: [{ id: "highlights", en: "Highlights", vi: "Highlights" }],
       photos: [
         {
           id: "cp-01",
@@ -129,7 +125,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-02",
           photo: "saigon-balcony",
-          set: "old-saigon",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "58% 42%",
           en: "Framed by vintage blue shutters and quiet corridors",
@@ -147,7 +143,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-04",
           photo: "saigon-apartment",
-          set: "old-saigon",
+          set: "highlights",
           aspect: "3 / 2",
           en: "Holding hands beneath classic Saigon balconies",
           vi: "Nắm tay nhau trước dãy chung cư cũ Sài Gòn",
@@ -155,7 +151,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-05",
           photo: "saigon-blossoms",
-          set: "blossoms",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "62% 38%",
           en: "Red silk catching late afternoon breeze",
@@ -164,7 +160,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-06",
           photo: "saigon-riverside",
-          set: "blossoms",
+          set: "highlights",
           aspect: "3 / 2",
           en: "Saigon skyline softening in afternoon mist",
           vi: "Đường chân trời Sài Gòn dịu lại trong ánh chiều",
@@ -181,7 +177,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-08",
           photo: "saigon-balcony",
-          set: "old-saigon",
+          set: "highlights",
           aspect: "3 / 2",
           en: "Warm light resting along old balcony railings",
           vi: "Nắng ấm dừng lại bên lan can ban công xưa",
@@ -212,8 +208,13 @@ window.SINX_CONFIG = {
       de: "Laughter, quiet glances, and honest celebration from morning tea ceremony to late evening.",
       dv: "Tiếng cười, ánh nhìn và những khoảnh khắc chân thật từ lễ gia tiên buổi sáng đến tiệc tối.",
       sets: [
-        { id: "highlights", en: "Highlights", vi: "Nổi bật" },
+        { id: "highlights", en: "Highlights", vi: "Highlights" },
         { id: "getting-ready", en: "Getting Ready", vi: "Chuẩn bị" },
+        {
+          id: "vietnamese-traditional-ceremony",
+          en: "Vietnamese Traditional Ceremony",
+          vi: "Lễ gia tiên",
+        },
         { id: "ceremony", en: "Ceremony", vi: "Nghi lễ" },
         { id: "portraits", en: "Portraits", vi: "Chân dung" },
       ],
@@ -264,10 +265,10 @@ window.SINX_CONFIG = {
         {
           id: "wd-06",
           photo: "saigon-blossoms",
-          set: "highlights",
+          set: "vietnamese-traditional-ceremony",
           aspect: "3 / 2",
-          en: "Warm embraces surrounded by blooming flowers",
-          vi: "Những khoảnh khắc rạng rỡ giữa vườn hoa",
+          en: "Traditional red Ao Dai moments during the morning tea ceremony",
+          vi: "Khoảnh khắc áo dài đỏ truyền thống trong lễ gia tiên buổi sáng",
         },
         {
           id: "wd-07",
@@ -281,10 +282,27 @@ window.SINX_CONFIG = {
         {
           id: "wd-08",
           photo: "saigon-balcony",
-          set: "ceremony",
+          set: "vietnamese-traditional-ceremony",
           aspect: "3 / 2",
           en: "Family heritage framed by classic Saigon architecture",
           vi: "Nét truyền thống bên khung cửa kiến trúc Sài Gòn xưa",
+        },
+        {
+          id: "wd-09",
+          photo: "saigon-apartment",
+          set: "vietnamese-traditional-ceremony",
+          aspect: "4 / 5",
+          pos: "52% 38%",
+          en: "Stepping out together in traditional Vietnamese wedding attire",
+          vi: "Sánh bước bên nhau trong trang phục cưới truyền thống Việt Nam",
+        },
+        {
+          id: "wd-10",
+          photo: "saigon-blossoms",
+          set: "highlights",
+          aspect: "3 / 2",
+          en: "Warm embraces surrounded by blooming flowers",
+          vi: "Những khoảnh khắc rạng rỡ giữa vườn hoa",
         },
       ],
     },
@@ -302,11 +320,7 @@ window.SINX_CONFIG = {
       vi: "Nơi những con đường gặp nhau",
       de: "Unhurried destination sessions crafted for couples traveling across Saigon, Da Lat, Hoi An, and Phu Quoc.",
       dv: "Những buổi chụp thong thả dành cho các cặp đôi tại Sài Gòn, Đà Lạt, Hội An và Phú Quốc.",
-      sets: [
-        { id: "highlights", en: "Highlights", vi: "Nổi bật" },
-        { id: "riverside", en: "Riverside", vi: "Bên sông" },
-        { id: "golden-hour", en: "Golden Hour", vi: "Hoàng hôn" },
-      ],
+      sets: [{ id: "highlights", en: "Highlights", vi: "Highlights" }],
       photos: [
         {
           id: "pw-01",
@@ -319,7 +333,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-02",
           photo: "saigon-apartment",
-          set: "golden-hour",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "54% 38%",
           en: "Natural movement in afternoon light",
@@ -337,7 +351,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-04",
           photo: "saigon-balcony",
-          set: "golden-hour",
+          set: "highlights",
           aspect: "3 / 2",
           en: "Ending the day in a quiet architectural frame",
           vi: "Khép lại buổi chiều trong khung hình kiến trúc xưa",
@@ -345,7 +359,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-05",
           photo: "saigon-riverside",
-          set: "riverside",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "36% 42%",
           en: "City breeze along the river promenade",
@@ -354,7 +368,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-06",
           photo: "saigon-blossoms",
-          set: "riverside",
+          set: "highlights",
           aspect: "3 / 2",
           en: "Soft petals framing an unscripted walk",
           vi: "Lối hoa dịu dàng ôm lấy bước chân hai bạn",
@@ -370,7 +384,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-08",
           photo: "saigon-balcony",
-          set: "golden-hour",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "60% 44%",
           en: "Quiet silhouettes framed in blue timber",
@@ -393,11 +407,7 @@ window.SINX_CONFIG = {
       vi: "Những điều không cần lời",
       de: "When color steps aside, gesture, texture, and quiet expression carry the entire story.",
       dv: "Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.",
-      sets: [
-        { id: "highlights", en: "Highlights", vi: "Nổi bật" },
-        { id: "architecture", en: "Architecture", vi: "Kiến trúc" },
-        { id: "moments", en: "Quiet Moments", vi: "Khoảnh khắc" },
-      ],
+      sets: [{ id: "highlights", en: "Highlights", vi: "Highlights" }],
       photos: [
         {
           id: "af-01",
@@ -411,7 +421,7 @@ window.SINX_CONFIG = {
         {
           id: "af-02",
           photo: "saigon-apartment",
-          set: "architecture",
+          set: "highlights",
           aspect: "2 / 3",
           pos: "52% 38%",
           mono: true,
@@ -421,7 +431,7 @@ window.SINX_CONFIG = {
         {
           id: "af-03",
           photo: "saigon-riverside",
-          set: "moments",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "34% 42%",
           mono: true,
@@ -440,7 +450,7 @@ window.SINX_CONFIG = {
         {
           id: "af-05",
           photo: "saigon-balcony",
-          set: "architecture",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "60% 42%",
           mono: true,
@@ -450,7 +460,7 @@ window.SINX_CONFIG = {
         {
           id: "af-06",
           photo: "saigon-apartment",
-          set: "moments",
+          set: "highlights",
           aspect: "3 / 2",
           mono: true,
           en: "Soft film contrast in late afternoon light",
@@ -459,7 +469,7 @@ window.SINX_CONFIG = {
         {
           id: "af-07",
           photo: "saigon-blossoms",
-          set: "moments",
+          set: "highlights",
           aspect: "4 / 5",
           pos: "58% 38%",
           mono: true,

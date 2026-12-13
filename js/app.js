@@ -1269,25 +1269,29 @@ function buildStoryGalleryItems(story, photos) {
   }));
 }
 
+function getStorySets(story) {
+  const raw = Array.isArray(story && story.sets) ? story.sets : [];
+  if (raw.length > 1) {
+    return [{ id: "all", en: "All", vi: "Tất cả" }, ...raw];
+  }
+  if (raw.length === 1) return raw;
+  return [{ id: "highlights", en: "Highlights", vi: "Highlights" }];
+}
+
 function renderStoryPage() {
   const list = CFG.stories || [];
   const idParam = currentRoute.searchParams.get("id");
   const story = list.find((s) => s.slug === idParam) || list[0];
   if (!story) return;
 
-  if (activeStorySlug !== story.slug) {
-    activeStorySet = "all";
+  const sets = getStorySets(story);
+  const defaultSetId = sets[0].id;
+  if (activeStorySlug !== story.slug || !sets.some((s) => s.id === activeStorySet)) {
+    activeStorySet = defaultSetId;
     storyShowOnlyFavs = false;
   }
   activeStorySlug = story.slug;
   filter = story.cat;
-
-  const storyIdx = list.findIndex((s) => s.slug === story.slug);
-  const nextStory = list.length > 1 ? list[(storyIdx + 1) % list.length] : null;
-  const sets = [
-    { id: "all", en: "All", vi: "Tất cả" },
-    ...(story.sets || []),
-  ];
 
   const coverDate = lang === "vi" ? story.dateVi || story.metaVi : story.dateEn || story.metaEn;
   const setTabsHtml = sets
@@ -1298,6 +1302,7 @@ function renderStoryPage() {
         )}</button>`,
     )
     .join("");
+  const setsClass = sets.length > 1 ? "px-sets is-multi" : "px-sets";
 
   $("main").innerHTML = `
     <section id="px-cover" class="px-cover">
@@ -1326,7 +1331,7 @@ function renderStoryPage() {
       <div class="px-bar-inner">
         <div class="px-bar-left">
           <span class="px-bar-title">${escHtml(story[lang])}</span>
-          <div class="px-sets" id="px-sets" role="tablist" aria-label="Gallery sets">${setTabsHtml}</div>
+          <div class="${setsClass}" id="px-sets" role="tablist" aria-label="Gallery sets">${setTabsHtml}</div>
         </div>
         <div class="px-actions">
           <button type="button" class="px-action-btn" id="px-fav-filter" aria-pressed="${String(storyShowOnlyFavs)}" aria-label="Favorites">
@@ -1358,25 +1363,14 @@ function renderStoryPage() {
 
     <section class="px-gallery-wrap" id="px-gallery-anchor">
       <div id="story-gallery"></div>
-      <div class="story-footer-cta">
-        <div>
-          <span class="eyebrow">${lang === "vi" ? "BƯỚC TIẾP THEO" : "NEXT STEP"}</span>
-          <p class="muted" style="margin:6px 0 0">${
-            lang === "vi"
-              ? "Bạn yêu thích phong cách bộ ảnh này? Hãy chia sẻ ngày dự kiến và câu chuyện của hai bạn."
-              : "Love the feeling of this gallery? Share your date and story with us."
-          }</p>
-        </div>
-        <div class="story-footer-actions">
-          ${
-            nextStory
-              ? `<button type="button" class="btn light" id="px-next-story">${
-                  lang === "vi" ? `Bộ ảnh tiếp: ${escHtml(nextStory.vi)} →` : `Next story: ${escHtml(nextStory.en)} →`
-                }</button>`
-              : ""
-          }
-          <a class="btn" href="/contact/">${lang === "vi" ? "Liên hệ đặt lịch" : "Inquire for your date"}</a>
-        </div>
+      <div class="px-back-top-wrap">
+        <button type="button" class="px-back-top" id="px-back-top">
+          <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 19V5" />
+            <path d="M6 11l6-6 6 6" />
+          </svg>
+          <span>Back to top</span>
+        </button>
       </div>
     </section>`;
 
@@ -1384,7 +1378,7 @@ function renderStoryPage() {
   $("px-view-gallery").onclick = () => {
     const anchor = $("px-bar") || $("px-gallery-anchor");
     if (anchor) {
-      const y = anchor.getBoundingClientRect().top + window.scrollY - masthead.offsetHeight;
+      const y = anchor.getBoundingClientRect().top + window.scrollY - masthead.offsetHeight + 2;
       window.scrollTo({ top: Math.max(0, y), behavior: "smooth" });
     }
   };
@@ -1432,8 +1426,8 @@ function renderStoryPage() {
     }
   };
 
-  if (nextStory && $("px-next-story")) {
-    $("px-next-story").onclick = () => navigateTo(pageUrl("/portfolio/story/", { id: nextStory.slug }));
+  if ($("px-back-top")) {
+    $("px-back-top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   renderStoryGallery(story);
@@ -1442,10 +1436,11 @@ function renderStoryPage() {
 
 function getVisibleStoryPhotos(story) {
   const all = story.photos || [];
+  const sets = getStorySets(story);
   const favs = getStoryFavorites(story.slug);
   return all.filter((p, idx) => {
     const pid = p.id || `${story.slug}-${idx + 1}`;
-    const setOk = activeStorySet === "all" || p.set === activeStorySet;
+    const setOk = sets.length <= 1 || activeStorySet === "all" || p.set === activeStorySet;
     const favOk = !storyShowOnlyFavs || favs.includes(pid);
     return setOk && favOk;
   });
@@ -1481,12 +1476,13 @@ function renderStoryGallery(story) {
       </div>`;
     if ($("px-reset-view")) {
       $("px-reset-view").onclick = () => {
-        activeStorySet = "all";
+        const defaultId = getStorySets(story)[0].id;
+        activeStorySet = defaultId;
         storyShowOnlyFavs = false;
         if ($("px-sets")) {
           $("px-sets")
             .querySelectorAll(".px-set-btn")
-            .forEach((b) => b.classList.toggle("active", b.dataset.set === "all"));
+            .forEach((b) => b.classList.toggle("active", b.dataset.set === defaultId));
         }
         renderStoryGallery(story);
       };
