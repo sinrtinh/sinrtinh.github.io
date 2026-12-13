@@ -999,10 +999,6 @@ function contactFormHtml(preselectedService = "", prefilledNote = "") {
         </select>
       </div>
       <div class="field full">
-        <label for="venue">${lang === "vi" ? "Địa điểm (Sài Gòn, Đà Lạt, Hội An...)" : "Location / Destination in Vietnam"}</label>
-        <input id="venue" name="venue" placeholder="${lang === "vi" ? "Sài Gòn, Hội An, Phú Quốc..." : "Saigon, Hoi An, Da Lat, Phu Quoc..."}" />
-      </div>
-      <div class="field full">
         <label for="message">${lang === "vi" ? "Câu chuyện & mong muốn của bạn" : "Tell us about your vision"}</label>
         <textarea id="message" name="message" placeholder="${
           lang === "vi"
@@ -1048,7 +1044,6 @@ function bindContactForm() {
     const phone = data.get("phone") || "—";
     const date = data.get("date") || "—";
     const service = data.get("service") || "";
-    const venue = data.get("venue") || "—";
     const msg = data.get("message") || "";
 
     inquiryText = [
@@ -1058,7 +1053,6 @@ function bindContactForm() {
       `WhatsApp / Phone: ${phone}`,
       `Proposed Date: ${date}`,
       `Service: ${service}`,
-      `Location: ${venue}`,
       `Message:\n${msg}`,
     ].join("\n");
 
@@ -1104,7 +1098,6 @@ function bindContactForm() {
             phone,
             date,
             service,
-            venue,
             message: msg,
           }),
         });
@@ -1126,7 +1119,6 @@ function bindContactForm() {
             "Điện thoại / WhatsApp / Zalo": phone,
             "Ngày dự kiến / Proposed Date": date,
             "Dịch vụ / Service": service,
-            "Địa điểm / Location": venue,
             "Câu chuyện / Message": msg,
           }),
         });

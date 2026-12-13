@@ -1542,8 +1542,9 @@ header.past-hero .search-hint {
 
 .contact {
   display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-  gap: 7vw;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: clamp(44px, 6vw, 88px);
+  align-items: center;
 }
 
 .contact > * {
@@ -1568,8 +1569,8 @@ header.past-hero .search-hint {
 .channel-pills {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
-  margin-top: 14px;
+  gap: 10px;
+  margin-top: 16px;
 }
 
 .form-grid {
@@ -1581,7 +1582,7 @@ header.past-hero .search-hint {
 .field {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 7px;
   min-width: 0;
   max-width: 100%;
 }
@@ -1592,9 +1593,9 @@ header.past-hero .search-hint {
 
 label {
   font-family: var(--heading);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: 0.8px;
+  letter-spacing: 0.9px;
   text-transform: uppercase;
   color: var(--ink);
 }
@@ -1660,7 +1661,7 @@ textarea:focus {
 }
 
 textarea {
-  min-height: 118px;
+  min-height: 132px;
   resize: vertical;
   font-size: 16px;
 }
@@ -1669,7 +1670,7 @@ textarea {
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-top: 22px;
+  margin-top: 20px;
 }
 
 #result {
