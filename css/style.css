@@ -2005,8 +2005,8 @@ dialog img {
 footer {
   background: #202820;
   color: #f0eee7;
-  padding: 52px 6vw 60px;
-  font-size: 14px;
+  padding: 32px 6vw 34px;
+  font-size: 13.5px;
 }
 
 .desktop-footer {
@@ -2014,25 +2014,25 @@ footer {
   margin: 0 auto;
   display: flex;
   justify-content: space-between;
-  align-items: flex-start;
-  gap: 32px;
+  align-items: center;
+  gap: 28px;
   flex-wrap: wrap;
 }
 
 .footer-brand-col {
-  max-width: 520px;
+  max-width: 580px;
 }
 
 .footer-note {
-  font-size: 13px;
+  font-size: 12.5px;
   color: #b7c0b0;
-  margin: 12px 0 0;
+  margin: 8px 0 0;
 }
 
 .footer-copy {
-  margin: 14px 0 0;
-  font: 300 11.5px/1.6 var(--heading);
-  letter-spacing: 0.3px;
+  margin: 10px 0 0;
+  font: 300 10.5px/1.5 var(--heading);
+  letter-spacing: 0.25px;
   color: #9ea897;
 }
 
@@ -2050,7 +2050,7 @@ footer {
 .footer-contact-list {
   display: grid;
   grid-template-columns: auto auto;
-  gap: 10px 20px;
+  gap: 7px 16px;
   align-items: center;
   margin: 0;
   padding: 0;
@@ -2058,8 +2058,8 @@ footer {
 }
 
 .footer-contact-label {
-  font: 500 10.5px/1.4 var(--heading);
-  letter-spacing: 2px;
+  font: 500 10px/1.35 var(--heading);
+  letter-spacing: 1.8px;
   text-transform: uppercase;
   color: #9ea897;
   text-align: right;
@@ -2068,18 +2068,18 @@ footer {
 .footer-contact-value {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  font: 400 13px/1.45 var(--heading);
-  letter-spacing: 0.4px;
+  gap: 7px;
+  font: 400 12.5px/1.4 var(--heading);
+  letter-spacing: 0.35px;
   color: #f0eee7;
   transition: color 0.2s;
 }
 
 .footer-contact-value svg {
-  width: 15px;
-  height: 15px;
+  width: 14px;
+  height: 14px;
   flex: none;
-  opacity: 0.82;
+  opacity: 0.84;
 }
 
 .footer-contact-value:hover {
@@ -2817,7 +2817,7 @@ footer {
 
   .mobile-footer-socials {
     display: flex;
-    gap: 34px;
+    gap: 26px;
     margin: 10px 0 22px;
   }
 
