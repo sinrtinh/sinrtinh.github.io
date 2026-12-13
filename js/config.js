@@ -125,7 +125,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-02",
           photo: "saigon-balcony",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "58% 42%",
           en: "Framed by vintage blue shutters and quiet corridors",
@@ -143,7 +143,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-04",
           photo: "saigon-apartment",
-          set: "highlights",
+          set: "gallery",
           aspect: "3 / 2",
           en: "Holding hands beneath classic Saigon balconies",
           vi: "Nắm tay nhau trước dãy chung cư cũ Sài Gòn",
@@ -151,7 +151,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-05",
           photo: "saigon-blossoms",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "62% 38%",
           en: "Red silk catching late afternoon breeze",
@@ -160,7 +160,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-06",
           photo: "saigon-riverside",
-          set: "highlights",
+          set: "gallery",
           aspect: "3 / 2",
           en: "Saigon skyline softening in afternoon mist",
           vi: "Đường chân trời Sài Gòn dịu lại trong ánh chiều",
@@ -177,7 +177,7 @@ window.SINX_CONFIG = {
         {
           id: "cp-08",
           photo: "saigon-balcony",
-          set: "highlights",
+          set: "gallery",
           aspect: "3 / 2",
           en: "Warm light resting along old balcony railings",
           vi: "Nắng ấm dừng lại bên lan can ban công xưa",
@@ -333,7 +333,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-02",
           photo: "saigon-apartment",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "54% 38%",
           en: "Natural movement in afternoon light",
@@ -351,7 +351,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-04",
           photo: "saigon-balcony",
-          set: "highlights",
+          set: "gallery",
           aspect: "3 / 2",
           en: "Ending the day in a quiet architectural frame",
           vi: "Khép lại buổi chiều trong khung hình kiến trúc xưa",
@@ -359,7 +359,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-05",
           photo: "saigon-riverside",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "36% 42%",
           en: "City breeze along the river promenade",
@@ -368,7 +368,7 @@ window.SINX_CONFIG = {
         {
           id: "pw-06",
           photo: "saigon-blossoms",
-          set: "highlights",
+          set: "gallery",
           aspect: "3 / 2",
           en: "Soft petals framing an unscripted walk",
           vi: "Lối hoa dịu dàng ôm lấy bước chân hai bạn",
@@ -421,7 +421,7 @@ window.SINX_CONFIG = {
         {
           id: "af-02",
           photo: "saigon-apartment",
-          set: "highlights",
+          set: "gallery",
           aspect: "2 / 3",
           pos: "52% 38%",
           mono: true,
@@ -431,7 +431,7 @@ window.SINX_CONFIG = {
         {
           id: "af-03",
           photo: "saigon-riverside",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "34% 42%",
           mono: true,
@@ -450,7 +450,7 @@ window.SINX_CONFIG = {
         {
           id: "af-05",
           photo: "saigon-balcony",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "60% 42%",
           mono: true,
@@ -469,7 +469,7 @@ window.SINX_CONFIG = {
         {
           id: "af-07",
           photo: "saigon-blossoms",
-          set: "highlights",
+          set: "gallery",
           aspect: "4 / 5",
           pos: "58% 38%",
           mono: true,

@@ -1271,11 +1271,8 @@ function buildStoryGalleryItems(story, photos) {
 
 function getStorySets(story) {
   const raw = Array.isArray(story && story.sets) ? story.sets : [];
-  if (raw.length > 1) {
-    return [{ id: "all", en: "All", vi: "Tất cả" }, ...raw];
-  }
-  if (raw.length === 1) return raw;
-  return [{ id: "highlights", en: "Highlights", vi: "Highlights" }];
+  const sets = raw.length ? raw : [{ id: "highlights", en: "Highlights", vi: "Highlights" }];
+  return [{ id: "all", en: "All", vi: "Tất cả" }, ...sets];
 }
 
 function renderStoryPage() {
@@ -1302,7 +1299,7 @@ function renderStoryPage() {
         )}</button>`,
     )
     .join("");
-  const setsClass = sets.length > 1 ? "px-sets is-multi" : "px-sets";
+  const setsClass = sets.length > 2 ? "px-sets is-multi" : "px-sets";
 
   $("main").innerHTML = `
     <section id="px-cover" class="px-cover">
@@ -1436,11 +1433,10 @@ function renderStoryPage() {
 
 function getVisibleStoryPhotos(story) {
   const all = story.photos || [];
-  const sets = getStorySets(story);
   const favs = getStoryFavorites(story.slug);
   return all.filter((p, idx) => {
     const pid = p.id || `${story.slug}-${idx + 1}`;
-    const setOk = sets.length <= 1 || activeStorySet === "all" || p.set === activeStorySet;
+    const setOk = activeStorySet === "all" || p.set === activeStorySet;
     const favOk = !storyShowOnlyFavs || favs.includes(pid);
     return setOk && favOk;
   });
