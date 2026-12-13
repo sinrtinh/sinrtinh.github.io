@@ -890,7 +890,7 @@ window.SINX_CONFIG = {
   instagramFeed: {
     handle: "@sinx.photo",
     profileUrl: "https://www.instagram.com/sinx.photo/",
-    feedJsonUrl: "",
+    feedJsonUrl: "https://feeds.behold.so/eOSxt1bTQ0pLER1xZ0gr",
     posts: [
       {
         id: "ig-01",

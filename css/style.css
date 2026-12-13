@@ -2710,6 +2710,21 @@ dialog#gallery .close:hover {
   -webkit-user-drag: none;
 }
 
+.ig-card.ig-skeleton {
+  background: linear-gradient(90deg, #e5e1d8 0%, #edeae2 50%, #e5e1d8 100%);
+  background-size: 200% 100%;
+  animation: sinxIgShimmer 1.4s ease-in-out infinite;
+}
+
+@keyframes sinxIgShimmer {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: -100% 0;
+  }
+}
+
 .ig-card picture,
 .ig-card img {
   width: 100%;

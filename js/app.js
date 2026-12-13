@@ -1158,9 +1158,81 @@ function bindContactForm() {
    Homepage Instagram Auto-Gliding Feed Band (Directly Above Footer)
    ========================================================================== */
 
+const IG_CACHE_TTL_MS = 6 * 60 * 60 * 1000;
+let instagramFetchInFlight = null;
+
+function cleanInstagramCaption(raw) {
+  const txt = String(raw || "")
+    .replace(/_{4,}[\s\S]*$/m, "")
+    .replace(/(^|\s)#[^\s#]+/g, " ")
+    .replace(/\r/g, "")
+    .replace(/\n{2,}/g, " — ")
+    .replace(/\n+/g, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+  return txt;
+}
+
+function readInstagramCache(feedUrl) {
+  if (!feedUrl) return null;
+  try {
+    const raw = localStorage.getItem("sinx-ig-cache:" + feedUrl);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (!parsed || !Array.isArray(parsed.posts) || !parsed.posts.length) return null;
+    if (Date.now() - (parsed.ts || 0) > IG_CACHE_TTL_MS) return null;
+    return parsed.posts;
+  } catch {
+    return null;
+  }
+}
+
+function writeInstagramCache(feedUrl, posts) {
+  if (!feedUrl || !Array.isArray(posts) || !posts.length) return;
+  try {
+    localStorage.setItem("sinx-ig-cache:" + feedUrl, JSON.stringify({ ts: Date.now(), posts }));
+  } catch {}
+}
+
+function mapBeholdPosts(data) {
+  const rawList = Array.isArray(data) ? data : data && Array.isArray(data.posts) ? data.posts : [];
+  return rawList
+    .filter((item) => item && item.permalink && (item.sizes || item.mediaUrl || item.thumbnailUrl))
+    .slice(0, 12)
+    .map((item, idx) => {
+      const sizes = item.sizes || {};
+      const isVideo = item.mediaType === "VIDEO" || item.mediaType === "REEL" || item.isReel;
+      const primaryImg =
+        (sizes.large && sizes.large.mediaUrl) ||
+        (sizes.medium && sizes.medium.mediaUrl) ||
+        (isVideo && item.thumbnailUrl ? item.thumbnailUrl : item.mediaUrl || item.thumbnailUrl);
+      const fallbackImg =
+        (sizes.medium && sizes.medium.mediaUrl) ||
+        (sizes.small && sizes.small.mediaUrl) ||
+        item.thumbnailUrl ||
+        (!isVideo ? item.mediaUrl : "");
+      const caption = cleanInstagramCaption(item.prunedCaption || item.caption || "");
+      return {
+        id: item.id || "ig-live-" + idx,
+        imageUrl: primaryImg,
+        fallbackUrl: fallbackImg && fallbackImg !== primaryImg ? fallbackImg : "",
+        url: item.permalink,
+        type: item.mediaType === "CAROUSEL_ALBUM" ? "carousel" : isVideo ? "reel" : "photo",
+        captionEn: caption,
+        captionVi: caption,
+      };
+    })
+    .filter((p) => Boolean(p.imageUrl));
+}
+
 function getInstagramPosts(igCfg) {
   if (Array.isArray(liveInstagramPosts) && liveInstagramPosts.length) {
     return liveInstagramPosts;
+  }
+  const cached = readInstagramCache(igCfg.feedJsonUrl);
+  if (cached) {
+    liveInstagramPosts = cached;
+    return cached;
   }
   return Array.isArray(igCfg.posts) ? igCfg.posts : [];
 }
@@ -1184,21 +1256,25 @@ function instagramBadgeIcon(type) {
   </svg>`;
 }
 
-function instagramCardMarkup(post, profileUrl) {
+function instagramCardMarkup(post, profileUrl, idx = 0) {
   const url = post.url || profileUrl;
   const caption = (lang === "vi" ? post.captionVi : post.captionEn) || post.caption || "";
   const openLabel = lang === "vi" ? "Xem trên Instagram ↗" : "View on Instagram ↗";
   const posStyle = post.pos ? `--ig-pos:${post.pos};` : "";
   const monoClass = post.mono ? "photo-mono" : "";
+  const loadingAttr = idx < 6 ? "eager" : "lazy";
 
   let mediaHtml = "";
   if (post.imageUrl) {
-    mediaHtml = `<img src="${escHtml(post.imageUrl)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="lazy" decoding="async" />`;
+    const fbAttr = post.fallbackUrl
+      ? ` onerror="this.onerror=null;this.src='${escHtml(post.fallbackUrl)}'"`
+      : "";
+    mediaHtml = `<img src="${escHtml(post.imageUrl)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" referrerpolicy="no-referrer"${fbAttr} />`;
   } else {
     const meta = getPhotoMeta(post.photo);
     mediaHtml = `<picture>
       <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w" sizes="(max-width:767px) 48vw, 290px" />
-      <img src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="lazy" decoding="async" />
+      <img src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />
     </picture>`;
   }
 
@@ -1374,7 +1450,7 @@ function bindInstagramAutoGlide(viewport, track, count, prevBtn, nextBtn) {
   };
 }
 
-function renderHomeInstagram() {
+function renderHomeInstagram(forceFallback = false) {
   if (cleanupInstagramFeed) {
     cleanupInstagramFeed();
     cleanupInstagramFeed = null;
@@ -1382,8 +1458,15 @@ function renderHomeInstagram() {
   const igCfg = CFG.instagramFeed || {};
   const profileUrl = igCfg.profileUrl || (CFG.contact && CFG.contact.instagramUrl) || "https://www.instagram.com/sinx.photo/";
   const handle = igCfg.handle || (CFG.contact && CFG.contact.instagramHandle) || "@sinx.photo";
-  const posts = getInstagramPosts(igCfg);
-  if (!posts.length) return;
+
+  const hasFeedUrl = Boolean(igCfg.feedJsonUrl);
+  if (hasFeedUrl && !liveInstagramPosts) {
+    const cached = readInstagramCache(igCfg.feedJsonUrl);
+    if (cached) liveInstagramPosts = cached;
+  }
+  const waitingLive = hasFeedUrl && !liveInstagramPosts && !forceFallback;
+  const posts = waitingLive ? [] : getInstagramPosts(igCfg);
+  if (!waitingLive && !posts.length) return;
 
   let section = $("home-instagram");
   if (!section) {
@@ -1394,7 +1477,14 @@ function renderHomeInstagram() {
     $("main").append(section);
   }
 
-  const doubled = [...posts, ...posts];
+  let trackHtml = "";
+  if (waitingLive) {
+    trackHtml = Array.from({ length: 6 }, () => '<div class="ig-card ig-skeleton" aria-hidden="true"></div>').join("");
+  } else {
+    const copies = posts.length <= 6 ? [...posts, ...posts, ...posts] : [...posts, ...posts];
+    trackHtml = copies.map((p, idx) => instagramCardMarkup(p, profileUrl, idx)).join("");
+  }
+
   section.innerHTML = `
     <div class="ig-head">
       <div class="ig-head-left">
@@ -1416,47 +1506,47 @@ function renderHomeInstagram() {
       </a>
     </div>
     <div class="ig-viewport" id="ig-viewport">
-      <div class="ig-track" id="ig-track">${doubled.map((p) => instagramCardMarkup(p, profileUrl)).join("")}</div>
-      <button type="button" class="ig-arrow ig-prev" id="ig-prev" aria-label="Previous Instagram post">
+      <div class="ig-track" id="ig-track">${trackHtml}</div>
+      <button type="button" class="ig-arrow ig-prev" id="ig-prev" aria-label="Previous Instagram post"${waitingLive ? " hidden" : ""}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M15 18l-6-6 6-6" />
         </svg>
       </button>
-      <button type="button" class="ig-arrow ig-next" id="ig-next" aria-label="Next Instagram post">
+      <button type="button" class="ig-arrow ig-next" id="ig-next" aria-label="Next Instagram post"${waitingLive ? " hidden" : ""}>
         <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <path d="M9 6l6 6-6 6" />
         </svg>
       </button>
     </div>`;
 
-  cleanupInstagramFeed = bindInstagramAutoGlide($("ig-viewport"), $("ig-track"), posts.length, $("ig-prev"), $("ig-next"));
+  if (!waitingLive) {
+    cleanupInstagramFeed = bindInstagramAutoGlide($("ig-viewport"), $("ig-track"), posts.length, $("ig-prev"), $("ig-next"));
+    return;
+  }
 
-  // Optional automatic live Instagram sync if a Behold.so JSON feed URL is configured
-  if (igCfg.feedJsonUrl && !liveInstagramPosts) {
-    fetch(igCfg.feedJsonUrl)
+  if (!instagramFetchInFlight) {
+    instagramFetchInFlight = fetch(igCfg.feedJsonUrl)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        const rawList = Array.isArray(data) ? data : data && Array.isArray(data.posts) ? data.posts : [];
-        const mapped = rawList
-          .filter((item) => item && (item.mediaUrl || item.thumbnailUrl) && item.permalink)
-          .slice(0, 12)
-          .map((item, idx) => ({
-            id: item.id || "ig-live-" + idx,
-            imageUrl: item.mediaType === "VIDEO" && item.thumbnailUrl ? item.thumbnailUrl : item.mediaUrl || item.thumbnailUrl,
-            url: item.permalink,
-            type: item.mediaType === "CAROUSEL_ALBUM" ? "carousel" : item.mediaType === "VIDEO" ? "reel" : "photo",
-            captionEn: item.prunedCaption || item.caption || "",
-            captionVi: item.prunedCaption || item.caption || "",
-          }));
+        const mapped = mapBeholdPosts(data);
         if (mapped.length) {
           liveInstagramPosts = mapped;
-          if (currentRoute.pathname === "/" && $("home-instagram")) {
-            renderHomeInstagram();
-          }
+          writeInstagramCache(igCfg.feedJsonUrl, mapped);
+          return true;
         }
+        return false;
       })
-      .catch(() => {});
+      .catch(() => false)
+      .finally(() => {
+        instagramFetchInFlight = null;
+      });
   }
+
+  instagramFetchInFlight.then((ok) => {
+    if (currentRoute.pathname === "/" && $("home-instagram")) {
+      renderHomeInstagram(!ok);
+    }
+  });
 }
 
 /* ==========================================================================
