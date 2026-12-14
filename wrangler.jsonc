@@ -1,5 +1,5 @@
 {
-  "name": "sinx-photo",
+  "name": "sinxphoto",
   "compatibility_date": "2026-12-14",
   "main": "./worker.js",
   "assets": {
