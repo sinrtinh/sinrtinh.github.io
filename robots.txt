@@ -4,4 +4,4 @@ Disallow: /clients/
 Disallow: /mobile-preview/
 Disallow: /ban-goc/
 
-Sitemap: https://sinrtinh.github.io/sitemap.xml
+Sitemap: https://sinxphoto.com/sitemap.xml
