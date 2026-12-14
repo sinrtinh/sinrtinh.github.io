@@ -41,6 +41,8 @@ let lang = "en",
   heroTimer = null,
   heroIndex = 0,
   cleanupHeroDrag = null,
+  cleanupStoryCarousel = null,
+  lastStoriesCarouselMode = null,
   cleanupInstagramFeed = null,
   liveInstagramPosts = null,
   toastTimer = null;
@@ -2789,35 +2791,308 @@ function setFilter(value) {
     const active = x.dataset.filter === value;
     x.classList.toggle("active", active);
     x.setAttribute("aria-pressed", String(active));
+    if (active && mobileMedia.matches && typeof x.scrollIntoView === "function") {
+      try {
+        x.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+      } catch {}
+    }
   });
   renderStoryGrid();
 }
 
+function storyCardInnerHtml(s) {
+  const count = (s.photos || []).length;
+  const countLabel = lang === "vi" ? `${count} ảnh` : `${count} photos`;
+  const openBadge = lang === "vi" ? "Xem bộ ảnh →" : "Open gallery →";
+  return `<div class="story-media">${pictureMarkup(s.img, s[lang], {
+    sizes: "(max-width:767px) 92vw, 620px",
+    mono: Boolean(s.mono),
+  })}<span class="story-media-badge">${openBadge}</span></div><div class="story-meta-row"><span class="eyebrow">${escHtml(
+    lang === "vi" ? s.labelVi : s.labelEn,
+  )}</span><span class="story-count">${countLabel}</span></div><h3>${escHtml(s[lang])}</h3><p>${escHtml(
+    s[lang === "vi" ? "dv" : "de"],
+  )}</p>`;
+}
+
 function renderStoryGrid() {
+  if (cleanupStoryCarousel) {
+    cleanupStoryCarousel();
+    cleanupStoryCarousel = null;
+  }
   const grid = $("storygrid");
   if (!grid) return;
   const list = CFG.stories || [];
   const visible = filter === "all" ? list : list.filter((s) => s.cat === filter);
-  grid.replaceChildren(
-    ...visible.map((s) => {
-      const count = (s.photos || []).length;
-      const countLabel = lang === "vi" ? `${count} ảnh` : `${count} photos`;
-      const openBadge = lang === "vi" ? "Xem bộ ảnh →" : "Open gallery →";
-      const b = document.createElement("button");
-      b.type = "button";
-      b.className = "story";
-      b.innerHTML = `<div class="story-media">${pictureMarkup(s.img, s[lang], {
-        sizes: "(max-width:560px) 100vw, 620px",
-        mono: Boolean(s.mono),
-      })}<span class="story-media-badge">${openBadge}</span></div><div class="story-meta-row"><span class="eyebrow">${escHtml(
-        lang === "vi" ? s.labelVi : s.labelEn,
-      )}</span><span class="story-count">${countLabel}</span></div><h3>${escHtml(s[lang])}</h3><p>${escHtml(
-        s[lang === "vi" ? "dv" : "de"],
-      )}</p>`;
-      b.onclick = () => navigateTo(pageUrl("/portfolio/story/", { id: s.slug }));
-      return b;
+  const useMobileCarousel = currentRoute.pathname === "/" && mobileMedia.matches;
+  lastStoriesCarouselMode = useMobileCarousel;
+  grid.classList.toggle("is-carousel", useMobileCarousel);
+
+  if (!useMobileCarousel) {
+    grid.replaceChildren(
+      ...visible.map((s) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "story";
+        b.innerHTML = storyCardInnerHtml(s);
+        b.onclick = () => navigateTo(pageUrl("/portfolio/story/", { id: s.slug }));
+        return b;
+      }),
+    );
+    return;
+  }
+
+  if (!visible.length) {
+    grid.replaceChildren();
+    return;
+  }
+
+  const hasMultiple = visible.length > 1;
+  let slideIndex = hasMultiple ? 1 : 0;
+  let autoTimer = null;
+  let lastSwipeAt = 0;
+
+  const slides = hasMultiple ? [visible[visible.length - 1], ...visible, visible[0]] : [...visible];
+  const wrap = document.createElement("div");
+  wrap.className = "story-carousel";
+  wrap.innerHTML = `
+    <div class="story-viewport" id="story-viewport">
+      <div class="story-track" id="story-track">
+        ${slides
+          .map(
+            (s) =>
+              `<div class="story-slide"><article class="story" data-slug="${escHtml(s.slug)}" role="button" tabindex="0">${storyCardInnerHtml(
+                s,
+              )}</article></div>`,
+          )
+          .join("")}
+      </div>
+      <div class="story-arrow-layer">
+        <button type="button" class="story-arrow story-prev" id="story-prev" aria-label="Previous gallery"${hasMultiple ? "" : " hidden"}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6" />
+          </svg>
+        </button>
+        <button type="button" class="story-arrow story-next" id="story-next" aria-label="Next gallery"${hasMultiple ? "" : " hidden"}>
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M9 6l6 6-6 6" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <div class="story-carousel-bar">
+      <span class="story-carousel-count" id="story-carousel-count">01 / ${String(visible.length).padStart(2, "0")}</span>
+      <div class="story-dots" id="story-dots" role="tablist" aria-label="Album slide navigation"></div>
+    </div>`;
+  grid.replaceChildren(wrap);
+
+  const viewport = wrap.querySelector("#story-viewport");
+  const track = wrap.querySelector("#story-track");
+  const countEl = wrap.querySelector("#story-carousel-count");
+  const dotsEl = wrap.querySelector("#story-dots");
+  const prevBtn = wrap.querySelector("#story-prev");
+  const nextBtn = wrap.querySelector("#story-next");
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  dotsEl.replaceChildren(
+    ...visible.map((_, i) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "story-dot" + (i === 0 ? " active" : "");
+      dot.setAttribute("aria-label", "Album " + (i + 1));
+      dot.onclick = () => {
+        slideIndex = hasMultiple ? i + 1 : 0;
+        applyTransform(true, 0.55);
+        startAuto();
+      };
+      return dot;
     }),
   );
+
+  function updateMeta() {
+    const realIdx = hasMultiple ? (slideIndex - 1 + visible.length) % visible.length : 0;
+    if (countEl) countEl.textContent = `${pad(realIdx + 1)} / ${pad(visible.length)}`;
+    dotsEl.querySelectorAll(".story-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
+  }
+
+  function applyTransform(animate, durationSec = 0.6) {
+    track.style.transition = animate ? `transform ${durationSec}s cubic-bezier(.22,1,.36,1)` : "none";
+    track.style.transform = `translate3d(-${slideIndex * 100}%, 0, 0)`;
+    updateMeta();
+  }
+
+  function normalizeEdge() {
+    if (!hasMultiple) return;
+    if (slideIndex >= visible.length + 1) {
+      slideIndex = 1;
+      applyTransform(false);
+    } else if (slideIndex <= 0) {
+      slideIndex = visible.length;
+      applyTransform(false);
+    }
+  }
+
+  function stepNext() {
+    if (!hasMultiple) return;
+    if (slideIndex >= visible.length) {
+      normalizeEdge();
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          slideIndex = Math.min(slideIndex + 1, visible.length + 1);
+          applyTransform(true, 0.55);
+        }),
+      );
+      return;
+    }
+    slideIndex += 1;
+    applyTransform(true, 0.55);
+  }
+
+  function stepPrev() {
+    if (!hasMultiple) return;
+    if (slideIndex <= 1) {
+      normalizeEdge();
+      requestAnimationFrame(() =>
+        requestAnimationFrame(() => {
+          slideIndex = Math.max(slideIndex - 1, 0);
+          applyTransform(true, 0.55);
+        }),
+      );
+      return;
+    }
+    slideIndex -= 1;
+    applyTransform(true, 0.55);
+  }
+
+  function stopAuto() {
+    if (autoTimer) {
+      clearInterval(autoTimer);
+      autoTimer = null;
+    }
+  }
+
+  function startAuto() {
+    stopAuto();
+    if (hasMultiple) autoTimer = setInterval(stepNext, 5200);
+  }
+
+  track.ontransitionend = (e) => {
+    if (e && e.target !== track) return;
+    normalizeEdge();
+  };
+
+  track.onclick = (e) => {
+    if (Date.now() - lastSwipeAt < 240) return;
+    const card = e.target.closest("[data-slug]");
+    if (card) navigateTo(pageUrl("/portfolio/story/", { id: card.dataset.slug }));
+  };
+
+  track.onkeydown = (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const card = e.target.closest("[data-slug]");
+    if (card) {
+      e.preventDefault();
+      navigateTo(pageUrl("/portfolio/story/", { id: card.dataset.slug }));
+    }
+  };
+
+  if (prevBtn) {
+    prevBtn.onclick = (e) => {
+      e.stopPropagation();
+      stepPrev();
+      startAuto();
+    };
+  }
+  if (nextBtn) {
+    nextBtn.onclick = (e) => {
+      e.stopPropagation();
+      stepNext();
+      startAuto();
+    };
+  }
+
+  let dragging = false;
+  let lockAxis = null;
+  let startX = 0;
+  let startY = 0;
+  let deltaX = 0;
+  let startTime = 0;
+
+  const onTouchStart = (e) => {
+    if (!hasMultiple || e.touches.length !== 1) return;
+    if (e.target && e.target.closest && e.target.closest(".story-arrow")) return;
+    stopAuto();
+    normalizeEdge();
+    dragging = true;
+    lockAxis = null;
+    startX = e.touches[0].clientX;
+    startY = e.touches[0].clientY;
+    deltaX = 0;
+    startTime = Date.now();
+  };
+
+  const onTouchMove = (e) => {
+    if (!dragging || !e.touches.length) return;
+    const dx = e.touches[0].clientX - startX;
+    const dy = e.touches[0].clientY - startY;
+    if (!lockAxis) {
+      if (Math.abs(dx) < 8 && Math.abs(dy) < 8) return;
+      if (Math.abs(dy) > Math.abs(dx)) {
+        lockAxis = "y";
+        dragging = false;
+        startAuto();
+        return;
+      }
+      lockAxis = "x";
+    }
+    if (lockAxis === "x") {
+      if (e.cancelable) e.preventDefault();
+      const width = viewport.clientWidth || window.innerWidth || 1;
+      deltaX = Math.max(-width * 0.92, Math.min(width * 0.92, dx));
+      track.style.transition = "none";
+      track.style.transform = `translate3d(calc(${-slideIndex * 100}% + ${deltaX}px), 0, 0)`;
+      lastSwipeAt = Date.now();
+    }
+  };
+
+  const onTouchEnd = () => {
+    if (!dragging) return;
+    dragging = false;
+    if (lockAxis === "x") {
+      const width = viewport.clientWidth || window.innerWidth || 1;
+      const elapsed = Math.max(1, Date.now() - startTime);
+      const velocity = Math.abs(deltaX) / elapsed;
+      const threshold = Math.min(72, width * 0.14);
+      if (Math.abs(deltaX) > threshold || (Math.abs(deltaX) > 24 && velocity > 0.3)) {
+        slideIndex += deltaX < 0 ? 1 : -1;
+      }
+      applyTransform(true, 0.5);
+      lastSwipeAt = Date.now();
+    }
+    lockAxis = null;
+    deltaX = 0;
+    startAuto();
+  };
+
+  if (hasMultiple) {
+    viewport.addEventListener("touchstart", onTouchStart, { passive: true });
+    viewport.addEventListener("touchmove", onTouchMove, { passive: false });
+    viewport.addEventListener("touchend", onTouchEnd, { passive: true });
+    viewport.addEventListener("touchcancel", onTouchEnd, { passive: true });
+  }
+
+  applyTransform(false);
+  startAuto();
+
+  cleanupStoryCarousel = () => {
+    stopAuto();
+    if (hasMultiple) {
+      viewport.removeEventListener("touchstart", onTouchStart);
+      viewport.removeEventListener("touchmove", onTouchMove);
+      viewport.removeEventListener("touchend", onTouchEnd);
+      viewport.removeEventListener("touchcancel", onTouchEnd);
+    }
+  };
 }
 
 function updateActiveNav() {
@@ -2846,6 +3121,10 @@ function renderRoute(scrollTop = true) {
   if (cleanupFeaturedDrag) {
     cleanupFeaturedDrag();
     cleanupFeaturedDrag = null;
+  }
+  if (cleanupStoryCarousel) {
+    cleanupStoryCarousel();
+    cleanupStoryCarousel = null;
   }
   if (heroTimer) {
     clearInterval(heroTimer);
@@ -3412,6 +3691,9 @@ function handleViewportResize() {
   syncMasthead();
   positionSearchBox();
   syncMobileHeroHeight(false);
+  if (currentRoute.pathname === "/" && mobileMedia.matches !== lastStoriesCarouselMode) {
+    renderStoryGrid();
+  }
   if (currentRoute.pathname === "/portfolio/story/" && activeStorySlug && getMasonryColumnCount() !== lastMasonryCols) {
     const st = (CFG.stories || []).find((s) => s.slug === activeStorySlug);
     if (st) renderStoryGallery(st);
