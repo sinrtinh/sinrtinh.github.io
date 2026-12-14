@@ -34,6 +34,19 @@ window.SINX_CONFIG = {
     responseTimeVi: "Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)",
   },
 
+  about: {
+    photo: "saigon-balcony",
+    titleEn: "Present, quiet, and intentional.",
+    titleVi: "Hiện diện, lặng lẽ và chân thành.",
+    body1En:
+      "Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.",
+    body1Vi:
+      "Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, sống chậm lại và tận hưởng từng phút giây bên người thương.",
+    body2En: "Based in Saigon and available across Vietnam — Da Lat, Hoi An, Phu Quoc, Ha Long — and worldwide.",
+    body2Vi:
+      "Hoạt động tại Sài Gòn và sẵn sàng đồng hành khắp Việt Nam — Đà Lạt, Hội An, Phú Quốc, Hạ Long — cùng các điểm đến quốc tế.",
+  },
+
   /**
    * Thư viện ảnh tự host (WebP + JPEG đa kích thước để tải cực nhanh).
    * Khi có thêm ảnh mới, bạn chỉ cần bỏ file vào /assets/photos/ hoặc dùng link trực tiếp.

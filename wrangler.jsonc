@@ -7,6 +7,12 @@
       "name": "EMAIL"
     }
   ],
+  "r2_buckets": [
+    {
+      "binding": "MEDIA",
+      "bucket_name": "sinx-media"
+    }
+  ],
   "assets": {
     "directory": ".",
     "binding": "ASSETS",

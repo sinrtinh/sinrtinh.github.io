@@ -1,6 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /clients/
+Disallow: /admin/
 Disallow: /mobile-preview/
 Disallow: /ban-goc/
 

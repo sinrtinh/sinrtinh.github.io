@@ -1,17 +1,28 @@
 /**
  * Cloudflare Worker entrypoint for SINX PHOTO.
  *
- * - All HTML, CSS, JS, and photos are served directly as free, unlimited
- *   Cloudflare Static Assets (this Worker is NEVER invoked for them).
- * - `/api/contact` sends booking & gallery selection emails directly via
+ * - All public HTML, CSS, JS, and bundled photos are served directly as free,
+ *   unlimited Cloudflare Static Assets (this Worker is NEVER invoked for them).
+ * - `/api/site-data` serves live CMS overrides stored in R2 (`site-data.json`).
+ * - `/api/admin/*` provides password-protected (HMAC-SHA256 HttpOnly cookie)
+ *   endpoints for uploading optimized photos/videos to R2 (`sinx-media`) and
+ *   saving portfolio/content updates without touching GitHub or code.
+ * - `/api/contact` sends booking & client selection emails directly via
  *   Cloudflare Email Service (`env.EMAIL`) to `sinx.photo@gmail.com`.
- * - `/assets/videos/*` serves proper HTTP 206 Partial Content / Accept-Ranges
+ * - `/assets/videos/*` serves HTTP 206 Partial Content / Accept-Ranges
  *   byte-range responses so iOS Safari plays inline MP4 videos smoothly.
  */
 
 const RECIPIENT_EMAIL = "sinx.photo@gmail.com";
 const SENDER_EMAIL = "noreply@sinxphoto.com";
 const SENDER_NAME = "SINX PHOTO Website";
+const MEDIA_ORIGIN = "https://media.sinxphoto.com";
+const SITE_DATA_KEY = "site-data.json";
+const ADMIN_COOKIE_NAME = "sinx_admin";
+const ADMIN_SESSION_TTL_SEC = 7 * 24 * 60 * 60; // 7 days
+const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB per file
+const MAX_JSON_BYTES = 5 * 1024 * 1024; // 5 MB site-data.json
+
 const ALLOWED_ORIGINS = new Set([
   "https://sinxphoto.com",
   "https://www.sinxphoto.com",
@@ -19,6 +30,15 @@ const ALLOWED_ORIGINS = new Set([
   "http://localhost:8080",
   "http://127.0.0.1:8080",
 ]);
+
+const ALLOWED_UPLOAD_TYPES = new Set([
+  "image/webp",
+  "image/jpeg",
+  "image/png",
+  "video/mp4",
+]);
+
+const SAFE_MEDIA_KEY_RE = /^(photos|videos)\/[a-z0-9][a-z0-9._/-]{1,160}\.(webp|jpg|jpeg|png|mp4)$/i;
 
 function escHtml(str) {
   return String(str || "")
@@ -37,24 +57,350 @@ function isValidEmail(val) {
   return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(String(val || "").trim());
 }
 
-function jsonResponse(payload, status = 200) {
+function isAllowedOrigin(request) {
+  const origin = request.headers.get("Origin");
+  if (!origin) return true;
+  try {
+    if (origin === new URL(request.url).origin) return true;
+  } catch {
+    // ignore
+  }
+  if (ALLOWED_ORIGINS.has(origin)) return true;
+  if (origin.endsWith(".sinx-photo.workers.dev")) return true;
+  return false;
+}
+
+function isSafeMediaKey(key) {
+  if (typeof key !== "string" || key.includes("..") || key.includes("//")) return false;
+  return SAFE_MEDIA_KEY_RE.test(key);
+}
+
+function jsonResponse(payload, status = 200, extraHeaders = {}) {
   return new Response(JSON.stringify(payload), {
     status,
     headers: {
       "Content-Type": "application/json; charset=utf-8",
       "Cache-Control": "no-store",
       "X-Content-Type-Options": "nosniff",
+      ...extraHeaders,
     },
   });
 }
+
+/* ==========================================================================
+   Admin Session Crypto (Web Crypto HMAC-SHA256 + Constant-Time Compare)
+   ========================================================================== */
+
+const encoder = new TextEncoder();
+
+function toHex(buf) {
+  return Array.from(new Uint8Array(buf))
+    .map((b) => b.toString(16).padStart(2, "0"))
+    .join("");
+}
+
+function timingSafeEqualHex(a, b) {
+  if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
+  let diff = 0;
+  for (let i = 0; i < a.length; i++) {
+    diff |= a.charCodeAt(i) ^ b.charCodeAt(i);
+  }
+  return diff === 0;
+}
+
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", encoder.encode(String(text || "")));
+  return toHex(digest);
+}
+
+async function hmacSign(secret, message) {
+  const key = await crypto.subtle.importKey(
+    "raw",
+    encoder.encode(`sinx-admin-v1:${secret}`),
+    { name: "HMAC", hash: "SHA-256" },
+    false,
+    ["sign"],
+  );
+  const sig = await crypto.subtle.sign("HMAC", key, encoder.encode(message));
+  return toHex(sig);
+}
+
+function getCookie(request, name) {
+  const raw = request.headers.get("Cookie") || "";
+  for (const part of raw.split(";")) {
+    const idx = part.indexOf("=");
+    if (idx === -1) continue;
+    const k = part.slice(0, idx).trim();
+    if (k === name) return part.slice(idx + 1).trim();
+  }
+  return "";
+}
+
+async function verifyAdminSession(request, env) {
+  const secret = env && env.ADMIN_PASSWORD ? String(env.ADMIN_PASSWORD).trim() : "";
+  if (!secret) return false;
+  const token = getCookie(request, ADMIN_COOKIE_NAME);
+  if (!token || !token.includes(".")) return false;
+  const [expStr, sig] = token.split(".");
+  const exp = Number.parseInt(expStr, 10);
+  if (!Number.isFinite(exp) || exp < Date.now()) return false;
+  const expected = await hmacSign(secret, `session:${expStr}`);
+  return timingSafeEqualHex(sig, expected);
+}
+
+async function buildAdminCookie(request, env) {
+  const secret = String(env.ADMIN_PASSWORD || "").trim();
+  const exp = String(Date.now() + ADMIN_SESSION_TTL_SEC * 1000);
+  const sig = await hmacSign(secret, `session:${exp}`);
+  const isHttps = new URL(request.url).protocol === "https:";
+  const secureFlag = isHttps ? "; Secure" : "";
+  return `${ADMIN_COOKIE_NAME}=${exp}.${sig}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${ADMIN_SESSION_TTL_SEC}${secureFlag}`;
+}
+
+function clearAdminCookie(request) {
+  const isHttps = new URL(request.url).protocol === "https:";
+  const secureFlag = isHttps ? "; Secure" : "";
+  return `${ADMIN_COOKIE_NAME}=; Path=/; HttpOnly; SameSite=Strict; Max-Age=0${secureFlag}`;
+}
+
+/* ==========================================================================
+   Public Live CMS Endpoint (`/api/site-data`)
+   ========================================================================== */
+
+async function handlePublicSiteData(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return jsonResponse({ error: "Method Not Allowed" }, 405);
+  }
+  if (!env || !env.MEDIA) {
+    return jsonResponse(
+      { data: null },
+      200,
+      { "Cache-Control": "public, max-age=15, must-revalidate" },
+    );
+  }
+  try {
+    const obj = await env.MEDIA.get(SITE_DATA_KEY);
+    if (!obj) {
+      return jsonResponse(
+        { data: null },
+        200,
+        { "Cache-Control": "public, max-age=15, must-revalidate" },
+      );
+    }
+    const headers = {
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "public, max-age=15, must-revalidate",
+      "X-Content-Type-Options": "nosniff",
+    };
+    if (obj.httpEtag) headers.ETag = obj.httpEtag;
+    if (request.method === "HEAD") {
+      return new Response(null, { status: 200, headers });
+    }
+    return new Response(obj.body, { status: 200, headers });
+  } catch (err) {
+    console.error("Failed reading site-data.json from R2:", err);
+    return jsonResponse(
+      { data: null },
+      200,
+      { "Cache-Control": "no-store" },
+    );
+  }
+}
+
+/* ==========================================================================
+   Admin Studio API (`/api/admin/*`)
+   ========================================================================== */
+
+async function computeR2Usage(env) {
+  if (!env || !env.MEDIA) return { files: 0, bytes: 0, limitBytes: 10 * 1024 * 1024 * 1024 };
+  let files = 0;
+  let bytes = 0;
+  let cursor;
+  let pages = 0;
+  try {
+    do {
+      const list = await env.MEDIA.list({ limit: 500, cursor });
+      for (const obj of list.objects || []) {
+        if (obj.key === SITE_DATA_KEY) continue;
+        files += 1;
+        bytes += obj.size || 0;
+      }
+      cursor = list.truncated ? list.cursor : undefined;
+      pages += 1;
+    } while (cursor && pages < 5);
+  } catch (err) {
+    console.error("R2 usage list failed:", err);
+  }
+  return { files, bytes, limitBytes: 10 * 1024 * 1024 * 1024 };
+}
+
+async function handleAdmin(request, env, url) {
+  const path = url.pathname;
+
+  if (path === "/api/admin/status" && request.method === "GET") {
+    const configured = Boolean(env && env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim());
+    const r2Ready = Boolean(env && env.MEDIA);
+    const authenticated = configured ? await verifyAdminSession(request, env) : false;
+    return jsonResponse({
+      configured,
+      r2Ready,
+      authenticated,
+      mediaOrigin: MEDIA_ORIGIN,
+    });
+  }
+
+  if (!isAllowedOrigin(request)) {
+    return jsonResponse({ success: false, error: "Forbidden origin" }, 403);
+  }
+
+  if (path === "/api/admin/login" && request.method === "POST") {
+    const configuredPassword = env && env.ADMIN_PASSWORD ? String(env.ADMIN_PASSWORD).trim() : "";
+    if (!configuredPassword) {
+      return jsonResponse(
+        {
+          success: false,
+          code: "ADMIN_NOT_CONFIGURED",
+          error: "ADMIN_PASSWORD chưa được thiết lập trên Cloudflare.",
+        },
+        503,
+      );
+    }
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ success: false, error: "Invalid JSON" }, 400);
+    }
+    const candidate = String((body && body.password) || "").trim();
+    const [hashA, hashB] = await Promise.all([sha256Hex(candidate), sha256Hex(configuredPassword)]);
+    if (!candidate || !timingSafeEqualHex(hashA, hashB)) {
+      return jsonResponse({ success: false, error: "Mật khẩu không đúng." }, 401);
+    }
+    const cookie = await buildAdminCookie(request, env);
+    return jsonResponse({ success: true }, 200, { "Set-Cookie": cookie });
+  }
+
+  if (path === "/api/admin/logout" && request.method === "POST") {
+    return jsonResponse({ success: true }, 200, { "Set-Cookie": clearAdminCookie(request) });
+  }
+
+  // All endpoints below require authenticated admin session
+  const authed = await verifyAdminSession(request, env);
+  if (!authed) {
+    return jsonResponse({ success: false, error: "Unauthorized" }, 401);
+  }
+
+  if (!env || !env.MEDIA) {
+    return jsonResponse({ success: false, error: "R2 bucket MEDIA is not bound" }, 503);
+  }
+
+  if (path === "/api/admin/data" && request.method === "GET") {
+    const [obj, usage] = await Promise.all([env.MEDIA.get(SITE_DATA_KEY), computeR2Usage(env)]);
+    let saved = null;
+    if (obj) {
+      try {
+        saved = await obj.json();
+      } catch {
+        saved = null;
+      }
+    }
+    return jsonResponse({
+      success: true,
+      data: saved && saved.data ? saved.data : saved,
+      updatedAt: saved && saved.updatedAt ? saved.updatedAt : null,
+      mediaOrigin: MEDIA_ORIGIN,
+      usage,
+    });
+  }
+
+  if (path === "/api/admin/data" && request.method === "PUT") {
+    const rawText = await request.text();
+    if (rawText.length > MAX_JSON_BYTES) {
+      return jsonResponse({ success: false, error: "Payload too large" }, 413);
+    }
+    let body;
+    try {
+      body = JSON.parse(rawText);
+    } catch {
+      return jsonResponse({ success: false, error: "Invalid JSON" }, 400);
+    }
+    const dataObj = body && typeof body.data === "object" && body.data !== null ? body.data : body;
+    if (!dataObj || typeof dataObj !== "object" || Array.isArray(dataObj)) {
+      return jsonResponse({ success: false, error: "Invalid site data structure" }, 400);
+    }
+    const updatedAt = new Date().toISOString();
+    const wrapped = { version: 1, updatedAt, data: dataObj };
+    await env.MEDIA.put(SITE_DATA_KEY, JSON.stringify(wrapped), {
+      httpMetadata: {
+        contentType: "application/json; charset=utf-8",
+        cacheControl: "public, max-age=15, must-revalidate",
+      },
+    });
+    return jsonResponse({ success: true, updatedAt });
+  }
+
+  if (path === "/api/admin/upload" && request.method === "POST") {
+    const key = (url.searchParams.get("key") || "").trim();
+    if (!isSafeMediaKey(key)) {
+      return jsonResponse({ success: false, error: "Invalid media file key" }, 400);
+    }
+    const rawCt = (request.headers.get("Content-Type") || "").split(";")[0].trim().toLowerCase();
+    if (!ALLOWED_UPLOAD_TYPES.has(rawCt)) {
+      return jsonResponse({ success: false, error: "Unsupported media type" }, 415);
+    }
+    const contentLength = Number.parseInt(request.headers.get("Content-Length") || "0", 10);
+    if (Number.isFinite(contentLength) && contentLength > MAX_UPLOAD_BYTES) {
+      return jsonResponse({ success: false, error: "File exceeds 25 MB limit" }, 413);
+    }
+    const buf = await request.arrayBuffer();
+    if (!buf.byteLength) {
+      return jsonResponse({ success: false, error: "Empty file" }, 400);
+    }
+    if (buf.byteLength > MAX_UPLOAD_BYTES) {
+      return jsonResponse({ success: false, error: "File exceeds 25 MB limit" }, 413);
+    }
+    await env.MEDIA.put(key, buf, {
+      httpMetadata: {
+        contentType: rawCt,
+        cacheControl: "public, max-age=31536000, immutable",
+      },
+    });
+    return jsonResponse({
+      success: true,
+      key,
+      bytes: buf.byteLength,
+      url: `${MEDIA_ORIGIN}/${key}`,
+    });
+  }
+
+  if (path === "/api/admin/delete-media" && request.method === "POST") {
+    let body;
+    try {
+      body = await request.json();
+    } catch {
+      return jsonResponse({ success: false, error: "Invalid JSON" }, 400);
+    }
+    const keys = Array.isArray(body && body.keys) ? body.keys.filter(isSafeMediaKey).slice(0, 100) : [];
+    if (!keys.length) {
+      return jsonResponse({ success: true, deleted: 0 });
+    }
+    await env.MEDIA.delete(keys);
+    return jsonResponse({ success: true, deleted: keys.length });
+  }
+
+  return jsonResponse({ success: false, error: "Not Found" }, 404);
+}
+
+/* ==========================================================================
+   Direct Email Contact Endpoint (`/api/contact`)
+   ========================================================================== */
 
 async function handleContact(request, env) {
   if (request.method !== "POST") {
     return jsonResponse({ success: false, error: "Method Not Allowed" }, 405);
   }
 
-  const origin = request.headers.get("Origin");
-  if (origin && !ALLOWED_ORIGINS.has(origin) && !origin.endsWith(".sinx-photo.workers.dev")) {
+  if (!isAllowedOrigin(request)) {
     return jsonResponse({ success: false, error: "Forbidden origin" }, 403);
   }
 
@@ -198,6 +544,10 @@ async function handleContact(request, env) {
   }
 }
 
+/* ==========================================================================
+   iOS Safari MP4 Byte-Range Support (`/assets/videos/*`)
+   ========================================================================== */
+
 async function handleVideoRange(request, env, url) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method Not Allowed", {
@@ -272,6 +622,12 @@ async function handleVideoRange(request, env, url) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    if (url.pathname === "/api/site-data") {
+      return handlePublicSiteData(request, env);
+    }
+    if (url.pathname.startsWith("/api/admin/")) {
+      return handleAdmin(request, env, url);
+    }
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
     }

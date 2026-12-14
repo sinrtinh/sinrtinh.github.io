@@ -177,9 +177,107 @@ function showToast(msg) {
    Photo & Responsive Picture Helpers (Self-Hosted WebP + JPG Fallback)
    ========================================================================== */
 
+const CMS_CACHE_KEY = "sinx-cms-cache-v1";
+const DEFAULT_CFG_SNAPSHOT = {
+  photos: { ...(CFG.photos || {}) },
+  featuredPhotos: Array.isArray(CFG.featuredPhotos) ? CFG.featuredPhotos.slice() : [],
+  stories: Array.isArray(CFG.stories) ? CFG.stories.slice() : [],
+  featuredVideo: { ...(CFG.featuredVideo || {}) },
+  about: { ...(CFG.about || {}) },
+  testimonials: Array.isArray(CFG.testimonials) ? CFG.testimonials.slice() : [],
+  clientGalleries: Array.isArray(CFG.clientGalleries) ? CFG.clientGalleries.slice() : [],
+  contact: { ...(CFG.contact || {}) },
+};
+let appliedCmsSignature = "";
+
+function applySiteData(remote) {
+  if (!remote || typeof remote !== "object") return false;
+  if (remote.photos && typeof remote.photos === "object") {
+    CFG.photos = { ...DEFAULT_CFG_SNAPSHOT.photos, ...remote.photos };
+  }
+  if (Array.isArray(remote.featuredPhotos) && remote.featuredPhotos.length) {
+    CFG.featuredPhotos = remote.featuredPhotos;
+  }
+  if (Array.isArray(remote.stories) && remote.stories.length) {
+    CFG.stories = remote.stories;
+  }
+  if (remote.featuredVideo && typeof remote.featuredVideo === "object") {
+    CFG.featuredVideo = { ...DEFAULT_CFG_SNAPSHOT.featuredVideo, ...remote.featuredVideo };
+  }
+  if (remote.about && typeof remote.about === "object") {
+    CFG.about = { ...DEFAULT_CFG_SNAPSHOT.about, ...remote.about };
+  }
+  if (Array.isArray(remote.testimonials)) {
+    CFG.testimonials = remote.testimonials;
+  }
+  if (Array.isArray(remote.clientGalleries)) {
+    CFG.clientGalleries = remote.clientGalleries;
+  }
+  if (remote.contact && typeof remote.contact === "object") {
+    CFG.contact = { ...DEFAULT_CFG_SNAPSHOT.contact, ...remote.contact };
+  }
+  return true;
+}
+
+function applyCachedSiteData() {
+  try {
+    const raw = localStorage.getItem(CMS_CACHE_KEY);
+    if (!raw) return;
+    const parsed = JSON.parse(raw);
+    if (parsed && parsed.data && typeof parsed.data === "object") {
+      applySiteData(parsed.data);
+      appliedCmsSignature = String(parsed.updatedAt || JSON.stringify(parsed.data).length);
+    }
+  } catch {
+    // Ignore invalid storage cache
+  }
+}
+
+async function loadLiveSiteData() {
+  if (!isHttp) return;
+  try {
+    const res = await fetch("/api/site-data", {
+      headers: { Accept: "application/json" },
+      cache: "no-cache",
+    });
+    if (!res.ok) return;
+    const payload = await res.json();
+    const remoteData = payload && payload.data && typeof payload.data === "object" ? payload.data : null;
+    if (!remoteData) return;
+    const sig = String(payload.updatedAt || JSON.stringify(remoteData).length);
+    try {
+      localStorage.setItem(CMS_CACHE_KEY, JSON.stringify({ updatedAt: payload.updatedAt || null, data: remoteData }));
+    } catch {
+      // Ignore storage quota errors
+    }
+    if (sig !== appliedCmsSignature) {
+      appliedCmsSignature = sig;
+      applySiteData(remoteData);
+      const savedScrollY = window.scrollY;
+      renderRoute(false);
+      if (savedScrollY > 0) window.scrollTo(0, savedScrollY);
+    }
+  } catch {
+    // Graceful offline / GitHub Pages fallback
+  }
+}
+
 function getPhotoMeta(key) {
   const photos = CFG.photos || {};
   return photos[key] || photos["saigon-blossoms"] || { base: "/assets/photos/saigon-blossoms", pos: "50% 45%", posMobile: "50% 45%" };
+}
+
+function photoPrimaryUrl(meta, preferredSize = 1600) {
+  if (!meta) return "/assets/photos/saigon-blossoms-1600.jpg";
+  if (meta.url) return meta.url;
+  const ext = meta.format === "jpg" ? "jpg" : "webp";
+  return `${meta.base}-${preferredSize}.${ext}`;
+}
+
+function photoFallbackUrl(meta, preferredSize = 1600) {
+  if (!meta) return "/assets/photos/saigon-blossoms-1600.jpg";
+  if (meta.url) return meta.url;
+  return `${meta.base}-${preferredSize}.jpg`;
 }
 
 function pictureMarkup(key, alt, options = {}) {
@@ -189,15 +287,28 @@ function pictureMarkup(key, alt, options = {}) {
   const extraClass = [options.className || "", options.mono ? "photo-mono" : ""].filter(Boolean).join(" ");
   const style = `--pos:${meta.pos || "50% 45%"};--pos-mobile:${meta.posMobile || meta.pos || "50% 45%"}`;
   const textAlt = escHtml(alt || (lang === "vi" ? meta.altVi : meta.altEn) || "");
+  const loading = options.loading || "eager";
+
+  if (meta.url) {
+    return `<picture>
+    <img src="${escHtml(meta.url)}" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" />
+  </picture>`;
+  }
+
+  if (meta.format === "jpg") {
+    return `<picture>
+    <img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w, ${meta.base}-2400.jpg 2400w" sizes="${sizes}" src="${meta.base}-1600.jpg" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" />
+  </picture>`;
+  }
 
   return `<picture>
     <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w, ${meta.base}-2400.webp 2400w" sizes="${sizes}" />
-    <img src="${meta.base}-1600.webp" alt="${textAlt}" loading="eager" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.src='${meta.base}-1600.jpg'" />
+    <img src="${meta.base}-1600.webp" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.src='${meta.base}-1600.jpg'" />
   </picture>`;
 }
 
 function photoDownloadUrl(key) {
-  return getPhotoMeta(key).base + "-1600.jpg";
+  return photoFallbackUrl(getPhotoMeta(key), 1600);
 }
 
 /* ==========================================================================
@@ -416,11 +527,13 @@ function showGallery() {
   if (!item) return;
   const imgEl = $("galleryimg");
   const meta = getPhotoMeta(item.photo);
+  const primarySrc = photoPrimaryUrl(meta, 1600);
+  const fallbackSrc = photoFallbackUrl(meta, 1600);
   imgEl.onerror = function () {
     this.onerror = null;
-    this.src = meta.base + "-1600.jpg";
+    if (this.src !== fallbackSrc) this.src = fallbackSrc;
   };
-  imgEl.src = meta.base + "-1600.webp";
+  imgEl.src = primarySrc;
   imgEl.alt = (lang === "vi" ? item.descVi : item.descEn) || "";
   imgEl.className = item.mono ? "photo-mono" : "";
 
@@ -1337,7 +1450,11 @@ function instagramCardMarkup(post, profileUrl, idx = 0) {
     mediaHtml = `<img src="${escHtml(post.imageUrl)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" referrerpolicy="no-referrer"${fbAttr} />`;
   } else {
     const meta = getPhotoMeta(post.photo);
-    mediaHtml = `<picture>
+    mediaHtml = meta.url
+      ? `<img src="${escHtml(meta.url)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />`
+      : meta.format === "jpg"
+        ? `<img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w" sizes="(max-width:767px) 48vw, 290px" src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />`
+        : `<picture>
       <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w" sizes="(max-width:767px) 48vw, 290px" />
       <img src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />
     </picture>`;
@@ -1686,7 +1803,7 @@ function renderHomeVideography() {
     }
     const mp4Src = fv.mp4Url || "/assets/videos/sinx-featured-film.mp4";
     frame.innerHTML = `<video id="home-video-el" class="home-video-media" controls playsinline preload="auto" poster="${escHtml(
-      posterMeta.base + "-1600.jpg",
+      photoFallbackUrl(posterMeta, 1600),
     )}"><source src="${escHtml(mp4Src)}" type="video/mp4" /></video>`;
     const vid = $("home-video-el");
     if (vid && typeof vid.play === "function") {
@@ -1707,8 +1824,28 @@ function renderHome() {
   if ($("home-intl-photo")) {
     $("home-intl-photo").innerHTML = pictureMarkup("saigon-riverside", "", { sizes: "(max-width:900px) 100vw, 45vw" });
   }
+  const aboutCfg = CFG.about || {};
   if ($("home-about-photo")) {
-    $("home-about-photo").innerHTML = pictureMarkup("saigon-balcony", "", { sizes: "(max-width:900px) 100vw, 45vw" });
+    $("home-about-photo").innerHTML = pictureMarkup(aboutCfg.photo || "saigon-balcony", "", {
+      sizes: "(max-width:900px) 100vw, 45vw",
+    });
+  }
+  const homeAboutSec = $("about");
+  if (homeAboutSec && (aboutCfg.titleEn || aboutCfg.titleVi || aboutCfg.body1En || aboutCfg.body1Vi)) {
+    const h2 = homeAboutSec.querySelector("h2");
+    const ps = homeAboutSec.querySelectorAll("p");
+    if (h2) {
+      if (aboutCfg.titleEn) h2.setAttribute("data-en", aboutCfg.titleEn);
+      if (aboutCfg.titleVi) h2.setAttribute("data-vi", aboutCfg.titleVi);
+    }
+    if (ps[0]) {
+      if (aboutCfg.body1En) ps[0].setAttribute("data-en", aboutCfg.body1En);
+      if (aboutCfg.body1Vi) ps[0].setAttribute("data-vi", aboutCfg.body1Vi);
+    }
+    if (ps[1]) {
+      if (aboutCfg.body2En) ps[1].setAttribute("data-en", aboutCfg.body2En);
+      if (aboutCfg.body2Vi) ps[1].setAttribute("data-vi", aboutCfg.body2Vi);
+    }
   }
 
   bindHeroSlider();
@@ -2057,22 +2194,29 @@ function renderStoryGallery(story) {
     const posStyle = photo.pos ? `--tile-pos:${photo.pos};` : meta.pos ? `--tile-pos:${meta.pos};` : "";
     const imgClass = `px-tile-img${photo.aspect ? " has-aspect" : ""}${photo.mono || story.mono ? " photo-mono" : ""}`;
     const sizes = numCols === 3 ? "(max-width:1023px) 50vw, 33vw" : "50vw";
-
-    const tile = document.createElement("div");
-    tile.className = "px-tile";
-    tile.innerHTML = `
-      <button type="button" class="px-tile-open" aria-label="${escHtml(photo[lang] || story[lang])}">
-        <picture>
+    const loadingAttr = idx < 4 ? "eager" : "lazy";
+    const altText = escHtml(photo[lang] || story[lang]);
+    const pictureHtml = meta.url
+      ? `<img class="${imgClass}" src="${escHtml(meta.url)}" alt="${altText}" style="${aspectStyle}${posStyle}" loading="${loadingAttr}" decoding="async" />`
+      : meta.format === "jpg"
+        ? `<img class="${imgClass}" srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w" sizes="${sizes}" src="${meta.base}-1600.jpg" alt="${altText}" style="${aspectStyle}${posStyle}" loading="${loadingAttr}" decoding="async" />`
+        : `<picture>
           <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w" sizes="${sizes}" />
           <img
             class="${imgClass}"
             src="${meta.base}-1600.jpg"
-            alt="${escHtml(photo[lang] || story[lang])}"
+            alt="${altText}"
             style="${aspectStyle}${posStyle}"
-            loading="${idx < 4 ? "eager" : "lazy"}"
+            loading="${loadingAttr}"
             decoding="async"
           />
-        </picture>
+        </picture>`;
+
+    const tile = document.createElement("div");
+    tile.className = "px-tile";
+    tile.innerHTML = `
+      <button type="button" class="px-tile-open" aria-label="${altText}">
+        ${pictureHtml}
       </button>
       <button type="button" class="px-tile-fav" aria-pressed="${String(isFav)}" aria-label="${isFav ? "Remove favorite" : "Favorite photo"}">
         <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -2100,7 +2244,8 @@ function renderStoryGallery(story) {
       if (colHeights[c] < colHeights[shortest]) shortest = c;
     }
     cols[shortest].append(tile);
-    colHeights[shortest] += 1 / parseAspectRatio(photo.aspect);
+    const naturalRatio = !photo.aspect && meta.w && meta.h ? meta.w / meta.h : parseAspectRatio(photo.aspect);
+    colHeights[shortest] += 1 / (naturalRatio || 1.5);
   });
 
   wrap.replaceChildren(masonry);
@@ -2688,14 +2833,29 @@ function renderInfoPage() {
 }
 
 function renderAboutPage() {
+  const a = CFG.about || {};
+  const titleEn = a.titleEn || "Present, quiet, and intentional.";
+  const titleVi = a.titleVi || "Hiện diện, lặng lẽ và chân thành.";
+  const body1En =
+    a.body1En ||
+    "Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.";
+  const body1Vi =
+    a.body1Vi ||
+    "Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, tận hưởng từng phút giây bên những người thân yêu.";
+  const body2En =
+    a.body2En ||
+    "Based in Saigon and available across Da Lat, Phu Quoc, Hoi An, and wherever your story takes you — serving both local and international couples in English and Vietnamese.";
+  const body2Vi =
+    a.body2Vi ||
+    "Hoạt động tại Sài Gòn và sẵn sàng đồng hành tại Đà Lạt, Phú Quốc, Hội An hay bất cứ nơi nào câu chuyện của hai bạn diễn ra.";
   $("main").innerHTML = `
     <section id="about" class="section about">
-      ${pictureMarkup("saigon-balcony", "Behind the lens at SINX PHOTO")}
+      ${pictureMarkup(a.photo || "saigon-balcony", "Behind the lens at SINX PHOTO")}
       <div>
         <span class="eyebrow" data-en="BEHIND THE LENS" data-vi="SAU ỐNG KÍNH">BEHIND THE LENS</span>
-        <h2 data-en="Present, quiet, and intentional." data-vi="Hiện diện, lặng lẽ và chân thành.">Present, quiet, and intentional.</h2>
-        <p data-en="Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love." data-vi="Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, tận hưởng từng phút giây bên những người thân yêu.">Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.</p>
-        <p class="muted" data-en="Based in Saigon and available across Da Lat, Phu Quoc, Hoi An, and wherever your story takes you — serving both local and international couples in English and Vietnamese." data-vi="Hoạt động tại Sài Gòn và sẵn sàng đồng hành tại Đà Lạt, Phú Quốc, Hội An hay bất cứ nơi nào câu chuyện của hai bạn diễn ra.">Based in Saigon and available across Da Lat, Phu Quoc, Hoi An, and wherever your story takes you — serving both local and international couples in English and Vietnamese.</p>
+        <h2 data-en="${escHtml(titleEn)}" data-vi="${escHtml(titleVi)}">${escHtml(lang === "vi" ? titleVi : titleEn)}</h2>
+        <p data-en="${escHtml(body1En)}" data-vi="${escHtml(body1Vi)}">${escHtml(lang === "vi" ? body1Vi : body1En)}</p>
+        <p class="muted" data-en="${escHtml(body2En)}" data-vi="${escHtml(body2Vi)}">${escHtml(lang === "vi" ? body2Vi : body2En)}</p>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
           <a href="/contact/" class="btn" data-en="Let's get to know each other" data-vi="Cùng trò chuyện">Let's get to know each other</a>
           <a href="/portfolio/photography/" class="btn light" data-en="View Photography" data-vi="Xem Nhiếp ảnh">View Photography</a>
@@ -3802,5 +3962,7 @@ if ($("mobile-back-top")) {
 }
 
 syncMobileHeroHeight(true);
+applyCachedSiteData();
 renderRoute(false);
 showInitialSinxLoader();
+loadLiveSiteData();
