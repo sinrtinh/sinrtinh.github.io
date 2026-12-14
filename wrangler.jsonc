@@ -1,0 +1,14 @@
+{
+  "name": "sinx-photo",
+  "compatibility_date": "2026-12-14",
+  "main": "./worker.js",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/assets/videos/*"]
+  },
+  "preview_urls": true,
+  "previews": {}
+}
