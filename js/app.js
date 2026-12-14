@@ -1559,6 +1559,87 @@ function renderHomeInstagram(forceFallback = false) {
   });
 }
 
+function extractYouTubeId(url) {
+  const s = String(url || "").trim();
+  const m = s.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : "";
+}
+
+function extractVimeoId(url) {
+  const s = String(url || "").trim();
+  const m = s.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+  return m ? m[1] : "";
+}
+
+function renderHomeVideography() {
+  const frame = $("home-video-player");
+  if (!frame) return;
+  const fv = CFG.featuredVideo || {};
+  const title = (lang === "vi" ? fv.titleVi : fv.titleEn) || "SINX PHOTO Film";
+  const desc = (lang === "vi" ? fv.descVi : fv.descEn) || "";
+  const tag = (lang === "vi" ? fv.tagVi : fv.tagEn) || "VIDEOGRAPHY";
+  const badgeText = fv.duration ? `${tag} · ${fv.duration}` : tag;
+
+  if ($("home-video-caption")) {
+    $("home-video-caption").textContent = `${title}${desc ? " — " + desc : ""}`;
+  }
+  if (frame.dataset.playing === "true") return;
+
+  const posterKey = fv.posterPhoto || "saigon-blossoms";
+  const posterMeta = getPhotoMeta(posterKey);
+
+  frame.innerHTML = `
+    <button type="button" class="home-video-poster" id="home-video-play-btn" aria-label="${escHtml(
+      (lang === "vi" ? "Phát video: " : "Play film: ") + title,
+    )}">
+      ${pictureMarkup(posterKey, title, { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
+      <div class="home-video-scrim">
+        <span class="home-video-badge">${escHtml(badgeText)}</span>
+        <span class="home-video-play" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.5v13l11-6.5z" />
+          </svg>
+        </span>
+        <div class="home-video-copy">
+          <h3>${escHtml(title)}</h3>
+          ${desc ? `<p>${escHtml(desc)}</p>` : ""}
+        </div>
+      </div>
+    </button>`;
+
+  const playBtn = $("home-video-play-btn");
+  if (!playBtn) return;
+  playBtn.onclick = () => {
+    frame.dataset.playing = "true";
+    const ytId = extractYouTubeId(fv.youtubeUrl);
+    const vmId = extractVimeoId(fv.vimeoUrl);
+    if (ytId) {
+      frame.innerHTML = `<iframe class="home-video-media" src="https://www.youtube.com/embed/${encodeURIComponent(
+        ytId,
+      )}?autoplay=1&rel=0&modestbranding=1" title="${escHtml(
+        title,
+      )}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      return;
+    }
+    if (vmId) {
+      frame.innerHTML = `<iframe class="home-video-media" src="https://player.vimeo.com/video/${encodeURIComponent(
+        vmId,
+      )}?autoplay=1&title=0&byline=0&portrait=0" title="${escHtml(
+        title,
+      )}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      return;
+    }
+    const mp4Src = fv.mp4Url || "/assets/videos/sinx-featured-film.mp4";
+    frame.innerHTML = `<video id="home-video-el" class="home-video-media" controls playsinline preload="auto" poster="${escHtml(
+      posterMeta.base + "-1600.jpg",
+    )}"><source src="${escHtml(mp4Src)}" type="video/mp4" /></video>`;
+    const vid = $("home-video-el");
+    if (vid && typeof vid.play === "function") {
+      vid.play().catch(() => {});
+    }
+  };
+}
+
 /* ==========================================================================
    Page Renderers
    ========================================================================== */
@@ -1578,6 +1659,7 @@ function renderHome() {
   bindHeroSlider();
   bindFeaturedSlider();
   bindPortfolioControls();
+  renderHomeVideography();
   renderTestimonialsGrid("home-testimonials-grid");
   renderContactChannels("home-contact-channels");
   if ($("home-contact-form-wrap")) {
@@ -2848,6 +2930,7 @@ function renderLanguageContent() {
     $("page-contact-form-wrap").innerHTML = contactFormHtml();
     bindContactForm();
   }
+  if ($("home-video-player")) renderHomeVideography();
   if ($("home-instagram")) renderHomeInstagram();
   if (currentRoute.pathname === "/clients/") renderClientPage();
   if (currentRoute.pathname === "/international/") renderInternationalPage();

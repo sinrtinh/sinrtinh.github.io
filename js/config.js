@@ -489,6 +489,27 @@ window.SINX_CONFIG = {
     },
   ],
 
+  /**
+   * Video nổi bật hiển thị trực tiếp ở mục Videography trên trang chủ (bấm Play xem ngay tại chỗ).
+   * Hỗ trợ cả 3 nguồn (ưu tiên theo thứ tự):
+   * - youtubeUrl: dán link YouTube (VD: "https://youtu.be/xxxx" hoặc "https://www.youtube.com/watch?v=xxxx")
+   * - vimeoUrl: dán link Vimeo (VD: "https://vimeo.com/123456789")
+   * - mp4Url: đường dẫn file .mp4 lưu trực tiếp trên web (mặc định đang dùng phim mẫu HD)
+   */
+  featuredVideo: {
+    youtubeUrl: "",
+    vimeoUrl: "",
+    mp4Url: "/assets/videos/sinx-featured-film.mp4",
+    posterPhoto: "saigon-blossoms",
+    duration: "00:14",
+    tagEn: "FEATURED WEDDING FILM · SAIGON",
+    tagVi: "PHIM PHÓNG SỰ CƯỚI NỔI BẬT · SÀI GÒN",
+    titleEn: "Quiet Vows & Honest Emotions",
+    titleVi: "Lời hẹn ước & Cảm xúc chân thật",
+    descEn: "Press play to watch directly here — unscripted movement, real voices, and warm Saigon light.",
+    descVi: "Nhấn nút phát để xem trực tiếp ngay tại đây — chuyển động tự nhiên, âm thanh thật và ánh nắng Sài Gòn.",
+  },
+
   weddingFilms: [
     {
       id: "ceremony-saigon",
