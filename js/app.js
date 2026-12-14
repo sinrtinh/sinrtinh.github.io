@@ -1018,6 +1018,16 @@ function contactFormHtml(preselectedService = "", prefilledNote = "") {
   </form>`;
 }
 
+async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), timeoutMs);
+  try {
+    return await fetch(url, { ...options, signal: controller.signal });
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 function bindContactForm() {
   const form = $("contactform");
   if (!form) return;
@@ -1079,6 +1089,8 @@ function bindContactForm() {
 
     submitBtn.disabled = true;
     submitBtn.textContent = lang === "vi" ? "Đang gửi..." : "Sending...";
+    resultEl.className = "";
+    resultEl.textContent = "";
     copyBtn.hidden = true;
     mailtoBtn.hidden = true;
 
@@ -1087,48 +1099,89 @@ function bindContactForm() {
       let needsActivation = false;
 
       if (cfgContact.web3formsKey) {
-        const res = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            access_key: cfgContact.web3formsKey,
-            subject: `[SINX PHOTO] New Inquiry from ${names} (${service})`,
-            from_name: "SINX PHOTO Website",
-            replyto: email,
-            names,
-            email,
-            phone,
-            date,
-            service,
-            message: msg,
-          }),
-        });
+        const res = await fetchWithTimeout(
+          "https://api.web3forms.com/submit",
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              access_key: cfgContact.web3formsKey,
+              subject: `[SINX PHOTO] New Inquiry from ${names} (${service})`,
+              from_name: "SINX PHOTO Website",
+              replyto: email,
+              names,
+              email,
+              phone,
+              date,
+              service,
+              message: msg,
+            }),
+          },
+          10000,
+        );
         const json = await res.json();
         sent = json.success === true || json.success === "true";
       } else {
-        const endpointId = cfgContact.formsubmitAlias || targetEmail;
-        const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(endpointId)}`, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: `[SINX PHOTO] Yêu cầu tư vấn từ ${names} — ${service}`,
-            _replyto: email,
-            _template: "table",
-            _captcha: "false",
-            _honey: "",
-            "Tên hai bạn / Names": names,
-            Email: email,
-            "Điện thoại / WhatsApp / Zalo": phone,
-            "Ngày dự kiến / Proposed Date": date,
-            "Dịch vụ / Service": service,
-            "Câu chuyện / Message": msg,
-          }),
-        });
-        const json = await res.json();
-        sent = json.success === true || json.success === "true";
-        const errMsg = String(json.message || "").toLowerCase();
-        if (!sent && (errMsg.includes("activat") || errMsg.includes("confirm"))) {
-          needsActivation = true;
+        // 1) Try same-origin Cloudflare Email Worker first (instant, zero 3rd-party dependency)
+        if (isHttp) {
+          try {
+            const cfRes = await fetchWithTimeout(
+              "/api/contact",
+              {
+                method: "POST",
+                headers: { "Content-Type": "application/json", Accept: "application/json" },
+                body: JSON.stringify({
+                  kind: "inquiry",
+                  _honey: "",
+                  names,
+                  email,
+                  phone,
+                  date,
+                  service,
+                  message: msg,
+                }),
+              },
+              8000,
+            );
+            const cfJson = await cfRes.json().catch(() => ({}));
+            if (cfRes.ok && cfJson.success === true) {
+              sent = true;
+            }
+          } catch {
+            // Fall through to relay fallback below
+          }
+        }
+
+        // 2) Fallback to FormSubmit with strict 8s timeout (never hang on Sending...)
+        if (!sent) {
+          const endpointId = cfgContact.formsubmitAlias || targetEmail;
+          const res = await fetchWithTimeout(
+            `https://formsubmit.co/ajax/${encodeURIComponent(endpointId)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                _subject: `[SINX PHOTO] Yêu cầu tư vấn từ ${names} — ${service}`,
+                _replyto: email,
+                _template: "table",
+                _captcha: "false",
+                _honey: "",
+                "Tên hai bạn / Names": names,
+                Email: email,
+                "Điện thoại / WhatsApp / Zalo": phone,
+                "Ngày dự kiến / Proposed Date": date,
+                "Dịch vụ / Service": service,
+                "Câu chuyện / Message": msg,
+              }),
+            },
+            8000,
+          );
+          const json = await res.json();
+          sent = json.success === true || json.success === "true";
+          const errMsg = String(json.message || "").toLowerCase();
+          if (!sent && (errMsg.includes("activat") || errMsg.includes("confirm"))) {
+            needsActivation = true;
+          }
         }
       }
 
@@ -2306,22 +2359,57 @@ function renderClientPage() {
     sendBtn.disabled = true;
     sendBtn.textContent = lang === "vi" ? "Đang gửi..." : "Sending...";
     try {
-      const endpointId = cfgC.formsubmitAlias || targetEmail;
-      const res = await fetch(`https://formsubmit.co/ajax/${encodeURIComponent(endpointId)}`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          _subject: `[SINX PHOTO] Danh sách chọn ảnh — ${gallery.couple} (${gallery.code})`,
-          _template: "table",
-          _captcha: "false",
-          "Cặp đôi / Couple": gallery.couple,
-          "Mã album / Code": gallery.code,
-          "Số lượng / Count": String(selected.length),
-          "Ảnh đã chọn / Selected": selected.join(", "),
-        }),
-      });
-      const json = await res.json();
-      if (json.success === true || json.success === "true") {
+      let sent = false;
+      if (isHttp) {
+        try {
+          const cfRes = await fetchWithTimeout(
+            "/api/contact",
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json", Accept: "application/json" },
+              body: JSON.stringify({
+                kind: "client-selection",
+                _honey: "",
+                couple: gallery.couple,
+                code: gallery.code,
+                selected,
+              }),
+            },
+            8000,
+          );
+          const cfJson = await cfRes.json().catch(() => ({}));
+          if (cfRes.ok && cfJson.success === true) {
+            sent = true;
+          }
+        } catch {
+          // Fall through to FormSubmit fallback
+        }
+      }
+
+      if (!sent) {
+        const endpointId = cfgC.formsubmitAlias || targetEmail;
+        const res = await fetchWithTimeout(
+          `https://formsubmit.co/ajax/${encodeURIComponent(endpointId)}`,
+          {
+            method: "POST",
+            headers: { "Content-Type": "application/json", Accept: "application/json" },
+            body: JSON.stringify({
+              _subject: `[SINX PHOTO] Danh sách chọn ảnh — ${gallery.couple} (${gallery.code})`,
+              _template: "table",
+              _captcha: "false",
+              "Cặp đôi / Couple": gallery.couple,
+              "Mã album / Code": gallery.code,
+              "Số lượng / Count": String(selected.length),
+              "Ảnh đã chọn / Selected": selected.join(", "),
+            }),
+          },
+          8000,
+        );
+        const json = await res.json();
+        sent = json.success === true || json.success === "true";
+      }
+
+      if (sent) {
         showToast(
           lang === "vi"
             ? `Đã gửi ${selected.length} ảnh đã chọn đến ${targetEmail}!`
