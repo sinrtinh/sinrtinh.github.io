@@ -12,7 +12,7 @@
       href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;1,400&family=Montserrat:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="/admin/admin.css?v=20261214e" />
+    <link rel="stylesheet" href="/admin/admin.css?v=20261214f" />
   </head>
   <body>
     <!-- Gate: Setup / Login -->
@@ -140,9 +140,75 @@
       </div>
     </dialog>
 
+    <!-- Visual Focal Point & Zoom Modal -->
+    <dialog id="focal-editor-dialog" class="modal focal-modal">
+      <div class="modal-head">
+        <div>
+          <h3>Chỉnh vùng hiển thị &amp; Zoom ảnh</h3>
+          <span class="hint" id="focal-subtitle">Chạm hoặc kéo chấm tròn trực tiếp trên ảnh để chọn vùng muốn hiện rõ nhất</span>
+        </div>
+        <button type="button" id="focal-close" class="icon-btn" aria-label="Đóng">×</button>
+      </div>
+      <div class="modal-body">
+        <div class="focal-mode-bar">
+          <div class="segmented" role="tablist" aria-label="Chế độ thiết bị">
+            <button type="button" class="seg-btn active" id="focal-mode-desktop" data-fmode="desktop">PC (Ngang 16:9)</button>
+            <button type="button" class="seg-btn" id="focal-mode-mobile" data-fmode="mobile">Mobile (Dọc 9:16)</button>
+          </div>
+          <label class="check-field">
+            <input type="checkbox" id="focal-sync-mobile" />
+            <span>Đồng bộ Mobile giống PC</span>
+          </label>
+        </div>
+
+        <div class="focal-layout">
+          <div class="focal-canvas-col">
+            <div class="focal-stage-wrap">
+              <div id="focal-stage" class="focal-stage" aria-label="Kéo để chọn tâm ảnh">
+                <img id="focal-source-img" alt="Ảnh đang chỉnh" draggable="false" />
+                <div class="focal-grid-lines" aria-hidden="true"></div>
+                <div id="focal-pin" class="focal-pin" aria-hidden="true"><span></span></div>
+              </div>
+            </div>
+
+            <div class="focal-controls-box">
+              <div class="range-row">
+                <span>Phóng to (Zoom): <strong id="focal-zoom-val">100%</strong></span>
+                <span class="hint" id="focal-coord-val">Tâm: X 50% · Y 45%</span>
+              </div>
+              <input type="range" id="focal-zoom-range" min="100" max="160" step="1" value="100" />
+              <div class="focal-quick-row">
+                <button type="button" id="focal-reset-btn" class="btn small">Đặt lại mặc định (50% · 100%)</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="focal-previews">
+            <div class="focal-preview-card active" id="focal-card-desktop">
+              <div class="focal-preview-label">Xem trước PC (16:9)</div>
+              <div class="focal-frame focal-frame-pc">
+                <img id="focal-prev-desktop" alt="Xem trước PC" />
+              </div>
+            </div>
+            <div class="focal-preview-card" id="focal-card-mobile">
+              <div class="focal-preview-label">Xem trước Mobile (9:16)</div>
+              <div class="focal-frame focal-frame-mobile">
+                <img id="focal-prev-mobile" alt="Xem trước Mobile" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="focal-footer">
+          <button type="button" id="focal-cancel-btn" class="btn ghost">Hủy</button>
+          <button type="button" id="focal-apply-btn" class="btn primary">Áp dụng khung hình</button>
+        </div>
+      </div>
+    </dialog>
+
     <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20261214e"></script>
-    <script src="/admin/admin.js?v=20261214e"></script>
+    <script src="/js/config.js?v=20261214f"></script>
+    <script src="/admin/admin.js?v=20261214f"></script>
   </body>
 </html>

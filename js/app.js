@@ -164,6 +164,73 @@ function escHtml(str) {
     .replace(/"/g, "&quot;");
 }
 
+function sanitizeRichHtml(input) {
+  const raw = String(input == null ? "" : input);
+  if (!raw) return "";
+  if (!/[<&]/.test(raw)) return escHtml(raw).replace(/\n/g, "<br>");
+  const ALLOWED_TAGS = new Set(["STRONG", "B", "EM", "I", "U", "BR", "P", "DIV", "SPAN", "UL", "OL", "LI", "H3", "H4", "A"]);
+  const tpl = document.createElement("template");
+  tpl.innerHTML = raw;
+
+  function cleanStyle(styleText) {
+    const out = [];
+    for (const part of String(styleText || "").split(";")) {
+      const idx = part.indexOf(":");
+      if (idx === -1) continue;
+      const prop = part.slice(0, idx).trim().toLowerCase();
+      const val = part.slice(idx + 1).trim();
+      if (!val || /expression|url\s*\(|javascript:/i.test(val)) continue;
+      if (prop === "font-size" && /^(\d{1,2}(\.\d+)?(px|em|rem|%)|small|medium|large|x-large)$/.test(val)) {
+        out.push(`font-size:${val}`);
+      } else if (prop === "text-align" && /^(left|center|right|justify)$/.test(val)) {
+        out.push(`text-align:${val}`);
+      } else if (prop === "font-weight" && /^(300|400|500|600|700|bold|normal)$/.test(val)) {
+        out.push(`font-weight:${val}`);
+      } else if (prop === "font-style" && /^(italic|normal)$/.test(val)) {
+        out.push(`font-style:${val}`);
+      } else if (prop === "text-decoration" && /^(underline|none)$/.test(val)) {
+        out.push(`text-decoration:${val}`);
+      } else if (prop === "color" && /^(#[0-9a-fA-F]{3,8}|rgb\(\s*\d{1,3}\s*,\s*\d{1,3}\s*,\s*\d{1,3}\s*\))$/.test(val)) {
+        out.push(`color:${val}`);
+      }
+    }
+    return out.join(";");
+  }
+
+  function walk(node) {
+    if (node.nodeType === 3) return document.createTextNode(node.nodeValue || "");
+    if (node.nodeType !== 1) return document.createDocumentFragment();
+    const tag = node.tagName.toUpperCase();
+    if (tag === "SCRIPT" || tag === "STYLE" || tag === "IFRAME" || tag === "OBJECT") {
+      return document.createDocumentFragment();
+    }
+    if (!ALLOWED_TAGS.has(tag)) {
+      const frag = document.createDocumentFragment();
+      for (const ch of Array.from(node.childNodes)) frag.appendChild(walk(ch));
+      return frag;
+    }
+    const cleanEl = document.createElement(tag.toLowerCase());
+    const st = cleanStyle(node.getAttribute("style"));
+    if (st) cleanEl.setAttribute("style", st);
+    if (tag === "A") {
+      const href = (node.getAttribute("href") || "").trim();
+      if (/^(https?:\/\/|mailto:|tel:|\/)/i.test(href)) {
+        cleanEl.setAttribute("href", href);
+        if (/^https?:\/\//i.test(href)) {
+          cleanEl.setAttribute("target", "_blank");
+          cleanEl.setAttribute("rel", "noopener noreferrer");
+        }
+      }
+    }
+    for (const ch of Array.from(node.childNodes)) cleanEl.appendChild(walk(ch));
+    return cleanEl;
+  }
+
+  const wrap = document.createElement("div");
+  for (const ch of Array.from(tpl.content.childNodes)) wrap.appendChild(walk(ch));
+  return wrap.innerHTML;
+}
+
 function showToast(msg) {
   const el = $("toast");
   if (!el) return;
@@ -186,6 +253,7 @@ const DEFAULT_CFG_SNAPSHOT = {
   weddingFilms: Array.isArray(CFG.weddingFilms) ? CFG.weddingFilms.slice() : [],
   about: { ...(CFG.about || {}) },
   homeCopy: { ...(CFG.homeCopy || {}) },
+  homeStyle: { ...(CFG.homeStyle || {}) },
   blogPosts: Array.isArray(CFG.blogPosts) ? CFG.blogPosts.slice() : [],
   packages: Array.isArray(CFG.packages) ? CFG.packages.slice() : [],
   testimonials: Array.isArray(CFG.testimonials) ? CFG.testimonials.slice() : [],
@@ -290,6 +358,9 @@ function applySiteData(remote) {
   if (remote.homeCopy && typeof remote.homeCopy === "object") {
     CFG.homeCopy = { ...DEFAULT_CFG_SNAPSHOT.homeCopy, ...remote.homeCopy };
   }
+  if (remote.homeStyle && typeof remote.homeStyle === "object") {
+    CFG.homeStyle = { ...DEFAULT_CFG_SNAPSHOT.homeStyle, ...remote.homeStyle };
+  }
   if (Array.isArray(remote.blogPosts)) {
     CFG.blogPosts = remote.blogPosts;
   }
@@ -313,6 +384,80 @@ function applySiteData(remote) {
   }
   syncGlobalChromeFromConfig();
   return true;
+}
+
+function applyHomeStyle() {
+  const st = CFG.homeStyle || {};
+  const clampNum = (v, min, max, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+  };
+  const safeHex = (v, fallback) => (/^#[0-9a-fA-F]{3,8}$/.test(String(v || "").trim()) ? String(v).trim() : fallback);
+
+  const hero = $("home");
+  if (hero) {
+    const content = hero.querySelector(".hero-content");
+    const posMode = st.heroPosMode === "free" ? "free" : "grid";
+    const anchor = [
+      "top-left",
+      "top-center",
+      "top-right",
+      "center-left",
+      "center",
+      "center-right",
+      "bottom-left",
+      "bottom-center",
+      "bottom-right",
+    ].includes(st.heroAnchor)
+      ? st.heroAnchor
+      : "bottom-left";
+    const align = ["left", "center", "right"].includes(st.heroAlign) ? st.heroAlign : "left";
+    const hx = clampNum(st.heroX, 4, 96, 10);
+    const hy = clampNum(st.heroY, 12, 92, 82);
+    const ov = clampNum(st.heroOverlay, 0, 88, 55);
+    const ovRatio = ov / 55;
+    const ovTop = Math.min(0.85, 0.3 * ovRatio).toFixed(3);
+    const ovMid = ov > 65 ? Math.min(0.5, ((ov - 65) / 23) * 0.32).toFixed(3) : "0";
+    const ovBot = Math.min(0.92, 0.75 * ovRatio).toFixed(3);
+
+    hero.classList.add("has-custom-style");
+    hero.classList.toggle("is-free-pos", posMode === "free");
+    if (posMode === "grid") {
+      hero.setAttribute("data-anchor", anchor);
+    } else {
+      hero.removeAttribute("data-anchor");
+    }
+    hero.style.setProperty("--hero-x", `${hx}%`);
+    hero.style.setProperty("--hero-y", `${hy}%`);
+    hero.style.setProperty("--hero-align", align);
+    hero.style.setProperty("--hero-title-scale", String(clampNum(st.heroTitleScale, 60, 160, 100) / 100));
+    hero.style.setProperty("--hero-title-weight", st.heroTitleBold ? "600" : "300");
+    hero.style.setProperty("--hero-title-style", st.heroTitleItalic ? "italic" : "normal");
+    hero.style.setProperty("--hero-desc-scale", String(clampNum(st.heroDescScale, 75, 150, 100) / 100));
+    hero.style.setProperty("--hero-desc-weight", st.heroDescBold ? "600" : "400");
+    hero.style.setProperty("--hero-desc-style", st.heroDescItalic ? "italic" : "normal");
+    hero.style.setProperty("--hero-text-color", safeHex(st.heroTextColor, "#ffffff"));
+    hero.style.setProperty("--hero-ov-top", ovTop);
+    hero.style.setProperty("--hero-ov-mid", ovMid);
+    hero.style.setProperty("--hero-ov-bot", ovBot);
+    if (content) content.setAttribute("data-align", align);
+  }
+
+  const banner = document.querySelector("#main .banner");
+  if (banner) {
+    const bAlign = ["left", "center", "right"].includes(st.bannerAlign) ? st.bannerAlign : "center";
+    banner.classList.add("has-custom-style");
+    banner.setAttribute("data-align", bAlign);
+    banner.style.setProperty("--banner-align", bAlign);
+    banner.style.setProperty("--banner-title-scale", String(clampNum(st.bannerTitleScale, 65, 155, 100) / 100));
+    banner.style.setProperty("--banner-title-weight", st.bannerTitleBold ? "600" : "300");
+    banner.style.setProperty("--banner-title-style", st.bannerTitleItalic ? "italic" : "normal");
+    banner.style.setProperty("--banner-desc-scale", String(clampNum(st.bannerDescScale, 75, 145, 100) / 100));
+    banner.style.setProperty("--banner-desc-weight", st.bannerDescBold ? "600" : "400");
+    banner.style.setProperty("--banner-desc-style", st.bannerDescItalic ? "italic" : "normal");
+    banner.style.setProperty("--banner-bg", safeHex(st.bannerBg, "#30392d"));
+    banner.style.setProperty("--banner-text-color", safeHex(st.bannerTextColor, "#f8f6f0"));
+  }
 }
 
 function applyCachedSiteData() {
@@ -380,8 +525,15 @@ function pictureMarkup(key, alt, options = {}) {
   const meta = getPhotoMeta(key);
   const sizes = options.sizes || "(max-width:900px) 100vw, 50vw";
   const priority = options.priority ? ' fetchpriority="high"' : "";
-  const extraClass = [options.className || "", options.mono ? "photo-mono" : ""].filter(Boolean).join(" ");
-  const style = `--pos:${meta.pos || "50% 45%"};--pos-mobile:${meta.posMobile || meta.pos || "50% 45%"}`;
+  const z = Number(meta.zoom);
+  const zm = Number(meta.zoomMobile);
+  const zoom = Number.isFinite(z) && z >= 1 && z <= 2 ? z : 1;
+  const zoomMobile = Number.isFinite(zm) && zm >= 1 && zm <= 2 ? zm : zoom;
+  const hasZoom = zoom > 1.005 || zoomMobile > 1.005;
+  const extraClass = [options.className || "", options.mono ? "photo-mono" : "", hasZoom ? "has-zoom" : ""]
+    .filter(Boolean)
+    .join(" ");
+  const style = `--pos:${meta.pos || "50% 45%"};--pos-mobile:${meta.posMobile || meta.pos || "50% 45%"};--zoom:${zoom};--zoom-mobile:${zoomMobile}`;
   const textAlt = escHtml(alt || (lang === "vi" ? meta.altVi : meta.altEn) || "");
   const loading = options.loading || "eager";
 
@@ -1935,12 +2087,22 @@ function renderHome() {
       if (aboutCfg.titleVi) h2.setAttribute("data-vi", aboutCfg.titleVi);
     }
     if (ps[0]) {
-      if (aboutCfg.body1En) ps[0].setAttribute("data-en", aboutCfg.body1En);
-      if (aboutCfg.body1Vi) ps[0].setAttribute("data-vi", aboutCfg.body1Vi);
+      const d1 = document.createElement("div");
+      d1.className = `${ps[0].className ? ps[0].className + " " : ""}rich-copy`;
+      d1.style.margin = "0 0 16px";
+      d1.setAttribute("data-rich", "1");
+      d1.setAttribute("data-en", aboutCfg.body1En || ps[0].getAttribute("data-en") || ps[0].textContent);
+      d1.setAttribute("data-vi", aboutCfg.body1Vi || ps[0].getAttribute("data-vi") || ps[0].textContent);
+      ps[0].replaceWith(d1);
     }
     if (ps[1]) {
-      if (aboutCfg.body2En) ps[1].setAttribute("data-en", aboutCfg.body2En);
-      if (aboutCfg.body2Vi) ps[1].setAttribute("data-vi", aboutCfg.body2Vi);
+      const d2 = document.createElement("div");
+      d2.className = `${ps[1].className ? ps[1].className + " " : ""}rich-copy`;
+      d2.style.margin = "0 0 16px";
+      d2.setAttribute("data-rich", "1");
+      d2.setAttribute("data-en", aboutCfg.body2En || ps[1].getAttribute("data-en") || ps[1].textContent);
+      d2.setAttribute("data-vi", aboutCfg.body2Vi || ps[1].getAttribute("data-vi") || ps[1].textContent);
+      ps[1].replaceWith(d2);
     }
   }
 
@@ -1959,6 +2121,7 @@ function renderHome() {
       if (hc.heroTitleVi) h1.setAttribute("data-vi", hc.heroTitleVi);
     }
     if (p) {
+      p.setAttribute("data-rich", "1");
       if (hc.heroDescEn) p.setAttribute("data-en", hc.heroDescEn);
       if (hc.heroDescVi) p.setAttribute("data-vi", hc.heroDescVi);
     }
@@ -1977,11 +2140,13 @@ function renderHome() {
       if (hc.bannerTitleVi) h2.setAttribute("data-vi", hc.bannerTitleVi);
     }
     if (p) {
+      p.setAttribute("data-rich", "1");
       if (hc.bannerDescEn) p.setAttribute("data-en", hc.bannerDescEn);
       if (hc.bannerDescVi) p.setAttribute("data-vi", hc.bannerDescVi);
     }
   }
 
+  applyHomeStyle();
   bindHeroSlider();
   bindFeaturedSlider();
   bindPortfolioControls();
@@ -2130,7 +2295,7 @@ function renderStoryPage() {
         <span class="px-cover-eyebrow">${escHtml(lang === "vi" ? story.labelVi : story.labelEn)}</span>
         <h1 class="px-cover-title" id="story-heading">${escHtml(story[lang])}</h1>
         <p class="px-cover-date" id="story-meta">${escHtml(coverDate || "")}</p>
-        <p class="px-cover-summary" id="story-summary">${escHtml(story[lang === "vi" ? "dv" : "de"])}</p>
+        <div class="px-cover-summary rich-copy" id="story-summary">${sanitizeRichHtml(story[lang === "vi" ? "dv" : "de"])}</div>
         <button type="button" class="px-cover-cta" id="px-view-gallery">
           <span>${lang === "vi" ? "Xem bộ ảnh" : "View Gallery"}</span>
           <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
@@ -2884,7 +3049,10 @@ function renderBlogPage() {
   activeBlogId = postParam && posts.some((p) => p.id === postParam) ? postParam : null;
   if (activeBlogId) {
     const post = posts.find((p) => p.id === activeBlogId);
-    const paragraphs = lang === "vi" ? post.bodyVi : post.bodyEn;
+    const rawBody = lang === "vi" ? post.bodyVi : post.bodyEn;
+    const bodyHtml = Array.isArray(rawBody)
+      ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
+      : `<div class="rich-copy">${sanitizeRichHtml(rawBody || "")}</div>`;
     $("main").innerHTML = `
       <section class="section">
         <article class="blog-article">
@@ -2892,7 +3060,7 @@ function renderBlogPage() {
           <span class="eyebrow" style="display:block">${escHtml(post.date)}</span>
           <h2>${escHtml(post[lang])}</h2>
           ${pictureMarkup(post.img, post[lang], { sizes: "(max-width:900px) 100vw, 820px", mono: Boolean(post.mono) })}
-          ${paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join("")}
+          <div class="rich-copy">${bodyHtml}</div>
           <div style="margin-top:34px">
             <a class="btn light" href="/contact/">${lang === "vi" ? "Kể tôi nghe câu chuyện của bạn" : "Tell me your story"}</a>
           </div>
@@ -2926,9 +3094,9 @@ function renderBlogCards() {
       b.innerHTML = `${pictureMarkup(post.img, post[lang], {
         sizes: "(max-width:900px) 100vw, 620px",
         mono: Boolean(post.mono),
-      })}<span class="eyebrow">${escHtml(post.date)}</span><h3>${escHtml(post[lang])}</h3><p>${escHtml(
+      })}<span class="eyebrow">${escHtml(post.date)}</span><h3>${escHtml(post[lang])}</h3><div class="rich-copy" style="color:var(--muted);font-size:15px;line-height:1.7">${sanitizeRichHtml(
         post[lang === "vi" ? "dv" : "de"],
-      )}</p>`;
+      )}</div>`;
       b.onclick = () => navigateTo(pageUrl("/blog/", { post: post.id }));
       return b;
     }),
@@ -2994,8 +3162,8 @@ function renderAboutPage() {
       <div>
         <span class="eyebrow" data-en="BEHIND THE LENS" data-vi="SAU ỐNG KÍNH">BEHIND THE LENS</span>
         <h2 data-en="${escHtml(titleEn)}" data-vi="${escHtml(titleVi)}">${escHtml(lang === "vi" ? titleVi : titleEn)}</h2>
-        <p data-en="${escHtml(body1En)}" data-vi="${escHtml(body1Vi)}">${escHtml(lang === "vi" ? body1Vi : body1En)}</p>
-        <p class="muted" data-en="${escHtml(body2En)}" data-vi="${escHtml(body2Vi)}">${escHtml(lang === "vi" ? body2Vi : body2En)}</p>
+        <div class="rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body1En)}" data-vi="${escHtml(body1Vi)}">${sanitizeRichHtml(lang === "vi" ? body1Vi : body1En)}</div>
+        <div class="muted rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body2En)}" data-vi="${escHtml(body2Vi)}">${sanitizeRichHtml(lang === "vi" ? body2Vi : body2En)}</div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
           <a href="/contact/" class="btn" data-en="Let's get to know each other" data-vi="Cùng trò chuyện">Let's get to know each other</a>
           <a href="/portfolio/photography/" class="btn light" data-en="View Photography" data-vi="Xem Nhiếp ảnh">View Photography</a>
@@ -3188,9 +3356,9 @@ function storyCardInnerHtml(s) {
     mono: Boolean(s.mono),
   })}<span class="story-media-badge">${openBadge}</span></div><div class="story-meta-row"><span class="eyebrow">${escHtml(
     lang === "vi" ? s.labelVi : s.labelEn,
-  )}</span><span class="story-count">${countLabel}</span></div><h3>${escHtml(s[lang])}</h3><p>${escHtml(
+  )}</span><span class="story-count">${countLabel}</span></div><h3>${escHtml(s[lang])}</h3><div class="rich-copy" style="color:var(--muted);font-size:15px;line-height:1.68">${sanitizeRichHtml(
     s[lang === "vi" ? "dv" : "de"],
-  )}</p>`;
+  )}</div>`;
 }
 
 function renderStoryGrid() {
@@ -3565,7 +3733,11 @@ function renderLanguageContent() {
   document.title = titleObj[lang] || titleObj.en;
 
   document.querySelectorAll("[data-vi][data-en]").forEach((el) => {
-    el.textContent = el.dataset[lang];
+    if (el.dataset.rich === "1") {
+      el.innerHTML = sanitizeRichHtml(el.dataset[lang]);
+    } else {
+      el.textContent = el.dataset[lang];
+    }
   });
   document.querySelectorAll("[data-language]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.language === lang));

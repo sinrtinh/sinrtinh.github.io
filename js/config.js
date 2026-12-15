@@ -63,6 +63,31 @@ window.SINX_CONFIG = {
     bannerDescVi: "Một ngày trôi qua rất nhanh. Nhưng cảm xúc ấy xứng đáng được giữ lại thật lâu.",
   },
 
+  homeStyle: {
+    heroPosMode: "grid",
+    heroAnchor: "bottom-left",
+    heroX: 10,
+    heroY: 82,
+    heroAlign: "left",
+    heroTitleScale: 100,
+    heroTitleBold: false,
+    heroTitleItalic: false,
+    heroDescScale: 100,
+    heroDescBold: false,
+    heroDescItalic: false,
+    heroTextColor: "#ffffff",
+    heroOverlay: 55,
+    bannerAlign: "center",
+    bannerTitleScale: 100,
+    bannerTitleBold: false,
+    bannerTitleItalic: false,
+    bannerDescScale: 100,
+    bannerDescBold: false,
+    bannerDescItalic: false,
+    bannerBg: "#30392d",
+    bannerTextColor: "#f8f6f0",
+  },
+
   faqItems: [
     {
       qEn: "What if we're camera shy?",

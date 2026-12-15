@@ -4296,6 +4296,265 @@ footer {
   }
 }
 
+/* ==========================================================================
+   Visual CMS Overrides (Focal Point + Zoom, Hero/Banner Placement & Type,
+   Rich Text Formatting)
+   ========================================================================== */
+
+.hero-slide,
+.px-cover-bg,
+.about picture,
+#home-about-photo,
+#home-about-photo picture,
+.home-video-poster,
+.home-video-poster picture,
+.film-thumb,
+.film-thumb picture,
+.blog-card picture,
+.blog-article picture,
+.story-media,
+.story-media picture,
+.card-media,
+.card-media picture {
+  overflow: hidden;
+}
+
+img.has-zoom {
+  transform: scale(var(--zoom, 1));
+  transform-origin: var(--pos, 50% 45%);
+  will-change: transform;
+}
+
+@media (max-width: 768px) {
+  .px-cover-bg img,
+  .about img,
+  #home-about-photo img,
+  .home-video-poster img,
+  .film-thumb img,
+  .blog-card img,
+  .blog-article img,
+  .story-media img,
+  .card-media img {
+    object-position: var(--pos-mobile, var(--pos, 50% 45%));
+  }
+
+  img.has-zoom {
+    transform: scale(var(--zoom-mobile, var(--zoom, 1)));
+    transform-origin: var(--pos-mobile, var(--pos, 50% 45%));
+  }
+}
+
+/* Hero Overlay, 9-Point Grid, Free Drag Placement & Typography */
+.hero.has-custom-style::after {
+  background: linear-gradient(
+    180deg,
+    rgba(13, 19, 13, var(--hero-ov-top, 0.3)) 0%,
+    rgba(13, 19, 13, var(--hero-ov-mid, 0)) 34%,
+    rgba(13, 19, 13, var(--hero-ov-bot, 0.75)) 100%
+  );
+}
+
+.hero.has-custom-style {
+  color: var(--hero-text-color, #ffffff);
+}
+
+.hero.has-custom-style .hero-content {
+  text-align: var(--hero-align, left);
+}
+
+.hero.has-custom-style .hero-content p {
+  color: var(--hero-text-color, #ffffff);
+  opacity: 0.93;
+  font-size: calc(18px * var(--hero-desc-scale, 1));
+  font-weight: var(--hero-desc-weight, 400);
+  font-style: var(--hero-desc-style, normal);
+}
+
+.hero.has-custom-style .hero-content[data-align="center"] p {
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.hero.has-custom-style .hero-content[data-align="right"] p {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+.hero.has-custom-style .hero-content[data-align="center"] .hero-actions {
+  justify-content: center;
+}
+
+.hero.has-custom-style .hero-content[data-align="right"] .hero-actions {
+  justify-content: flex-end;
+}
+
+.hero.has-custom-style .hero-content h1 {
+  font-size: calc(clamp(36px, 5.4vw, 76px) * var(--hero-title-scale, 1));
+  font-weight: var(--hero-title-weight, 300);
+  font-style: var(--hero-title-style, normal);
+}
+
+.hero.has-custom-style .hero-content .eyebrow {
+  color: var(--hero-text-color, #ffffff);
+  opacity: 0.9;
+}
+
+/* 9-point anchors */
+.hero[data-anchor^="top-"] {
+  align-items: start;
+}
+.hero[data-anchor^="center"] {
+  align-items: center;
+}
+.hero[data-anchor^="bottom-"] {
+  align-items: end;
+}
+.hero[data-anchor$="-left"] {
+  justify-items: start;
+}
+.hero[data-anchor="top-center"],
+.hero[data-anchor="center"],
+.hero[data-anchor="bottom-center"] {
+  justify-items: center;
+}
+.hero[data-anchor$="-right"] {
+  justify-items: end;
+}
+
+.hero[data-anchor^="top-"] .hero-content {
+  padding-top: calc(var(--masthead-height) + 48px);
+}
+
+/* Free-drag placement inside safe hero bounds */
+.hero.is-free-pos {
+  display: block;
+}
+
+.hero.is-free-pos .hero-content {
+  position: absolute;
+  left: clamp(24px, var(--hero-x, 10%), calc(100% - 24px));
+  top: clamp(calc(var(--masthead-height) + 28px), var(--hero-y, 82%), calc(100% - 58px));
+  transform: translate(calc(-1 * var(--hero-x, 10%)), calc(-1 * var(--hero-y, 82%)));
+  padding: 16px 24px;
+  max-width: min(820px, calc(100vw - 48px));
+  width: max-content;
+}
+
+@media (max-width: 768px) {
+  .hero.has-custom-style .hero-content h1 {
+    font-size: calc(36px * var(--hero-title-scale, 1));
+  }
+  .hero.has-custom-style .hero-content p {
+    font-size: calc(16px * var(--hero-desc-scale, 1));
+  }
+  .hero.is-free-pos .hero-content {
+    width: min(92vw, 540px);
+    max-width: 92vw;
+    padding: 12px 16px;
+    left: clamp(16px, var(--hero-x, 10%), calc(100% - 16px));
+    top: clamp(calc(var(--masthead-height) + 18px), var(--hero-y, 80%), calc(100% - 68px));
+  }
+}
+
+/* Middle Banner Dynamic Styling */
+.banner.has-custom-style {
+  background: var(--banner-bg, #30392d);
+  color: var(--banner-text-color, #f8f6f0);
+  text-align: var(--banner-align, center);
+}
+
+.banner.has-custom-style h2 {
+  font-size: calc(clamp(28px, 3.6vw, 48px) * var(--banner-title-scale, 1));
+  font-weight: var(--banner-title-weight, 300);
+  font-style: var(--banner-title-style, normal);
+}
+
+.banner.has-custom-style p,
+.banner.has-custom-style .rich-copy {
+  color: var(--banner-text-color, #f8f6f0);
+  opacity: 0.92;
+  font-size: calc(16px * var(--banner-desc-scale, 1));
+  font-weight: var(--banner-desc-weight, 400);
+  font-style: var(--banner-desc-style, normal);
+  max-width: 630px;
+}
+
+.banner.has-custom-style[data-align="left"] p,
+.banner.has-custom-style[data-align="left"] .rich-copy {
+  margin-left: 0;
+  margin-right: auto;
+}
+
+.banner.has-custom-style[data-align="right"] p,
+.banner.has-custom-style[data-align="right"] .rich-copy {
+  margin-left: auto;
+  margin-right: 0;
+}
+
+@media (max-width: 768px) {
+  .banner.has-custom-style h2 {
+    font-size: calc(30px * var(--banner-title-scale, 1));
+  }
+}
+
+/* Rich Text Content Styling (About Us, Blog, Album Descriptions) */
+.rich-copy strong,
+.rich-copy b,
+[data-rich="1"] strong,
+[data-rich="1"] b {
+  font-weight: 700;
+}
+
+.rich-copy em,
+.rich-copy i,
+[data-rich="1"] em,
+[data-rich="1"] i {
+  font-style: italic;
+}
+
+.rich-copy u,
+[data-rich="1"] u {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.rich-copy ul,
+.rich-copy ol,
+[data-rich="1"] ul,
+[data-rich="1"] ol {
+  margin: 12px 0;
+  padding-left: 22px;
+}
+
+.rich-copy li,
+[data-rich="1"] li {
+  margin: 6px 0;
+}
+
+.rich-copy h3,
+.rich-copy h4,
+[data-rich="1"] h3,
+[data-rich="1"] h4 {
+  font-family: var(--heading);
+  font-weight: 500;
+  margin: 22px 0 10px;
+  letter-spacing: 0.05em;
+}
+
+.rich-copy a,
+[data-rich="1"] a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rich-copy p {
+  margin: 0 0 12px;
+}
+
+.rich-copy p:last-child {
+  margin-bottom: 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
