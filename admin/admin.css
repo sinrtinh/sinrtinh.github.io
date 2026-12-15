@@ -188,6 +188,8 @@ a {
 .field input[type="text"],
 .field input[type="password"],
 .field input[type="url"],
+.field input[type="email"],
+.field input[type="tel"],
 .field select,
 .field textarea {
   width: 100%;
@@ -205,6 +207,29 @@ a {
 .field textarea {
   resize: vertical;
   min-height: 82px;
+}
+
+.field textarea.tall {
+  min-height: 168px;
+}
+
+.sub-heading {
+  margin: 18px 0 10px;
+  padding-top: 14px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.backup-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
 }
 
 .field input:focus,

@@ -1,7 +1,8 @@
 /* ==========================================================================
-   SINX PHOTO — Admin Studio (Cloudflare Workers + R2 Media Manager)
-   Zero-code visual CMS for Hero, Photography Albums, About Us, Videography,
-   Testimonials, Private Client Galleries, and Cloudflare R2 Media Library.
+   SINX PHOTO — Admin Studio (Cloudflare Workers + R2 Full Visual CMS)
+   Zero-code self-service CMS for Albums, Hero & Slogans, About Us,
+   Videography, Blog, Testimonials, Pricing Packages, FAQ, Contact & Social,
+   Private Client Galleries, R2 Media Library, and JSON Backup/Restore.
    ========================================================================== */
 
 (() => {
@@ -39,6 +40,7 @@
   let activeTab = "albums";
   let albumFilter = "all";
   let editingStorySlug = null;
+  let editingBlogId = null;
   let editingClientIdx = null;
   let dirty = false;
   let saving = false;
@@ -147,6 +149,7 @@
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
       featuredVideo: clone(DEFAULT_CFG.featuredVideo || {}),
+      weddingFilms: clone(DEFAULT_CFG.weddingFilms || []),
       about: clone(
         DEFAULT_CFG.about || {
           photo: "saigon-balcony",
@@ -158,19 +161,79 @@
           body2Vi: "",
         },
       ),
+      homeCopy: clone(
+        DEFAULT_CFG.homeCopy || {
+          heroEyebrowEn: "DOCUMENTARY WEDDING PHOTOGRAPHY · SAIGON, VIETNAM",
+          heroEyebrowVi: "NHIẾP ẢNH PHÓNG SỰ CƯỚI · SÀI GÒN, VIỆT NAM",
+          heroTitleEn: "For all that remains.",
+          heroTitleVi: "Những điều còn mãi.",
+          heroDescEn: "",
+          heroDescVi: "",
+          bannerEyebrowEn: "A LITTLE LESS POSING, A LITTLE MORE LIVING.",
+          bannerEyebrowVi: "ÍT TẠO DÁNG HƠN, TẬN HƯỞNG NHIỀU HƠN.",
+          bannerTitleEn: "You live it. I'll remember it.",
+          bannerTitleVi: "Hãy cứ yêu. Tôi sẽ lưu giữ.",
+          bannerDescEn: "",
+          bannerDescVi: "",
+        },
+      ),
+      blogPosts: clone(DEFAULT_CFG.blogPosts || []),
+      packages: clone(DEFAULT_CFG.packages || []),
       testimonials: clone(DEFAULT_CFG.testimonials || []),
+      faqItems: clone(DEFAULT_CFG.faqItems || []),
       clientGalleries: clone(DEFAULT_CFG.clientGalleries || []),
+      contact: clone(DEFAULT_CFG.contact || {}),
+      instagramFeed: clone(DEFAULT_CFG.instagramFeed || { handle: "@sinx.photo", profileUrl: "", feedJsonUrl: "", posts: [] }),
     };
 
     if (!saved || typeof saved !== "object") return base;
+
+    const savedFv = saved.featuredVideo && typeof saved.featuredVideo === "object" ? saved.featuredVideo : {};
+    const mergedFv = {
+      ...base.featuredVideo,
+      ...savedFv,
+      titleEn: savedFv.titleEn || savedFv.en || base.featuredVideo.titleEn || "",
+      titleVi: savedFv.titleVi || savedFv.vi || base.featuredVideo.titleVi || "",
+      descEn: savedFv.descEn != null ? savedFv.descEn : savedFv.de != null ? savedFv.de : base.featuredVideo.descEn || "",
+      descVi: savedFv.descVi != null ? savedFv.descVi : savedFv.dv != null ? savedFv.dv : base.featuredVideo.descVi || "",
+    };
+    delete mergedFv.en;
+    delete mergedFv.vi;
+    delete mergedFv.de;
+    delete mergedFv.dv;
+
+    const rawTestimonials = Array.isArray(saved.testimonials) ? saved.testimonials : base.testimonials;
+    const normalizedTestimonials = rawTestimonials.map((t) => {
+      const next = { ...t };
+      if (!next.originEn && next.contextEn) next.originEn = next.contextEn;
+      if (!next.originVi && next.contextVi) next.originVi = next.contextVi;
+      delete next.contextEn;
+      delete next.contextVi;
+      return next;
+    });
+
+    const savedIg = saved.instagramFeed && typeof saved.instagramFeed === "object" ? saved.instagramFeed : {};
+    const mergedIg = {
+      ...base.instagramFeed,
+      ...savedIg,
+      posts: Array.isArray(savedIg.posts) && savedIg.posts.length ? savedIg.posts : base.instagramFeed.posts || [],
+    };
+
     return {
       photos: { ...base.photos, ...(saved.photos || {}) },
       featuredPhotos: Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length ? saved.featuredPhotos : base.featuredPhotos,
       stories: Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories,
-      featuredVideo: { ...base.featuredVideo, ...(saved.featuredVideo || {}) },
+      featuredVideo: mergedFv,
+      weddingFilms: Array.isArray(saved.weddingFilms) && saved.weddingFilms.length ? saved.weddingFilms : base.weddingFilms,
       about: { ...base.about, ...(saved.about || {}) },
-      testimonials: Array.isArray(saved.testimonials) ? saved.testimonials : base.testimonials,
+      homeCopy: { ...base.homeCopy, ...(saved.homeCopy || {}) },
+      blogPosts: Array.isArray(saved.blogPosts) ? saved.blogPosts : base.blogPosts,
+      packages: Array.isArray(saved.packages) ? saved.packages : base.packages,
+      testimonials: normalizedTestimonials,
+      faqItems: Array.isArray(saved.faqItems) ? saved.faqItems : base.faqItems,
       clientGalleries: Array.isArray(saved.clientGalleries) ? saved.clientGalleries : base.clientGalleries,
+      contact: { ...base.contact, ...(saved.contact || {}) },
+      instagramFeed: mergedIg,
     };
   }
 
@@ -519,11 +582,20 @@
         if (p.photo === key) n++;
       }
     }
+    for (const f of state.weddingFilms || []) {
+      if (f.photo === key) n++;
+    }
+    for (const b of state.blogPosts || []) {
+      if (b.img === key) n++;
+    }
     for (const g of state.clientGalleries || []) {
       if (g.cover === key) n++;
       for (const p of g.photos || []) {
         if (p.photo === key) n++;
       }
+    }
+    for (const ig of (state.instagramFeed && state.instagramFeed.posts) || []) {
+      if (ig.photo === key) n++;
     }
     return n;
   }
@@ -555,7 +627,11 @@
     else if (activeTab === "hero") renderHeroTab(root);
     else if (activeTab === "about") renderAboutTab(root);
     else if (activeTab === "video") renderVideoTab(root);
+    else if (activeTab === "blog") renderBlogTab(root);
     else if (activeTab === "testimonials") renderTestimonialsTab(root);
+    else if (activeTab === "packages") renderPackagesTab(root);
+    else if (activeTab === "faq") renderFaqTab(root);
+    else if (activeTab === "contact") renderContactTab(root);
     else if (activeTab === "clients") renderClientsTab(root);
     else if (activeTab === "media") renderMediaTab(root);
   }
@@ -1001,15 +1077,17 @@
     });
   }
 
-  /* --- 2. HERO COVER PHOTOS --- */
+  /* --- 2. HERO COVER PHOTOS & HOME SLOGANS --- */
 
   function renderHeroTab(root) {
     const list = state.featuredPhotos || [];
+    const hc = state.homeCopy || {};
+    state.homeCopy = hc;
     root.innerHTML = `
       <div class="panel-head">
         <div>
-          <h1>Ảnh bìa trang chủ (Hero)</h1>
-          <p>Khuyên dùng 4–6 tấm ảnh ngang đẹp nhất. Khách vuốt trái/phải trên điện thoại hoặc bấm mũi tên trên máy tính.</p>
+          <h1>Ảnh bìa &amp; Slogan trang chủ</h1>
+          <p>Chỉnh sửa chữ hiển thị trên ảnh bìa đầu trang, câu trích dẫn banner và danh sách ảnh nền (khuyên dùng 4–6 ảnh ngang).</p>
         </div>
         <div class="panel-actions">
           <label class="btn primary file-btn">
@@ -1020,6 +1098,75 @@
         </div>
       </div>
 
+      <div class="card" style="margin-bottom:18px">
+        <h2 class="card-title">1. Slogan trang chủ &amp; Banner giữa trang</h2>
+        <div class="stack-list">
+          <div class="grid-2">
+            <label class="field">
+              <span>Dòng phụ trên ảnh bìa (EN)</span>
+              <input type="text" id="hc-hero-eyebrow-en" value="${esc(hc.heroEyebrowEn || "")}" />
+            </label>
+            <label class="field">
+              <span>Dòng phụ trên ảnh bìa (VI)</span>
+              <input type="text" id="hc-hero-eyebrow-vi" value="${esc(hc.heroEyebrowVi || "")}" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Tiêu đề chính ảnh bìa (EN)</span>
+              <input type="text" id="hc-hero-title-en" value="${esc(hc.heroTitleEn || "")}" />
+            </label>
+            <label class="field">
+              <span>Tiêu đề chính ảnh bìa (VI)</span>
+              <input type="text" id="hc-hero-title-vi" value="${esc(hc.heroTitleVi || "")}" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Mô tả dưới tiêu đề bìa (EN)</span>
+              <textarea id="hc-hero-desc-en">${esc(hc.heroDescEn || "")}</textarea>
+            </label>
+            <label class="field">
+              <span>Mô tả dưới tiêu đề bìa (VI)</span>
+              <textarea id="hc-hero-desc-vi">${esc(hc.heroDescVi || "")}</textarea>
+            </label>
+          </div>
+
+          <div class="sub-heading">Câu trích dẫn Banner giữa trang</div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Dòng phụ Banner (EN)</span>
+              <input type="text" id="hc-banner-eyebrow-en" value="${esc(hc.bannerEyebrowEn || "")}" />
+            </label>
+            <label class="field">
+              <span>Dòng phụ Banner (VI)</span>
+              <input type="text" id="hc-banner-eyebrow-vi" value="${esc(hc.bannerEyebrowVi || "")}" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Câu tiêu đề Banner (EN)</span>
+              <input type="text" id="hc-banner-title-en" value="${esc(hc.bannerTitleEn || "")}" />
+            </label>
+            <label class="field">
+              <span>Câu tiêu đề Banner (VI)</span>
+              <input type="text" id="hc-banner-title-vi" value="${esc(hc.bannerTitleVi || "")}" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Mô tả Banner (EN)</span>
+              <textarea id="hc-banner-desc-en">${esc(hc.bannerDescEn || "")}</textarea>
+            </label>
+            <label class="field">
+              <span>Mô tả Banner (VI)</span>
+              <textarea id="hc-banner-desc-vi">${esc(hc.bannerDescVi || "")}</textarea>
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="card-title" style="margin:6px 0 12px">2. Slide ảnh bìa trang chủ (${list.length} tấm)</h2>
       <div class="stack-list">
         ${list
           .map((item, idx) => {
@@ -1064,6 +1211,25 @@
           })
           .join("")}
       </div>`;
+
+    const bindHc = (id, key) => {
+      $(id).oninput = () => {
+        hc[key] = $(id).value;
+        markDirty(true);
+      };
+    };
+    bindHc("hc-hero-eyebrow-en", "heroEyebrowEn");
+    bindHc("hc-hero-eyebrow-vi", "heroEyebrowVi");
+    bindHc("hc-hero-title-en", "heroTitleEn");
+    bindHc("hc-hero-title-vi", "heroTitleVi");
+    bindHc("hc-hero-desc-en", "heroDescEn");
+    bindHc("hc-hero-desc-vi", "heroDescVi");
+    bindHc("hc-banner-eyebrow-en", "bannerEyebrowEn");
+    bindHc("hc-banner-eyebrow-vi", "bannerEyebrowVi");
+    bindHc("hc-banner-title-en", "bannerTitleEn");
+    bindHc("hc-banner-title-vi", "bannerTitleVi");
+    bindHc("hc-banner-desc-en", "bannerDescEn");
+    bindHc("hc-banner-desc-vi", "bannerDescVi");
 
     $("hero-upload-input").onchange = async (e) => {
       await runBatchPhotoUpload(e.target.files, "hero", (photoId) => {
@@ -1242,20 +1408,28 @@
     bind("ab-b2-vi", "body2Vi");
   }
 
-  /* --- 4. VIDEOGRAPHY --- */
+  /* --- 4. VIDEOGRAPHY (HOME FEATURED + FILM LIST) --- */
 
   function renderVideoTab(root) {
     const fv = state.featuredVideo || {};
     state.featuredVideo = fv;
+    const films = state.weddingFilms || [];
+    state.weddingFilms = films;
+
     root.innerHTML = `
       <div class="panel-head">
         <div>
-          <h1>Videography (Phim cưới trang chủ)</h1>
-          <p>Dán link YouTube hoặc Vimeo (khuyên dùng — tải mượt nhất, không tốn dung lượng), hoặc tải trực tiếp file MP4 ngắn (≤ 24 MB).</p>
+          <h1>Videography (Phim cưới)</h1>
+          <p>Chỉnh sửa video phát trực tiếp trên trang chủ và danh sách phim hiển thị ở trang <a href="/portfolio/videography/" target="_blank" rel="noopener" style="text-decoration:underline">/portfolio/videography/</a>.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/portfolio/videography/" target="_blank" rel="noopener" class="btn ghost small">Xem trang Videography ↗</a>
+          <button type="button" id="add-film-btn" class="btn primary">+ Thêm phim mới</button>
         </div>
       </div>
 
       <div class="card">
+        <h2 class="card-title">1. Phim nổi bật trên trang chủ (phát ngay tại chỗ)</h2>
         <div class="split-preview">
           <div>
             <div class="preview-box landscape">
@@ -1299,22 +1473,22 @@
             <div class="grid-2">
               <label class="field">
                 <span>Tiêu đề video (EN)</span>
-                <input type="text" id="fv-en" value="${esc(fv.en || "")}" />
+                <input type="text" id="fv-title-en" value="${esc(fv.titleEn || "")}" />
               </label>
               <label class="field">
                 <span>Tiêu đề video (VI)</span>
-                <input type="text" id="fv-vi" value="${esc(fv.vi || "")}" />
+                <input type="text" id="fv-title-vi" value="${esc(fv.titleVi || "")}" />
               </label>
             </div>
 
             <div class="grid-2">
               <label class="field">
                 <span>Mô tả ngắn (EN)</span>
-                <textarea id="fv-de">${esc(fv.de || "")}</textarea>
+                <textarea id="fv-desc-en">${esc(fv.descEn || "")}</textarea>
               </label>
               <label class="field">
                 <span>Mô tả ngắn (VI)</span>
-                <textarea id="fv-dv">${esc(fv.dv || "")}</textarea>
+                <textarea id="fv-desc-vi">${esc(fv.descVi || "")}</textarea>
               </label>
             </div>
 
@@ -1334,6 +1508,75 @@
             </div>
           </div>
         </div>
+      </div>
+
+      <h2 class="card-title" style="margin:22px 0 12px">2. Danh sách phim trong mục Videography (${films.length} phim)</h2>
+      <div class="stack-list">
+        ${films
+          .map(
+            (film, idx) => `
+          <div class="card">
+            <div class="item-toolbar">
+              <span class="item-index">Phim #${idx + 1}${idx === 0 ? " · Phim đầu trang Videography" : ""}</span>
+              <div class="item-btns">
+                <button type="button" class="btn small" data-film-pick="${idx}">Đổi ảnh bìa</button>
+                <label class="btn primary small file-btn">
+                  + Tải bìa
+                  <input type="file" data-film-upload="${idx}" accept="image/*" hidden />
+                </label>
+                <button type="button" class="icon-btn" data-fmove="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="icon-btn" data-fmove="${idx}" data-dir="1" ${idx === films.length - 1 ? "disabled" : ""}>↓</button>
+                <button type="button" class="icon-btn danger" data-fdel="${idx}">×</button>
+              </div>
+            </div>
+            <div class="hero-item">
+              <div class="hero-thumb">
+                <img src="${esc(thumbUrl(film.photo || "saigon-blossoms"))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(film.photo || "saigon-blossoms"))}'" alt="" />
+              </div>
+              <div class="stack-list">
+                <div class="grid-3">
+                  <label class="field">
+                    <span>Thể loại (EN)</span>
+                    <input type="text" data-ffield="${idx}" data-key="tagEn" value="${esc(film.tagEn || "")}" placeholder="CEREMONY FILM" />
+                  </label>
+                  <label class="field">
+                    <span>Thể loại (VI)</span>
+                    <input type="text" data-ffield="${idx}" data-key="tagVi" value="${esc(film.tagVi || "")}" placeholder="PHIM NGÀY CƯỚI" />
+                  </label>
+                  <label class="field">
+                    <span>Thời lượng</span>
+                    <input type="text" data-ffield="${idx}" data-key="duration" value="${esc(film.duration || "")}" placeholder="05:30" />
+                  </label>
+                </div>
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Tên phim (EN)</span>
+                    <input type="text" data-ffield="${idx}" data-key="en" value="${esc(film.en || "")}" />
+                  </label>
+                  <label class="field">
+                    <span>Tên phim (VI)</span>
+                    <input type="text" data-ffield="${idx}" data-key="vi" value="${esc(film.vi || "")}" />
+                  </label>
+                </div>
+                <label class="field">
+                  <span>Link xem phim (YouTube / Vimeo / MP4 — khách bấm vào sẽ mở thẳng video)</span>
+                  <input type="url" data-ffield="${idx}" data-key="youtubeUrl" value="${esc(film.youtubeUrl || film.vimeoUrl || film.mp4Url || "")}" placeholder="https://www.youtube.com/watch?v=... hoặc https://vimeo.com/..." />
+                </label>
+                <div class="grid-2">
+                  <label class="field">
+                    <span>Mô tả ngắn (EN)</span>
+                    <textarea data-ffield="${idx}" data-key="de">${esc(film.de || "")}</textarea>
+                  </label>
+                  <label class="field">
+                    <span>Mô tả ngắn (VI)</span>
+                    <textarea data-ffield="${idx}" data-key="dv">${esc(film.dv || "")}</textarea>
+                  </label>
+                </div>
+              </div>
+            </div>
+          </div>`,
+          )
+          .join("")}
       </div>`;
 
     $("vid-poster-upload").onchange = async (e) => {
@@ -1368,16 +1611,336 @@
     bind("fv-yt", "youtubeUrl");
     bind("fv-vm", "vimeoUrl");
     bind("fv-mp4", "mp4Url");
-    bind("fv-en", "en");
-    bind("fv-vi", "vi");
-    bind("fv-de", "de");
-    bind("fv-dv", "dv");
+    bind("fv-title-en", "titleEn");
+    bind("fv-title-vi", "titleVi");
+    bind("fv-desc-en", "descEn");
+    bind("fv-desc-vi", "descVi");
     bind("fv-tag-en", "tagEn");
     bind("fv-tag-vi", "tagVi");
     bind("fv-dur", "duration");
+
+    $("add-film-btn").onclick = () => {
+      films.unshift({
+        id: genId("film"),
+        photo: Object.keys(state.photos || {})[0] || "saigon-blossoms",
+        tagEn: "WEDDING FILM",
+        tagVi: "PHIM NGÀY CƯỚI",
+        duration: "04:30",
+        en: "New Wedding Film",
+        vi: "Phim cưới mới",
+        de: "Honest voices, laughter, and natural light.",
+        dv: "Âm thanh thật, tiếng cười và ánh sáng tự nhiên.",
+        youtubeUrl: "",
+      });
+      markDirty(true);
+      render();
+      showToast("Đã thêm phim mới vào danh sách Videography!", "ok");
+    };
+
+    root.querySelectorAll("[data-ffield]").forEach((el) => {
+      el.oninput = () => {
+        const idx = Number(el.dataset.ffield);
+        const key = el.dataset.key;
+        films[idx][key] = el.value;
+        if (key === "youtubeUrl") {
+          delete films[idx].vimeoUrl;
+          delete films[idx].mp4Url;
+        }
+        markDirty(true);
+      };
+    });
+
+    root.querySelectorAll("[data-film-pick]").forEach((btn) => {
+      btn.onclick = () => {
+        const idx = Number(btn.dataset.filmPick);
+        openPhotoPicker((photoKey) => {
+          films[idx].photo = photoKey;
+          markDirty(true);
+          render();
+        });
+      };
+    });
+
+    root.querySelectorAll("[data-film-upload]").forEach((inp) => {
+      inp.onchange = async (e) => {
+        const idx = Number(inp.dataset.filmUpload);
+        const files = e.target.files;
+        if (!files || !files.length) return;
+        await runBatchPhotoUpload([files[0]], "film", (photoId) => {
+          films[idx].photo = photoId;
+        });
+        e.target.value = "";
+      };
+    });
+
+    root.querySelectorAll("[data-fmove]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.fmove);
+        const j = i + Number(btn.dataset.dir);
+        if (j < 0 || j >= films.length) return;
+        [films[i], films[j]] = [films[j], films[i]];
+        markDirty(true);
+        render();
+      };
+    });
+
+    root.querySelectorAll("[data-fdel]").forEach((btn) => {
+      btn.onclick = () => {
+        if (!confirm("Xóa phim này khỏi trang Videography?")) return;
+        films.splice(Number(btn.dataset.fdel), 1);
+        markDirty(true);
+        render();
+      };
+    });
   }
 
-  /* --- 5. TESTIMONIALS --- */
+  /* --- 5. BLOG ARTICLES --- */
+
+  function renderBlogTab(root) {
+    const posts = state.blogPosts || [];
+    state.blogPosts = posts;
+
+    if (editingBlogId) {
+      const post = posts.find((p) => p.id === editingBlogId);
+      if (post) {
+        renderBlogEditor(root, post);
+        return;
+      }
+      editingBlogId = null;
+    }
+
+    root.innerHTML = `
+      <div class="panel-head">
+        <div>
+          <h1>Quản lý Blog / Nhật ký ảnh</h1>
+          <p>Viết bài chia sẻ kinh nghiệm chụp cưới, hướng dẫn cặp đôi quốc tế, và câu chuyện hậu trường trên <a href="/blog/" target="_blank" rel="noopener" style="text-decoration:underline">/blog/</a>.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/blog/" target="_blank" rel="noopener" class="btn ghost small">Xem trang Blog ↗</a>
+          <button type="button" id="new-blog-btn" class="btn primary">+ Viết bài Blog mới</button>
+        </div>
+      </div>
+
+      <div class="albums-grid">
+        ${posts
+          .map(
+            (p, idx) => `
+          <article class="album-card">
+            <div class="album-card-cover" data-open-blog="${esc(p.id)}">
+              <img src="${esc(thumbUrl(p.img || "saigon-apartment"))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(p.img || "saigon-apartment"))}'" alt="${esc(p.en)}" loading="lazy" />
+              <span class="album-card-cat">${esc(p.date || "Blog")}</span>
+            </div>
+            <div class="album-card-body">
+              <h2 class="album-card-title">${esc(p.vi || p.en || "Untitled")}</h2>
+              <p class="album-card-sub">${esc(p.en || "")}</p>
+              <div class="album-card-foot">
+                <button type="button" class="btn primary small" data-open-blog="${esc(p.id)}">Chỉnh sửa bài</button>
+                <div class="item-btns">
+                  <button type="button" class="icon-btn" data-bmove="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>←</button>
+                  <button type="button" class="icon-btn" data-bmove="${idx}" data-dir="1" ${idx === posts.length - 1 ? "disabled" : ""}>→</button>
+                </div>
+              </div>
+            </div>
+          </article>`,
+          )
+          .join("")}
+      </div>`;
+
+    $("new-blog-btn").onclick = () => {
+      const id = `post-${Date.now().toString(36)}`;
+      posts.unshift({
+        id,
+        img: Object.keys(state.photos || {})[0] || "saigon-apartment",
+        date: "2026 · Saigon",
+        en: "New Journal Entry",
+        vi: "Bài viết mới",
+        de: "Short summary shown on the blog listing page.",
+        dv: "Đoạn tóm tắt ngắn hiển thị ở danh sách bài viết.",
+        bodyEn: ["Write your first English paragraph here.", "Separate paragraphs with an empty line."],
+        bodyVi: ["Viết đoạn nội dung tiếng Việt đầu tiên tại đây.", "Cách nhau 1 dòng trống để xuống đoạn mới."],
+      });
+      editingBlogId = id;
+      markDirty(true);
+      render();
+      showToast("Đã tạo bài viết mới — hãy viết nội dung rồi bấm Lưu!", "ok");
+    };
+
+    root.querySelectorAll("[data-open-blog]").forEach((el) => {
+      el.onclick = () => {
+        editingBlogId = el.dataset.openBlog;
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        render();
+      };
+    });
+
+    root.querySelectorAll("[data-bmove]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.bmove);
+        const j = i + Number(btn.dataset.dir);
+        if (j < 0 || j >= posts.length) return;
+        [posts[i], posts[j]] = [posts[j], posts[i]];
+        markDirty(true);
+        render();
+      };
+    });
+  }
+
+  function renderBlogEditor(root, post) {
+    const bodyEnText = Array.isArray(post.bodyEn) ? post.bodyEn.join("\n\n") : String(post.bodyEn || "");
+    const bodyViText = Array.isArray(post.bodyVi) ? post.bodyVi.join("\n\n") : String(post.bodyVi || "");
+
+    root.innerHTML = `
+      <div class="panel-head">
+        <div>
+          <button type="button" id="back-blog-btn" class="btn subtle small" style="margin-bottom:8px;padding-left:0">← Quay lại danh sách Blog</button>
+          <h1>${esc(post.vi || post.en || "Chỉnh sửa bài viết")}</h1>
+          <p>Xuất bản trong mục Blog &amp; tự động có trong thanh Tìm kiếm trên website.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/blog/" target="_blank" rel="noopener" class="btn ghost small">Xem Blog ↗</a>
+          <button type="button" id="del-blog-btn" class="btn danger small">Xóa bài viết</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="split-preview">
+          <div>
+            <div class="preview-box landscape">
+              <img src="${esc(thumbUrl(post.img || "saigon-apartment"))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(post.img || "saigon-apartment"))}'" alt="" />
+            </div>
+            <div class="preview-actions">
+              <button type="button" id="blog-pick-cover" class="btn small">Đổi ảnh bìa</button>
+              <label class="btn primary small file-btn">
+                + Tải ảnh bìa
+                <input type="file" id="blog-upload-cover" accept="image/*" hidden />
+              </label>
+            </div>
+          </div>
+
+          <div class="stack-list">
+            <div class="grid-2">
+              <label class="field">
+                <span>Ngày &amp; Chuyên mục (hiển thị trên ảnh)</span>
+                <input type="text" id="bl-date" value="${esc(post.date || "")}" placeholder="2026 · Saigon" />
+              </label>
+              <label class="field">
+                <span>Mã bài viết (Slug)</span>
+                <input type="text" id="bl-id" value="${esc(post.id || "")}" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Tiêu đề bài viết (EN)</span>
+                <input type="text" id="bl-en" value="${esc(post.en || "")}" />
+              </label>
+              <label class="field">
+                <span>Tiêu đề bài viết (VI)</span>
+                <input type="text" id="bl-vi" value="${esc(post.vi || "")}" />
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Tóm tắt ngắn (EN)</span>
+                <textarea id="bl-de">${esc(post.de || "")}</textarea>
+              </label>
+              <label class="field">
+                <span>Tóm tắt ngắn (VI)</span>
+                <textarea id="bl-dv">${esc(post.dv || "")}</textarea>
+              </label>
+            </div>
+
+            <div class="grid-2">
+              <label class="field">
+                <span>Nội dung bài viết (EN — xuống 2 dòng để tách đoạn)</span>
+                <textarea id="bl-body-en" class="tall">${esc(bodyEnText)}</textarea>
+              </label>
+              <label class="field">
+                <span>Nội dung bài viết (VI — xuống 2 dòng để tách đoạn)</span>
+                <textarea id="bl-body-vi" class="tall">${esc(bodyViText)}</textarea>
+              </label>
+            </div>
+
+            <label class="check-field">
+              <input type="checkbox" id="bl-mono" ${post.mono ? "checked" : ""} />
+              <span>Hiệu ứng ảnh bìa đen trắng (Mono / B&amp;W)</span>
+            </label>
+          </div>
+        </div>
+      </div>`;
+
+    $("back-blog-btn").onclick = () => {
+      editingBlogId = null;
+      render();
+    };
+
+    $("del-blog-btn").onclick = () => {
+      if (!confirm(`Xóa bài viết "${post.vi || post.en}"?`)) return;
+      state.blogPosts = state.blogPosts.filter((p) => p.id !== post.id);
+      editingBlogId = null;
+      markDirty(true);
+      render();
+    };
+
+    $("blog-pick-cover").onclick = () => {
+      openPhotoPicker((photoKey) => {
+        post.img = photoKey;
+        markDirty(true);
+        render();
+      });
+    };
+
+    $("blog-upload-cover").onchange = async (e) => {
+      const files = e.target.files;
+      if (!files || !files.length) return;
+      await runBatchPhotoUpload([files[0]], "blog", (photoId) => {
+        post.img = photoId;
+      });
+      e.target.value = "";
+    };
+
+    $("bl-id").onchange = (e) => {
+      const next = slugify(e.target.value);
+      post.id = next;
+      editingBlogId = next;
+      e.target.value = next;
+      markDirty(true);
+    };
+
+    const bind = (id, key) => {
+      $(id).oninput = () => {
+        post[key] = $(id).value;
+        markDirty(true);
+      };
+    };
+    bind("bl-date", "date");
+    bind("bl-en", "en");
+    bind("bl-vi", "vi");
+    bind("bl-de", "de");
+    bind("bl-dv", "dv");
+
+    const splitParas = (txt) =>
+      String(txt || "")
+        .split(/\n\s*\n/)
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+    $("bl-body-en").oninput = () => {
+      post.bodyEn = splitParas($("bl-body-en").value);
+      markDirty(true);
+    };
+    $("bl-body-vi").oninput = () => {
+      post.bodyVi = splitParas($("bl-body-vi").value);
+      markDirty(true);
+    };
+    $("bl-mono").onchange = (e) => {
+      post.mono = e.target.checked;
+      markDirty(true);
+    };
+  }
+
+  /* --- 6. TESTIMONIALS --- */
 
   function renderTestimonialsTab(root) {
     const list = state.testimonials || [];
@@ -1386,7 +1949,7 @@
       <div class="panel-head">
         <div>
           <h1>Cảm nhận từ các cặp đôi (Kind Words)</h1>
-          <p>Hiển thị ngay phía trên mục Instagram trên trang chủ.</p>
+          <p>Hiển thị ngay phía trên mục Instagram trên trang chủ và ở trang Dịch vụ.</p>
         </div>
         <div class="panel-actions">
           <button type="button" id="add-testi-btn" class="btn primary">+ Thêm cảm nhận mới</button>
@@ -1424,11 +1987,11 @@
                 </label>
                 <label class="field">
                   <span>Bối cảnh / Địa điểm (EN)</span>
-                  <input type="text" data-tfield="${idx}" data-key="contextEn" value="${esc(t.contextEn || "")}" />
+                  <input type="text" data-tfield="${idx}" data-key="originEn" value="${esc(t.originEn || t.contextEn || "")}" />
                 </label>
                 <label class="field">
                   <span>Bối cảnh / Địa điểm (VI)</span>
-                  <input type="text" data-tfield="${idx}" data-key="contextVi" value="${esc(t.contextVi || "")}" />
+                  <input type="text" data-tfield="${idx}" data-key="originVi" value="${esc(t.originVi || t.contextVi || "")}" />
                 </label>
               </div>
             </div>
@@ -1442,8 +2005,8 @@
         quoteEn: "Sinx captured our day so naturally and warmly...",
         quoteVi: "Sinx ghi lại ngày vui của tụi mình thật tự nhiên và ấm áp...",
         couple: "Tên cặp đôi",
-        contextEn: "Saigon · Wedding Day",
-        contextVi: "Sài Gòn · Phóng sự cưới",
+        originEn: "Saigon · Wedding Day",
+        originVi: "Sài Gòn · Phóng sự cưới",
       });
       markDirty(true);
       render();
@@ -1477,7 +2040,418 @@
     });
   }
 
-  /* --- 6. PRIVATE CLIENT GALLERIES --- */
+  /* --- 7. PRICING PACKAGES (/services/) --- */
+
+  function renderPackagesTab(root) {
+    const list = state.packages || [];
+    state.packages = list;
+
+    root.innerHTML = `
+      <div class="panel-head">
+        <div>
+          <h1>Bảng giá &amp; Gói dịch vụ (Services)</h1>
+          <p>Quản lý các gói chụp hiển thị tại trang <a href="/services/" target="_blank" rel="noopener" style="text-decoration:underline">/services/</a> (không hiện ở trang chủ theo thiết kế của bạn).</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/services/" target="_blank" rel="noopener" class="btn ghost small">Xem trang Bảng giá ↗</a>
+          <button type="button" id="add-pkg-btn" class="btn primary">+ Thêm gói dịch vụ</button>
+        </div>
+      </div>
+
+      <div class="stack-list">
+        ${list
+          .map(
+            (pkg, idx) => `
+          <div class="card">
+            <div class="item-toolbar">
+              <span class="item-index">Gói #${idx + 1} · ${esc(pkg.titleVi || pkg.titleEn || "")}</span>
+              <div class="item-btns">
+                <button type="button" class="icon-btn" data-pkgmove="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="icon-btn" data-pkgmove="${idx}" data-dir="1" ${idx === list.length - 1 ? "disabled" : ""}>↓</button>
+                <button type="button" class="icon-btn danger" data-pkgdel="${idx}">×</button>
+              </div>
+            </div>
+
+            <div class="stack-list">
+              <div class="grid-3">
+                <label class="field">
+                  <span>Nhãn trên cùng (EN)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="tagEn" value="${esc(pkg.tagEn || "")}" />
+                </label>
+                <label class="field">
+                  <span>Nhãn trên cùng (VI)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="tagVi" value="${esc(pkg.tagVi || "")}" />
+                </label>
+                <label class="field">
+                  <span>Tên gói gửi Form tư vấn</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="id" value="${esc(pkg.id || "")}" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Tên gói (EN)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="titleEn" value="${esc(pkg.titleEn || "")}" />
+                </label>
+                <label class="field">
+                  <span>Tên gói (VI)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="titleVi" value="${esc(pkg.titleVi || "")}" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Mức giá USD (EN)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="priceEn" value="${esc(pkg.priceEn || "")}" placeholder="From $350" />
+                </label>
+                <label class="field">
+                  <span>Mức giá VND (VI)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="priceVi" value="${esc(pkg.priceVi || "")}" placeholder="Từ 6.500.000đ" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Thời lượng / Địa điểm (EN)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="durationEn" value="${esc(pkg.durationEn || "")}" />
+                </label>
+                <label class="field">
+                  <span>Thời lượng / Địa điểm (VI)</span>
+                  <input type="text" data-pkgfield="${idx}" data-key="durationVi" value="${esc(pkg.durationVi || "")}" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Mô tả gói (EN)</span>
+                  <textarea data-pkgfield="${idx}" data-key="descEn">${esc(pkg.descEn || "")}</textarea>
+                </label>
+                <label class="field">
+                  <span>Mô tả gói (VI)</span>
+                  <textarea data-pkgfield="${idx}" data-key="descVi">${esc(pkg.descVi || "")}</textarea>
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Bao gồm (EN — mỗi dòng 1 gạch đầu dòng)</span>
+                  <textarea data-pkglist="${idx}" data-key="includesEn">${esc((pkg.includesEn || []).join("\n"))}</textarea>
+                </label>
+                <label class="field">
+                  <span>Bao gồm (VI — mỗi dòng 1 gạch đầu dòng)</span>
+                  <textarea data-pkglist="${idx}" data-key="includesVi">${esc((pkg.includesVi || []).join("\n"))}</textarea>
+                </label>
+              </div>
+            </div>
+          </div>`,
+          )
+          .join("")}
+      </div>`;
+
+    $("add-pkg-btn").onclick = () => {
+      list.push({
+        id: "Custom Session",
+        tagEn: "CUSTOM PACKAGE",
+        tagVi: "GÓI DỊCH VỤ MỚI",
+        titleEn: "New Photography Package",
+        titleVi: "Gói chụp mới",
+        priceEn: "From $450",
+        priceVi: "Từ 8.500.000đ",
+        durationEn: "3 hours · Saigon",
+        durationVi: "3 giờ · Sài Gòn",
+        descEn: "Describe what makes this package special.",
+        descVi: "Mô tả ngắn gọn về gói chụp này.",
+        includesEn: ["150+ edited high-resolution photos", "Private online gallery"],
+        includesVi: ["Hơn 150 ảnh chỉnh màu độ phân giải cao", "Thư viện ảnh online riêng"],
+      });
+      markDirty(true);
+      render();
+    };
+
+    root.querySelectorAll("[data-pkgfield]").forEach((el) => {
+      el.oninput = () => {
+        list[Number(el.dataset.pkgfield)][el.dataset.key] = el.value;
+        markDirty(true);
+      };
+    });
+
+    root.querySelectorAll("[data-pkglist]").forEach((el) => {
+      el.oninput = () => {
+        list[Number(el.dataset.pkglist)][el.dataset.key] = el.value
+          .split("\n")
+          .map((line) => line.trim())
+          .filter(Boolean);
+        markDirty(true);
+      };
+    });
+
+    root.querySelectorAll("[data-pkgmove]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.pkgmove);
+        const j = i + Number(btn.dataset.dir);
+        if (j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]];
+        markDirty(true);
+        render();
+      };
+    });
+
+    root.querySelectorAll("[data-pkgdel]").forEach((btn) => {
+      btn.onclick = () => {
+        if (!confirm("Xóa gói dịch vụ này?")) return;
+        list.splice(Number(btn.dataset.pkgdel), 1);
+        markDirty(true);
+        render();
+      };
+    });
+  }
+
+  /* --- 8. FAQ (/faq/) --- */
+
+  function renderFaqTab(root) {
+    const list = state.faqItems || [];
+    state.faqItems = list;
+
+    root.innerHTML = `
+      <div class="panel-head">
+        <div>
+          <h1>Câu hỏi thường gặp (FAQ)</h1>
+          <p>Thêm, sửa hoặc sắp xếp các câu hỏi hiển thị tại trang <a href="/faq/" target="_blank" rel="noopener" style="text-decoration:underline">/faq/</a>.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/faq/" target="_blank" rel="noopener" class="btn ghost small">Xem trang FAQ ↗</a>
+          <button type="button" id="add-faq-btn" class="btn primary">+ Thêm câu hỏi</button>
+        </div>
+      </div>
+
+      <div class="stack-list">
+        ${list
+          .map(
+            (item, idx) => `
+          <div class="card">
+            <div class="item-toolbar">
+              <span class="item-index">Câu hỏi #${idx + 1}</span>
+              <div class="item-btns">
+                <button type="button" class="icon-btn" data-qmove="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""}>↑</button>
+                <button type="button" class="icon-btn" data-qmove="${idx}" data-dir="1" ${idx === list.length - 1 ? "disabled" : ""}>↓</button>
+                <button type="button" class="icon-btn danger" data-qdel="${idx}">×</button>
+              </div>
+            </div>
+            <div class="stack-list">
+              <div class="grid-2">
+                <label class="field">
+                  <span>Câu hỏi (Tiếng Anh)</span>
+                  <input type="text" data-qfield="${idx}" data-key="qEn" value="${esc(item.qEn || "")}" />
+                </label>
+                <label class="field">
+                  <span>Câu hỏi (Tiếng Việt)</span>
+                  <input type="text" data-qfield="${idx}" data-key="qVi" value="${esc(item.qVi || "")}" />
+                </label>
+              </div>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Câu trả lời (Tiếng Anh)</span>
+                  <textarea data-qfield="${idx}" data-key="aEn">${esc(item.aEn || "")}</textarea>
+                </label>
+                <label class="field">
+                  <span>Câu trả lời (Tiếng Việt)</span>
+                  <textarea data-qfield="${idx}" data-key="aVi">${esc(item.aVi || "")}</textarea>
+                </label>
+              </div>
+            </div>
+          </div>`,
+          )
+          .join("")}
+      </div>`;
+
+    $("add-faq-btn").onclick = () => {
+      list.push({
+        qEn: "New question...",
+        qVi: "Câu hỏi mới...",
+        aEn: "Write your clear answer here.",
+        aVi: "Nhập câu trả lời chi tiết tại đây.",
+      });
+      markDirty(true);
+      render();
+    };
+
+    root.querySelectorAll("[data-qfield]").forEach((el) => {
+      el.oninput = () => {
+        list[Number(el.dataset.qfield)][el.dataset.key] = el.value;
+        markDirty(true);
+      };
+    });
+
+    root.querySelectorAll("[data-qmove]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.qmove);
+        const j = i + Number(btn.dataset.dir);
+        if (j < 0 || j >= list.length) return;
+        [list[i], list[j]] = [list[j], list[i]];
+        markDirty(true);
+        render();
+      };
+    });
+
+    root.querySelectorAll("[data-qdel]").forEach((btn) => {
+      btn.onclick = () => {
+        if (!confirm("Xóa câu hỏi này?")) return;
+        list.splice(Number(btn.dataset.qdel), 1);
+        markDirty(true);
+        render();
+      };
+    });
+  }
+
+  /* --- 9. CONTACT, SOCIAL LINKS & INSTAGRAM FEED --- */
+
+  function renderContactTab(root) {
+    const c = state.contact || {};
+    state.contact = c;
+    const ig = state.instagramFeed || {};
+    state.instagramFeed = ig;
+
+    root.innerHTML = `
+      <div class="panel-head">
+        <div>
+          <h1>Liên hệ, Mạng xã hội &amp; Instagram Feed</h1>
+          <p>Thay đổi tại đây sẽ tự động cập nhật đồng bộ ở Footer (PC &amp; Mobile), Menu, nút Chat nhanh và trang Liên hệ.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/contact/" target="_blank" rel="noopener" class="btn ghost small">Xem trang Liên hệ ↗</a>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">1. Kênh liên hệ &amp; Mạng xã hội</h2>
+        <div class="stack-list">
+          <div class="grid-3">
+            <label class="field">
+              <span>Email hiển thị trên web</span>
+              <input type="email" id="ct-email" value="${esc(c.email || "")}" placeholder="sinx.photo@gmail.com" />
+            </label>
+            <label class="field">
+              <span>Số WhatsApp (chỉ nhập số, có mã vùng 84)</span>
+              <input type="tel" id="ct-wa" value="${esc(c.whatsapp || "")}" placeholder="84358969306" />
+            </label>
+            <label class="field">
+              <span>Số WhatsApp hiển thị đẹp</span>
+              <input type="text" id="ct-wa-disp" value="${esc(c.whatsappDisplay || "")}" placeholder="+84 358 969 306" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Tên Facebook hiển thị</span>
+              <input type="text" id="ct-fb-handle" value="${esc(c.facebookHandle || "")}" placeholder="SINX PHOTO" />
+            </label>
+            <label class="field">
+              <span>Đường dẫn trang Facebook</span>
+              <input type="url" id="ct-fb-url" value="${esc(c.facebookUrl || "")}" placeholder="https://www.facebook.com/..." />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Tên Instagram (@handle)</span>
+              <input type="text" id="ct-ig-handle" value="${esc(c.instagramHandle || "")}" placeholder="@sinx.photo" />
+            </label>
+            <label class="field">
+              <span>Đường dẫn trang Instagram</span>
+              <input type="url" id="ct-ig-url" value="${esc(c.instagramUrl || "")}" placeholder="https://www.instagram.com/sinx.photo/" />
+            </label>
+          </div>
+
+          <div class="grid-3">
+            <label class="field">
+              <span>Số Zalo (để trống nếu không dùng)</span>
+              <input type="tel" id="ct-zalo" value="${esc(c.zalo || "")}" placeholder="0358969306" />
+            </label>
+            <label class="field">
+              <span>Thời gian phản hồi (EN)</span>
+              <input type="text" id="ct-resp-en" value="${esc(c.responseTimeEn || "")}" />
+            </label>
+            <label class="field">
+              <span>Thời gian phản hồi (VI)</span>
+              <input type="text" id="ct-resp-vi" value="${esc(c.responseTimeVi || "")}" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. Dải bài đăng Instagram tự động (Behold.so)</h2>
+        <div class="stack-list">
+          <div class="grid-2">
+            <label class="field">
+              <span>Tên hiển thị mục Instagram</span>
+              <input type="text" id="ig-handle" value="${esc(ig.handle || c.instagramHandle || "@sinx.photo")}" />
+            </label>
+            <label class="field">
+              <span>Link trang cá nhân Instagram</span>
+              <input type="url" id="ig-profile" value="${esc(ig.profileUrl || c.instagramUrl || "")}" />
+            </label>
+          </div>
+
+          <label class="field">
+            <span>Link Behold JSON Feed (tự đồng bộ bài viết mới từ Instagram)</span>
+            <input type="url" id="ig-feed-url" value="${esc(ig.feedJsonUrl || "")}" placeholder="https://feeds.behold.so/..." />
+          </label>
+
+          <div class="backup-bar">
+            <span class="hint">Khi bạn vừa đăng bài mới lên Instagram hoặc đổi link Behold, bấm nút bên phải để làm mới cache trên trình duyệt này.</span>
+            <button type="button" id="clear-ig-cache-btn" class="btn small">Làm mới cache Instagram</button>
+          </div>
+        </div>
+      </div>`;
+
+    const bindC = (id, key) => {
+      $(id).oninput = () => {
+        c[key] = $(id).value;
+        markDirty(true);
+      };
+    };
+    bindC("ct-email", "email");
+    $("ct-wa").oninput = () => {
+      c.whatsapp = $("ct-wa").value.replace(/[^0-9]/g, "");
+      $("ct-wa").value = c.whatsapp;
+      markDirty(true);
+    };
+    bindC("ct-wa-disp", "whatsappDisplay");
+    bindC("ct-fb-handle", "facebookHandle");
+    bindC("ct-fb-url", "facebookUrl");
+    bindC("ct-ig-handle", "instagramHandle");
+    bindC("ct-ig-url", "instagramUrl");
+    bindC("ct-zalo", "zalo");
+    bindC("ct-resp-en", "responseTimeEn");
+    bindC("ct-resp-vi", "responseTimeVi");
+
+    $("ig-handle").oninput = () => {
+      ig.handle = $("ig-handle").value;
+      markDirty(true);
+    };
+    $("ig-profile").oninput = () => {
+      ig.profileUrl = $("ig-profile").value;
+      markDirty(true);
+    };
+    $("ig-feed-url").oninput = () => {
+      ig.feedJsonUrl = $("ig-feed-url").value.trim();
+      markDirty(true);
+    };
+
+    $("clear-ig-cache-btn").onclick = () => {
+      try {
+        for (const k of Object.keys(localStorage)) {
+          if (k.startsWith("sinx-ig-cache:")) localStorage.removeItem(k);
+        }
+        showToast("Đã xóa bộ nhớ đệm Instagram — mở trang chủ sẽ tải bài mới nhất ngay!", "ok");
+      } catch {
+        showToast("Không thể truy cập localStorage trên trình duyệt này.", "err");
+      }
+    };
+  }
+
+  /* --- 10. PRIVATE CLIENT GALLERIES --- */
 
   function renderClientsTab(root) {
     const list = state.clientGalleries || [];
@@ -1486,6 +2460,7 @@
     if (editingClientIdx !== null && list[editingClientIdx]) {
       const g = list[editingClientIdx];
       g.photos = g.photos || [];
+      const coverKey = g.cover || (g.photos[0] && g.photos[0].photo) || "saigon-blossoms";
       const shareUrl = `https://sinxphoto.com/clients/?code=${encodeURIComponent(g.code || "")}`;
       root.innerHTML = `
         <div class="panel-head">
@@ -1501,29 +2476,63 @@
         </div>
 
         <div class="card">
-          <div class="grid-3">
-            <label class="field">
-              <span>Tên cặp đôi</span>
-              <input type="text" id="cg-couple" value="${esc(g.couple || "")}" />
-            </label>
-            <label class="field">
-              <span>Mã truy cập (viết liền, in hoa)</span>
-              <input type="text" id="cg-code" value="${esc(g.code || "")}" />
-            </label>
-            <label class="field">
-              <span>Ngày chụp (VI / EN)</span>
-              <input type="text" id="cg-date" value="${esc(g.dateVi || g.dateEn || "")}" />
-            </label>
-          </div>
-          <div class="grid-2" style="margin-top:14px">
-            <label class="field">
-              <span>Lời nhắn cho cặp đôi (EN)</span>
-              <textarea id="cg-note-en">${esc(g.noteEn || "")}</textarea>
-            </label>
-            <label class="field">
-              <span>Lời nhắn cho cặp đôi (VI)</span>
-              <textarea id="cg-note-vi">${esc(g.noteVi || "")}</textarea>
-            </label>
+          <div class="split-preview">
+            <div>
+              <div class="preview-box landscape">
+                <img src="${esc(thumbUrl(coverKey))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(coverKey))}'" alt="" />
+              </div>
+              <div class="preview-actions">
+                <button type="button" id="cg-pick-cover" class="btn small">Đổi ảnh bìa</button>
+                <label class="btn primary small file-btn">
+                  + Tải bìa mới
+                  <input type="file" id="cg-upload-cover" accept="image/*" hidden />
+                </label>
+              </div>
+            </div>
+
+            <div class="stack-list">
+              <div class="grid-3">
+                <label class="field">
+                  <span>Tên cặp đôi</span>
+                  <input type="text" id="cg-couple" value="${esc(g.couple || "")}" />
+                </label>
+                <label class="field">
+                  <span>Mã truy cập (viết liền, in hoa)</span>
+                  <input type="text" id="cg-code" value="${esc(g.code || "")}" />
+                </label>
+                <label class="field">
+                  <span>Ngày chụp (VI / EN)</span>
+                  <input type="text" id="cg-date" value="${esc(g.dateVi || g.dateEn || "")}" />
+                </label>
+              </div>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Tiêu đề bộ ảnh (EN)</span>
+                  <input type="text" id="cg-title-en" value="${esc(g.titleEn || "")}" placeholder="Wedding Day · Saigon" />
+                </label>
+                <label class="field">
+                  <span>Tiêu đề bộ ảnh (VI)</span>
+                  <input type="text" id="cg-title-vi" value="${esc(g.titleVi || "")}" placeholder="Phóng sự cưới · Sài Gòn" />
+                </label>
+              </div>
+
+              <label class="field">
+                <span>Link tải toàn bộ ảnh gốc (Google Drive / Pixieset — tùy chọn)</span>
+                <input type="url" id="cg-download-url" value="${esc(g.downloadAllUrl || "")}" placeholder="https://drive.google.com/drive/folders/..." />
+              </label>
+
+              <div class="grid-2">
+                <label class="field">
+                  <span>Lời nhắn cho cặp đôi (EN)</span>
+                  <textarea id="cg-note-en">${esc(g.noteEn || "")}</textarea>
+                </label>
+                <label class="field">
+                  <span>Lời nhắn cho cặp đôi (VI)</span>
+                  <textarea id="cg-note-vi">${esc(g.noteVi || "")}</textarea>
+                </label>
+              </div>
+            </div>
           </div>
         </div>
 
@@ -1578,6 +2587,21 @@
         markDirty(true);
         render();
       };
+      $("cg-pick-cover").onclick = () => {
+        openPhotoPicker((photoKey) => {
+          g.cover = photoKey;
+          markDirty(true);
+          render();
+        });
+      };
+      $("cg-upload-cover").onchange = async (e) => {
+        const files = e.target.files;
+        if (!files || !files.length) return;
+        await runBatchPhotoUpload([files[0]], "clcov", (photoId) => {
+          g.cover = photoId;
+        });
+        e.target.value = "";
+      };
       $("cg-couple").oninput = (e) => {
         g.couple = e.target.value;
         markDirty(true);
@@ -1590,6 +2614,18 @@
       $("cg-date").oninput = (e) => {
         g.dateEn = e.target.value;
         g.dateVi = e.target.value;
+        markDirty(true);
+      };
+      $("cg-title-en").oninput = (e) => {
+        g.titleEn = e.target.value;
+        markDirty(true);
+      };
+      $("cg-title-vi").oninput = (e) => {
+        g.titleVi = e.target.value;
+        markDirty(true);
+      };
+      $("cg-download-url").oninput = (e) => {
+        g.downloadAllUrl = e.target.value.trim();
         markDirty(true);
       };
       $("cg-note-en").oninput = (e) => {
@@ -1664,6 +2700,9 @@
         couple: "Cặp đôi mới",
         dateEn: "2026 · Saigon",
         dateVi: "2026 · Sài Gòn",
+        titleEn: "Private Gallery · Saigon",
+        titleVi: "Thư viện ảnh riêng · Sài Gòn",
+        downloadAllUrl: "",
         noteEn: "Tap the heart icon on your favorite frames, then click Send Selection.",
         noteVi: "Hãy bấm biểu tượng tim vào những tấm ảnh hai bạn thích nhất rồi gửi lại cho Sinx nhé.",
         cover: Object.keys(state.photos || {})[0] || "saigon-blossoms",
@@ -1682,7 +2721,7 @@
     });
   }
 
-  /* --- 7. R2 MEDIA LIBRARY --- */
+  /* --- 11. R2 MEDIA LIBRARY & JSON BACKUP/RESTORE --- */
 
   function renderMediaTab(root) {
     const keys = Object.keys(state.photos || {}).reverse();
@@ -1691,7 +2730,7 @@
     root.innerHTML = `
       <div class="panel-head">
         <div>
-          <h1>Kho ảnh Cloudflare R2</h1>
+          <h1>Kho ảnh Cloudflare R2 &amp; Sao lưu</h1>
           <p>Đang dùng <strong>${formatBytes(usageInfo.bytes)} / 10 GB</strong> miễn phí (${usageInfo.files} file trên media.sinxphoto.com).</p>
         </div>
         <div class="panel-actions">
@@ -1699,6 +2738,20 @@
             + Tải ảnh lên kho R2
             <input type="file" id="media-bulk-upload" accept="image/*" multiple hidden />
           </label>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px">
+        <h2 class="card-title">Sao lưu &amp; Khôi phục toàn bộ nội dung website (.JSON)</h2>
+        <div class="backup-bar">
+          <span class="hint">Tải về 1 file JSON chứa toàn bộ albums, chữ, bảng giá, blog, FAQ, cảm nhận và cấu hình liên hệ để cất giữ an toàn bất cứ lúc nào.</span>
+          <div class="panel-actions">
+            <button type="button" id="export-json-btn" class="btn small">⬇ Tải bản sao lưu (.json)</button>
+            <label class="btn ghost small file-btn">
+              ⬆ Khôi phục từ file (.json)
+              <input type="file" id="import-json-input" accept="application/json,.json" hidden />
+            </label>
+          </div>
         </div>
       </div>
 
@@ -1740,6 +2793,47 @@
           })
           .join("")}
       </div>`;
+
+    $("export-json-btn").onclick = () => {
+      const payload = {
+        exportedAt: new Date().toISOString(),
+        site: "sinxphoto.com",
+        data: state,
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = `sinxphoto-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+      showToast("Đã tải file sao lưu JSON về máy!", "ok");
+    };
+
+    $("import-json-input").onchange = async (e) => {
+      const file = e.target.files && e.target.files[0];
+      e.target.value = "";
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const rawData = parsed && parsed.data && typeof parsed.data === "object" ? parsed.data : parsed;
+        if (!rawData || typeof rawData !== "object" || (!rawData.stories && !rawData.photos && !rawData.homeCopy)) {
+          throw new Error("File JSON không đúng định dạng sao lưu SINX PHOTO.");
+        }
+        if (!confirm("Khôi phục dữ liệu từ file sao lưu này? Bạn vẫn cần bấm 'Lưu & Đăng lên Web' sau đó để áp dụng lên website.")) {
+          return;
+        }
+        state = buildInitialState(rawData);
+        markDirty(true);
+        render();
+        showToast("Đã nạp bản sao lưu — hãy kiểm tra rồi bấm 'Lưu & Đăng lên Web'!", "ok");
+      } catch (err) {
+        showToast(`Lỗi đọc file sao lưu: ${err.message}`, "err");
+      }
+    };
 
     $("media-bulk-upload").onchange = async (e) => {
       await runBatchPhotoUpload(e.target.files, "lib");
@@ -1830,6 +2924,7 @@
     btn.onclick = () => {
       activeTab = btn.dataset.tab;
       editingStorySlug = null;
+      editingBlogId = null;
       editingClientIdx = null;
       render();
     };

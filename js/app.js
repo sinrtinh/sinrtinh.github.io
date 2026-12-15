@@ -183,12 +183,89 @@ const DEFAULT_CFG_SNAPSHOT = {
   featuredPhotos: Array.isArray(CFG.featuredPhotos) ? CFG.featuredPhotos.slice() : [],
   stories: Array.isArray(CFG.stories) ? CFG.stories.slice() : [],
   featuredVideo: { ...(CFG.featuredVideo || {}) },
+  weddingFilms: Array.isArray(CFG.weddingFilms) ? CFG.weddingFilms.slice() : [],
   about: { ...(CFG.about || {}) },
+  homeCopy: { ...(CFG.homeCopy || {}) },
+  blogPosts: Array.isArray(CFG.blogPosts) ? CFG.blogPosts.slice() : [],
+  packages: Array.isArray(CFG.packages) ? CFG.packages.slice() : [],
   testimonials: Array.isArray(CFG.testimonials) ? CFG.testimonials.slice() : [],
+  faqItems: Array.isArray(CFG.faqItems) ? CFG.faqItems.slice() : [],
   clientGalleries: Array.isArray(CFG.clientGalleries) ? CFG.clientGalleries.slice() : [],
   contact: { ...(CFG.contact || {}) },
+  instagramFeed: { ...(CFG.instagramFeed || {}) },
 };
 let appliedCmsSignature = "";
+
+function syncGlobalChromeFromConfig() {
+  const c = CFG.contact || {};
+  const email = c.email || "sinx.photo@gmail.com";
+  const fbUrl = c.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr";
+  const fbHandle = c.facebookHandle || "SINX PHOTO";
+  const igUrl = c.instagramUrl || "https://www.instagram.com/sinx.photo/";
+  const igHandle = c.instagramHandle || "@sinx.photo";
+  const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
+  const waUrl = waNum ? `https://wa.me/${waNum}` : "";
+  const waDisp = c.whatsappDisplay || (waNum ? `+${waNum}` : "");
+
+  // Floating message button
+  const floatBtn = $("floating-msg");
+  if (floatBtn && igUrl) floatBtn.href = igUrl;
+
+  // Desktop Follow Us dropdown
+  const followOpts = $("follow-options");
+  if (followOpts) {
+    const links = followOpts.querySelectorAll("a");
+    if (links[0] && fbUrl) links[0].href = fbUrl;
+    if (links[1] && igUrl) links[1].href = igUrl;
+  }
+
+  // Mobile drawer icon links
+  if (mobileNav) {
+    mobileNav.querySelectorAll('a[aria-label="Facebook"]').forEach((a) => {
+      if (fbUrl) a.href = fbUrl;
+    });
+    mobileNav.querySelectorAll('a[aria-label="Instagram"]').forEach((a) => {
+      if (igUrl) a.href = igUrl;
+    });
+  }
+
+  // Desktop footer contact list
+  const desktopContact = document.querySelector(".footer-contact-list");
+  if (desktopContact) {
+    const values = desktopContact.querySelectorAll("a.footer-contact-value");
+    if (values[0]) {
+      values[0].href = `mailto:${email}`;
+      const sp = values[0].querySelector("span");
+      if (sp) sp.textContent = email;
+    }
+    if (values[1]) {
+      values[1].href = fbUrl;
+      const sp = values[1].querySelector("span");
+      if (sp) sp.textContent = fbHandle;
+    }
+    if (values[2]) {
+      values[2].href = igUrl;
+      const sp = values[2].querySelector("span");
+      if (sp) sp.textContent = igHandle;
+    }
+    if (values[3] && waUrl) {
+      values[3].href = waUrl;
+      const sp = values[3].querySelector("span");
+      if (sp) sp.textContent = waDisp;
+    }
+  }
+
+  // Mobile footer social icons
+  const mobSocials = document.querySelector(".mobile-footer-socials");
+  if (mobSocials) {
+    const fb = mobSocials.querySelector('a[aria-label="Facebook"]');
+    const ig = mobSocials.querySelector('a[aria-label="Instagram"]');
+    const wa = mobSocials.querySelector('a[aria-label="WhatsApp"]');
+    if (fb && fbUrl) fb.href = fbUrl;
+    if (ig && igUrl) ig.href = igUrl;
+    if (wa && waUrl) wa.href = waUrl;
+  }
+}
 
 function applySiteData(remote) {
   if (!remote || typeof remote !== "object") return false;
@@ -204,11 +281,26 @@ function applySiteData(remote) {
   if (remote.featuredVideo && typeof remote.featuredVideo === "object") {
     CFG.featuredVideo = { ...DEFAULT_CFG_SNAPSHOT.featuredVideo, ...remote.featuredVideo };
   }
+  if (Array.isArray(remote.weddingFilms) && remote.weddingFilms.length) {
+    CFG.weddingFilms = remote.weddingFilms;
+  }
   if (remote.about && typeof remote.about === "object") {
     CFG.about = { ...DEFAULT_CFG_SNAPSHOT.about, ...remote.about };
   }
+  if (remote.homeCopy && typeof remote.homeCopy === "object") {
+    CFG.homeCopy = { ...DEFAULT_CFG_SNAPSHOT.homeCopy, ...remote.homeCopy };
+  }
+  if (Array.isArray(remote.blogPosts)) {
+    CFG.blogPosts = remote.blogPosts;
+  }
+  if (Array.isArray(remote.packages)) {
+    CFG.packages = remote.packages;
+  }
   if (Array.isArray(remote.testimonials)) {
     CFG.testimonials = remote.testimonials;
+  }
+  if (Array.isArray(remote.faqItems)) {
+    CFG.faqItems = remote.faqItems;
   }
   if (Array.isArray(remote.clientGalleries)) {
     CFG.clientGalleries = remote.clientGalleries;
@@ -216,6 +308,10 @@ function applySiteData(remote) {
   if (remote.contact && typeof remote.contact === "object") {
     CFG.contact = { ...DEFAULT_CFG_SNAPSHOT.contact, ...remote.contact };
   }
+  if (remote.instagramFeed && typeof remote.instagramFeed === "object") {
+    CFG.instagramFeed = { ...DEFAULT_CFG_SNAPSHOT.instagramFeed, ...remote.instagramFeed };
+  }
+  syncGlobalChromeFromConfig();
   return true;
 }
 
@@ -1848,6 +1944,44 @@ function renderHome() {
     }
   }
 
+  const hc = CFG.homeCopy || {};
+  const heroContent = document.querySelector("#home .hero-content");
+  if (heroContent) {
+    const eb = heroContent.querySelector(".eyebrow");
+    const h1 = heroContent.querySelector("h1");
+    const p = heroContent.querySelector("p");
+    if (eb) {
+      if (hc.heroEyebrowEn) eb.setAttribute("data-en", hc.heroEyebrowEn);
+      if (hc.heroEyebrowVi) eb.setAttribute("data-vi", hc.heroEyebrowVi);
+    }
+    if (h1) {
+      if (hc.heroTitleEn) h1.setAttribute("data-en", hc.heroTitleEn);
+      if (hc.heroTitleVi) h1.setAttribute("data-vi", hc.heroTitleVi);
+    }
+    if (p) {
+      if (hc.heroDescEn) p.setAttribute("data-en", hc.heroDescEn);
+      if (hc.heroDescVi) p.setAttribute("data-vi", hc.heroDescVi);
+    }
+  }
+  const homeBanner = document.querySelector("#main .banner");
+  if (homeBanner) {
+    const eb = homeBanner.querySelector(".eyebrow");
+    const h2 = homeBanner.querySelector("h2");
+    const p = homeBanner.querySelector("p");
+    if (eb) {
+      if (hc.bannerEyebrowEn) eb.setAttribute("data-en", hc.bannerEyebrowEn);
+      if (hc.bannerEyebrowVi) eb.setAttribute("data-vi", hc.bannerEyebrowVi);
+    }
+    if (h2) {
+      if (hc.bannerTitleEn) h2.setAttribute("data-en", hc.bannerTitleEn);
+      if (hc.bannerTitleVi) h2.setAttribute("data-vi", hc.bannerTitleVi);
+    }
+    if (p) {
+      if (hc.bannerDescEn) p.setAttribute("data-en", hc.bannerDescEn);
+      if (hc.bannerDescVi) p.setAttribute("data-vi", hc.bannerDescVi);
+    }
+  }
+
   bindHeroSlider();
   bindFeaturedSlider();
   bindPortfolioControls();
@@ -2253,6 +2387,12 @@ function renderStoryGallery(story) {
 
 function openFilmPreview(startIdx) {
   const films = CFG.weddingFilms || [];
+  const chosen = films[startIdx];
+  const directVideo = chosen && (chosen.youtubeUrl || chosen.vimeoUrl || chosen.mp4Url || chosen.videoUrl);
+  if (directVideo) {
+    window.open(directVideo, "_blank", "noopener,noreferrer");
+    return;
+  }
   galleryItems = films.map((f) => ({
     photo: f.photo,
     cat: (lang === "vi" ? f.tagVi : f.tagEn) + " · " + f.duration,
@@ -2907,31 +3047,22 @@ function renderServicesPage() {
 }
 
 function renderFaqPage() {
+  const items = Array.isArray(CFG.faqItems) && CFG.faqItems.length ? CFG.faqItems : DEFAULT_CFG_SNAPSHOT.faqItems || [];
+  const itemsHtml = items
+    .map(
+      (item, idx) => `
+      <details${idx === 0 ? " open" : ""}>
+        <summary data-en="${escHtml(item.qEn || "")}" data-vi="${escHtml(item.qVi || "")}">${escHtml(lang === "vi" ? item.qVi || item.qEn : item.qEn || item.qVi)}</summary>
+        <p data-en="${escHtml(item.aEn || "")}" data-vi="${escHtml(item.aVi || "")}">${escHtml(lang === "vi" ? item.aVi || item.aEn : item.aEn || item.aVi)}</p>
+      </details>`,
+    )
+    .join("");
   $("main").innerHTML = `
     <section id="faq" class="section faq">
       <span class="eyebrow">FAQ</span>
       <h2 data-en="A few things you might wonder." data-vi="Những điều bạn có thể muốn biết.">A few things you might wonder.</h2>
       <p class="muted" style="margin-bottom:32px" data-en="Everything you may want to know before booking your wedding or couple session with SINX PHOTO." data-vi="Những thông tin cơ bản trước khi đặt lịch chụp cưới hoặc chụp couple cùng SINX PHOTO.">Everything you may want to know before booking your wedding or couple session with SINX PHOTO.</p>
-      <details open>
-        <summary data-en="What if we're camera shy?" data-vi="Nếu chúng tôi không quen tạo dáng?">What if we're camera shy?</summary>
-        <p data-en="You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed." data-vi="Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.">You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed.</p>
-      </details>
-      <details>
-        <summary data-en="How do we access our Client Gallery and download full-res files?" data-vi="Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?">How do we access our Client Gallery and download full-res files?</summary>
-        <p data-en="Once your photographs are ready, we send a private code for the Client Gallery page. From there, you can view the story, heart your favorite frames for printing, share with family anywhere in the world, and download full-resolution files." data-vi="Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao.">Once your photographs are ready, we send a private code for the Client Gallery page. From there, you can view the story, heart your favorite frames for printing, share with family anywhere in the world, and download full-resolution files.</p>
-      </details>
-      <details>
-        <summary data-en="Can we plan an Ao Dai session or destination wedding across Vietnam?" data-vi="Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?">Can we plan an Ao Dai session or destination wedding across Vietnam?</summary>
-        <p data-en="Yes! Besides Saigon (Ho Chi Minh City), we regularly travel to Hoi An, Da Nang, Da Lat, and Phu Quoc, and can recommend trusted Ao Dai rental shops and English-speaking makeup artists." data-vi="Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín.">Yes! Besides Saigon (Ho Chi Minh City), we regularly travel to Hoi An, Da Nang, Da Lat, and Phu Quoc, and can recommend trusted Ao Dai rental shops and English-speaking makeup artists.</p>
-      </details>
-      <details>
-        <summary data-en="When will we receive our full gallery?" data-vi="Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?">When will we receive our full gallery?</summary>
-        <p data-en="A curated preview set is shared within 48 hours for couples, and your complete edited online gallery is delivered within 2–5 weeks." data-vi="Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần.">A curated preview set is shared within 48 hours for couples, and your complete edited online gallery is delivered within 2–5 weeks.</p>
-      </details>
-      <details>
-        <summary data-en="How do international clients pay a deposit?" data-vi="Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?">How do international clients pay a deposit?</summary>
-        <p data-en="We accept Wise, PayPal, or direct international bank transfer alongside a clear bilingual agreement." data-vi="Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.">We accept Wise, PayPal, or direct international bank transfer alongside a clear bilingual agreement.</p>
-      </details>
+      ${itemsHtml}
       <div style="margin-top:42px"><a class="btn" href="/contact/" data-en="Ask us directly" data-vi="Đặt câu hỏi riêng cho chúng tôi">Ask us directly</a></div>
     </section>`;
 }
@@ -3963,6 +4094,7 @@ if ($("mobile-back-top")) {
 
 syncMobileHeroHeight(true);
 applyCachedSiteData();
+syncGlobalChromeFromConfig();
 renderRoute(false);
 showInitialSinxLoader();
 loadLiveSiteData();

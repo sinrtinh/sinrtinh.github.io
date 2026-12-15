@@ -47,6 +47,55 @@ window.SINX_CONFIG = {
       "Hoạt động tại Sài Gòn và sẵn sàng đồng hành khắp Việt Nam — Đà Lạt, Hội An, Phú Quốc, Hạ Long — cùng các điểm đến quốc tế.",
   },
 
+  homeCopy: {
+    heroEyebrowEn: "DOCUMENTARY WEDDING PHOTOGRAPHY · SAIGON, VIETNAM",
+    heroEyebrowVi: "NHIẾP ẢNH PHÓNG SỰ CƯỚI · SÀI GÒN, VIỆT NAM",
+    heroTitleEn: "For all that remains.",
+    heroTitleVi: "Những điều còn mãi.",
+    heroDescEn: "Unscripted moments. Honest emotions. Documentary wedding & Ao Dai couple stories across Saigon and Vietnam.",
+    heroDescVi:
+      "Những khoảnh khắc không sắp đặt. Những cảm xúc chân thật. Lưu giữ câu chuyện cưới và cặp đôi tại Sài Gòn cùng khắp Việt Nam.",
+    bannerEyebrowEn: "A LITTLE LESS POSING, A LITTLE MORE LIVING.",
+    bannerEyebrowVi: "ÍT TẠO DÁNG HƠN, TẬN HƯỞNG NHIỀU HƠN.",
+    bannerTitleEn: "You live it. I'll remember it.",
+    bannerTitleVi: "Hãy cứ yêu. Tôi sẽ lưu giữ.",
+    bannerDescEn: "The day goes by so quickly. The feeling deserves to last a lifetime.",
+    bannerDescVi: "Một ngày trôi qua rất nhanh. Nhưng cảm xúc ấy xứng đáng được giữ lại thật lâu.",
+  },
+
+  faqItems: [
+    {
+      qEn: "What if we're camera shy?",
+      qVi: "Nếu chúng tôi không quen tạo dáng?",
+      aEn: "You don't need to know how to pose. Documentary photography focuses on natural interaction with gentle guidance when needed.",
+      aVi: "Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.",
+    },
+    {
+      qEn: "How do we access our Client Gallery and download full-res files?",
+      qVi: "Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?",
+      aEn: "Once your photographs are ready, we send a private code for the Client Gallery page. From there, you can view the story, heart your favorite frames for printing, share with family anywhere in the world, and download full-resolution files.",
+      aVi: "Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao.",
+    },
+    {
+      qEn: "Can we plan an Ao Dai session or destination wedding across Vietnam?",
+      qVi: "Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?",
+      aEn: "Yes! Besides Saigon (Ho Chi Minh City), we regularly travel to Hoi An, Da Nang, Da Lat, and Phu Quoc, and can recommend trusted Ao Dai rental shops and English-speaking makeup artists.",
+      aVi: "Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín.",
+    },
+    {
+      qEn: "When will we receive our full gallery?",
+      qVi: "Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?",
+      aEn: "A curated preview set is shared within 48 hours for couples, and your complete edited online gallery is delivered within 2–5 weeks.",
+      aVi: "Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần.",
+    },
+    {
+      qEn: "How do international clients pay a deposit?",
+      qVi: "Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?",
+      aEn: "We accept Wise, PayPal, or direct international bank transfer alongside a clear bilingual agreement.",
+      aVi: "Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.",
+    },
+  ],
+
   /**
    * Thư viện ảnh tự host (WebP + JPEG đa kích thước để tải cực nhanh).
    * Khi có thêm ảnh mới, bạn chỉ cần bỏ file vào /assets/photos/ hoặc dùng link trực tiếp.
