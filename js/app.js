@@ -497,6 +497,7 @@ async function loadLiveSiteData() {
       const savedScrollY = window.scrollY;
       renderRoute(false);
       if (savedScrollY > 0) window.scrollTo(0, savedScrollY);
+      else if (!currentRoute.hash) window.scrollTo(0, 0);
     }
   } catch {
     // Graceful offline / GitHub Pages fallback
@@ -3320,9 +3321,9 @@ function bindPortfolioControls() {
   if ($("filters")) {
     $("filters").onclick = (e) => {
       const b = e.target.closest("[data-filter]");
-      if (b) setFilter(b.dataset.filter);
+      if (b) setFilter(b.dataset.filter, true);
     };
-    setFilter(filter);
+    setFilter(filter, false);
   }
 }
 
@@ -3332,16 +3333,18 @@ function bindInquiryButtons() {
   });
 }
 
-function setFilter(value) {
+function setFilter(value, scrollChip = false) {
   filter = value;
   document.querySelectorAll(".filter").forEach((x) => {
     const active = x.dataset.filter === value;
     x.classList.toggle("active", active);
     x.setAttribute("aria-pressed", String(active));
-    if (active && mobileMedia.matches && typeof x.scrollIntoView === "function") {
-      try {
-        x.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
-      } catch {}
+    if (scrollChip && active && mobileMedia.matches) {
+      const bar = x.closest("#filters");
+      if (bar && typeof bar.scrollTo === "function") {
+        const targetLeft = Math.max(0, x.offsetLeft - (bar.clientWidth - x.offsetWidth) / 2);
+        bar.scrollTo({ left: targetLeft, behavior: "smooth" });
+      }
     }
   });
   renderStoryGrid();
@@ -4264,9 +4267,12 @@ if ($("mobile-back-top")) {
   $("mobile-back-top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
+if ("scrollRestoration" in history) {
+  history.scrollRestoration = "manual";
+}
 syncMobileHeroHeight(true);
 applyCachedSiteData();
 syncGlobalChromeFromConfig();
-renderRoute(false);
+renderRoute(!currentRoute.hash);
 showInitialSinxLoader();
 loadLiveSiteData();
