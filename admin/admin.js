@@ -170,6 +170,7 @@
   function buildInitialState(saved) {
     const base = {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
+      videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -287,8 +288,23 @@
       saved.featuredPhotos.length === 4 &&
       saved.featuredPhotos.every((item) => item && LEGACY_HERO_KEYS.has(item.photo));
 
+    const LEGACY_FILM_IDS = new Set([
+      "ceremony-saigon",
+      "prewedding-old-saigon",
+      "elopement-vietnam",
+      "highlight-blossoms",
+    ]);
+    const isUntouchedLegacyFilms =
+      Number(saved.videoRevision || 0) < 2 &&
+      Array.isArray(saved.weddingFilms) &&
+      saved.weddingFilms.length === 4 &&
+      saved.weddingFilms.every(
+        (item) => item && LEGACY_FILM_IDS.has(item.id) && !item.youtubeUrl && !item.vimeoUrl && !item.mp4Url,
+      );
+
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
+      videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
@@ -296,7 +312,8 @@
           : base.featuredPhotos,
       stories: Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories,
       featuredVideo: mergedFv,
-      weddingFilms: Array.isArray(saved.weddingFilms) && saved.weddingFilms.length ? saved.weddingFilms : base.weddingFilms,
+      weddingFilms:
+        Array.isArray(saved.weddingFilms) && !isUntouchedLegacyFilms ? saved.weddingFilms : base.weddingFilms,
       about: { ...base.about, ...(saved.about || {}) },
       homeCopy: { ...base.homeCopy, ...(saved.homeCopy || {}) },
       homeStyle: { ...base.homeStyle, ...(saved.homeStyle || {}) },

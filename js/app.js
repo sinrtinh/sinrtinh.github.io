@@ -336,11 +336,25 @@ function syncGlobalChromeFromConfig() {
 }
 
 const LEGACY_HERO_PHOTO_KEYS = new Set(["saigon-blossoms", "saigon-riverside", "saigon-balcony", "saigon-apartment"]);
+const LEGACY_WEDDING_FILM_IDS = new Set([
+  "ceremony-saigon",
+  "prewedding-old-saigon",
+  "elopement-vietnam",
+  "highlight-blossoms",
+]);
 
 function isUntouchedLegacyHeroList(list, remote) {
   if (remote && Number(remote.heroCoverRevision || 0) >= 2) return false;
   if (!Array.isArray(list) || list.length !== 4) return false;
   return list.every((item) => item && LEGACY_HERO_PHOTO_KEYS.has(item.photo));
+}
+
+function isUntouchedLegacyWeddingFilms(list, remote) {
+  if (remote && Number(remote.videoRevision || 0) >= 2) return false;
+  if (!Array.isArray(list) || list.length !== 4) return false;
+  return list.every(
+    (item) => item && LEGACY_WEDDING_FILM_IDS.has(item.id) && !item.youtubeUrl && !item.vimeoUrl && !item.mp4Url,
+  );
 }
 
 function applySiteData(remote) {
@@ -359,7 +373,7 @@ function applySiteData(remote) {
     if (nextFv.mp4Url) nextFv.mp4Url = normalizeMediaUrl(nextFv.mp4Url);
     CFG.featuredVideo = nextFv;
   }
-  if (Array.isArray(remote.weddingFilms) && remote.weddingFilms.length) {
+  if (Array.isArray(remote.weddingFilms) && !isUntouchedLegacyWeddingFilms(remote.weddingFilms, remote)) {
     CFG.weddingFilms = remote.weddingFilms.map((f) =>
       f && typeof f === "object"
         ? {
@@ -2635,6 +2649,40 @@ function setVideoCategory(cat, syncUrl = true) {
   renderVideographyList();
 }
 
+function mountFilmPlayer(container, film) {
+  if (!container || !film) return false;
+  const ytId = extractYouTubeId(film.youtubeUrl || film.videoUrl);
+  const vmId = extractVimeoId(film.vimeoUrl || film.videoUrl);
+  const mp4Src = film.mp4Url ? normalizeMediaUrl(film.mp4Url) : "";
+  const title = film[lang] || film.en || film.vi || "SINX PHOTO Film";
+  if (ytId) {
+    container.classList.add("is-playing");
+    container.innerHTML = `<iframe class="film-embed" src="https://www.youtube.com/embed/${encodeURIComponent(
+      ytId,
+    )}?autoplay=1&rel=0&modestbranding=1" title="${escHtml(
+      title,
+    )}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    return true;
+  }
+  if (vmId) {
+    container.classList.add("is-playing");
+    container.innerHTML = `<iframe class="film-embed" src="https://player.vimeo.com/video/${encodeURIComponent(
+      vmId,
+    )}?autoplay=1&title=0&byline=0&portrait=0" title="${escHtml(
+      title,
+    )}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    return true;
+  }
+  if (mp4Src) {
+    container.classList.add("is-playing");
+    container.innerHTML = `<video class="film-embed" controls playsinline autoplay preload="auto"><source src="${escHtml(
+      mp4Src,
+    )}" type="video/mp4" /></video>`;
+    return true;
+  }
+  return false;
+}
+
 function renderVideographyList() {
   const featuredWrap = $("film-featured-wrap");
   const grid = $("film-grid");
@@ -2643,8 +2691,11 @@ function renderVideographyList() {
   const films = allFilms.filter((f) => getFilmCategory(f) === activeVideoCat);
   if (!films.length) {
     featuredWrap.innerHTML = "";
-    grid.innerHTML = `<p class="muted" style="grid-column:1/-1;text-align:center;padding:32px 0">${
-      lang === "vi" ? "Chưa có phim nào trong mục này." : "No films in this collection yet."
+    grid.hidden = false;
+    grid.innerHTML = `<p class="muted" style="grid-column:1/-1;text-align:center;padding:36px 0">${
+      lang === "vi"
+        ? "Chưa có phim nào trong mục này — hãy liên hệ để xem thêm phim riêng tư."
+        : "No films published in this collection yet — contact us to request private film links."
     }</p>`;
     return;
   }
@@ -2652,38 +2703,60 @@ function renderVideographyList() {
   const activeCatMeta = VIDEO_CATEGORIES.find((c) => c.id === activeVideoCat) || VIDEO_CATEGORIES[0];
 
   const lead = films[0];
+  const leadBadge = lead.duration ? `${activeCatMeta[lang]} · ${lead.duration}` : activeCatMeta[lang];
+  const featBox = document.createElement("div");
+  featBox.className = "film-featured";
   const featBtn = document.createElement("button");
   featBtn.type = "button";
   featBtn.className = "film-featured";
+  featBtn.style.marginBottom = "0";
   featBtn.innerHTML = `
     ${pictureMarkup(lead.photo, lead[lang], { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
     <div class="film-featured-overlay">
-      <span class="film-badge">${escHtml(activeCatMeta[lang])} · ${escHtml(lead.duration || "")}</span>
+      <span class="film-badge">${escHtml(leadBadge)}</span>
       <span class="film-play-circle" aria-hidden="true">${playIcon}</span>
       <div class="film-featured-copy">
         <span class="eyebrow">${lang === "vi" ? "PHIM NỔI BẬT" : "FEATURED FILM"}</span>
         <h3>${escHtml(lead[lang])}</h3>
-        <p>${escHtml(lead[lang === "vi" ? "dv" : "de"])}</p>
+        ${lead[lang === "vi" ? "dv" : "de"] ? `<p>${escHtml(lead[lang === "vi" ? "dv" : "de"])}</p>` : ""}
       </div>
     </div>`;
-  featBtn.onclick = () => openFilmPreview(0, films);
-  featuredWrap.replaceChildren(featBtn);
+  featBtn.onclick = () => {
+    if (!mountFilmPlayer(featBox, lead)) openFilmPreview(0, films);
+  };
+  featBox.append(featBtn);
+  featuredWrap.replaceChildren(featBox);
 
+  const rest = films.slice(1);
+  if (!rest.length) {
+    grid.hidden = true;
+    grid.replaceChildren();
+    return;
+  }
+  grid.hidden = false;
   grid.replaceChildren(
-    ...films.map((film, idx) => {
-      const card = document.createElement("button");
-      card.type = "button";
+    ...rest.map((film, i) => {
+      const card = document.createElement("div");
       card.className = "film-card";
-      card.innerHTML = `
-        <div class="film-thumb">
-          ${pictureMarkup(film.photo, film[lang], { sizes: "(max-width:900px) 100vw, 620px" })}
-          <span class="film-play-sm" aria-hidden="true">${playIcon}</span>
-          <span class="film-duration">${escHtml(film.duration || "")}</span>
-        </div>
+      const thumb = document.createElement("div");
+      thumb.className = "film-thumb";
+      const playBtn = document.createElement("button");
+      playBtn.type = "button";
+      playBtn.style.cssText = "border:0;padding:0;background:none;width:100%;display:block;cursor:pointer;position:relative";
+      playBtn.innerHTML = `
+        ${pictureMarkup(film.photo, film[lang], { sizes: "(max-width:900px) 100vw, 620px" })}
+        <span class="film-play-sm" aria-hidden="true">${playIcon}</span>
+        ${film.duration ? `<span class="film-duration">${escHtml(film.duration)}</span>` : ""}`;
+      playBtn.onclick = () => {
+        if (!mountFilmPlayer(thumb, film)) openFilmPreview(i + 1, films);
+      };
+      thumb.append(playBtn);
+      const metaHtml = document.createElement("div");
+      metaHtml.innerHTML = `
         <span class="eyebrow">${escHtml(activeCatMeta[lang])}</span>
         <h3>${escHtml(film[lang])}</h3>
-        <p>${escHtml(film[lang === "vi" ? "dv" : "de"])}</p>`;
-      card.onclick = () => openFilmPreview(idx, films);
+        ${film[lang === "vi" ? "dv" : "de"] ? `<p>${escHtml(film[lang === "vi" ? "dv" : "de"])}</p>` : ""}`;
+      card.append(thumb, metaHtml);
       return card;
     }),
   );

@@ -2048,6 +2048,18 @@ details[open] summary::after {
   opacity: 0.72;
 }
 
+.film-featured.is-playing {
+  background: #000;
+}
+
+.film-embed {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  background: #000;
+}
+
 .film-featured-overlay {
   position: absolute;
   inset: 0;
