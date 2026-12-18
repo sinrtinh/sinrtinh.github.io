@@ -16,7 +16,7 @@
 const RECIPIENT_EMAIL = "sinx.photo@gmail.com";
 const SENDER_EMAIL = "noreply@sinxphoto.com";
 const SENDER_NAME = "SINX PHOTO Website";
-const MEDIA_ORIGIN = "https://media.sinxphoto.com";
+const MEDIA_ORIGIN = "/media";
 const SITE_DATA_KEY = "site-data.json";
 const ADMIN_COOKIE_NAME = "sinx_admin";
 const ADMIN_SESSION_TTL_SEC = 7 * 24 * 60 * 60; // 7 days
@@ -619,8 +619,112 @@ async function handleVideoRange(request, env, url) {
   return new Response(data, { status: 200, headers });
 }
 
+/* ==========================================================================
+   Same-Origin R2 Media Delivery (`/media/photos/*`, `/media/videos/*`)
+   ========================================================================== */
+
+function guessMediaContentType(key) {
+  const lower = key.toLowerCase();
+  if (lower.endsWith(".webp")) return "image/webp";
+  if (lower.endsWith(".jpg") || lower.endsWith(".jpeg")) return "image/jpeg";
+  if (lower.endsWith(".png")) return "image/png";
+  if (lower.endsWith(".mp4")) return "video/mp4";
+  return "application/octet-stream";
+}
+
+async function handleR2Media(request, env, url, ctx) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", {
+      status: 405,
+      headers: { Allow: "GET, HEAD" },
+    });
+  }
+  if (!env || !env.MEDIA) {
+    return new Response("Media storage unavailable", { status: 503 });
+  }
+
+  let key;
+  try {
+    key = decodeURIComponent(url.pathname.slice("/media/".length));
+  } catch {
+    return new Response("Bad Request", { status: 400 });
+  }
+  if (!isSafeMediaKey(key)) {
+    return new Response("Not Found", { status: 404 });
+  }
+
+  const rangeHeader = request.headers.get("Range");
+  const edgeCache = typeof caches !== "undefined" && caches.default ? caches.default : null;
+  const cacheKey = new Request(url.toString(), { method: "GET" });
+
+  if (edgeCache && request.method === "GET" && !rangeHeader) {
+    const cached = await edgeCache.match(cacheKey);
+    if (cached) return cached;
+  }
+
+  const getOpts = {};
+  if (rangeHeader && rangeHeader.startsWith("bytes=")) {
+    getOpts.range = request.headers;
+  }
+
+  const obj = await env.MEDIA.get(key, Object.keys(getOpts).length ? getOpts : undefined);
+  if (!obj) {
+    return new Response("Not Found", {
+      status: 404,
+      headers: { "Cache-Control": "no-store" },
+    });
+  }
+
+  const headers = new Headers();
+  const contentType = (obj.httpMetadata && obj.httpMetadata.contentType) || guessMediaContentType(key);
+  headers.set("Content-Type", contentType);
+  headers.set("Cache-Control", "public, max-age=31536000, immutable");
+  headers.set("Accept-Ranges", "bytes");
+  headers.set("X-Content-Type-Options", "nosniff");
+  if (obj.httpEtag) {
+    headers.set("ETag", obj.httpEtag);
+    if (!rangeHeader && request.headers.get("If-None-Match") === obj.httpEtag) {
+      return new Response(null, { status: 304, headers });
+    }
+  }
+
+  if (request.method === "HEAD") {
+    if (typeof obj.size === "number") headers.set("Content-Length", String(obj.size));
+    return new Response(null, { status: 200, headers });
+  }
+
+  let status = 200;
+  if (rangeHeader && obj.range && typeof obj.size === "number") {
+    let start = 0;
+    let len = obj.size;
+    if (typeof obj.range.suffix === "number") {
+      len = Math.min(obj.size, Math.max(0, obj.range.suffix));
+      start = Math.max(0, obj.size - len);
+    } else {
+      start = typeof obj.range.offset === "number" ? obj.range.offset : 0;
+      len = typeof obj.range.length === "number" ? obj.range.length : Math.max(0, obj.size - start);
+    }
+    const end = Math.max(start, start + len - 1);
+    headers.set("Content-Range", `bytes ${start}-${end}/${obj.size}`);
+    headers.set("Content-Length", String(len));
+    status = 206;
+  } else if (typeof obj.size === "number") {
+    headers.set("Content-Length", String(obj.size));
+  }
+
+  const res = new Response(obj.body, { status, headers });
+  if (edgeCache && status === 200 && !rangeHeader) {
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(edgeCache.put(cacheKey, res.clone()));
+    } else {
+      await edgeCache.put(cacheKey, res.clone());
+    }
+  }
+  return res;
+}
+
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     const url = new URL(request.url);
     if (url.pathname === "/api/site-data") {
       return handlePublicSiteData(request, env);
@@ -630,6 +734,9 @@ export default {
     }
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);
+    }
+    if (url.pathname.startsWith("/media/")) {
+      return handleR2Media(request, env, url, ctx);
     }
     if (url.pathname.startsWith("/assets/videos/")) {
       return handleVideoRange(request, env, url);

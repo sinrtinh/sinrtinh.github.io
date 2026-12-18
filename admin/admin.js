@@ -34,7 +34,7 @@
     { label: "Lệch sang phải", value: "70% 45%" },
   ];
 
-  let mediaOrigin = "https://media.sinxphoto.com";
+  let mediaOrigin = "/media";
   let state = null;
   let usageInfo = { files: 0, bytes: 0, limitBytes: 10 * 1024 * 1024 * 1024 };
   let activeTab = "albums";
@@ -116,21 +116,44 @@
     $("dirty-indicator").hidden = !dirty;
   }
 
+  function normalizeMediaUrl(u) {
+    if (typeof u !== "string") return u;
+    return u.replace(/^https?:\/\/media\.sinxphoto\.com\//i, "/media/");
+  }
+
+  function extractR2PhotoRelBase(meta) {
+    if (!meta || !meta.base) return "";
+    const norm = normalizeMediaUrl(meta.base);
+    if (norm.startsWith("/media/photos/")) {
+      return norm.slice("/media/".length); // "photos/<id>"
+    }
+    if (mediaOrigin && norm.startsWith(`${mediaOrigin}/photos/`)) {
+      return norm.slice(mediaOrigin.length + 1);
+    }
+    return "";
+  }
+
   function getPhotoMeta(key) {
     const map = (state && state.photos) || {};
-    return map[key] || DEFAULT_CFG.photos?.[key] || { base: "/assets/photos/saigon-blossoms" };
+    const raw = map[key] || DEFAULT_CFG.photos?.[key] || { base: "/assets/photos/saigon-blossoms" };
+    const base = raw.base ? normalizeMediaUrl(raw.base) : raw.base;
+    const url = raw.url ? normalizeMediaUrl(raw.url) : raw.url;
+    if (base !== raw.base || url !== raw.url) {
+      return { ...raw, base, url };
+    }
+    return raw;
   }
 
   function thumbUrl(key) {
     const meta = getPhotoMeta(key);
-    if (meta.url) return meta.url;
+    if (meta.url) return normalizeMediaUrl(meta.url);
     if (meta.format === "jpg") return `${meta.base}-900.jpg`;
     return `${meta.base}-900.webp`;
   }
 
   function fallbackThumbUrl(key) {
     const meta = getPhotoMeta(key);
-    if (meta.url) return meta.url;
+    if (meta.url) return normalizeMediaUrl(meta.url);
     return `${meta.base}-1600.jpg`;
   }
 
@@ -218,6 +241,7 @@
     const mergedFv = {
       ...base.featuredVideo,
       ...savedFv,
+      mp4Url: savedFv.mp4Url ? normalizeMediaUrl(savedFv.mp4Url) : base.featuredVideo.mp4Url || "",
       titleEn: savedFv.titleEn || savedFv.en || base.featuredVideo.titleEn || "",
       titleVi: savedFv.titleVi || savedFv.vi || base.featuredVideo.titleVi || "",
       descEn: savedFv.descEn != null ? savedFv.descEn : savedFv.de != null ? savedFv.de : base.featuredVideo.descEn || "",
@@ -245,8 +269,17 @@
       posts: Array.isArray(savedIg.posts) && savedIg.posts.length ? savedIg.posts : base.instagramFeed.posts || [],
     };
 
+    const mergedPhotos = { ...base.photos, ...(saved.photos || {}) };
+    for (const k of Object.keys(mergedPhotos)) {
+      const p = mergedPhotos[k];
+      if (p && typeof p === "object") {
+        if (p.base) p.base = normalizeMediaUrl(p.base);
+        if (p.url) p.url = normalizeMediaUrl(p.url);
+      }
+    }
+
     return {
-      photos: { ...base.photos, ...(saved.photos || {}) },
+      photos: mergedPhotos,
       featuredPhotos: Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length ? saved.featuredPhotos : base.featuredPhotos,
       stories: Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories,
       featuredVideo: mergedFv,
@@ -302,6 +335,12 @@
     }
   }
 
+  function isImageFile(file) {
+    if (!file) return false;
+    if (file.type && file.type.startsWith("image/")) return true;
+    return /\.(jpe?g|png|webp|heic|heif|gif)$/i.test(file.name || "");
+  }
+
   async function decodeImageFile(file) {
     if (typeof createImageBitmap === "function") {
       try {
@@ -329,7 +368,7 @@
       };
       img.onerror = () => {
         URL.revokeObjectURL(url);
-        reject(new Error("Không thể đọc file ảnh"));
+        reject(new Error("Không đọc được định dạng ảnh này — vui lòng xuất ảnh sang JPEG hoặc PNG rồi tải lại"));
       };
       img.src = url;
     });
@@ -350,6 +389,8 @@
     return new Promise((resolve, reject) => {
       canvas.toBlob(
         (blob) => {
+          canvas.width = 0;
+          canvas.height = 0;
           if (!blob) reject(new Error("Lỗi nén ảnh"));
           else resolve(blob);
         },
@@ -381,15 +422,23 @@
       const w = source.width;
       const h = source.height;
       const sizes = [900, 1600, 2400];
+      let savedFormat = "jpg";
 
       if (supportsWebPEncode) {
-        for (const sz of sizes) {
-          const blob = await renderScaledBlob(source, sz, "image/webp", sz === 900 ? 0.84 : 0.86);
-          await uploadBinaryToR2(`photos/${id}-${sz}.webp`, blob, "image/webp");
+        const firstWebp = await renderScaledBlob(source, 900, "image/webp", 0.84);
+        if (firstWebp.type === "image/webp") {
+          savedFormat = "webp";
+          await uploadBinaryToR2(`photos/${id}-900.webp`, firstWebp, "image/webp");
+          for (const sz of [1600, 2400]) {
+            const blob = await renderScaledBlob(source, sz, "image/webp", 0.86);
+            await uploadBinaryToR2(`photos/${id}-${sz}.webp`, blob, "image/webp");
+          }
+          const jpgFallback = await renderScaledBlob(source, 1600, "image/jpeg", 0.86);
+          await uploadBinaryToR2(`photos/${id}-1600.jpg`, jpgFallback, "image/jpeg");
         }
-        const jpgFallback = await renderScaledBlob(source, 1600, "image/jpeg", 0.86);
-        await uploadBinaryToR2(`photos/${id}-1600.jpg`, jpgFallback, "image/jpeg");
-      } else {
+      }
+
+      if (savedFormat === "jpg") {
         for (const sz of sizes) {
           const blob = await renderScaledBlob(source, sz, "image/jpeg", sz === 900 ? 0.84 : 0.87);
           await uploadBinaryToR2(`photos/${id}-${sz}.jpg`, blob, "image/jpeg");
@@ -403,7 +452,7 @@
 
       state.photos[id] = {
         base: `${mediaOrigin}/photos/${id}`,
-        format: supportsWebPEncode ? "webp" : "jpg",
+        format: savedFormat,
         w,
         h,
         pos: "50% 45%",
@@ -419,8 +468,13 @@
   }
 
   async function runBatchPhotoUpload(fileList, prefix, onEachPhotoId) {
-    const files = Array.from(fileList || []).filter((f) => f && f.type.startsWith("image/"));
-    if (!files.length) return [];
+    const files = Array.from(fileList || []).filter(isImageFile);
+    if (!files.length) {
+      if (fileList && fileList.length) {
+        showToast("Vui lòng chọn file ảnh định dạng JPEG, PNG hoặc WebP.", "err");
+      }
+      return [];
+    }
     if (uploading) {
       showToast("Đang tải ảnh khác, vui lòng chờ xong nhé!", "err");
       return [];
@@ -436,8 +490,10 @@
         if (onEachPhotoId) onEachPhotoId(photoId, files[i]);
       }
       setUploadBanner(true, `Đang lưu ${uploadedIds.length} ảnh mới lên sinxphoto.com...`, 96);
-      await saveState(true);
-      showToast(`Đã tải & lưu ${uploadedIds.length} ảnh lên kho R2 thành công!`, "ok");
+      const savedOk = await saveState(true);
+      if (savedOk) {
+        showToast(`Đã tải & lưu ${uploadedIds.length} ảnh lên sinxphoto.com thành công!`, "ok");
+      }
     } catch (err) {
       showToast(`Lỗi tải ảnh: ${err.message}`, "err");
     } finally {
@@ -535,7 +591,7 @@
   }
 
   async function saveState(silent = false) {
-    if (saving || !state) return;
+    if (saving || !state) return false;
     saving = true;
     const btn = $("save-all-btn");
     const orig = btn.textContent;
@@ -550,7 +606,7 @@
       if (res.status === 401) {
         showToast("Phiên đăng nhập hết hạn, vui lòng đăng nhập lại.", "err");
         await checkStatus();
-        return;
+        return false;
       }
       const json = await res.json();
       if (!res.ok || !json.success) {
@@ -566,8 +622,10 @@
       if (!silent) {
         showToast("Đã lưu & đăng trực tiếp lên sinxphoto.com!", "ok");
       }
+      return true;
     } catch (err) {
       showToast(`Lỗi lưu dữ liệu: ${err.message}`, "err");
+      return false;
     } finally {
       saving = false;
       btn.disabled = false;
@@ -1070,8 +1128,8 @@
   }
 
   function r2KeysForPhoto(key, meta) {
-    if (!meta || !meta.base || !meta.base.startsWith(mediaOrigin + "/photos/")) return [];
-    const relBase = meta.base.slice(mediaOrigin.length + 1); // "photos/<id>"
+    const relBase = extractR2PhotoRelBase(meta);
+    if (!relBase) return [];
     return [
       `${relBase}-900.webp`,
       `${relBase}-1600.webp`,
@@ -2370,7 +2428,7 @@
             <div class="grid-2">
               <label class="field">
                 <span>Hoặc Link file MP4 trực tiếp</span>
-                <input type="text" id="fv-mp4" value="${esc(fv.mp4Url || "")}" placeholder="https://media.sinxphoto.com/videos/..." />
+                <input type="text" id="fv-mp4" value="${esc(fv.mp4Url || "")}" placeholder="/media/videos/..." />
               </label>
               <div class="field">
                 <span>Tải file MP4 ngắn lên R2 (≤ 24 MB)</span>
@@ -3651,7 +3709,7 @@
       <div class="panel-head">
         <div>
           <h1>Kho ảnh Cloudflare R2 &amp; Sao lưu</h1>
-          <p>Đang dùng <strong>${formatBytes(usageInfo.bytes)} / 10 GB</strong> miễn phí (${usageInfo.files} file trên media.sinxphoto.com).</p>
+          <p>Đang dùng <strong>${formatBytes(usageInfo.bytes)} / 10 GB</strong> miễn phí (${usageInfo.files} file trên kho Cloudflare R2 — phân phối trực tiếp tại sinxphoto.com/media).</p>
         </div>
         <div class="panel-actions">
           <label class="btn primary file-btn">
@@ -3690,7 +3748,7 @@
           .map((key) => {
             const meta = state.photos[key];
             const uses = countPhotoUsage(key);
-            const isR2 = Boolean(meta && meta.base && meta.base.startsWith(mediaOrigin));
+            const isR2 = Boolean(extractR2PhotoRelBase(meta));
             const dims = meta && meta.w && meta.h ? `${meta.w}×${meta.h}` : isR2 ? "R2" : "Mẫu sẵn";
             return `
             <div class="photo-tile">

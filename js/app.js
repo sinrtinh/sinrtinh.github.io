@@ -347,10 +347,20 @@ function applySiteData(remote) {
     CFG.stories = remote.stories;
   }
   if (remote.featuredVideo && typeof remote.featuredVideo === "object") {
-    CFG.featuredVideo = { ...DEFAULT_CFG_SNAPSHOT.featuredVideo, ...remote.featuredVideo };
+    const nextFv = { ...DEFAULT_CFG_SNAPSHOT.featuredVideo, ...remote.featuredVideo };
+    if (nextFv.mp4Url) nextFv.mp4Url = normalizeMediaUrl(nextFv.mp4Url);
+    CFG.featuredVideo = nextFv;
   }
   if (Array.isArray(remote.weddingFilms) && remote.weddingFilms.length) {
-    CFG.weddingFilms = remote.weddingFilms;
+    CFG.weddingFilms = remote.weddingFilms.map((f) =>
+      f && typeof f === "object"
+        ? {
+            ...f,
+            mp4Url: f.mp4Url ? normalizeMediaUrl(f.mp4Url) : f.mp4Url,
+            videoUrl: f.videoUrl ? normalizeMediaUrl(f.videoUrl) : f.videoUrl,
+          }
+        : f,
+    );
   }
   if (remote.about && typeof remote.about === "object") {
     CFG.about = { ...DEFAULT_CFG_SNAPSHOT.about, ...remote.about };
@@ -504,22 +514,33 @@ async function loadLiveSiteData() {
   }
 }
 
+function normalizeMediaUrl(u) {
+  if (typeof u !== "string") return u;
+  return u.replace(/^https?:\/\/media\.sinxphoto\.com\//i, "/media/");
+}
+
 function getPhotoMeta(key) {
   const photos = CFG.photos || {};
-  return photos[key] || photos["saigon-blossoms"] || { base: "/assets/photos/saigon-blossoms", pos: "50% 45%", posMobile: "50% 45%" };
+  const raw = photos[key] || photos["saigon-blossoms"] || { base: "/assets/photos/saigon-blossoms", pos: "50% 45%", posMobile: "50% 45%" };
+  const base = raw.base ? normalizeMediaUrl(raw.base) : raw.base;
+  const url = raw.url ? normalizeMediaUrl(raw.url) : raw.url;
+  if (base !== raw.base || url !== raw.url) {
+    return { ...raw, base, url };
+  }
+  return raw;
 }
 
 function photoPrimaryUrl(meta, preferredSize = 1600) {
   if (!meta) return "/assets/photos/saigon-blossoms-1600.jpg";
-  if (meta.url) return meta.url;
+  if (meta.url) return normalizeMediaUrl(meta.url);
   const ext = meta.format === "jpg" ? "jpg" : "webp";
-  return `${meta.base}-${preferredSize}.${ext}`;
+  return `${normalizeMediaUrl(meta.base)}-${preferredSize}.${ext}`;
 }
 
 function photoFallbackUrl(meta, preferredSize = 1600) {
   if (!meta) return "/assets/photos/saigon-blossoms-1600.jpg";
-  if (meta.url) return meta.url;
-  return `${meta.base}-${preferredSize}.jpg`;
+  if (meta.url) return normalizeMediaUrl(meta.url);
+  return `${normalizeMediaUrl(meta.base)}-${preferredSize}.jpg`;
 }
 
 function pictureMarkup(key, alt, options = {}) {
