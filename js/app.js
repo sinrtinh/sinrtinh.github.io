@@ -2580,8 +2580,21 @@ function renderStoryGallery(story) {
   wrap.replaceChildren(masonry);
 }
 
-function openFilmPreview(startIdx) {
-  const films = CFG.weddingFilms || [];
+const VIDEO_CATEGORIES = [
+  { id: "pre-wedding", en: "Pre-Wedding Films", vi: "Pre-Wedding Films" },
+  { id: "documentary", en: "Documentary Wedding Films", vi: "Documentary Wedding Films" },
+];
+let activeVideoCat = "pre-wedding";
+
+function getFilmCategory(film) {
+  if (!film) return "documentary";
+  if (film.cat === "pre-wedding" || film.cat === "documentary") return film.cat;
+  const hint = `${film.id || ""} ${film.tagEn || ""} ${film.tagVi || ""} ${film.en || ""} ${film.vi || ""}`;
+  return /pre[- ]?wed|elopement/i.test(hint) ? "pre-wedding" : "documentary";
+}
+
+function openFilmPreview(startIdx, filmList) {
+  const films = Array.isArray(filmList) ? filmList : CFG.weddingFilms || [];
   const chosen = films[startIdx];
   const directVideo = chosen && (chosen.youtubeUrl || chosen.vimeoUrl || chosen.mp4Url || chosen.videoUrl);
   if (directVideo) {
@@ -2601,12 +2614,40 @@ function openFilmPreview(startIdx) {
   openGalleryDialog();
 }
 
+function setVideoCategory(cat, syncUrl = true) {
+  activeVideoCat = cat === "documentary" ? "documentary" : "pre-wedding";
+  const bar = $("video-filters");
+  if (bar) {
+    bar.querySelectorAll("[data-vcat]").forEach((btn) => {
+      const active = btn.dataset.vcat === activeVideoCat;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+  }
+  if (syncUrl && currentRoute.pathname === "/portfolio/videography/") {
+    currentRoute.searchParams.set("category", activeVideoCat);
+    const nextHref = pageUrl("/portfolio/videography/", { category: activeVideoCat });
+    if (isHttp) history.replaceState(null, "", nextHref);
+    updateActiveNav();
+  }
+  renderVideographyList();
+}
+
 function renderVideographyList() {
   const featuredWrap = $("film-featured-wrap");
   const grid = $("film-grid");
-  const films = CFG.weddingFilms || [];
-  if (!featuredWrap || !grid || !films.length) return;
+  if (!featuredWrap || !grid) return;
+  const allFilms = CFG.weddingFilms || [];
+  const films = allFilms.filter((f) => getFilmCategory(f) === activeVideoCat);
+  if (!films.length) {
+    featuredWrap.innerHTML = "";
+    grid.innerHTML = `<p class="muted" style="grid-column:1/-1;text-align:center;padding:32px 0">${
+      lang === "vi" ? "Chưa có phim nào trong mục này." : "No films in this collection yet."
+    }</p>`;
+    return;
+  }
   const playIcon = '<svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const activeCatMeta = VIDEO_CATEGORIES.find((c) => c.id === activeVideoCat) || VIDEO_CATEGORIES[0];
 
   const lead = films[0];
   const featBtn = document.createElement("button");
@@ -2615,7 +2656,7 @@ function renderVideographyList() {
   featBtn.innerHTML = `
     ${pictureMarkup(lead.photo, lead[lang], { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
     <div class="film-featured-overlay">
-      <span class="film-badge">${escHtml(lang === "vi" ? lead.tagVi : lead.tagEn)} · ${lead.duration}</span>
+      <span class="film-badge">${escHtml(activeCatMeta[lang])} · ${escHtml(lead.duration || "")}</span>
       <span class="film-play-circle" aria-hidden="true">${playIcon}</span>
       <div class="film-featured-copy">
         <span class="eyebrow">${lang === "vi" ? "PHIM NỔI BẬT" : "FEATURED FILM"}</span>
@@ -2623,7 +2664,7 @@ function renderVideographyList() {
         <p>${escHtml(lead[lang === "vi" ? "dv" : "de"])}</p>
       </div>
     </div>`;
-  featBtn.onclick = () => openFilmPreview(0);
+  featBtn.onclick = () => openFilmPreview(0, films);
   featuredWrap.replaceChildren(featBtn);
 
   grid.replaceChildren(
@@ -2635,24 +2676,32 @@ function renderVideographyList() {
         <div class="film-thumb">
           ${pictureMarkup(film.photo, film[lang], { sizes: "(max-width:900px) 100vw, 620px" })}
           <span class="film-play-sm" aria-hidden="true">${playIcon}</span>
-          <span class="film-duration">${film.duration}</span>
+          <span class="film-duration">${escHtml(film.duration || "")}</span>
         </div>
-        <span class="eyebrow">${escHtml(lang === "vi" ? film.tagVi : film.tagEn)}</span>
+        <span class="eyebrow">${escHtml(activeCatMeta[lang])}</span>
         <h3>${escHtml(film[lang])}</h3>
         <p>${escHtml(film[lang === "vi" ? "dv" : "de"])}</p>`;
-      card.onclick = () => openFilmPreview(idx);
+      card.onclick = () => openFilmPreview(idx, films);
       return card;
     }),
   );
 }
 
 function renderVideographyPage() {
+  const reqCat = (currentRoute.searchParams.get("category") || "").toLowerCase();
+  activeVideoCat = reqCat === "documentary" ? "documentary" : "pre-wedding";
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead">
-        <span class="eyebrow" data-en="DOCUMENTARY WEDDING FILMS" data-vi="PHIM PHÓNG SỰ CƯỚI">DOCUMENTARY WEDDING FILMS</span>
-        <h2 data-en="Videography" data-vi="Phim cưới">Videography</h2>
-        <p class="muted" data-en="Honest wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration." data-vi="Những thước phim cưới mộc mạc tập trung vào giọng nói thật, lời hẹn ước và cảm xúc nguyên vẹn trong ngày trọng đại.">Honest wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration.</p>
+        <span class="eyebrow" data-en="VIDEOGRAPHY · WEDDING FILMS" data-vi="VIDEOGRAPHY · PHIM CƯỚI">VIDEOGRAPHY · WEDDING FILMS</span>
+        <h2 data-en="Videography" data-vi="Videography">Videography</h2>
+        <p class="muted" data-en="Honest pre-wedding and documentary wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration." data-vi="Những thước phim Pre-Wedding và phim phóng sự cưới mộc mạc tập trung vào giọng nói thật, lời hẹn ước và cảm xúc nguyên vẹn trong ngày trọng đại.">Honest pre-wedding and documentary wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration.</p>
+      </div>
+      <div class="filters" id="video-filters" role="tablist" aria-label="Videography categories">
+        ${VIDEO_CATEGORIES.map(
+          (c) =>
+            `<button type="button" role="tab" data-vcat="${c.id}" aria-selected="${c.id === activeVideoCat}" class="${c.id === activeVideoCat ? "active" : ""}">${escHtml(c[lang])}</button>`,
+        ).join("")}
       </div>
       <div id="film-featured-wrap"></div>
       <div class="film-grid" id="film-grid"></div>
@@ -2663,6 +2712,14 @@ function renderVideographyPage() {
       <p data-en="Share your wedding date and venue to receive private links to our full-length documentary wedding films." data-vi="Hãy nhắn ngày cưới và địa điểm để chúng tôi gửi liên kết xem trọn bộ các phim phóng sự cưới đầy đủ.">Share your wedding date and venue to receive private links to our full-length documentary wedding films.</p>
       <a class="btn light" href="/contact/?service=Videography" data-en="Request sample films" data-vi="Yêu cầu xem phim mẫu">Request sample films</a>
     </section>`;
+  const bar = $("video-filters");
+  if (bar) {
+    bar.onclick = (e) => {
+      const btn = e.target.closest("[data-vcat]");
+      if (!btn) return;
+      setVideoCategory(btn.dataset.vcat, true);
+    };
+  }
   renderVideographyList();
 }
 
@@ -3681,7 +3738,8 @@ function updateActiveNav() {
   document.querySelectorAll('nav a[href^="/"], nav a[href^="#/"]').forEach((a) => {
     const parsed = parseInternalUrl(a.getAttribute("href"));
     const linkCat = parsed.searchParams.get("category") || "";
-    const isExact = parsed.pathname === p && (linkCat ? linkCat === activeCat : !activeCat || p !== "/portfolio/photography/");
+    const hasCatSub = p === "/portfolio/photography/" || p === "/portfolio/videography/";
+    const isExact = parsed.pathname === p && (linkCat ? linkCat === activeCat : !activeCat || !hasCatSub);
     const isPortfolioChild =
       parsed.pathname === "/portfolio/" &&
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
@@ -4118,7 +4176,8 @@ const searchPages = [
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
   { en: "Photography Portfolio", vi: "Bộ sưu tập Nhiếp ảnh", path: "/portfolio/photography/", terms: "photography photo wedding couple pre-wedding elopement analog film ảnh cưới" },
   { en: "Analog Film Photography", vi: "Ảnh Analog Film", path: "/portfolio/photography/?category=film", terms: "analog film 35mm medium format monochrome đen trắng máy phim" },
-  { en: "Videography (Wedding Films)", vi: "Phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer quay phim" },
+  { en: "Pre-Wedding Films", vi: "Pre-Wedding Films", path: "/portfolio/videography/?category=pre-wedding", terms: "video film pre-wedding trailer quay phim" },
+  { en: "Documentary Wedding Films", vi: "Documentary Wedding Films", path: "/portfolio/videography/?category=documentary", terms: "video film documentary wedding phóng sự cưới quay phim" },
   { en: "Journal & Guides (Blog)", vi: "Nhật ký & Cẩm nang", path: "/blog/", terms: "blog guide tips ao dai light nhật ký hướng dẫn" },
   { en: "About Us", vi: "Về chúng tôi", path: "/about-me/", terms: "about photographer sinx saigon giới thiệu" },
   { en: "Contact & Booking", vi: "Liên hệ & Đặt lịch", path: "/contact/", terms: "contact book inquiry whatsapp email instagram liên hệ đặt lịch" },

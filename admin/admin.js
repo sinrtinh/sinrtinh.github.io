@@ -2600,11 +2600,17 @@
       <h2 class="card-title" style="margin:22px 0 12px">2. Danh sách phim trong mục Videography (${films.length} phim)</h2>
       <div class="stack-list">
         ${films
-          .map(
-            (film, idx) => `
+          .map((film, idx) => {
+            const filmCat =
+              film.cat === "pre-wedding" || film.cat === "documentary"
+                ? film.cat
+                : /pre[- ]?wed|elopement/i.test(`${film.id || ""} ${film.tagEn || ""} ${film.en || ""}`)
+                  ? "pre-wedding"
+                  : "documentary";
+            return `
           <div class="card">
             <div class="item-toolbar">
-              <span class="item-index">Phim #${idx + 1}${idx === 0 ? " · Phim đầu trang Videography" : ""}</span>
+              <span class="item-index">Phim #${idx + 1} · ${filmCat === "pre-wedding" ? "Pre-Wedding Films" : "Documentary Wedding Films"}</span>
               <div class="item-btns">
                 <button type="button" class="btn small" data-film-focal="${idx}">✂ Chỉnh vùng</button>
                 <button type="button" class="btn small" data-film-pick="${idx}">Đổi ảnh bìa</button>
@@ -2622,14 +2628,13 @@
                 <img src="${esc(thumbUrl(film.photo || "saigon-blossoms"))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(film.photo || "saigon-blossoms"))}'" style="${esc(photoImgStyle(film.photo || "saigon-blossoms"))}" alt="" />
               </div>
               <div class="stack-list">
-                <div class="grid-3">
+                <div class="grid-2">
                   <label class="field">
-                    <span>Thể loại (EN)</span>
-                    <input type="text" data-ffield="${idx}" data-key="tagEn" value="${esc(film.tagEn || "")}" placeholder="CEREMONY FILM" />
-                  </label>
-                  <label class="field">
-                    <span>Thể loại (VI)</span>
-                    <input type="text" data-ffield="${idx}" data-key="tagVi" value="${esc(film.tagVi || "")}" placeholder="PHIM NGÀY CƯỚI" />
+                    <span>Tab con trong Videography</span>
+                    <select data-fcat="${idx}">
+                      <option value="pre-wedding" ${filmCat === "pre-wedding" ? "selected" : ""}>Pre-Wedding Films</option>
+                      <option value="documentary" ${filmCat === "documentary" ? "selected" : ""}>Documentary Wedding Films</option>
+                    </select>
                   </label>
                   <label class="field">
                     <span>Thời lượng</span>
@@ -2662,8 +2667,8 @@
                 </div>
               </div>
             </div>
-          </div>`,
-          )
+          </div>`;
+          })
           .join("")}
       </div>`;
 
@@ -2714,9 +2719,10 @@
     $("add-film-btn").onclick = () => {
       films.unshift({
         id: genId("film"),
+        cat: "documentary",
         photo: Object.keys(state.photos || {})[0] || "saigon-blossoms",
-        tagEn: "WEDDING FILM",
-        tagVi: "PHIM NGÀY CƯỚI",
+        tagEn: "DOCUMENTARY WEDDING FILMS",
+        tagVi: "DOCUMENTARY WEDDING FILMS",
         duration: "04:30",
         en: "New Wedding Film",
         vi: "Phim cưới mới",
@@ -2728,6 +2734,19 @@
       render();
       showToast("Đã thêm phim mới vào danh sách Videography!", "ok");
     };
+
+    root.querySelectorAll("[data-fcat]").forEach((sel) => {
+      sel.onchange = () => {
+        const idx = Number(sel.dataset.fcat);
+        const val = sel.value === "pre-wedding" ? "pre-wedding" : "documentary";
+        films[idx].cat = val;
+        const label = val === "pre-wedding" ? "PRE-WEDDING FILMS" : "DOCUMENTARY WEDDING FILMS";
+        films[idx].tagEn = label;
+        films[idx].tagVi = label;
+        markDirty(true);
+        render();
+      };
+    });
 
     root.querySelectorAll("[data-ffield]").forEach((el) => {
       el.oninput = () => {
