@@ -2601,16 +2601,25 @@
       <div class="stack-list">
         ${films
           .map((film, idx) => {
+            const hint = `${film.id || ""} ${film.tagEn || ""} ${film.en || ""}`;
             const filmCat =
-              film.cat === "pre-wedding" || film.cat === "documentary"
+              film.cat === "pre-wedding" || film.cat === "documentary" || film.cat === "couple"
                 ? film.cat
-                : /pre[- ]?wed|elopement/i.test(`${film.id || ""} ${film.tagEn || ""} ${film.en || ""}`)
-                  ? "pre-wedding"
-                  : "documentary";
+                : /couple/i.test(hint)
+                  ? "couple"
+                  : /pre[- ]?wed|elopement/i.test(hint)
+                    ? "pre-wedding"
+                    : "documentary";
+            const filmCatLabel =
+              filmCat === "couple"
+                ? "Couple Films"
+                : filmCat === "pre-wedding"
+                  ? "Pre-Wedding & Elopement Films"
+                  : "Documentary Wedding Films";
             return `
           <div class="card">
             <div class="item-toolbar">
-              <span class="item-index">Phim #${idx + 1} · ${filmCat === "pre-wedding" ? "Pre-Wedding Films" : "Documentary Wedding Films"}</span>
+              <span class="item-index">Phim #${idx + 1} · ${filmCatLabel}</span>
               <div class="item-btns">
                 <button type="button" class="btn small" data-film-focal="${idx}">✂ Chỉnh vùng</button>
                 <button type="button" class="btn small" data-film-pick="${idx}">Đổi ảnh bìa</button>
@@ -2630,10 +2639,11 @@
               <div class="stack-list">
                 <div class="grid-2">
                   <label class="field">
-                    <span>Tab con trong Videography</span>
+                    <span>Tab con trong trang Videography</span>
                     <select data-fcat="${idx}">
-                      <option value="pre-wedding" ${filmCat === "pre-wedding" ? "selected" : ""}>Pre-Wedding Films</option>
+                      <option value="pre-wedding" ${filmCat === "pre-wedding" ? "selected" : ""}>Pre-Wedding &amp; Elopement Films</option>
                       <option value="documentary" ${filmCat === "documentary" ? "selected" : ""}>Documentary Wedding Films</option>
+                      <option value="couple" ${filmCat === "couple" ? "selected" : ""}>Couple Films</option>
                     </select>
                   </label>
                   <label class="field">
@@ -2738,9 +2748,14 @@
     root.querySelectorAll("[data-fcat]").forEach((sel) => {
       sel.onchange = () => {
         const idx = Number(sel.dataset.fcat);
-        const val = sel.value === "pre-wedding" ? "pre-wedding" : "documentary";
+        const val = sel.value === "pre-wedding" || sel.value === "couple" ? sel.value : "documentary";
         films[idx].cat = val;
-        const label = val === "pre-wedding" ? "PRE-WEDDING FILMS" : "DOCUMENTARY WEDDING FILMS";
+        const label =
+          val === "couple"
+            ? "COUPLE FILMS"
+            : val === "pre-wedding"
+              ? "PRE-WEDDING & ELOPEMENT FILMS"
+              : "DOCUMENTARY WEDDING FILMS";
         films[idx].tagEn = label;
         films[idx].tagVi = label;
         markDirty(true);

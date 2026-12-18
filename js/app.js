@@ -2581,15 +2581,17 @@ function renderStoryGallery(story) {
 }
 
 const VIDEO_CATEGORIES = [
-  { id: "pre-wedding", en: "Pre-Wedding Films", vi: "Pre-Wedding Films" },
+  { id: "pre-wedding", en: "Pre-Wedding & Elopement Films", vi: "Pre-Wedding & Elopement Films" },
   { id: "documentary", en: "Documentary Wedding Films", vi: "Documentary Wedding Films" },
+  { id: "couple", en: "Couple Films", vi: "Couple Films" },
 ];
 let activeVideoCat = "pre-wedding";
 
 function getFilmCategory(film) {
   if (!film) return "documentary";
-  if (film.cat === "pre-wedding" || film.cat === "documentary") return film.cat;
+  if (film.cat === "pre-wedding" || film.cat === "documentary" || film.cat === "couple") return film.cat;
   const hint = `${film.id || ""} ${film.tagEn || ""} ${film.tagVi || ""} ${film.en || ""} ${film.vi || ""}`;
+  if (/couple/i.test(hint)) return "couple";
   return /pre[- ]?wed|elopement/i.test(hint) ? "pre-wedding" : "documentary";
 }
 
@@ -2615,7 +2617,7 @@ function openFilmPreview(startIdx, filmList) {
 }
 
 function setVideoCategory(cat, syncUrl = true) {
-  activeVideoCat = cat === "documentary" ? "documentary" : "pre-wedding";
+  activeVideoCat = cat === "documentary" || cat === "couple" ? cat : "pre-wedding";
   const bar = $("video-filters");
   if (bar) {
     bar.querySelectorAll("[data-vcat]").forEach((btn) => {
@@ -2689,13 +2691,13 @@ function renderVideographyList() {
 
 function renderVideographyPage() {
   const reqCat = (currentRoute.searchParams.get("category") || "").toLowerCase();
-  activeVideoCat = reqCat === "documentary" ? "documentary" : "pre-wedding";
+  activeVideoCat = reqCat === "documentary" || reqCat === "couple" ? reqCat : "pre-wedding";
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead">
         <span class="eyebrow" data-en="VIDEOGRAPHY · WEDDING FILMS" data-vi="VIDEOGRAPHY · PHIM CƯỚI">VIDEOGRAPHY · WEDDING FILMS</span>
         <h2 data-en="Videography" data-vi="Videography">Videography</h2>
-        <p class="muted" data-en="Honest pre-wedding and documentary wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration." data-vi="Những thước phim Pre-Wedding và phim phóng sự cưới mộc mạc tập trung vào giọng nói thật, lời hẹn ước và cảm xúc nguyên vẹn trong ngày trọng đại.">Honest pre-wedding and documentary wedding films crafted around real voices, quiet vows, and the natural rhythm of your celebration.</p>
+        <p class="muted" data-en="Honest pre-wedding, elopement, couple, and documentary wedding films crafted around real voices, quiet vows, and natural movement." data-vi="Những thước phim Pre-Wedding, Elopement, Couple và phóng sự cưới mộc mạc tập trung vào giọng nói thật, lời hẹn ước và cảm xúc tự nhiên.">Honest pre-wedding, elopement, couple, and documentary wedding films crafted around real voices, quiet vows, and natural movement.</p>
       </div>
       <div class="filters" id="video-filters" role="tablist" aria-label="Videography categories">
         ${VIDEO_CATEGORIES.map(
@@ -3738,8 +3740,7 @@ function updateActiveNav() {
   document.querySelectorAll('nav a[href^="/"], nav a[href^="#/"]').forEach((a) => {
     const parsed = parseInternalUrl(a.getAttribute("href"));
     const linkCat = parsed.searchParams.get("category") || "";
-    const hasCatSub = p === "/portfolio/photography/" || p === "/portfolio/videography/";
-    const isExact = parsed.pathname === p && (linkCat ? linkCat === activeCat : !activeCat || !hasCatSub);
+    const isExact = parsed.pathname === p && (linkCat ? linkCat === activeCat : !activeCat || p !== "/portfolio/photography/");
     const isPortfolioChild =
       parsed.pathname === "/portfolio/" &&
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
@@ -4176,8 +4177,7 @@ const searchPages = [
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
   { en: "Photography Portfolio", vi: "Bộ sưu tập Nhiếp ảnh", path: "/portfolio/photography/", terms: "photography photo wedding couple pre-wedding elopement analog film ảnh cưới" },
   { en: "Analog Film Photography", vi: "Ảnh Analog Film", path: "/portfolio/photography/?category=film", terms: "analog film 35mm medium format monochrome đen trắng máy phim" },
-  { en: "Pre-Wedding Films", vi: "Pre-Wedding Films", path: "/portfolio/videography/?category=pre-wedding", terms: "video film pre-wedding trailer quay phim" },
-  { en: "Documentary Wedding Films", vi: "Documentary Wedding Films", path: "/portfolio/videography/?category=documentary", terms: "video film documentary wedding phóng sự cưới quay phim" },
+  { en: "Videography (Wedding Films)", vi: "Phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer couple pre-wedding elopement documentary wedding quay phim" },
   { en: "Journal & Guides (Blog)", vi: "Nhật ký & Cẩm nang", path: "/blog/", terms: "blog guide tips ao dai light nhật ký hướng dẫn" },
   { en: "About Us", vi: "Về chúng tôi", path: "/about-me/", terms: "about photographer sinx saigon giới thiệu" },
   { en: "Contact & Booking", vi: "Liên hệ & Đặt lịch", path: "/contact/", terms: "contact book inquiry whatsapp email instagram liên hệ đặt lịch" },
