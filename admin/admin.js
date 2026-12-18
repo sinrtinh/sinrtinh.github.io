@@ -42,6 +42,7 @@
   let editingStorySlug = null;
   let editingBlogId = null;
   let editingClientIdx = null;
+  let heroPreviewIdx = 0;
   let dirty = false;
   let saving = false;
   let uploading = false;
@@ -1649,7 +1650,9 @@
     const hs = state.homeStyle || {};
     state.homeStyle = hs;
 
-    const leadPhotoKey = (list[0] && list[0].photo) || "saigon-blossoms";
+    if (heroPreviewIdx >= list.length) heroPreviewIdx = Math.max(0, list.length - 1);
+    if (heroPreviewIdx < 0) heroPreviewIdx = 0;
+    const activeSlidePhotoKey = (list[heroPreviewIdx] && list[heroPreviewIdx].photo) || "hero-cover-01";
     const ANCHORS = [
       { id: "top-left", icon: "↖", label: "Trên trái", x: 10, y: 16 },
       { id: "top-center", icon: "↑", label: "Trên giữa", x: 50, y: 16 },
@@ -1689,7 +1692,7 @@
         <div class="hero-studio">
           <div>
             <div id="hero-stage" class="hero-stage">
-              <img id="hero-stage-img" class="hero-stage-img" src="${esc(thumbUrl(leadPhotoKey))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(leadPhotoKey))}'" style="${esc(photoImgStyle(leadPhotoKey))}" alt="" />
+              <img id="hero-stage-img" class="hero-stage-img" src="${esc(thumbUrl(activeSlidePhotoKey))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(activeSlidePhotoKey))}'" style="${esc(photoImgStyle(activeSlidePhotoKey))}" alt="" />
               <div id="hero-stage-scrim" class="hero-stage-scrim"></div>
               <span class="hero-stage-hint" id="hero-stage-pos-badge">Kéo khung chữ để di chuyển tự do</span>
               <div id="hero-stage-copy" class="hero-stage-copy">
@@ -1698,9 +1701,29 @@
                 <div id="hero-stage-desc" class="hero-stage-desc"></div>
               </div>
             </div>
+            ${
+              list.length > 1
+                ? `<div class="hero-stage-switcher" aria-label="Chọn ảnh bìa để xem trước và chỉnh khung">
+                    <button type="button" id="hero-stage-prev" class="hero-stage-nav" aria-label="Ảnh bìa trước">‹</button>
+                    <div class="hero-stage-thumbs" id="hero-stage-thumbs">
+                      ${list
+                        .map(
+                          (item, idx) => `
+                        <button type="button" class="hero-stage-thumb${idx === heroPreviewIdx ? " active" : ""}" data-stage-slide="${idx}" aria-label="Xem ảnh bìa #${idx + 1}">
+                          <img src="${esc(thumbUrl(item.photo))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(item.photo))}'" style="${esc(photoImgStyle(item.photo))}" alt="" />
+                          <span class="hero-stage-thumb-num">#${idx + 1}</span>
+                        </button>`,
+                        )
+                        .join("")}
+                    </div>
+                    <button type="button" id="hero-stage-next" class="hero-stage-nav" aria-label="Ảnh bìa tiếp theo">›</button>
+                  </div>`
+                : ""
+            }
             <div class="preview-actions">
-              <button type="button" id="hero-stage-focal-btn" class="btn small">✂ Chỉnh vùng hiển thị ảnh bìa #1</button>
-              <span class="hint" style="align-self:center">Kéo thẳng khung chữ nét đứt ở trên hoặc bấm lưới 9 góc bên phải.</span>
+              <button type="button" id="hero-stage-focal-btn" class="btn primary small">✂ Chỉnh vùng hiển thị ảnh bìa #${heroPreviewIdx + 1}</button>
+              <button type="button" id="hero-jump-list-btn" class="btn small">Danh sách ${list.length} ảnh bìa ↓</button>
+              <span class="hint" style="align-self:center;flex-basis:100%">Chọn ảnh #1–#${list.length} ở thanh trên để xem trước &amp; chỉnh khung từng tấm, hoặc kéo khung chữ nét đứt.</span>
             </div>
           </div>
 
@@ -1881,7 +1904,7 @@
         </div>
       </div>
 
-      <h2 class="card-title" style="margin:6px 0 12px">3. Slide ảnh bìa trang chủ (${list.length} tấm)</h2>
+      <h2 id="hero-slides-section" class="card-title" style="margin:6px 0 12px">3. Slide ảnh bìa trang chủ (${list.length} tấm)</h2>
       <div class="stack-list">
         ${list
           .map((item, idx) => {
@@ -2025,9 +2048,64 @@
     copyEl.addEventListener("pointerup", endHeroDrag);
     copyEl.addEventListener("pointercancel", endHeroDrag);
 
+    function setHeroPreviewSlide(nextIdx) {
+      if (!list.length) return;
+      heroPreviewIdx = ((nextIdx % list.length) + list.length) % list.length;
+      const item = list[heroPreviewIdx];
+      const key = (item && item.photo) || activeSlidePhotoKey;
+      const stageImg = $("hero-stage-img");
+      if (stageImg) {
+        stageImg.onerror = () => {
+          stageImg.onerror = null;
+          stageImg.src = fallbackThumbUrl(key);
+        };
+        stageImg.src = thumbUrl(key);
+        stageImg.setAttribute("style", photoImgStyle(key));
+      }
+      const focalBtn = $("hero-stage-focal-btn");
+      if (focalBtn) {
+        focalBtn.textContent = `✂ Chỉnh vùng hiển thị ảnh bìa #${heroPreviewIdx + 1}`;
+      }
+      const thumbsWrap = $("hero-stage-thumbs");
+      root.querySelectorAll("[data-stage-slide]").forEach((btn) => {
+        const isAct = Number(btn.dataset.stageSlide) === heroPreviewIdx;
+        btn.classList.toggle("active", isAct);
+        if (isAct && thumbsWrap) {
+          const targetLeft = btn.offsetLeft - thumbsWrap.clientWidth / 2 + btn.clientWidth / 2;
+          thumbsWrap.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
+      });
+    }
+
+    const initThumbsWrap = $("hero-stage-thumbs");
+    const initActiveThumb = initThumbsWrap && initThumbsWrap.querySelector(".hero-stage-thumb.active");
+    if (initThumbsWrap && initActiveThumb && heroPreviewIdx > 0) {
+      initThumbsWrap.scrollLeft = Math.max(
+        0,
+        initActiveThumb.offsetLeft - initThumbsWrap.clientWidth / 2 + initActiveThumb.clientWidth / 2,
+      );
+    }
+
+    root.querySelectorAll("[data-stage-slide]").forEach((btn) => {
+      btn.onclick = () => setHeroPreviewSlide(Number(btn.dataset.stageSlide));
+    });
+    const stagePrev = $("hero-stage-prev");
+    if (stagePrev) stagePrev.onclick = () => setHeroPreviewSlide(heroPreviewIdx - 1);
+    const stageNext = $("hero-stage-next");
+    if (stageNext) stageNext.onclick = () => setHeroPreviewSlide(heroPreviewIdx + 1);
+
     $("hero-stage-focal-btn").onclick = () => {
-      openFocalEditor(leadPhotoKey, "Chỉnh vùng hiển thị & Zoom cho Ảnh bìa #1 (PC & Mobile)");
+      const currentKey = (list[heroPreviewIdx] && list[heroPreviewIdx].photo) || activeSlidePhotoKey;
+      openFocalEditor(currentKey, `Chỉnh vùng hiển thị & Zoom cho Ảnh bìa #${heroPreviewIdx + 1} (PC & Mobile)`);
     };
+
+    const jumpListBtn = $("hero-jump-list-btn");
+    if (jumpListBtn) {
+      jumpListBtn.onclick = () => {
+        const sec = $("hero-slides-section");
+        if (sec) sec.scrollIntoView({ behavior: "smooth", block: "start" });
+      };
+    }
 
     root.querySelectorAll("[data-anchor]").forEach((btn) => {
       btn.onclick = () => {
@@ -2243,9 +2321,10 @@
       await runBatchPhotoUpload(e.target.files, "hero", (photoId) => {
         state.featuredPhotos.push({
           photo: photoId,
-          en: "SINX PHOTO · Saigon Wedding & Couple Stories",
-          vi: "SINX PHOTO · Phóng sự cưới & Cặp đôi Sài Gòn",
+          en: "",
+          vi: "",
         });
+        heroPreviewIdx = state.featuredPhotos.length - 1;
       });
       e.target.value = "";
     };
@@ -2254,9 +2333,10 @@
       openPhotoPicker((photoKey) => {
         state.featuredPhotos.push({
           photo: photoKey,
-          en: "SINX PHOTO · Saigon",
-          vi: "SINX PHOTO · Sài Gòn",
+          en: "",
+          vi: "",
         });
+        heroPreviewIdx = state.featuredPhotos.length - 1;
         markDirty(true);
         render();
       });
@@ -2265,6 +2345,7 @@
     root.querySelectorAll("[data-hero-focal]").forEach((btn) => {
       btn.onclick = () => {
         const i = Number(btn.dataset.heroFocal);
+        heroPreviewIdx = i;
         openFocalEditor(list[i].photo, `Chỉnh vùng hiển thị & Zoom cho Slide ảnh bìa #${i + 1}`);
       };
     });
