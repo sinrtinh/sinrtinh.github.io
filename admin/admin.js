@@ -172,6 +172,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -309,16 +310,27 @@
         !savedFv.vimeoUrl &&
         (!savedFv.mp4Url || savedFv.mp4Url === "/assets/videos/sinx-featured-film.mp4"));
 
+    let mergedStories = Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories;
+    if (Number(saved.storiesRevision || 0) < 2) {
+      const benLily = (base.stories || []).find((s) => s.slug === "ben-lily-saigon");
+      if (benLily && !mergedStories.some((s) => s && s.slug === "ben-lily-saigon")) {
+        mergedStories = mergedStories.some((s) => s && s.slug === "saigon-ao-dai-couple")
+          ? mergedStories.map((s) => (s && s.slug === "saigon-ao-dai-couple" ? benLily : s))
+          : [benLily, ...mergedStories];
+      }
+    }
+
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
           ? saved.featuredPhotos
           : base.featuredPhotos,
-      stories: Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories,
+      stories: mergedStories,
       featuredVideo: isUntouchedLegacyFv ? base.featuredVideo : mergedFv,
       weddingFilms:
         Array.isArray(saved.weddingFilms) && !isUntouchedLegacyFilms ? saved.weddingFilms : base.weddingFilms,
@@ -1579,8 +1591,8 @@
         const entry = {
           id: genId("ph"),
           photo: photoId,
-          en: story.en || "",
-          vi: story.vi || "",
+          en: "",
+          vi: "",
         };
         if (targetSet) entry.set = targetSet;
         story.photos.push(entry);
@@ -1615,8 +1627,8 @@
         const entry = {
           id: genId("ph"),
           photo: photoKey,
-          en: story.en || "",
-          vi: story.vi || "",
+          en: "",
+          vi: "",
         };
         if (targetSet) entry.set = targetSet;
         story.photos.push(entry);

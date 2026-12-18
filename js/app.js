@@ -363,6 +363,19 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
   return !fv.youtubeUrl && !fv.vimeoUrl && (!fv.mp4Url || fv.mp4Url === "/assets/videos/sinx-featured-film.mp4");
 }
 
+function mergeStoriesWithRevision(remoteStories, remote) {
+  if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
+  if (remote && Number(remote.storiesRevision || 0) >= 2) return remoteStories;
+  const benLily = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "ben-lily-saigon");
+  if (!benLily) return remoteStories;
+  if (remoteStories.some((s) => s && s.slug === "ben-lily-saigon")) return remoteStories;
+  const hasLegacy = remoteStories.some((s) => s && s.slug === "saigon-ao-dai-couple");
+  if (hasLegacy) {
+    return remoteStories.map((s) => (s && s.slug === "saigon-ao-dai-couple" ? benLily : s));
+  }
+  return [benLily, ...remoteStories];
+}
+
 function applySiteData(remote) {
   if (!remote || typeof remote !== "object") return false;
   if (remote.photos && typeof remote.photos === "object") {
@@ -372,7 +385,7 @@ function applySiteData(remote) {
     CFG.featuredPhotos = remote.featuredPhotos;
   }
   if (Array.isArray(remote.stories) && remote.stories.length) {
-    CFG.stories = remote.stories;
+    CFG.stories = mergeStoriesWithRevision(remote.stories, remote);
   }
   if (remote.featuredVideo && typeof remote.featuredVideo === "object" && !isUntouchedLegacyFeaturedVideo(remote.featuredVideo, remote)) {
     const nextFv = { ...DEFAULT_CFG_SNAPSHOT.featuredVideo, ...remote.featuredVideo };
@@ -839,9 +852,11 @@ function showGallery() {
   if ($("gallerycount")) {
     $("gallerycount").textContent = `${pad(galleryIndex + 1)} / ${pad(galleryItems.length)}`;
   }
-  $("gallerycat").textContent = item.cat || "";
-  $("gallerytitle").textContent = (lang === "vi" ? item.titleVi : item.titleEn) || "";
-  $("gallerydesc").textContent = (lang === "vi" ? item.descVi : item.descEn) || "";
+  if ($("gallerycat")) $("gallerycat").textContent = "";
+  if ($("gallerytitle")) $("gallerytitle").textContent = (lang === "vi" ? item.titleVi : item.titleEn) || "";
+  if ($("gallerydesc")) $("gallerydesc").textContent = "";
+  const lbFoot = document.querySelector("#gallery .lb-foot");
+  if (lbFoot) lbFoot.hidden = true;
 
   const multi = galleryItems.length > 1;
   if ($("prev")) $("prev").hidden = !multi;
@@ -2320,11 +2335,11 @@ function buildStoryGalleryItems(story, photos) {
     photoId: p.id || `${story.slug}-${idx + 1}`,
     storySlug: story.slug,
     mono: Boolean(p.mono || story.mono),
-    cat: lang === "vi" ? story.labelVi : story.labelEn,
+    cat: "",
     titleEn: story.en,
     titleVi: story.vi,
-    descEn: p.en,
-    descVi: p.vi,
+    descEn: "",
+    descVi: "",
   }));
 }
 
@@ -2336,7 +2351,8 @@ function getStorySets(story) {
 
 function renderStoryPage() {
   const list = CFG.stories || [];
-  const idParam = currentRoute.searchParams.get("id");
+  const rawId = currentRoute.searchParams.get("id");
+  const idParam = rawId === "saigon-ao-dai-couple" ? "ben-lily-saigon" : rawId;
   const story = list.find((s) => s.slug === idParam) || list[0];
   if (!story) return;
 
@@ -3144,11 +3160,11 @@ function renderClientGalleryGrid() {
           mono: Boolean(p.mono),
           clientCode: gallery.code,
           photoId: p.id,
-          cat: `${gallery.couple} · ${p.id}`,
+          cat: "",
           titleEn: gallery.titleEn,
           titleVi: gallery.titleVi,
-          descEn: p.captionEn,
-          descVi: p.captionVi,
+          descEn: "",
+          descVi: "",
         }));
         galleryIndex = visible.findIndex((p) => p.id === item.id);
         showGallery();
