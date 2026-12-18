@@ -365,15 +365,26 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
-  if (remote && Number(remote.storiesRevision || 0) >= 2) return remoteStories;
-  const benLily = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "ben-lily-saigon");
-  if (!benLily) return remoteStories;
-  if (remoteStories.some((s) => s && s.slug === "ben-lily-saigon")) return remoteStories;
-  const hasLegacy = remoteStories.some((s) => s && s.slug === "saigon-ao-dai-couple");
-  if (hasLegacy) {
-    return remoteStories.map((s) => (s && s.slug === "saigon-ao-dai-couple" ? benLily : s));
+  const rev = Number((remote && remote.storiesRevision) || 0);
+  if (rev >= 3) return remoteStories;
+
+  let next = remoteStories.slice();
+  if (rev < 2) {
+    const benLily = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "ben-lily-saigon");
+    if (benLily && !next.some((s) => s && s.slug === "ben-lily-saigon")) {
+      const hasLegacy = next.some((s) => s && s.slug === "saigon-ao-dai-couple");
+      next = hasLegacy ? next.map((s) => (s && s.slug === "saigon-ao-dai-couple" ? benLily : s)) : [benLily, ...next];
+    }
   }
-  return [benLily, ...remoteStories];
+  if (rev < 3) {
+    const bhuvanChetna = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "bhuvan-chetna-saigon");
+    if (bhuvanChetna && !next.some((s) => s && s.slug === "bhuvan-chetna-saigon")) {
+      const blIdx = next.findIndex((s) => s && s.slug === "ben-lily-saigon");
+      if (blIdx >= 0) next.splice(blIdx + 1, 0, bhuvanChetna);
+      else next.unshift(bhuvanChetna);
+    }
+  }
+  return next;
 }
 
 function applySiteData(remote) {

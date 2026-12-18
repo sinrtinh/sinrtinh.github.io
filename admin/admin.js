@@ -172,7 +172,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 2),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 3),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -310,8 +310,9 @@
         !savedFv.vimeoUrl &&
         (!savedFv.mp4Url || savedFv.mp4Url === "/assets/videos/sinx-featured-film.mp4"));
 
-    let mergedStories = Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories;
-    if (Number(saved.storiesRevision || 0) < 2) {
+    let mergedStories = Array.isArray(saved.stories) && saved.stories.length ? saved.stories.slice() : base.stories;
+    const savedStoriesRev = Number(saved.storiesRevision || 0);
+    if (savedStoriesRev < 2) {
       const benLily = (base.stories || []).find((s) => s.slug === "ben-lily-saigon");
       if (benLily && !mergedStories.some((s) => s && s.slug === "ben-lily-saigon")) {
         mergedStories = mergedStories.some((s) => s && s.slug === "saigon-ao-dai-couple")
@@ -319,12 +320,20 @@
           : [benLily, ...mergedStories];
       }
     }
+    if (savedStoriesRev < 3) {
+      const bhuvanChetna = (base.stories || []).find((s) => s.slug === "bhuvan-chetna-saigon");
+      if (bhuvanChetna && !mergedStories.some((s) => s && s.slug === "bhuvan-chetna-saigon")) {
+        const blIdx = mergedStories.findIndex((s) => s && s.slug === "ben-lily-saigon");
+        if (blIdx >= 0) mergedStories.splice(blIdx + 1, 0, bhuvanChetna);
+        else mergedStories.unshift(bhuvanChetna);
+      }
+    }
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 2),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 3),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
