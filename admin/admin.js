@@ -168,6 +168,7 @@
 
   function buildInitialState(saved) {
     const base = {
+      heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -278,9 +279,20 @@
       }
     }
 
+    const LEGACY_HERO_KEYS = new Set(["saigon-blossoms", "saigon-riverside", "saigon-balcony", "saigon-apartment"]);
+    const isUntouchedLegacyHero =
+      Number(saved.heroCoverRevision || 0) < 2 &&
+      Array.isArray(saved.featuredPhotos) &&
+      saved.featuredPhotos.length === 4 &&
+      saved.featuredPhotos.every((item) => item && LEGACY_HERO_KEYS.has(item.photo));
+
     return {
+      heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       photos: mergedPhotos,
-      featuredPhotos: Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length ? saved.featuredPhotos : base.featuredPhotos,
+      featuredPhotos:
+        Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
+          ? saved.featuredPhotos
+          : base.featuredPhotos,
       stories: Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories,
       featuredVideo: mergedFv,
       weddingFilms: Array.isArray(saved.weddingFilms) && saved.weddingFilms.length ? saved.weddingFilms : base.weddingFilms,

@@ -126,6 +126,78 @@ window.SINX_CONFIG = {
    * Khi có thêm ảnh mới, bạn chỉ cần bỏ file vào /assets/photos/ hoặc dùng link trực tiếp.
    */
   photos: {
+    "hero-cover-01": {
+      base: "/assets/photos/hero-cover-01",
+      w: 3068,
+      h: 2048,
+      pos: "50% 55%",
+      posMobile: "52% 55%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-02": {
+      base: "/assets/photos/hero-cover-02",
+      w: 3072,
+      h: 2048,
+      pos: "50% 48%",
+      posMobile: "52% 48%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-03": {
+      base: "/assets/photos/hero-cover-03",
+      w: 3068,
+      h: 2048,
+      pos: "50% 62%",
+      posMobile: "51% 60%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-04": {
+      base: "/assets/photos/hero-cover-04",
+      w: 5849,
+      h: 3905,
+      pos: "50% 46%",
+      posMobile: "48% 46%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-05": {
+      base: "/assets/photos/hero-cover-05",
+      w: 2048,
+      h: 1367,
+      pos: "50% 48%",
+      posMobile: "49% 48%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-06": {
+      base: "/assets/photos/hero-cover-06",
+      w: 5782,
+      h: 3860,
+      pos: "50% 48%",
+      posMobile: "42% 48%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-07": {
+      base: "/assets/photos/hero-cover-07",
+      w: 5490,
+      h: 3665,
+      pos: "50% 50%",
+      posMobile: "51% 50%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
+    "hero-cover-08": {
+      base: "/assets/photos/hero-cover-08",
+      w: 3068,
+      h: 2048,
+      pos: "50% 54%",
+      posMobile: "36% 52%",
+      altEn: "SINX PHOTO — Vietnam Wedding Photography",
+      altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
+    },
     "saigon-blossoms": {
       base: "/assets/photos/saigon-blossoms",
       pos: "55% 42%",
@@ -156,27 +228,17 @@ window.SINX_CONFIG = {
     },
   },
 
+  heroCoverRevision: 2,
+
   featuredPhotos: [
-    {
-      photo: "saigon-blossoms",
-      en: "Saigon Riverside · Red Ao Dai amidst blooming pink blossoms",
-      vi: "Bờ sông Sài Gòn · Áo dài đỏ giữa lối hoa hồng nở rộ",
-    },
-    {
-      photo: "saigon-riverside",
-      en: "Saigon Skyline · Walking hand in hand by the river",
-      vi: "Bờ sông Sài Gòn · Nắm tay nhau dạo bước bên sông",
-    },
-    {
-      photo: "saigon-balcony",
-      en: "Quiet Corner · A quiet moment on a vintage Saigon balcony",
-      vi: "Góc nhỏ bình yên · Khoảnh khắc lặng lẽ trên ban công chung cư cũ",
-    },
-    {
-      photo: "saigon-apartment",
-      en: "Old Saigon Streets · Classic apartment balconies and late sunlight",
-      vi: "Phố cũ Sài Gòn · Những dãy chung cư xưa và nắng cuối chiều",
-    },
+    { photo: "hero-cover-01", en: "", vi: "" },
+    { photo: "hero-cover-02", en: "", vi: "" },
+    { photo: "hero-cover-03", en: "", vi: "" },
+    { photo: "hero-cover-04", en: "", vi: "" },
+    { photo: "hero-cover-05", en: "", vi: "" },
+    { photo: "hero-cover-06", en: "", vi: "" },
+    { photo: "hero-cover-07", en: "", vi: "" },
+    { photo: "hero-cover-08", en: "", vi: "" },
   ],
 
   /**

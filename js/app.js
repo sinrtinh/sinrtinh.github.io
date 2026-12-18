@@ -335,12 +335,20 @@ function syncGlobalChromeFromConfig() {
   }
 }
 
+const LEGACY_HERO_PHOTO_KEYS = new Set(["saigon-blossoms", "saigon-riverside", "saigon-balcony", "saigon-apartment"]);
+
+function isUntouchedLegacyHeroList(list, remote) {
+  if (remote && Number(remote.heroCoverRevision || 0) >= 2) return false;
+  if (!Array.isArray(list) || list.length !== 4) return false;
+  return list.every((item) => item && LEGACY_HERO_PHOTO_KEYS.has(item.photo));
+}
+
 function applySiteData(remote) {
   if (!remote || typeof remote !== "object") return false;
   if (remote.photos && typeof remote.photos === "object") {
     CFG.photos = { ...DEFAULT_CFG_SNAPSHOT.photos, ...remote.photos };
   }
-  if (Array.isArray(remote.featuredPhotos) && remote.featuredPhotos.length) {
+  if (Array.isArray(remote.featuredPhotos) && remote.featuredPhotos.length && !isUntouchedLegacyHeroList(remote.featuredPhotos, remote)) {
     CFG.featuredPhotos = remote.featuredPhotos;
   }
   if (Array.isArray(remote.stories) && remote.stories.length) {
