@@ -2700,7 +2700,7 @@ function renderVideographyPage() {
       <div class="filters" id="video-filters" role="tablist" aria-label="Videography categories">
         ${VIDEO_CATEGORIES.map(
           (c) =>
-            `<button type="button" role="tab" data-vcat="${c.id}" aria-selected="${c.id === activeVideoCat}" class="${c.id === activeVideoCat ? "active" : ""}">${escHtml(c[lang])}</button>`,
+            `<button type="button" role="tab" data-vcat="${c.id}" aria-selected="${c.id === activeVideoCat}" class="filter${c.id === activeVideoCat ? " active" : ""}">${escHtml(c[lang])}</button>`,
         ).join("")}
       </div>
       <div id="film-featured-wrap"></div>
