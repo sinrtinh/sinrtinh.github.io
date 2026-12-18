@@ -536,6 +536,25 @@
      API Calls (Auth & Persistence)
      ------------------------------------------------------------------------ */
 
+  const TAB_SESSION_KEY = "sinx_admin_tab_session";
+
+  function hasActiveTabSession() {
+    try {
+      return sessionStorage.getItem(TAB_SESSION_KEY) === "1";
+    } catch {
+      return false;
+    }
+  }
+
+  function setActiveTabSession(active) {
+    try {
+      if (active) sessionStorage.setItem(TAB_SESSION_KEY, "1");
+      else sessionStorage.removeItem(TAB_SESSION_KEY);
+    } catch {
+      // ignore storage restriction
+    }
+  }
+
   async function checkStatus() {
     try {
       const res = await fetch("/api/admin/status", { cache: "no-store" });
@@ -551,7 +570,13 @@
         return;
       }
 
+      if (st.authenticated && !st.remember && !hasActiveTabSession()) {
+        await fetch("/api/admin/logout", { method: "POST" }).catch(() => {});
+        st.authenticated = false;
+      }
+
       if (!st.authenticated) {
+        setActiveTabSession(false);
         $("auth-screen").hidden = false;
         $("admin-app").hidden = true;
         $("setup-notice").hidden = true;
@@ -3861,6 +3886,8 @@
     e.preventDefault();
     const errEl = $("login-error");
     const submitBtn = $("login-submit");
+    const rememberEl = $("login-remember");
+    const remember = Boolean(rememberEl && rememberEl.checked);
     errEl.hidden = true;
     submitBtn.disabled = true;
     submitBtn.textContent = "Đang kiểm tra...";
@@ -3868,7 +3895,10 @@
       const res = await fetch("/api/admin/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ password: $("login-password").value }),
+        body: JSON.stringify({
+          password: $("login-password").value,
+          remember,
+        }),
       });
       const json = await res.json().catch(() => ({}));
       if (!res.ok || !json.success) {
@@ -3876,9 +3906,15 @@
         errEl.hidden = false;
         return;
       }
-      $("login-password").value = "";
+      setActiveTabSession(!remember);
       await checkStatus();
-      showToast("Đăng nhập Admin Studio thành công!", "ok");
+      $("login-password").value = "";
+      showToast(
+        remember
+          ? "Đã đăng nhập & ghi nhớ trên trình duyệt này!"
+          : "Đã đăng nhập (phiên tạm — sẽ hỏi mật khẩu lại lần sau).",
+        "ok",
+      );
     } catch {
       errEl.textContent = "Không thể kết nối máy chủ Cloudflare.";
       errEl.hidden = false;
@@ -3890,9 +3926,12 @@
 
   $("logout-btn").onclick = async () => {
     if (dirty && !confirm("Bạn có thay đổi chưa lưu. Vẫn muốn đăng xuất?")) return;
+    setActiveTabSession(false);
     await fetch("/api/admin/logout", { method: "POST" });
     dirty = false;
     state = null;
+    $("login-password").value = "";
+    if ($("login-remember")) $("login-remember").checked = false;
     await checkStatus();
   };
 

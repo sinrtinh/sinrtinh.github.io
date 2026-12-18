@@ -19,7 +19,8 @@ const SENDER_NAME = "SINX PHOTO Website";
 const MEDIA_ORIGIN = "/media";
 const SITE_DATA_KEY = "site-data.json";
 const ADMIN_COOKIE_NAME = "sinx_admin";
-const ADMIN_SESSION_TTL_SEC = 7 * 24 * 60 * 60; // 7 days
+const ADMIN_PERSISTENT_TTL_SEC = 30 * 24 * 60 * 60; // 30 days when "Remember me" is checked
+const ADMIN_TEMP_TTL_SEC = 12 * 60 * 60; // 12 hours max cap for non-remembered session cookie
 const MAX_UPLOAD_BYTES = 25 * 1024 * 1024; // 25 MB per file
 const MAX_JSON_BYTES = 5 * 1024 * 1024; // 5 MB site-data.json
 
@@ -136,25 +137,37 @@ function getCookie(request, name) {
   return "";
 }
 
-async function verifyAdminSession(request, env) {
+async function getAdminSession(request, env) {
   const secret = env && env.ADMIN_PASSWORD ? String(env.ADMIN_PASSWORD).trim() : "";
-  if (!secret) return false;
+  if (!secret) return { authenticated: false, remember: false };
   const token = getCookie(request, ADMIN_COOKIE_NAME);
-  if (!token || !token.includes(".")) return false;
-  const [expStr, sig] = token.split(".");
+  if (!token) return { authenticated: false, remember: false };
+  const parts = token.split(".");
+  if (parts.length !== 3) return { authenticated: false, remember: false };
+  const [mode, expStr, sig] = parts;
+  if (mode !== "p" && mode !== "s") return { authenticated: false, remember: false };
   const exp = Number.parseInt(expStr, 10);
-  if (!Number.isFinite(exp) || exp < Date.now()) return false;
-  const expected = await hmacSign(secret, `session:${expStr}`);
-  return timingSafeEqualHex(sig, expected);
+  if (!Number.isFinite(exp) || exp < Date.now()) return { authenticated: false, remember: false };
+  const expected = await hmacSign(secret, `session-v2:${mode}:${expStr}`);
+  if (!timingSafeEqualHex(sig, expected)) return { authenticated: false, remember: false };
+  return { authenticated: true, remember: mode === "p" };
 }
 
-async function buildAdminCookie(request, env) {
+async function verifyAdminSession(request, env) {
+  const session = await getAdminSession(request, env);
+  return session.authenticated;
+}
+
+async function buildAdminCookie(request, env, remember = false) {
   const secret = String(env.ADMIN_PASSWORD || "").trim();
-  const exp = String(Date.now() + ADMIN_SESSION_TTL_SEC * 1000);
-  const sig = await hmacSign(secret, `session:${exp}`);
+  const mode = remember ? "p" : "s";
+  const ttlSec = remember ? ADMIN_PERSISTENT_TTL_SEC : ADMIN_TEMP_TTL_SEC;
+  const exp = String(Date.now() + ttlSec * 1000);
+  const sig = await hmacSign(secret, `session-v2:${mode}:${exp}`);
   const isHttps = new URL(request.url).protocol === "https:";
   const secureFlag = isHttps ? "; Secure" : "";
-  return `${ADMIN_COOKIE_NAME}=${exp}.${sig}; Path=/; HttpOnly; SameSite=Strict; Max-Age=${ADMIN_SESSION_TTL_SEC}${secureFlag}`;
+  const maxAgePart = remember ? `; Max-Age=${ttlSec}` : "";
+  return `${ADMIN_COOKIE_NAME}=${mode}.${exp}.${sig}; Path=/; HttpOnly; SameSite=Strict${maxAgePart}${secureFlag}`;
 }
 
 function clearAdminCookie(request) {
@@ -240,11 +253,12 @@ async function handleAdmin(request, env, url) {
   if (path === "/api/admin/status" && request.method === "GET") {
     const configured = Boolean(env && env.ADMIN_PASSWORD && String(env.ADMIN_PASSWORD).trim());
     const r2Ready = Boolean(env && env.MEDIA);
-    const authenticated = configured ? await verifyAdminSession(request, env) : false;
+    const session = configured ? await getAdminSession(request, env) : { authenticated: false, remember: false };
     return jsonResponse({
       configured,
       r2Ready,
-      authenticated,
+      authenticated: session.authenticated,
+      remember: session.remember,
       mediaOrigin: MEDIA_ORIGIN,
     });
   }
@@ -272,12 +286,13 @@ async function handleAdmin(request, env, url) {
       return jsonResponse({ success: false, error: "Invalid JSON" }, 400);
     }
     const candidate = String((body && body.password) || "").trim();
+    const remember = Boolean(body && body.remember);
     const [hashA, hashB] = await Promise.all([sha256Hex(candidate), sha256Hex(configuredPassword)]);
     if (!candidate || !timingSafeEqualHex(hashA, hashB)) {
       return jsonResponse({ success: false, error: "Mật khẩu không đúng." }, 401);
     }
-    const cookie = await buildAdminCookie(request, env);
-    return jsonResponse({ success: true }, 200, { "Set-Cookie": cookie });
+    const cookie = await buildAdminCookie(request, env, remember);
+    return jsonResponse({ success: true, remember }, 200, { "Set-Cookie": cookie });
   }
 
   if (path === "/api/admin/logout" && request.method === "POST") {
