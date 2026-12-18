@@ -2060,6 +2060,35 @@ details[open] summary::after {
   background: #000;
 }
 
+.film-featured-card {
+  margin-bottom: 44px;
+}
+
+.film-featured-card .film-featured {
+  margin-bottom: 0;
+  box-shadow: 0 22px 54px rgba(24, 29, 23, 0.14);
+}
+
+.film-featured-meta {
+  padding-top: 18px;
+}
+
+.film-featured-meta h3 {
+  margin: 6px 0 8px;
+  font: 400 clamp(18px, 2.1vw, 24px) / 1.32 var(--heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.film-featured-meta p {
+  margin: 0;
+  max-width: 680px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.65;
+}
+
 .film-featured-overlay {
   position: absolute;
   inset: 0;

@@ -2041,6 +2041,36 @@ function extractVimeoId(url) {
   return m ? m[1] : "";
 }
 
+function buildDirectEmbedMarkup(urlOrFilm, title) {
+  const ytId = typeof urlOrFilm === "string"
+    ? extractYouTubeId(urlOrFilm)
+    : extractYouTubeId(urlOrFilm && (urlOrFilm.youtubeUrl || urlOrFilm.videoUrl));
+  const vmId = typeof urlOrFilm === "string"
+    ? extractVimeoId(urlOrFilm)
+    : extractVimeoId(urlOrFilm && (urlOrFilm.vimeoUrl || urlOrFilm.videoUrl));
+  if (ytId) {
+    return {
+      key: `yt:${ytId}`,
+      html: `<iframe class="home-video-media film-embed" src="https://www.youtube.com/embed/${encodeURIComponent(
+        ytId,
+      )}?rel=0&modestbranding=1&playsinline=1" title="${escHtml(
+        title,
+      )}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`,
+    };
+  }
+  if (vmId) {
+    return {
+      key: `vm:${vmId}`,
+      html: `<iframe class="home-video-media film-embed" src="https://player.vimeo.com/video/${encodeURIComponent(
+        vmId,
+      )}?title=0&byline=0&portrait=0&playsinline=1" title="${escHtml(
+        title,
+      )}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`,
+    };
+  }
+  return null;
+}
+
 function renderHomeVideography() {
   const frame = $("home-video-player");
   if (!frame) return;
@@ -2053,7 +2083,19 @@ function renderHomeVideography() {
   if ($("home-video-caption")) {
     $("home-video-caption").textContent = `${title}${desc ? " — " + desc : ""}`;
   }
+
+  // Direct 1-tap YouTube/Vimeo embed (prevents iOS/mobile 2-tap autoplay block)
+  const directEmbed = buildDirectEmbedMarkup(fv, title);
+  if (directEmbed) {
+    if (frame.dataset.embedKey === directEmbed.key) return;
+    frame.dataset.embedKey = directEmbed.key;
+    frame.dataset.playing = "true";
+    frame.innerHTML = directEmbed.html;
+    return;
+  }
+
   if (frame.dataset.playing === "true") return;
+  delete frame.dataset.embedKey;
 
   const posterKey = fv.posterPhoto || "saigon-blossoms";
   const posterMeta = getPhotoMeta(posterKey);
@@ -2081,24 +2123,6 @@ function renderHomeVideography() {
   if (!playBtn) return;
   playBtn.onclick = () => {
     frame.dataset.playing = "true";
-    const ytId = extractYouTubeId(fv.youtubeUrl);
-    const vmId = extractVimeoId(fv.vimeoUrl);
-    if (ytId) {
-      frame.innerHTML = `<iframe class="home-video-media" src="https://www.youtube.com/embed/${encodeURIComponent(
-        ytId,
-      )}?autoplay=1&rel=0&modestbranding=1" title="${escHtml(
-        title,
-      )}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
-      return;
-    }
-    if (vmId) {
-      frame.innerHTML = `<iframe class="home-video-media" src="https://player.vimeo.com/video/${encodeURIComponent(
-        vmId,
-      )}?autoplay=1&title=0&byline=0&portrait=0" title="${escHtml(
-        title,
-      )}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      return;
-    }
     const mp4Src = fv.mp4Url || "/assets/videos/sinx-featured-film.mp4";
     frame.innerHTML = `<video id="home-video-el" class="home-video-media" controls playsinline preload="auto" poster="${escHtml(
       photoFallbackUrl(posterMeta, 1600),
@@ -2710,28 +2734,45 @@ function renderVideographyList() {
 
   const lead = films[0];
   const leadBadge = lead.duration ? `${activeCatMeta[lang]} · ${lead.duration}` : activeCatMeta[lang];
-  const featBox = document.createElement("div");
-  featBox.className = "film-featured";
-  const featBtn = document.createElement("button");
-  featBtn.type = "button";
-  featBtn.className = "film-featured";
-  featBtn.style.marginBottom = "0";
-  featBtn.innerHTML = `
-    ${pictureMarkup(lead.photo, lead[lang], { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
-    <div class="film-featured-overlay">
-      <span class="film-badge">${escHtml(leadBadge)}</span>
-      <span class="film-play-circle" aria-hidden="true">${playIcon}</span>
-      <div class="film-featured-copy">
-        <span class="eyebrow">${lang === "vi" ? "PHIM NỔI BẬT" : "FEATURED FILM"}</span>
-        <h3>${escHtml(lead[lang])}</h3>
-        ${lead[lang === "vi" ? "dv" : "de"] ? `<p>${escHtml(lead[lang === "vi" ? "dv" : "de"])}</p>` : ""}
-      </div>
-    </div>`;
-  featBtn.onclick = () => {
-    if (!mountFilmPlayer(featBox, lead)) openFilmPreview(0, films);
-  };
-  featBox.append(featBtn);
-  featuredWrap.replaceChildren(featBox);
+  const leadTitle = lead[lang] || lead.en || lead.vi || "SINX PHOTO Film";
+  const leadDesc = lead[lang === "vi" ? "dv" : "de"] || "";
+  const leadDirect = buildDirectEmbedMarkup(lead, leadTitle);
+
+  if (leadDirect) {
+    const cardWrap = document.createElement("div");
+    cardWrap.className = "film-featured-card";
+    cardWrap.innerHTML = `
+      <div class="film-featured is-playing">${leadDirect.html}</div>
+      <div class="film-featured-meta">
+        <span class="eyebrow">${escHtml(leadBadge)}</span>
+        <h3>${escHtml(leadTitle)}</h3>
+        ${leadDesc ? `<p>${escHtml(leadDesc)}</p>` : ""}
+      </div>`;
+    featuredWrap.replaceChildren(cardWrap);
+  } else {
+    const featBox = document.createElement("div");
+    featBox.className = "film-featured";
+    const featBtn = document.createElement("button");
+    featBtn.type = "button";
+    featBtn.className = "film-featured";
+    featBtn.style.marginBottom = "0";
+    featBtn.innerHTML = `
+      ${pictureMarkup(lead.photo, leadTitle, { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
+      <div class="film-featured-overlay">
+        <span class="film-badge">${escHtml(leadBadge)}</span>
+        <span class="film-play-circle" aria-hidden="true">${playIcon}</span>
+        <div class="film-featured-copy">
+          <span class="eyebrow">${lang === "vi" ? "PHIM NỔI BẬT" : "FEATURED FILM"}</span>
+          <h3>${escHtml(leadTitle)}</h3>
+          ${leadDesc ? `<p>${escHtml(leadDesc)}</p>` : ""}
+        </div>
+      </div>`;
+    featBtn.onclick = () => {
+      if (!mountFilmPlayer(featBox, lead)) openFilmPreview(0, films);
+    };
+    featBox.append(featBtn);
+    featuredWrap.replaceChildren(featBox);
+  }
 
   const rest = films.slice(1);
   if (!rest.length) {
@@ -2746,22 +2787,29 @@ function renderVideographyList() {
       card.className = "film-card";
       const thumb = document.createElement("div");
       thumb.className = "film-thumb";
-      const playBtn = document.createElement("button");
-      playBtn.type = "button";
-      playBtn.style.cssText = "border:0;padding:0;background:none;width:100%;display:block;cursor:pointer;position:relative";
-      playBtn.innerHTML = `
-        ${pictureMarkup(film.photo, film[lang], { sizes: "(max-width:900px) 100vw, 620px" })}
-        <span class="film-play-sm" aria-hidden="true">${playIcon}</span>
-        ${film.duration ? `<span class="film-duration">${escHtml(film.duration)}</span>` : ""}`;
-      playBtn.onclick = () => {
-        if (!mountFilmPlayer(thumb, film)) openFilmPreview(i + 1, films);
-      };
-      thumb.append(playBtn);
+      const fTitle = film[lang] || film.en || film.vi || "SINX PHOTO Film";
+      const fDesc = film[lang === "vi" ? "dv" : "de"] || "";
+      const fDirect = buildDirectEmbedMarkup(film, fTitle);
+      if (fDirect) {
+        thumb.innerHTML = fDirect.html;
+      } else {
+        const playBtn = document.createElement("button");
+        playBtn.type = "button";
+        playBtn.style.cssText = "border:0;padding:0;background:none;width:100%;display:block;cursor:pointer;position:relative";
+        playBtn.innerHTML = `
+          ${pictureMarkup(film.photo, fTitle, { sizes: "(max-width:900px) 100vw, 620px" })}
+          <span class="film-play-sm" aria-hidden="true">${playIcon}</span>
+          ${film.duration ? `<span class="film-duration">${escHtml(film.duration)}</span>` : ""}`;
+        playBtn.onclick = () => {
+          if (!mountFilmPlayer(thumb, film)) openFilmPreview(i + 1, films);
+        };
+        thumb.append(playBtn);
+      }
       const metaHtml = document.createElement("div");
       metaHtml.innerHTML = `
         <span class="eyebrow">${escHtml(activeCatMeta[lang])}</span>
-        <h3>${escHtml(film[lang])}</h3>
-        ${film[lang === "vi" ? "dv" : "de"] ? `<p>${escHtml(film[lang === "vi" ? "dv" : "de"])}</p>` : ""}`;
+        <h3>${escHtml(fTitle)}</h3>
+        ${fDesc ? `<p>${escHtml(fDesc)}</p>` : ""}`;
       card.append(thumb, metaHtml);
       return card;
     }),
