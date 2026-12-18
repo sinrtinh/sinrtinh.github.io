@@ -6,9 +6,11 @@
   Cache-Control: public, max-age=31536000, immutable
 
 /css/*
+  Content-Type: text/css; charset=utf-8
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 /js/*
+  Content-Type: text/javascript; charset=utf-8
   Cache-Control: public, max-age=604800, stale-while-revalidate=86400
 
 https://sinxphoto.sinx-photo.workers.dev/*
@@ -17,3 +19,9 @@ https://sinxphoto.sinx-photo.workers.dev/*
 /admin/*
   X-Robots-Tag: noindex, nofollow
   Cache-Control: no-store
+
+/admin/admin.js
+  Content-Type: text/javascript; charset=utf-8
+
+/admin/admin.css
+  Content-Type: text/css; charset=utf-8
