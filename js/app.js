@@ -751,8 +751,7 @@ function startSlideshow() {
       stopSlideshow();
       return;
     }
-    galleryIndex = (galleryIndex + 1) % galleryItems.length;
-    showGallery();
+    stepLightbox(1, false);
   }, 3600);
 }
 
@@ -764,17 +763,22 @@ function toggleSlideshow() {
 function openGalleryDialog(autoSlideshow = false) {
   const dlg = $("gallery");
   if (!dlg) return;
+  if (!dlg.hasAttribute("tabindex")) dlg.setAttribute("tabindex", "-1");
   try {
     if (typeof dlg.showModal === "function") dlg.showModal();
     else dlg.setAttribute("open", "");
   } catch {
     dlg.setAttribute("open", "");
   }
+  try {
+    dlg.focus({ preventScroll: true });
+  } catch {}
   if (autoSlideshow) startSlideshow();
 }
 
 function closeGalleryDialog() {
   stopSlideshow();
+  resetLightboxMotion();
   const dlg = $("gallery");
   if (!dlg) return;
   try {
@@ -833,20 +837,226 @@ function toggleStoryFavorite(slug, photoId) {
   return idx < 0;
 }
 
-function showGallery() {
+const lbState = {
+  ready: false,
+  viewport: null,
+  track: null,
+  slots: null,
+  animating: false,
+  pendingCommit: null,
+  commitTimer: null,
+  lastDragAt: 0,
+  dragging: false,
+  lockAxis: null,
+  startX: 0,
+  startY: 0,
+  deltaX: 0,
+  startTime: 0,
+};
+const lbPreloadCache = new Map();
+const LB_PRELOAD_MAX = 8;
+
+function getLightboxPhotoSpec(item) {
+  const meta = getPhotoMeta(item.photo);
+  return {
+    primary: photoPrimaryUrl(meta, 1600),
+    fallback: photoFallbackUrl(meta, 1600),
+    alt: (lang === "vi" ? item.descVi : item.descEn) || "",
+    mono: Boolean(item.mono),
+  };
+}
+
+function preloadLightboxPhoto(item) {
+  if (!item) return;
+  const { primary, fallback } = getLightboxPhotoSpec(item);
+  if (!primary) return;
+  const existing = lbPreloadCache.get(primary);
+  if (existing) {
+    lbPreloadCache.delete(primary);
+    lbPreloadCache.set(primary, existing);
+    return;
+  }
+  const img = new Image();
+  img.decoding = "async";
+  const entry = { img, decoded: false };
+  lbPreloadCache.set(primary, entry);
+  while (lbPreloadCache.size > LB_PRELOAD_MAX) {
+    const oldestKey = lbPreloadCache.keys().next().value;
+    lbPreloadCache.delete(oldestKey);
+  }
+  img.onerror = () => {
+    img.onerror = null;
+    if (fallback && img.src !== fallback) img.src = fallback;
+  };
+  img.src = primary;
+  if (typeof img.decode === "function") {
+    img.decode().then(
+      () => {
+        entry.decoded = true;
+      },
+      () => {},
+    );
+  } else {
+    img.onload = () => {
+      entry.decoded = true;
+    };
+  }
+}
+
+function preloadLightboxNeighbors(centerIdx) {
+  const n = galleryItems.length;
+  if (n <= 1) return;
+  const seen = new Set([centerIdx]);
+  const offsets = [1, -1, 2, -2, 3];
+  for (const d of offsets) {
+    const idx = ((centerIdx + d) % n + n) % n;
+    if (seen.has(idx)) continue;
+    seen.add(idx);
+    preloadLightboxPhoto(galleryItems[idx]);
+  }
+}
+
+function ensureLightboxTrack() {
+  if (lbState.ready && lbState.track && lbState.slots) return true;
+  const stage = $("lb-stage");
+  const existingImg = $("galleryimg");
+  if (!stage || !existingImg) return false;
+
+  const viewport = document.createElement("div");
+  viewport.className = "lb-viewport";
+  viewport.id = "lb-viewport";
+
+  const track = document.createElement("div");
+  track.className = "lb-track";
+  track.id = "lb-track";
+
+  const makeSlide = (slotName, reusedImg) => {
+    const slide = document.createElement("div");
+    slide.className = slotName === "curr" ? "lb-slide is-active" : "lb-slide";
+    slide.dataset.slot = slotName;
+    const img = reusedImg || document.createElement("img");
+    img.decoding = "async";
+    img.draggable = false;
+    slide.appendChild(img);
+    return slide;
+  };
+
+  const slidePrev = makeSlide("prev", null);
+  const slideCurr = makeSlide("curr", existingImg);
+  const slideNext = makeSlide("next", null);
+
+  track.append(slidePrev, slideCurr, slideNext);
+  viewport.appendChild(track);
+
+  const nextBtn = $("next");
+  if (nextBtn && nextBtn.parentNode === stage) stage.insertBefore(viewport, nextBtn);
+  else stage.appendChild(viewport);
+
+  lbState.viewport = viewport;
+  lbState.track = track;
+  lbState.slots = { prev: slidePrev, curr: slideCurr, next: slideNext };
+  lbState.ready = true;
+  return true;
+}
+
+function setLightboxSlideItem(slideEl, item, isPriority = false) {
+  if (!slideEl) return;
+  const img = slideEl.querySelector("img");
+  if (!img) return;
+  if (!item) {
+    slideEl.hidden = true;
+    img.removeAttribute("src");
+    img.dataset.lbSrc = "";
+    img.classList.remove("is-loading", "photo-mono");
+    return;
+  }
+  slideEl.hidden = false;
+  const { primary, fallback, alt, mono } = getLightboxPhotoSpec(item);
+  img.alt = alt;
+  img.classList.toggle("photo-mono", mono);
+
+  if (img.dataset.lbSrc === primary && img.complete && img.naturalWidth > 0) {
+    img.classList.remove("is-loading");
+    return;
+  }
+
+  const token = String((Number(img.dataset.lbToken || 0) || 0) + 1);
+  img.dataset.lbToken = token;
+  img.dataset.lbSrc = primary;
+  try {
+    img.fetchPriority = isPriority ? "high" : "auto";
+  } catch {}
+
+  const cached = lbPreloadCache.get(primary);
+  const isInstant = Boolean(cached && cached.decoded);
+  if (isInstant) img.classList.remove("is-loading");
+  else img.classList.add("is-loading");
+
+  const reveal = () => {
+    if (img.dataset.lbToken !== token) return;
+    img.classList.remove("is-loading");
+    const c = lbPreloadCache.get(primary);
+    if (c) c.decoded = true;
+  };
+
+  img.onerror = () => {
+    if (img.dataset.lbToken !== token) return;
+    img.onerror = null;
+    if (fallback && img.src !== fallback) {
+      img.onload = reveal;
+      img.onerror = reveal;
+      img.src = fallback;
+    } else {
+      reveal();
+    }
+  };
+
+  img.onload = () => {
+    if (img.dataset.lbToken !== token) return;
+    if (typeof img.decode === "function") img.decode().then(reveal, reveal);
+    else reveal();
+  };
+
+  img.src = primary;
+  if (img.complete && img.naturalWidth > 0) {
+    reveal();
+  }
+}
+
+function finishPendingLightboxSlide() {
+  if (typeof lbState.pendingCommit === "function") {
+    lbState.pendingCommit();
+  }
+}
+
+function resetLightboxMotion() {
+  finishPendingLightboxSlide();
+  lbState.dragging = false;
+  lbState.lockAxis = null;
+  lbState.deltaX = 0;
+  if (lbState.track) {
+    lbState.track.style.transition = "none";
+    lbState.track.style.transform = "translate3d(0, 0, 0)";
+  }
+}
+
+function syncLightboxSlides() {
+  if (!ensureLightboxTrack()) return false;
+  const n = galleryItems.length;
+  const currItem = galleryItems[galleryIndex];
+  const prevItem = n > 1 ? galleryItems[(galleryIndex + n - 1) % n] : null;
+  const nextItem = n > 1 ? galleryItems[(galleryIndex + 1) % n] : null;
+
+  setLightboxSlideItem(lbState.slots.curr, currItem, true);
+  setLightboxSlideItem(lbState.slots.prev, prevItem, false);
+  setLightboxSlideItem(lbState.slots.next, nextItem, false);
+  preloadLightboxNeighbors(galleryIndex);
+  return true;
+}
+
+function updateLightboxChrome() {
   const item = galleryItems[galleryIndex];
   if (!item) return;
-  const imgEl = $("galleryimg");
-  const meta = getPhotoMeta(item.photo);
-  const primarySrc = photoPrimaryUrl(meta, 1600);
-  const fallbackSrc = photoFallbackUrl(meta, 1600);
-  imgEl.onerror = function () {
-    this.onerror = null;
-    if (this.src !== fallbackSrc) this.src = fallbackSrc;
-  };
-  imgEl.src = primarySrc;
-  imgEl.alt = (lang === "vi" ? item.descVi : item.descEn) || "";
-  imgEl.className = item.mono ? "photo-mono" : "";
 
   const pad = (n) => String(n).padStart(2, "0");
   if ($("gallerycount")) {
@@ -894,11 +1104,11 @@ function showGallery() {
       favBtn.onclick = () => {
         if (isClient) {
           toggleClientFavorite(item.clientCode, item.photoId);
-          showGallery();
+          updateLightboxChrome();
           if (currentRoute.pathname === "/clients/") renderClientGalleryGrid();
         } else if (isStory) {
           const added = toggleStoryFavorite(item.storySlug, item.photoId);
-          showGallery();
+          updateLightboxChrome();
           if (currentRoute.pathname === "/portfolio/story/") {
             const st = (CFG.stories || []).find((s) => s.slug === item.storySlug);
             if (st) renderStoryGallery(st);
@@ -924,6 +1134,140 @@ function showGallery() {
   }
 
   if (slideshowRunning) restartSlideshowBar();
+}
+
+function getLightboxStepPx() {
+  const w = (lbState.viewport && lbState.viewport.clientWidth) || window.innerWidth || 390;
+  let gap = 24;
+  if (lbState.slots && lbState.slots.curr) {
+    const rawGap = parseFloat(getComputedStyle(lbState.slots.curr).getPropertyValue("--lb-gap"));
+    if (Number.isFinite(rawGap) && rawGap >= 0) gap = rawGap;
+  }
+  return w + gap;
+}
+
+function stepLightbox(dir, fromDrag = false) {
+  const n = galleryItems.length;
+  if (n <= 1) return;
+  if (!ensureLightboxTrack()) {
+    galleryIndex = ((galleryIndex + dir) % n + n) % n;
+    showGallery();
+    return;
+  }
+
+  finishPendingLightboxSlide();
+
+  // Ensure the destination neighbor slide is already populated
+  const targetIdx = ((galleryIndex + dir) % n + n) % n;
+  setLightboxSlideItem(dir > 0 ? lbState.slots.next : lbState.slots.prev, galleryItems[targetIdx], true);
+
+  galleryIndex = targetIdx;
+  updateLightboxChrome();
+
+  const reduceMotion = Boolean(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const track = lbState.track;
+  const slots = lbState.slots;
+  let committed = false;
+
+  const onTransitionEnd = (e) => {
+    if (e.target === track && e.propertyName === "transform") commit();
+  };
+
+  const commit = () => {
+    if (committed) return;
+    committed = true;
+    if (lbState.commitTimer) {
+      clearTimeout(lbState.commitTimer);
+      lbState.commitTimer = null;
+    }
+    track.removeEventListener("transitionend", onTransitionEnd);
+    lbState.pendingCommit = null;
+    lbState.animating = false;
+
+    track.style.transition = "none";
+    track.style.transform = "translate3d(0, 0, 0)";
+
+    const oldPrev = slots.prev;
+    const oldCurr = slots.curr;
+    const oldNext = slots.next;
+    if (dir > 0) {
+      slots.prev = oldCurr;
+      slots.curr = oldNext;
+      slots.next = oldPrev;
+    } else {
+      slots.next = oldCurr;
+      slots.curr = oldPrev;
+      slots.prev = oldNext;
+    }
+
+    slots.prev.dataset.slot = "prev";
+    slots.curr.dataset.slot = "curr";
+    slots.next.dataset.slot = "next";
+    slots.prev.classList.remove("is-active");
+    slots.curr.classList.add("is-active");
+    slots.next.classList.remove("is-active");
+
+    const prevImg = slots.prev.querySelector("img");
+    const currImg = slots.curr.querySelector("img");
+    const nextImg = slots.next.querySelector("img");
+    if (prevImg && prevImg.id === "galleryimg") prevImg.removeAttribute("id");
+    if (nextImg && nextImg.id === "galleryimg") nextImg.removeAttribute("id");
+    if (currImg) currImg.id = "galleryimg";
+
+    void track.offsetWidth;
+
+    if (dir > 0) {
+      setLightboxSlideItem(slots.next, galleryItems[(galleryIndex + 1) % n], false);
+    } else {
+      setLightboxSlideItem(slots.prev, galleryItems[(galleryIndex + n - 1) % n], false);
+    }
+    preloadLightboxNeighbors(galleryIndex);
+  };
+
+  if (reduceMotion) {
+    commit();
+    return;
+  }
+
+  const stepPx = getLightboxStepPx();
+  const targetX = dir > 0 ? -stepPx : stepPx;
+  const remainRatio = fromDrag ? Math.max(0.25, Math.min(1, Math.abs(targetX - lbState.deltaX) / Math.max(1, stepPx))) : 1;
+  const duration = fromDrag ? Math.round(130 + 130 * remainRatio) : 270;
+  lbState.deltaX = 0;
+
+  lbState.animating = true;
+  lbState.pendingCommit = commit;
+
+  if (!fromDrag) {
+    track.style.transition = "none";
+    track.style.transform = "translate3d(0, 0, 0)";
+    void track.offsetWidth;
+  }
+
+  track.addEventListener("transitionend", onTransitionEnd);
+  track.style.transition = `transform ${duration}ms cubic-bezier(0.22, 1, 0.36, 1)`;
+  track.style.transform = `translate3d(${targetX}px, 0, 0)`;
+  lbState.commitTimer = setTimeout(commit, duration + 60);
+}
+
+function showGallery() {
+  const item = galleryItems[galleryIndex];
+  if (!item) return;
+  resetLightboxMotion();
+  if (!syncLightboxSlides()) {
+    const imgEl = $("galleryimg");
+    if (imgEl) {
+      const { primary, fallback, alt, mono } = getLightboxPhotoSpec(item);
+      imgEl.onerror = function () {
+        this.onerror = null;
+        if (this.src !== fallback) this.src = fallback;
+      };
+      imgEl.src = primary;
+      imgEl.alt = alt;
+      imgEl.className = mono ? "photo-mono" : "";
+    }
+  }
+  updateLightboxChrome();
 }
 
 /* ==========================================================================
@@ -4248,51 +4592,112 @@ window.addEventListener("popstate", (e) => {
   }
 });
 
-// Lightbox Events, Touch Swipe, Slideshow & Keyboard Navigation
+// Lightbox Events, Live GPU Touch Swipe, Slideshow & Keyboard Navigation
 $("gallery").querySelector(".close").onclick = closeGalleryDialog;
 $("gallery").addEventListener("click", (e) => {
-  if (e.target === $("gallery") || e.target === $("lb-stage")) closeGalleryDialog();
+  if (Date.now() - lbState.lastDragAt < 340) return;
+  const t = e.target;
+  if (
+    t === $("gallery") ||
+    t === $("lb-stage") ||
+    t === $("lb-viewport") ||
+    t === $("lb-track") ||
+    (t && t.classList && t.classList.contains("lb-slide"))
+  ) {
+    closeGalleryDialog();
+  }
 });
-$("gallery").addEventListener("close", stopSlideshow);
+$("gallery").addEventListener("close", () => {
+  stopSlideshow();
+  resetLightboxMotion();
+});
 if ($("gallery-slideshow")) {
   $("gallery-slideshow").onclick = toggleSlideshow;
 }
-$("prev").onclick = () => {
-  if (!galleryItems.length) return;
-  galleryIndex = (galleryIndex + galleryItems.length - 1) % galleryItems.length;
-  showGallery();
-};
-$("next").onclick = () => {
-  if (!galleryItems.length) return;
-  galleryIndex = (galleryIndex + 1) % galleryItems.length;
-  showGallery();
-};
+$("prev").onclick = () => stepLightbox(-1, false);
+$("next").onclick = () => stepLightbox(1, false);
 
 if ($("lb-stage")) {
-  let lbStartX = 0;
-  let lbStartY = 0;
-  $("lb-stage").addEventListener(
+  const lbStage = $("lb-stage");
+
+  const snapLightboxBack = () => {
+    if (!lbState.track) return;
+    lbState.track.style.transition = "transform 220ms cubic-bezier(0.22, 1, 0.36, 1)";
+    lbState.track.style.transform = "translate3d(0, 0, 0)";
+  };
+
+  lbStage.addEventListener(
     "touchstart",
     (e) => {
-      if (e.touches.length !== 1) return;
-      lbStartX = e.touches[0].clientX;
-      lbStartY = e.touches[0].clientY;
-    },
-    { passive: true },
-  );
-  $("lb-stage").addEventListener(
-    "touchend",
-    (e) => {
-      if (!e.changedTouches.length || galleryItems.length <= 1) return;
-      const dx = e.changedTouches[0].clientX - lbStartX;
-      const dy = e.changedTouches[0].clientY - lbStartY;
-      if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) {
-        if (dx < 0) $("next").click();
-        else $("prev").click();
+      if (e.touches.length !== 1) {
+        if (lbState.dragging) {
+          lbState.dragging = false;
+          snapLightboxBack();
+        }
+        return;
       }
+      if (e.target && e.target.closest && e.target.closest(".lb-arrow")) return;
+      if (!ensureLightboxTrack()) return;
+      if (lbState.animating) finishPendingLightboxSlide();
+      lbState.dragging = true;
+      lbState.lockAxis = null;
+      lbState.startX = e.touches[0].clientX;
+      lbState.startY = e.touches[0].clientY;
+      lbState.deltaX = 0;
+      lbState.startTime = Date.now();
+      lbState.track.style.transition = "none";
     },
     { passive: true },
   );
+
+  lbStage.addEventListener(
+    "touchmove",
+    (e) => {
+      if (!lbState.dragging || !lbState.track) return;
+      if (e.touches.length !== 1) {
+        lbState.dragging = false;
+        snapLightboxBack();
+        return;
+      }
+      const dx = e.touches[0].clientX - lbState.startX;
+      const dy = e.touches[0].clientY - lbState.startY;
+      if (!lbState.lockAxis) {
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        lbState.lockAxis = Math.abs(dx) >= Math.abs(dy) * 0.9 ? "x" : "y";
+      }
+      if (lbState.lockAxis !== "x") return;
+      e.preventDefault();
+      lbState.deltaX = dx;
+      lbState.lastDragAt = Date.now();
+      const offset = galleryItems.length > 1 ? dx : dx * 0.22;
+      lbState.track.style.transform = `translate3d(${offset}px, 0, 0)`;
+    },
+    { passive: false },
+  );
+
+  const finishTouchSwipe = (cancelled = false) => {
+    if (!lbState.dragging) return;
+    lbState.dragging = false;
+    if (lbState.lockAxis !== "x") return;
+    lbState.lastDragAt = Date.now();
+    const dx = lbState.deltaX;
+    if (cancelled || galleryItems.length <= 1) {
+      snapLightboxBack();
+      return;
+    }
+    const elapsed = Math.max(16, Date.now() - lbState.startTime);
+    const velocity = Math.abs(dx) / elapsed;
+    const stageW = (lbState.viewport && lbState.viewport.clientWidth) || window.innerWidth || 390;
+    const threshold = Math.min(82, stageW * 0.18);
+    if (Math.abs(dx) > threshold || (velocity > 0.34 && Math.abs(dx) > 18)) {
+      stepLightbox(dx < 0 ? 1 : -1, true);
+    } else {
+      snapLightboxBack();
+    }
+  };
+
+  lbStage.addEventListener("touchend", () => finishTouchSwipe(false), { passive: true });
+  lbStage.addEventListener("touchcancel", () => finishTouchSwipe(true), { passive: true });
 }
 
 document.addEventListener("keydown", (e) => {
