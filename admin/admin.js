@@ -171,6 +171,7 @@
     const base = {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
+      featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -302,16 +303,23 @@
         (item) => item && LEGACY_FILM_IDS.has(item.id) && !item.youtubeUrl && !item.vimeoUrl && !item.mp4Url,
       );
 
+    const isUntouchedLegacyFv =
+      Number(saved.featuredVideoRevision || 0) < 2 &&
+      (!savedFv.youtubeUrl &&
+        !savedFv.vimeoUrl &&
+        (!savedFv.mp4Url || savedFv.mp4Url === "/assets/videos/sinx-featured-film.mp4"));
+
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
+      featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
           ? saved.featuredPhotos
           : base.featuredPhotos,
       stories: Array.isArray(saved.stories) && saved.stories.length ? saved.stories : base.stories,
-      featuredVideo: mergedFv,
+      featuredVideo: isUntouchedLegacyFv ? base.featuredVideo : mergedFv,
       weddingFilms:
         Array.isArray(saved.weddingFilms) && !isUntouchedLegacyFilms ? saved.weddingFilms : base.weddingFilms,
       about: { ...base.about, ...(saved.about || {}) },

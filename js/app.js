@@ -357,6 +357,12 @@ function isUntouchedLegacyWeddingFilms(list, remote) {
   );
 }
 
+function isUntouchedLegacyFeaturedVideo(fv, remote) {
+  if (remote && Number(remote.featuredVideoRevision || 0) >= 2) return false;
+  if (!fv || typeof fv !== "object") return true;
+  return !fv.youtubeUrl && !fv.vimeoUrl && (!fv.mp4Url || fv.mp4Url === "/assets/videos/sinx-featured-film.mp4");
+}
+
 function applySiteData(remote) {
   if (!remote || typeof remote !== "object") return false;
   if (remote.photos && typeof remote.photos === "object") {
@@ -368,7 +374,7 @@ function applySiteData(remote) {
   if (Array.isArray(remote.stories) && remote.stories.length) {
     CFG.stories = remote.stories;
   }
-  if (remote.featuredVideo && typeof remote.featuredVideo === "object") {
+  if (remote.featuredVideo && typeof remote.featuredVideo === "object" && !isUntouchedLegacyFeaturedVideo(remote.featuredVideo, remote)) {
     const nextFv = { ...DEFAULT_CFG_SNAPSHOT.featuredVideo, ...remote.featuredVideo };
     if (nextFv.mp4Url) nextFv.mp4Url = normalizeMediaUrl(nextFv.mp4Url);
     CFG.featuredVideo = nextFv;

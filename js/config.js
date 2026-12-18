@@ -663,18 +663,20 @@ window.SINX_CONFIG = {
    * - vimeoUrl: dán link Vimeo (VD: "https://vimeo.com/123456789")
    * - mp4Url: đường dẫn file .mp4 lưu trực tiếp trên web (mặc định đang dùng phim mẫu HD)
    */
+  featuredVideoRevision: 2,
+
   featuredVideo: {
-    youtubeUrl: "",
+    youtubeUrl: "https://youtu.be/e7penw4XQiI",
     vimeoUrl: "",
-    mp4Url: "/assets/videos/sinx-featured-film.mp4",
-    posterPhoto: "saigon-blossoms",
-    duration: "00:14",
-    tagEn: "FEATURED WEDDING FILM · SAIGON",
-    tagVi: "PHIM PHÓNG SỰ CƯỚI NỔI BẬT · SÀI GÒN",
-    titleEn: "Quiet Vows & Honest Emotions",
-    titleVi: "Lời hẹn ước & Cảm xúc chân thật",
-    descEn: "Press play to watch directly here — unscripted movement, real voices, and warm Saigon light.",
-    descVi: "Nhấn nút phát để xem trực tiếp ngay tại đây — chuyển động tự nhiên, âm thanh thật và ánh nắng Sài Gòn.",
+    mp4Url: "",
+    posterPhoto: "film-elopement-hearts",
+    duration: "",
+    tagEn: "PRE-WEDDING & ELOPEMENT FILM",
+    tagVi: "PRE-WEDDING & ELOPEMENT FILM",
+    titleEn: "[Elopement Wedding] A Story Written in Two Hearts",
+    titleVi: "[Elopement Wedding] A Story Written in Two Hearts",
+    descEn: "Press play to watch directly here — warm evening light, quiet vows, and honest smiles.",
+    descVi: "Nhấn nút phát để xem trực tiếp ngay tại đây — ánh đèn ấm áp, lời hẹn ước chân thành và những nụ cười tự nhiên.",
   },
 
   videoRevision: 2,
