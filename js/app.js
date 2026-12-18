@@ -95,8 +95,8 @@ const routes = {
 
 const pageTitles = {
   "/": {
-    en: "Sinx Photographer | Documentary Wedding & Couple Photography in Saigon",
-    vi: "Sinx Photographer | Nhiếp ảnh Phóng sự Cưới & Cặp đôi tại Sài Gòn",
+    en: "SINX PHOTO | Vietnam Wedding Photographer",
+    vi: "SINX PHOTO | Vietnam Wedding Photographer",
   },
   "/portfolio/": {
     en: "Portfolio | SINX PHOTO",

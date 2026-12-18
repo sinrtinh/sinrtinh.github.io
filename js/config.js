@@ -8,7 +8,7 @@
 window.SINX_CONFIG = {
   brand: {
     name: "SINX PHOTO",
-    fullName: "Sinx Photographer",
+    fullName: "SINX PHOTO | Vietnam Wedding Photographer",
     city: "Saigon, Vietnam",
     domain: "https://sinxphoto.com",
     copyrightYear: "2026",
