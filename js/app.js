@@ -961,65 +961,82 @@ function ensureLightboxTrack() {
 
 function setLightboxSlideItem(slideEl, item, isPriority = false) {
   if (!slideEl) return;
+  const isCurrSlot = slideEl.dataset.slot === "curr";
   const img = slideEl.querySelector("img");
-  if (!img) return;
+
   if (!item) {
     slideEl.hidden = true;
-    img.removeAttribute("src");
-    img.dataset.lbSrc = "";
-    img.classList.remove("is-loading", "photo-mono");
+    slideEl.classList.remove("is-loading");
+    if (img) {
+      img.removeAttribute("src");
+      img.dataset.lbSrc = "";
+      img.classList.remove("photo-mono");
+    }
     return;
   }
+
   slideEl.hidden = false;
   const { primary, fallback, alt, mono } = getLightboxPhotoSpec(item);
-  img.alt = alt;
-  img.classList.toggle("photo-mono", mono);
 
-  if (img.dataset.lbSrc === primary && img.complete && img.naturalWidth > 0) {
-    img.classList.remove("is-loading");
+  // Preserve already-loaded or in-flight same-URL images so WebKit/Safari
+  // never drops onload or stalls when swiping quickly onto a loading slide.
+  if (img && img.dataset.lbSrc === primary) {
+    img.alt = alt;
+    img.classList.toggle("photo-mono", mono);
+    try {
+      if (isPriority) img.fetchPriority = "high";
+    } catch {}
+    if (img.complete && img.naturalWidth > 0) {
+      slideEl.classList.remove("is-loading");
+    }
     return;
   }
 
-  const token = String((Number(img.dataset.lbToken || 0) || 0) + 1);
-  img.dataset.lbToken = token;
-  img.dataset.lbSrc = primary;
+  const freshImg = document.createElement("img");
+  freshImg.decoding = "async";
+  freshImg.draggable = false;
+  freshImg.alt = alt;
+  freshImg.dataset.lbSrc = primary;
+  if (mono) freshImg.classList.add("photo-mono");
+  if (isCurrSlot) freshImg.id = "galleryimg";
   try {
-    img.fetchPriority = isPriority ? "high" : "auto";
+    freshImg.fetchPriority = isPriority ? "high" : "auto";
   } catch {}
 
   const cached = lbPreloadCache.get(primary);
-  const isInstant = Boolean(cached && cached.decoded);
-  if (isInstant) img.classList.remove("is-loading");
-  else img.classList.add("is-loading");
+  const isAlreadyDecoded = Boolean(cached && cached.decoded);
+  if (isAlreadyDecoded) slideEl.classList.remove("is-loading");
+  else slideEl.classList.add("is-loading");
 
-  const reveal = () => {
-    if (img.dataset.lbToken !== token) return;
-    img.classList.remove("is-loading");
+  const done = () => {
+    if (freshImg.parentNode === slideEl) {
+      slideEl.classList.remove("is-loading");
+    }
     const c = lbPreloadCache.get(primary);
     if (c) c.decoded = true;
   };
 
-  img.onerror = () => {
-    if (img.dataset.lbToken !== token) return;
-    img.onerror = null;
-    if (fallback && img.src !== fallback) {
-      img.onload = reveal;
-      img.onerror = reveal;
-      img.src = fallback;
+  freshImg.onload = done;
+  freshImg.onerror = () => {
+    freshImg.onerror = null;
+    if (fallback && freshImg.src !== fallback) {
+      freshImg.onload = done;
+      freshImg.onerror = done;
+      freshImg.src = fallback;
     } else {
-      reveal();
+      done();
     }
   };
 
-  img.onload = () => {
-    if (img.dataset.lbToken !== token) return;
-    if (typeof img.decode === "function") img.decode().then(reveal, reveal);
-    else reveal();
-  };
+  if (img && img.parentNode === slideEl) {
+    slideEl.replaceChild(freshImg, img);
+  } else {
+    slideEl.appendChild(freshImg);
+  }
 
-  img.src = primary;
-  if (img.complete && img.naturalWidth > 0) {
-    reveal();
+  freshImg.src = primary;
+  if (freshImg.complete && freshImg.naturalWidth > 0) {
+    done();
   }
 }
 
@@ -1212,7 +1229,10 @@ function stepLightbox(dir, fromDrag = false) {
     const nextImg = slots.next.querySelector("img");
     if (prevImg && prevImg.id === "galleryimg") prevImg.removeAttribute("id");
     if (nextImg && nextImg.id === "galleryimg") nextImg.removeAttribute("id");
-    if (currImg) currImg.id = "galleryimg";
+    if (currImg) {
+      currImg.id = "galleryimg";
+      if (currImg.complete && currImg.naturalWidth > 0) slots.curr.classList.remove("is-loading");
+    }
 
     void track.offsetWidth;
 

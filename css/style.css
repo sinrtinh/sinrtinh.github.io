@@ -2921,21 +2921,19 @@ dialog#gallery .close:hover {
   height: 100%;
   will-change: transform;
   transform: translate3d(0, 0, 0);
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
 }
 
 .lb-slide {
   position: absolute;
-  inset: 0;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 10px 76px 24px;
   box-sizing: border-box;
-  contain: layout style;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
   --lb-gap: 24px;
 }
 
@@ -2949,6 +2947,31 @@ dialog#gallery .close:hover {
 
 .lb-slide[data-slot="next"] {
   transform: translate3d(calc(100% + var(--lb-gap)), 0, 0);
+}
+
+.lb-slide.is-loading::after {
+  content: "";
+  position: absolute;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  border: 2px solid rgba(244, 242, 235, 0.18);
+  border-top-color: rgba(244, 242, 235, 0.78);
+  pointer-events: none;
+  opacity: 0;
+  animation: lbSpinFade 0.2s ease 0.16s forwards, lbSpin 0.8s linear infinite;
+}
+
+@keyframes lbSpinFade {
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes lbSpin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 
 .lb-stage img,
@@ -2965,12 +2988,8 @@ dialog#gallery .close:hover {
   user-select: none;
   -webkit-user-drag: none;
   -webkit-touch-callout: none;
-  opacity: 1;
-  transition: opacity 0.16s ease;
-}
-
-.lb-slide img.is-loading {
-  opacity: 0;
+  position: relative;
+  z-index: 1;
 }
 
 .lb-arrow {
