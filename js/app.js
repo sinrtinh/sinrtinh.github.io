@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  if (rev >= 5) return remoteStories;
+  if (rev >= 6) return remoteStories;
 
   let next = remoteStories.slice();
   if (rev < 2) {
@@ -398,6 +398,16 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       next = hasLegacyWedding
         ? next.map((s) => (s && s.slug === "wedding-day-saigon" ? phongThanh : s))
         : [...next, phongThanh];
+    }
+  }
+  if (rev < 6) {
+    const irfanAtikah = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "irfan-atikah-danang-hoian");
+    if (irfanAtikah && !next.some((s) => s && s.slug === "irfan-atikah-danang-hoian")) {
+      const bcIdx = next.findIndex((s) => s && s.slug === "bhuvan-chetna-saigon");
+      const blIdx = next.findIndex((s) => s && s.slug === "ben-lily-saigon");
+      const anchorIdx = bcIdx >= 0 ? bcIdx : blIdx;
+      if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, irfanAtikah);
+      else next.unshift(irfanAtikah);
     }
   }
   return next;
