@@ -22,6 +22,7 @@
     { id: "vietnamese-traditional-ceremony", en: "Vietnamese Traditional Ceremony", vi: "Lễ gia tiên" },
     { id: "ceremony", en: "Ceremony", vi: "Nghi lễ" },
     { id: "portraits", en: "Portraits", vi: "Chân dung" },
+    { id: "reception", en: "Reception", vi: "Tiệc tối" },
   ];
 
   const SIMPLE_SETS = [{ id: "highlights", en: "Highlights", vi: "Highlights" }];
@@ -172,7 +173,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 4),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 5),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -336,12 +337,20 @@
           : [...mergedStories, binhHa];
       }
     }
+    if (savedStoriesRev < 5) {
+      const phongThanh = (base.stories || []).find((s) => s.slug === "phong-thanh-saigon");
+      if (phongThanh && !mergedStories.some((s) => s && s.slug === "phong-thanh-saigon")) {
+        mergedStories = mergedStories.some((s) => s && s.slug === "wedding-day-saigon")
+          ? mergedStories.map((s) => (s && s.slug === "wedding-day-saigon" ? phongThanh : s))
+          : [...mergedStories, phongThanh];
+      }
+    }
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 4),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 5),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero

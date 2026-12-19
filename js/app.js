@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  if (rev >= 4) return remoteStories;
+  if (rev >= 5) return remoteStories;
 
   let next = remoteStories.slice();
   if (rev < 2) {
@@ -389,6 +389,15 @@ function mergeStoriesWithRevision(remoteStories, remote) {
     if (binhHa && !next.some((s) => s && s.slug === "binh-ha-dalat")) {
       const hasLegacyPre = next.some((s) => s && s.slug === "pre-wedding-vietnam");
       next = hasLegacyPre ? next.map((s) => (s && s.slug === "pre-wedding-vietnam" ? binhHa : s)) : [...next, binhHa];
+    }
+  }
+  if (rev < 5) {
+    const phongThanh = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "phong-thanh-saigon");
+    if (phongThanh && !next.some((s) => s && s.slug === "phong-thanh-saigon")) {
+      const hasLegacyWedding = next.some((s) => s && s.slug === "wedding-day-saigon");
+      next = hasLegacyWedding
+        ? next.map((s) => (s && s.slug === "wedding-day-saigon" ? phongThanh : s))
+        : [...next, phongThanh];
     }
   }
   return next;
@@ -2737,6 +2746,7 @@ function renderStoryPage() {
   const slugAliases = {
     "saigon-ao-dai-couple": "ben-lily-saigon",
     "pre-wedding-vietnam": "binh-ha-dalat",
+    "wedding-day-saigon": "phong-thanh-saigon",
   };
   const idParam = slugAliases[rawId] || rawId;
   const story = list.find((s) => s.slug === idParam) || list[0];
@@ -2897,7 +2907,11 @@ function getVisibleStoryPhotos(story) {
   const favs = getStoryFavorites(story.slug);
   return all.filter((p, idx) => {
     const pid = p.id || `${story.slug}-${idx + 1}`;
-    const setOk = activeStorySet === "all" || p.set === activeStorySet;
+    const setOk =
+      activeStorySet === "all" ||
+      p.set === activeStorySet ||
+      (activeStorySet === "highlights" && Boolean(p.highlight)) ||
+      (Array.isArray(p.sets) && p.sets.includes(activeStorySet));
     const favOk = !storyShowOnlyFavs || favs.includes(pid);
     return setOk && favOk;
   });
