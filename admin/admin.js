@@ -175,7 +175,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 7),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 8),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
@@ -366,6 +366,16 @@
         else mergedStories.unshift(minhUyen);
       }
     }
+    if (savedStoriesRev < 8) {
+      const nhatKhanh = (base.stories || []).find((s) => s.slug === "nhat-khanh-special-ceremony");
+      if (nhatKhanh && !mergedStories.some((s) => s && s.slug === "nhat-khanh-special-ceremony")) {
+        const muIdx = mergedStories.findIndex((s) => s && s.slug === "minh-uyen-saigon");
+        const ptIdx = mergedStories.findIndex((s) => s && s.slug === "phong-thanh-saigon");
+        const anchorIdx = muIdx >= 0 ? muIdx : ptIdx;
+        if (anchorIdx >= 0) mergedStories.splice(anchorIdx + 1, 0, nhatKhanh);
+        else mergedStories.unshift(nhatKhanh);
+      }
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -386,7 +396,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 7),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 8),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
