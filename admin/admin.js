@@ -120,7 +120,9 @@
 
   function normalizeMediaUrl(u) {
     if (typeof u !== "string") return u;
-    return u.replace(/^https?:\/\/media\.sinxphoto\.com\//i, "/media/");
+    return u
+      .replace(/^https?:\/\/media\.sinxphoto\.com\//i, "/media/")
+      .replace(/^\/assets\/(photos|videos)\//i, "/media/$1/");
   }
 
   function extractR2PhotoRelBase(meta) {
@@ -137,7 +139,7 @@
 
   function getPhotoMeta(key) {
     const map = (state && state.photos) || {};
-    const raw = map[key] || DEFAULT_CFG.photos?.[key] || { base: "/assets/photos/saigon-blossoms" };
+    const raw = map[key] || DEFAULT_CFG.photos?.[key] || { base: "/media/photos/saigon-blossoms" };
     const base = raw.base ? normalizeMediaUrl(raw.base) : raw.base;
     const url = raw.url ? normalizeMediaUrl(raw.url) : raw.url;
     if (base !== raw.base || url !== raw.url) {

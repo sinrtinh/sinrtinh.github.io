@@ -123,11 +123,11 @@ window.SINX_CONFIG = {
 
   /**
    * Thư viện ảnh tự host (WebP + JPEG đa kích thước để tải cực nhanh).
-   * Khi có thêm ảnh mới, bạn chỉ cần bỏ file vào /assets/photos/ hoặc dùng link trực tiếp.
+   * Khi có thêm ảnh mới, bạn chỉ cần bỏ file vào /media/photos/ hoặc dùng link trực tiếp.
    */
   photos: {
     "hero-cover-01": {
-      base: "/assets/photos/hero-cover-01",
+      base: "/media/photos/hero-cover-01",
       w: 3068,
       h: 2048,
       pos: "50% 55%",
@@ -136,7 +136,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-02": {
-      base: "/assets/photos/hero-cover-02",
+      base: "/media/photos/hero-cover-02",
       w: 3072,
       h: 2048,
       pos: "50% 48%",
@@ -145,7 +145,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-03": {
-      base: "/assets/photos/hero-cover-03",
+      base: "/media/photos/hero-cover-03",
       w: 3068,
       h: 2048,
       pos: "50% 62%",
@@ -154,7 +154,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-04": {
-      base: "/assets/photos/hero-cover-04",
+      base: "/media/photos/hero-cover-04",
       w: 5849,
       h: 3905,
       pos: "50% 46%",
@@ -163,7 +163,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-05": {
-      base: "/assets/photos/hero-cover-05",
+      base: "/media/photos/hero-cover-05",
       w: 2048,
       h: 1367,
       pos: "50% 48%",
@@ -172,7 +172,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-06": {
-      base: "/assets/photos/hero-cover-06",
+      base: "/media/photos/hero-cover-06",
       w: 5782,
       h: 3860,
       pos: "50% 48%",
@@ -181,7 +181,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-07": {
-      base: "/assets/photos/hero-cover-07",
+      base: "/media/photos/hero-cover-07",
       w: 5490,
       h: 3665,
       pos: "50% 50%",
@@ -190,7 +190,7 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "hero-cover-08": {
-      base: "/assets/photos/hero-cover-08",
+      base: "/media/photos/hero-cover-08",
       w: 3068,
       h: 2048,
       pos: "50% 54%",
@@ -199,35 +199,35 @@ window.SINX_CONFIG = {
       altVi: "SINX PHOTO — Nhiếp ảnh cưới Việt Nam",
     },
     "saigon-blossoms": {
-      base: "/assets/photos/saigon-blossoms",
+      base: "/media/photos/saigon-blossoms",
       pos: "55% 42%",
       posMobile: "62% 38%",
       altEn: "Couple in red and silver Ao Dai walking along a blossom-lined path in Saigon",
       altVi: "Cặp đôi trong trang phục áo dài đỏ và bạc dạo bước giữa lối hoa tại Sài Gòn",
     },
     "saigon-riverside": {
-      base: "/assets/photos/saigon-riverside",
+      base: "/media/photos/saigon-riverside",
       pos: "46% 42%",
       posMobile: "28% 42%",
       altEn: "Couple holding hands along the Saigon Riverside facing Landmark 81",
       altVi: "Cặp đôi nắm tay dạo bước bên bờ sông Sài Gòn hướng về Landmark 81",
     },
     "saigon-balcony": {
-      base: "/assets/photos/saigon-balcony",
+      base: "/media/photos/saigon-balcony",
       pos: "54% 62%",
       posMobile: "84% 76%",
       altEn: "Intimate moment on a vintage Saigon apartment balcony with blue wooden shutters",
       altVi: "Khoảnh khắc bình yên trên ban công chung cư cũ Sài Gòn bên ô cửa xanh",
     },
     "saigon-apartment": {
-      base: "/assets/photos/saigon-apartment",
+      base: "/media/photos/saigon-apartment",
       pos: "50% 34%",
       posMobile: "46% 36%",
       altEn: "Low-angle portrait of couple holding hands in front of classic Old Saigon architecture",
       altVi: "Góc máy thấp ghi lại khoảnh khắc cặp đôi nắm tay trước dãy chung cư xưa Sài Gòn",
     },
     "film-elopement-hearts": {
-      base: "/assets/photos/film-elopement-hearts",
+      base: "/media/photos/film-elopement-hearts",
       w: 1280,
       h: 720,
       pos: "54% 30%",
@@ -236,7 +236,7 @@ window.SINX_CONFIG = {
       altVi: "[Elopement Wedding] A Story Written in Two Hearts — SINX PHOTO",
     },
     "film-saigon-indian-couple": {
-      base: "/assets/photos/film-saigon-indian-couple",
+      base: "/media/photos/film-saigon-indian-couple",
       w: 1280,
       h: 720,
       pos: "52% 28%",
@@ -245,7 +245,7 @@ window.SINX_CONFIG = {
       altVi: "A Love Story in Saigon | Indian Couple Film — SINX PHOTO",
     },
     "ben-lily-01": {
-      base: "/assets/photos/ben-lily-01",
+      base: "/media/photos/ben-lily-01",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -254,7 +254,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-02": {
-      base: "/assets/photos/ben-lily-02",
+      base: "/media/photos/ben-lily-02",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -263,7 +263,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-03": {
-      base: "/assets/photos/ben-lily-03",
+      base: "/media/photos/ben-lily-03",
       w: 3078,
       h: 2048,
       pos: "50% 34%",
@@ -272,7 +272,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-04": {
-      base: "/assets/photos/ben-lily-04",
+      base: "/media/photos/ben-lily-04",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -281,7 +281,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-05": {
-      base: "/assets/photos/ben-lily-05",
+      base: "/media/photos/ben-lily-05",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -290,7 +290,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-06": {
-      base: "/assets/photos/ben-lily-06",
+      base: "/media/photos/ben-lily-06",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -299,7 +299,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-07": {
-      base: "/assets/photos/ben-lily-07",
+      base: "/media/photos/ben-lily-07",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -308,7 +308,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-08": {
-      base: "/assets/photos/ben-lily-08",
+      base: "/media/photos/ben-lily-08",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -317,7 +317,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-09": {
-      base: "/assets/photos/ben-lily-09",
+      base: "/media/photos/ben-lily-09",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -326,7 +326,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-10": {
-      base: "/assets/photos/ben-lily-10",
+      base: "/media/photos/ben-lily-10",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -335,7 +335,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-11": {
-      base: "/assets/photos/ben-lily-11",
+      base: "/media/photos/ben-lily-11",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -344,7 +344,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-12": {
-      base: "/assets/photos/ben-lily-12",
+      base: "/media/photos/ben-lily-12",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -353,7 +353,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-13": {
-      base: "/assets/photos/ben-lily-13",
+      base: "/media/photos/ben-lily-13",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -362,7 +362,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-14": {
-      base: "/assets/photos/ben-lily-14",
+      base: "/media/photos/ben-lily-14",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -371,7 +371,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-15": {
-      base: "/assets/photos/ben-lily-15",
+      base: "/media/photos/ben-lily-15",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -380,7 +380,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-16": {
-      base: "/assets/photos/ben-lily-16",
+      base: "/media/photos/ben-lily-16",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -389,7 +389,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-17": {
-      base: "/assets/photos/ben-lily-17",
+      base: "/media/photos/ben-lily-17",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -398,7 +398,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-18": {
-      base: "/assets/photos/ben-lily-18",
+      base: "/media/photos/ben-lily-18",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -407,7 +407,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-19": {
-      base: "/assets/photos/ben-lily-19",
+      base: "/media/photos/ben-lily-19",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -416,7 +416,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-20": {
-      base: "/assets/photos/ben-lily-20",
+      base: "/media/photos/ben-lily-20",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -425,7 +425,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-21": {
-      base: "/assets/photos/ben-lily-21",
+      base: "/media/photos/ben-lily-21",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -434,7 +434,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-22": {
-      base: "/assets/photos/ben-lily-22",
+      base: "/media/photos/ben-lily-22",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -443,7 +443,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-23": {
-      base: "/assets/photos/ben-lily-23",
+      base: "/media/photos/ben-lily-23",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -452,7 +452,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-24": {
-      base: "/assets/photos/ben-lily-24",
+      base: "/media/photos/ben-lily-24",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -461,7 +461,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-25": {
-      base: "/assets/photos/ben-lily-25",
+      base: "/media/photos/ben-lily-25",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -470,7 +470,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-26": {
-      base: "/assets/photos/ben-lily-26",
+      base: "/media/photos/ben-lily-26",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -479,7 +479,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-27": {
-      base: "/assets/photos/ben-lily-27",
+      base: "/media/photos/ben-lily-27",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -488,7 +488,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-28": {
-      base: "/assets/photos/ben-lily-28",
+      base: "/media/photos/ben-lily-28",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -497,7 +497,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-29": {
-      base: "/assets/photos/ben-lily-29",
+      base: "/media/photos/ben-lily-29",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -506,7 +506,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-30": {
-      base: "/assets/photos/ben-lily-30",
+      base: "/media/photos/ben-lily-30",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -515,7 +515,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-31": {
-      base: "/assets/photos/ben-lily-31",
+      base: "/media/photos/ben-lily-31",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -524,7 +524,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-32": {
-      base: "/assets/photos/ben-lily-32",
+      base: "/media/photos/ben-lily-32",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -533,7 +533,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-33": {
-      base: "/assets/photos/ben-lily-33",
+      base: "/media/photos/ben-lily-33",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -542,7 +542,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-34": {
-      base: "/assets/photos/ben-lily-34",
+      base: "/media/photos/ben-lily-34",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -551,7 +551,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-35": {
-      base: "/assets/photos/ben-lily-35",
+      base: "/media/photos/ben-lily-35",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -560,7 +560,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-36": {
-      base: "/assets/photos/ben-lily-36",
+      base: "/media/photos/ben-lily-36",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -569,7 +569,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-37": {
-      base: "/assets/photos/ben-lily-37",
+      base: "/media/photos/ben-lily-37",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -578,7 +578,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-38": {
-      base: "/assets/photos/ben-lily-38",
+      base: "/media/photos/ben-lily-38",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -587,7 +587,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-39": {
-      base: "/assets/photos/ben-lily-39",
+      base: "/media/photos/ben-lily-39",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -596,7 +596,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "ben-lily-40": {
-      base: "/assets/photos/ben-lily-40",
+      base: "/media/photos/ben-lily-40",
       w: 3072,
       h: 2048,
       pos: "50% 42%",
@@ -605,7 +605,7 @@ window.SINX_CONFIG = {
       altVi: "Ben & Lily | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-01": {
-      base: "/assets/photos/bhuvan-chetna-01",
+      base: "/media/photos/bhuvan-chetna-01",
       w: 2048,
       h: 1536,
       pos: "50% 58%",
@@ -614,7 +614,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-02": {
-      base: "/assets/photos/bhuvan-chetna-02",
+      base: "/media/photos/bhuvan-chetna-02",
       w: 2048,
       h: 1536,
       pos: "56% 52%",
@@ -623,7 +623,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-03": {
-      base: "/assets/photos/bhuvan-chetna-03",
+      base: "/media/photos/bhuvan-chetna-03",
       w: 2048,
       h: 1536,
       pos: "56% 42%",
@@ -632,7 +632,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-04": {
-      base: "/assets/photos/bhuvan-chetna-04",
+      base: "/media/photos/bhuvan-chetna-04",
       w: 1363,
       h: 2048,
       pos: "50% 34%",
@@ -641,7 +641,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-05": {
-      base: "/assets/photos/bhuvan-chetna-05",
+      base: "/media/photos/bhuvan-chetna-05",
       w: 1363,
       h: 2048,
       pos: "50% 34%",
@@ -650,7 +650,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-06": {
-      base: "/assets/photos/bhuvan-chetna-06",
+      base: "/media/photos/bhuvan-chetna-06",
       w: 2048,
       h: 1363,
       pos: "66% 44%",
@@ -659,7 +659,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-07": {
-      base: "/assets/photos/bhuvan-chetna-07",
+      base: "/media/photos/bhuvan-chetna-07",
       w: 2048,
       h: 1363,
       pos: "52% 44%",
@@ -668,7 +668,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-08": {
-      base: "/assets/photos/bhuvan-chetna-08",
+      base: "/media/photos/bhuvan-chetna-08",
       w: 2048,
       h: 1363,
       pos: "52% 42%",
@@ -677,7 +677,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-09": {
-      base: "/assets/photos/bhuvan-chetna-09",
+      base: "/media/photos/bhuvan-chetna-09",
       w: 1363,
       h: 2048,
       pos: "50% 34%",
@@ -686,7 +686,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-10": {
-      base: "/assets/photos/bhuvan-chetna-10",
+      base: "/media/photos/bhuvan-chetna-10",
       w: 1363,
       h: 2048,
       pos: "50% 36%",
@@ -695,7 +695,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-11": {
-      base: "/assets/photos/bhuvan-chetna-11",
+      base: "/media/photos/bhuvan-chetna-11",
       w: 1363,
       h: 2048,
       pos: "54% 62%",
@@ -704,7 +704,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-12": {
-      base: "/assets/photos/bhuvan-chetna-12",
+      base: "/media/photos/bhuvan-chetna-12",
       w: 2048,
       h: 1367,
       pos: "54% 42%",
@@ -713,7 +713,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-13": {
-      base: "/assets/photos/bhuvan-chetna-13",
+      base: "/media/photos/bhuvan-chetna-13",
       w: 1367,
       h: 2048,
       pos: "50% 42%",
@@ -722,7 +722,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-14": {
-      base: "/assets/photos/bhuvan-chetna-14",
+      base: "/media/photos/bhuvan-chetna-14",
       w: 2048,
       h: 1367,
       pos: "50% 50%",
@@ -731,7 +731,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-15": {
-      base: "/assets/photos/bhuvan-chetna-15",
+      base: "/media/photos/bhuvan-chetna-15",
       w: 2048,
       h: 1367,
       pos: "50% 48%",
@@ -740,7 +740,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "bhuvan-chetna-16": {
-      base: "/assets/photos/bhuvan-chetna-16",
+      base: "/media/photos/bhuvan-chetna-16",
       w: 2048,
       h: 1367,
       pos: "50% 56%",
@@ -749,7 +749,7 @@ window.SINX_CONFIG = {
       altVi: "Bhuvan & Chetna | Saigon — SINX PHOTO",
     },
     "binh-ha-01": {
-      base: "/assets/photos/binh-ha-01",
+      base: "/media/photos/binh-ha-01",
       w: 2048,
       h: 3078,
       pos: "50% 50%",
@@ -758,7 +758,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-02": {
-      base: "/assets/photos/binh-ha-02",
+      base: "/media/photos/binh-ha-02",
       w: 3078,
       h: 2048,
       pos: "52% 42%",
@@ -767,7 +767,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-03": {
-      base: "/assets/photos/binh-ha-03",
+      base: "/media/photos/binh-ha-03",
       w: 3078,
       h: 2048,
       pos: "48% 42%",
@@ -776,7 +776,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-04": {
-      base: "/assets/photos/binh-ha-04",
+      base: "/media/photos/binh-ha-04",
       w: 2048,
       h: 3078,
       pos: "50% 42%",
@@ -785,7 +785,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-05": {
-      base: "/assets/photos/binh-ha-05",
+      base: "/media/photos/binh-ha-05",
       w: 2048,
       h: 3078,
       pos: "50% 42%",
@@ -794,7 +794,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-06": {
-      base: "/assets/photos/binh-ha-06",
+      base: "/media/photos/binh-ha-06",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -803,7 +803,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-07": {
-      base: "/assets/photos/binh-ha-07",
+      base: "/media/photos/binh-ha-07",
       w: 2048,
       h: 3078,
       pos: "50% 34%",
@@ -812,7 +812,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-08": {
-      base: "/assets/photos/binh-ha-08",
+      base: "/media/photos/binh-ha-08",
       w: 3078,
       h: 2048,
       pos: "54% 38%",
@@ -821,7 +821,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-09": {
-      base: "/assets/photos/binh-ha-09",
+      base: "/media/photos/binh-ha-09",
       w: 2048,
       h: 3078,
       pos: "50% 36%",
@@ -830,7 +830,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-10": {
-      base: "/assets/photos/binh-ha-10",
+      base: "/media/photos/binh-ha-10",
       w: 3078,
       h: 2048,
       pos: "50% 42%",
@@ -839,7 +839,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-11": {
-      base: "/assets/photos/binh-ha-11",
+      base: "/media/photos/binh-ha-11",
       w: 3078,
       h: 2048,
       pos: "54% 52%",
@@ -848,7 +848,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-12": {
-      base: "/assets/photos/binh-ha-12",
+      base: "/media/photos/binh-ha-12",
       w: 2048,
       h: 3078,
       pos: "50% 52%",
@@ -857,7 +857,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-13": {
-      base: "/assets/photos/binh-ha-13",
+      base: "/media/photos/binh-ha-13",
       w: 2048,
       h: 3078,
       pos: "50% 44%",
@@ -866,7 +866,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-14": {
-      base: "/assets/photos/binh-ha-14",
+      base: "/media/photos/binh-ha-14",
       w: 2048,
       h: 3078,
       pos: "50% 44%",
@@ -875,7 +875,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-15": {
-      base: "/assets/photos/binh-ha-15",
+      base: "/media/photos/binh-ha-15",
       w: 2048,
       h: 3078,
       pos: "50% 38%",
@@ -884,7 +884,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-16": {
-      base: "/assets/photos/binh-ha-16",
+      base: "/media/photos/binh-ha-16",
       w: 2048,
       h: 3078,
       pos: "50% 48%",
@@ -893,7 +893,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-17": {
-      base: "/assets/photos/binh-ha-17",
+      base: "/media/photos/binh-ha-17",
       w: 2048,
       h: 3078,
       pos: "50% 44%",
@@ -902,7 +902,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-18": {
-      base: "/assets/photos/binh-ha-18",
+      base: "/media/photos/binh-ha-18",
       w: 2048,
       h: 3078,
       pos: "50% 36%",
@@ -911,7 +911,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-19": {
-      base: "/assets/photos/binh-ha-19",
+      base: "/media/photos/binh-ha-19",
       w: 2048,
       h: 3078,
       pos: "50% 36%",
@@ -920,7 +920,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-20": {
-      base: "/assets/photos/binh-ha-20",
+      base: "/media/photos/binh-ha-20",
       w: 2048,
       h: 3078,
       pos: "50% 44%",
@@ -929,7 +929,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-21": {
-      base: "/assets/photos/binh-ha-21",
+      base: "/media/photos/binh-ha-21",
       w: 2048,
       h: 3078,
       pos: "50% 44%",
@@ -938,7 +938,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "binh-ha-22": {
-      base: "/assets/photos/binh-ha-22",
+      base: "/media/photos/binh-ha-22",
       w: 3078,
       h: 2048,
       pos: "46% 44%",
@@ -947,7 +947,7 @@ window.SINX_CONFIG = {
       altVi: "Bình & Hà | Đà Lạt — SINX PHOTO",
     },
     "phong-thanh-01": {
-      base: "/assets/photos/phong-thanh-01",
+      base: "/media/photos/phong-thanh-01",
       w: 3068,
       h: 2048,
       pos: "50% 48%",
@@ -956,7 +956,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-02": {
-      base: "/assets/photos/phong-thanh-02",
+      base: "/media/photos/phong-thanh-02",
       w: 3787,
       h: 5673,
       pos: "50% 35%",
@@ -965,7 +965,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-03": {
-      base: "/assets/photos/phong-thanh-03",
+      base: "/media/photos/phong-thanh-03",
       w: 6016,
       h: 4016,
       pos: "50% 44%",
@@ -974,7 +974,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-04": {
-      base: "/assets/photos/phong-thanh-04",
+      base: "/media/photos/phong-thanh-04",
       w: 3078,
       h: 2048,
       pos: "50% 50%",
@@ -983,7 +983,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-05": {
-      base: "/assets/photos/phong-thanh-05",
+      base: "/media/photos/phong-thanh-05",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -992,7 +992,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-06": {
-      base: "/assets/photos/phong-thanh-06",
+      base: "/media/photos/phong-thanh-06",
       w: 4016,
       h: 6016,
       pos: "50% 35%",
@@ -1001,7 +1001,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-07": {
-      base: "/assets/photos/phong-thanh-07",
+      base: "/media/photos/phong-thanh-07",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1010,7 +1010,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-08": {
-      base: "/assets/photos/phong-thanh-08",
+      base: "/media/photos/phong-thanh-08",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1019,7 +1019,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-09": {
-      base: "/assets/photos/phong-thanh-09",
+      base: "/media/photos/phong-thanh-09",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1028,7 +1028,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-10": {
-      base: "/assets/photos/phong-thanh-10",
+      base: "/media/photos/phong-thanh-10",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1037,7 +1037,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-11": {
-      base: "/assets/photos/phong-thanh-11",
+      base: "/media/photos/phong-thanh-11",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1046,7 +1046,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-12": {
-      base: "/assets/photos/phong-thanh-12",
+      base: "/media/photos/phong-thanh-12",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1055,7 +1055,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-13": {
-      base: "/assets/photos/phong-thanh-13",
+      base: "/media/photos/phong-thanh-13",
       w: 6048,
       h: 4024,
       pos: "50% 44%",
@@ -1064,7 +1064,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-14": {
-      base: "/assets/photos/phong-thanh-14",
+      base: "/media/photos/phong-thanh-14",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1073,7 +1073,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-15": {
-      base: "/assets/photos/phong-thanh-15",
+      base: "/media/photos/phong-thanh-15",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1082,7 +1082,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-16": {
-      base: "/assets/photos/phong-thanh-16",
+      base: "/media/photos/phong-thanh-16",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1091,7 +1091,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-17": {
-      base: "/assets/photos/phong-thanh-17",
+      base: "/media/photos/phong-thanh-17",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1100,7 +1100,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-18": {
-      base: "/assets/photos/phong-thanh-18",
+      base: "/media/photos/phong-thanh-18",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1109,7 +1109,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-19": {
-      base: "/assets/photos/phong-thanh-19",
+      base: "/media/photos/phong-thanh-19",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1118,7 +1118,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-20": {
-      base: "/assets/photos/phong-thanh-20",
+      base: "/media/photos/phong-thanh-20",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1127,7 +1127,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-21": {
-      base: "/assets/photos/phong-thanh-21",
+      base: "/media/photos/phong-thanh-21",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1136,7 +1136,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-22": {
-      base: "/assets/photos/phong-thanh-22",
+      base: "/media/photos/phong-thanh-22",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1145,7 +1145,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-23": {
-      base: "/assets/photos/phong-thanh-23",
+      base: "/media/photos/phong-thanh-23",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1154,7 +1154,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-24": {
-      base: "/assets/photos/phong-thanh-24",
+      base: "/media/photos/phong-thanh-24",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1163,7 +1163,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-25": {
-      base: "/assets/photos/phong-thanh-25",
+      base: "/media/photos/phong-thanh-25",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1172,7 +1172,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-26": {
-      base: "/assets/photos/phong-thanh-26",
+      base: "/media/photos/phong-thanh-26",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1181,7 +1181,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-27": {
-      base: "/assets/photos/phong-thanh-27",
+      base: "/media/photos/phong-thanh-27",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1190,7 +1190,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-28": {
-      base: "/assets/photos/phong-thanh-28",
+      base: "/media/photos/phong-thanh-28",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1199,7 +1199,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-29": {
-      base: "/assets/photos/phong-thanh-29",
+      base: "/media/photos/phong-thanh-29",
       w: 2048,
       h: 3068,
       pos: "50% 35%",
@@ -1208,7 +1208,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-30": {
-      base: "/assets/photos/phong-thanh-30",
+      base: "/media/photos/phong-thanh-30",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1217,7 +1217,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-31": {
-      base: "/assets/photos/phong-thanh-31",
+      base: "/media/photos/phong-thanh-31",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1226,7 +1226,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-32": {
-      base: "/assets/photos/phong-thanh-32",
+      base: "/media/photos/phong-thanh-32",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1235,7 +1235,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-33": {
-      base: "/assets/photos/phong-thanh-33",
+      base: "/media/photos/phong-thanh-33",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1244,7 +1244,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-34": {
-      base: "/assets/photos/phong-thanh-34",
+      base: "/media/photos/phong-thanh-34",
       w: 3956,
       h: 2632,
       pos: "50% 44%",
@@ -1253,7 +1253,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-35": {
-      base: "/assets/photos/phong-thanh-35",
+      base: "/media/photos/phong-thanh-35",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1262,7 +1262,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-36": {
-      base: "/assets/photos/phong-thanh-36",
+      base: "/media/photos/phong-thanh-36",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1271,7 +1271,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-37": {
-      base: "/assets/photos/phong-thanh-37",
+      base: "/media/photos/phong-thanh-37",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1280,7 +1280,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-38": {
-      base: "/assets/photos/phong-thanh-38",
+      base: "/media/photos/phong-thanh-38",
       w: 5893,
       h: 3921,
       pos: "50% 44%",
@@ -1289,7 +1289,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-39": {
-      base: "/assets/photos/phong-thanh-39",
+      base: "/media/photos/phong-thanh-39",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1298,7 +1298,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-40": {
-      base: "/assets/photos/phong-thanh-40",
+      base: "/media/photos/phong-thanh-40",
       w: 4806,
       h: 3208,
       pos: "50% 48%",
@@ -1307,7 +1307,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-41": {
-      base: "/assets/photos/phong-thanh-41",
+      base: "/media/photos/phong-thanh-41",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1316,7 +1316,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-42": {
-      base: "/assets/photos/phong-thanh-42",
+      base: "/media/photos/phong-thanh-42",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1325,7 +1325,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-43": {
-      base: "/assets/photos/phong-thanh-43",
+      base: "/media/photos/phong-thanh-43",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1334,7 +1334,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-44": {
-      base: "/assets/photos/phong-thanh-44",
+      base: "/media/photos/phong-thanh-44",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1343,7 +1343,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-45": {
-      base: "/assets/photos/phong-thanh-45",
+      base: "/media/photos/phong-thanh-45",
       w: 3078,
       h: 2048,
       pos: "50% 52%",
@@ -1352,7 +1352,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-46": {
-      base: "/assets/photos/phong-thanh-46",
+      base: "/media/photos/phong-thanh-46",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1361,7 +1361,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-47": {
-      base: "/assets/photos/phong-thanh-47",
+      base: "/media/photos/phong-thanh-47",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1370,7 +1370,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-48": {
-      base: "/assets/photos/phong-thanh-48",
+      base: "/media/photos/phong-thanh-48",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1379,7 +1379,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-49": {
-      base: "/assets/photos/phong-thanh-49",
+      base: "/media/photos/phong-thanh-49",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1388,7 +1388,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-50": {
-      base: "/assets/photos/phong-thanh-50",
+      base: "/media/photos/phong-thanh-50",
       w: 3068,
       h: 2048,
       pos: "48% 58%",
@@ -1397,7 +1397,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-51": {
-      base: "/assets/photos/phong-thanh-51",
+      base: "/media/photos/phong-thanh-51",
       w: 4842,
       h: 3232,
       pos: "50% 45%",
@@ -1406,7 +1406,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-52": {
-      base: "/assets/photos/phong-thanh-52",
+      base: "/media/photos/phong-thanh-52",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1415,7 +1415,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-53": {
-      base: "/assets/photos/phong-thanh-53",
+      base: "/media/photos/phong-thanh-53",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1424,7 +1424,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-54": {
-      base: "/assets/photos/phong-thanh-54",
+      base: "/media/photos/phong-thanh-54",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1433,7 +1433,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-55": {
-      base: "/assets/photos/phong-thanh-55",
+      base: "/media/photos/phong-thanh-55",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1442,7 +1442,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-56": {
-      base: "/assets/photos/phong-thanh-56",
+      base: "/media/photos/phong-thanh-56",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1451,7 +1451,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-57": {
-      base: "/assets/photos/phong-thanh-57",
+      base: "/media/photos/phong-thanh-57",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1460,7 +1460,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-58": {
-      base: "/assets/photos/phong-thanh-58",
+      base: "/media/photos/phong-thanh-58",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1469,7 +1469,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-59": {
-      base: "/assets/photos/phong-thanh-59",
+      base: "/media/photos/phong-thanh-59",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1478,7 +1478,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-60": {
-      base: "/assets/photos/phong-thanh-60",
+      base: "/media/photos/phong-thanh-60",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1487,7 +1487,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-61": {
-      base: "/assets/photos/phong-thanh-61",
+      base: "/media/photos/phong-thanh-61",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1496,7 +1496,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-62": {
-      base: "/assets/photos/phong-thanh-62",
+      base: "/media/photos/phong-thanh-62",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1505,7 +1505,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-63": {
-      base: "/assets/photos/phong-thanh-63",
+      base: "/media/photos/phong-thanh-63",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1514,7 +1514,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-64": {
-      base: "/assets/photos/phong-thanh-64",
+      base: "/media/photos/phong-thanh-64",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1523,7 +1523,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-65": {
-      base: "/assets/photos/phong-thanh-65",
+      base: "/media/photos/phong-thanh-65",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1532,7 +1532,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-66": {
-      base: "/assets/photos/phong-thanh-66",
+      base: "/media/photos/phong-thanh-66",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1541,7 +1541,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-67": {
-      base: "/assets/photos/phong-thanh-67",
+      base: "/media/photos/phong-thanh-67",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1550,7 +1550,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-68": {
-      base: "/assets/photos/phong-thanh-68",
+      base: "/media/photos/phong-thanh-68",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1559,7 +1559,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-69": {
-      base: "/assets/photos/phong-thanh-69",
+      base: "/media/photos/phong-thanh-69",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1568,7 +1568,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-70": {
-      base: "/assets/photos/phong-thanh-70",
+      base: "/media/photos/phong-thanh-70",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1577,7 +1577,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-71": {
-      base: "/assets/photos/phong-thanh-71",
+      base: "/media/photos/phong-thanh-71",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1586,7 +1586,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-72": {
-      base: "/assets/photos/phong-thanh-72",
+      base: "/media/photos/phong-thanh-72",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1595,7 +1595,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-73": {
-      base: "/assets/photos/phong-thanh-73",
+      base: "/media/photos/phong-thanh-73",
       w: 3068,
       h: 2048,
       pos: "50% 44%",
@@ -1604,7 +1604,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "phong-thanh-74": {
-      base: "/assets/photos/phong-thanh-74",
+      base: "/media/photos/phong-thanh-74",
       w: 3025,
       h: 2019,
       pos: "50% 62%",
@@ -1613,7 +1613,7 @@ window.SINX_CONFIG = {
       altVi: "Phong & Thanh | Intimate wedding in Saigon — SINX PHOTO",
     },
     "irfan-atikah-01": {
-      base: "/assets/photos/irfan-atikah-01",
+      base: "/media/photos/irfan-atikah-01",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1622,7 +1622,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-02": {
-      base: "/assets/photos/irfan-atikah-02",
+      base: "/media/photos/irfan-atikah-02",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1631,7 +1631,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-03": {
-      base: "/assets/photos/irfan-atikah-03",
+      base: "/media/photos/irfan-atikah-03",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1640,7 +1640,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-04": {
-      base: "/assets/photos/irfan-atikah-04",
+      base: "/media/photos/irfan-atikah-04",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1649,7 +1649,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-05": {
-      base: "/assets/photos/irfan-atikah-05",
+      base: "/media/photos/irfan-atikah-05",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1658,7 +1658,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-06": {
-      base: "/assets/photos/irfan-atikah-06",
+      base: "/media/photos/irfan-atikah-06",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1667,7 +1667,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-07": {
-      base: "/assets/photos/irfan-atikah-07",
+      base: "/media/photos/irfan-atikah-07",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1676,7 +1676,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-08": {
-      base: "/assets/photos/irfan-atikah-08",
+      base: "/media/photos/irfan-atikah-08",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1685,7 +1685,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-09": {
-      base: "/assets/photos/irfan-atikah-09",
+      base: "/media/photos/irfan-atikah-09",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1694,7 +1694,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-10": {
-      base: "/assets/photos/irfan-atikah-10",
+      base: "/media/photos/irfan-atikah-10",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1703,7 +1703,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-11": {
-      base: "/assets/photos/irfan-atikah-11",
+      base: "/media/photos/irfan-atikah-11",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1712,7 +1712,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-12": {
-      base: "/assets/photos/irfan-atikah-12",
+      base: "/media/photos/irfan-atikah-12",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1721,7 +1721,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-13": {
-      base: "/assets/photos/irfan-atikah-13",
+      base: "/media/photos/irfan-atikah-13",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1730,7 +1730,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-14": {
-      base: "/assets/photos/irfan-atikah-14",
+      base: "/media/photos/irfan-atikah-14",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1739,7 +1739,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-15": {
-      base: "/assets/photos/irfan-atikah-15",
+      base: "/media/photos/irfan-atikah-15",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1748,7 +1748,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-16": {
-      base: "/assets/photos/irfan-atikah-16",
+      base: "/media/photos/irfan-atikah-16",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1757,7 +1757,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-17": {
-      base: "/assets/photos/irfan-atikah-17",
+      base: "/media/photos/irfan-atikah-17",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1766,7 +1766,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-18": {
-      base: "/assets/photos/irfan-atikah-18",
+      base: "/media/photos/irfan-atikah-18",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1775,7 +1775,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-19": {
-      base: "/assets/photos/irfan-atikah-19",
+      base: "/media/photos/irfan-atikah-19",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1784,7 +1784,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-20": {
-      base: "/assets/photos/irfan-atikah-20",
+      base: "/media/photos/irfan-atikah-20",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1793,7 +1793,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-21": {
-      base: "/assets/photos/irfan-atikah-21",
+      base: "/media/photos/irfan-atikah-21",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -1802,7 +1802,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-22": {
-      base: "/assets/photos/irfan-atikah-22",
+      base: "/media/photos/irfan-atikah-22",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1811,7 +1811,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-23": {
-      base: "/assets/photos/irfan-atikah-23",
+      base: "/media/photos/irfan-atikah-23",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1820,7 +1820,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-24": {
-      base: "/assets/photos/irfan-atikah-24",
+      base: "/media/photos/irfan-atikah-24",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1829,7 +1829,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-25": {
-      base: "/assets/photos/irfan-atikah-25",
+      base: "/media/photos/irfan-atikah-25",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1838,7 +1838,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-26": {
-      base: "/assets/photos/irfan-atikah-26",
+      base: "/media/photos/irfan-atikah-26",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1847,7 +1847,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-27": {
-      base: "/assets/photos/irfan-atikah-27",
+      base: "/media/photos/irfan-atikah-27",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1856,7 +1856,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-28": {
-      base: "/assets/photos/irfan-atikah-28",
+      base: "/media/photos/irfan-atikah-28",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1865,7 +1865,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-29": {
-      base: "/assets/photos/irfan-atikah-29",
+      base: "/media/photos/irfan-atikah-29",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1874,7 +1874,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-30": {
-      base: "/assets/photos/irfan-atikah-30",
+      base: "/media/photos/irfan-atikah-30",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1883,7 +1883,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-31": {
-      base: "/assets/photos/irfan-atikah-31",
+      base: "/media/photos/irfan-atikah-31",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -1892,7 +1892,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-32": {
-      base: "/assets/photos/irfan-atikah-32",
+      base: "/media/photos/irfan-atikah-32",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1901,7 +1901,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-33": {
-      base: "/assets/photos/irfan-atikah-33",
+      base: "/media/photos/irfan-atikah-33",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1910,7 +1910,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-34": {
-      base: "/assets/photos/irfan-atikah-34",
+      base: "/media/photos/irfan-atikah-34",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1919,7 +1919,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-35": {
-      base: "/assets/photos/irfan-atikah-35",
+      base: "/media/photos/irfan-atikah-35",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1928,7 +1928,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-36": {
-      base: "/assets/photos/irfan-atikah-36",
+      base: "/media/photos/irfan-atikah-36",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1937,7 +1937,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-37": {
-      base: "/assets/photos/irfan-atikah-37",
+      base: "/media/photos/irfan-atikah-37",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1946,7 +1946,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-38": {
-      base: "/assets/photos/irfan-atikah-38",
+      base: "/media/photos/irfan-atikah-38",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1955,7 +1955,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-39": {
-      base: "/assets/photos/irfan-atikah-39",
+      base: "/media/photos/irfan-atikah-39",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -1964,7 +1964,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-40": {
-      base: "/assets/photos/irfan-atikah-40",
+      base: "/media/photos/irfan-atikah-40",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1973,7 +1973,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-41": {
-      base: "/assets/photos/irfan-atikah-41",
+      base: "/media/photos/irfan-atikah-41",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1982,7 +1982,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-42": {
-      base: "/assets/photos/irfan-atikah-42",
+      base: "/media/photos/irfan-atikah-42",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -1991,7 +1991,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-43": {
-      base: "/assets/photos/irfan-atikah-43",
+      base: "/media/photos/irfan-atikah-43",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2000,7 +2000,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-44": {
-      base: "/assets/photos/irfan-atikah-44",
+      base: "/media/photos/irfan-atikah-44",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2009,7 +2009,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-45": {
-      base: "/assets/photos/irfan-atikah-45",
+      base: "/media/photos/irfan-atikah-45",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2018,7 +2018,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-46": {
-      base: "/assets/photos/irfan-atikah-46",
+      base: "/media/photos/irfan-atikah-46",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2027,7 +2027,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-47": {
-      base: "/assets/photos/irfan-atikah-47",
+      base: "/media/photos/irfan-atikah-47",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2036,7 +2036,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-48": {
-      base: "/assets/photos/irfan-atikah-48",
+      base: "/media/photos/irfan-atikah-48",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2045,7 +2045,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-49": {
-      base: "/assets/photos/irfan-atikah-49",
+      base: "/media/photos/irfan-atikah-49",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2054,7 +2054,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-50": {
-      base: "/assets/photos/irfan-atikah-50",
+      base: "/media/photos/irfan-atikah-50",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2063,7 +2063,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-51": {
-      base: "/assets/photos/irfan-atikah-51",
+      base: "/media/photos/irfan-atikah-51",
       w: 3072,
       h: 2048,
       pos: "34% 48%",
@@ -2072,7 +2072,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-52": {
-      base: "/assets/photos/irfan-atikah-52",
+      base: "/media/photos/irfan-atikah-52",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2081,7 +2081,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-53": {
-      base: "/assets/photos/irfan-atikah-53",
+      base: "/media/photos/irfan-atikah-53",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2090,7 +2090,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-54": {
-      base: "/assets/photos/irfan-atikah-54",
+      base: "/media/photos/irfan-atikah-54",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2099,7 +2099,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-55": {
-      base: "/assets/photos/irfan-atikah-55",
+      base: "/media/photos/irfan-atikah-55",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2108,7 +2108,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-56": {
-      base: "/assets/photos/irfan-atikah-56",
+      base: "/media/photos/irfan-atikah-56",
       w: 3072,
       h: 2048,
       pos: "46% 52%",
@@ -2117,7 +2117,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-57": {
-      base: "/assets/photos/irfan-atikah-57",
+      base: "/media/photos/irfan-atikah-57",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2126,7 +2126,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-58": {
-      base: "/assets/photos/irfan-atikah-58",
+      base: "/media/photos/irfan-atikah-58",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2135,7 +2135,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-59": {
-      base: "/assets/photos/irfan-atikah-59",
+      base: "/media/photos/irfan-atikah-59",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2144,7 +2144,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-60": {
-      base: "/assets/photos/irfan-atikah-60",
+      base: "/media/photos/irfan-atikah-60",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2153,7 +2153,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-61": {
-      base: "/assets/photos/irfan-atikah-61",
+      base: "/media/photos/irfan-atikah-61",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2162,7 +2162,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-62": {
-      base: "/assets/photos/irfan-atikah-62",
+      base: "/media/photos/irfan-atikah-62",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2171,7 +2171,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-63": {
-      base: "/assets/photos/irfan-atikah-63",
+      base: "/media/photos/irfan-atikah-63",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2180,7 +2180,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-64": {
-      base: "/assets/photos/irfan-atikah-64",
+      base: "/media/photos/irfan-atikah-64",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2189,7 +2189,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-65": {
-      base: "/assets/photos/irfan-atikah-65",
+      base: "/media/photos/irfan-atikah-65",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2198,7 +2198,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-66": {
-      base: "/assets/photos/irfan-atikah-66",
+      base: "/media/photos/irfan-atikah-66",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2207,7 +2207,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-67": {
-      base: "/assets/photos/irfan-atikah-67",
+      base: "/media/photos/irfan-atikah-67",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2216,7 +2216,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-68": {
-      base: "/assets/photos/irfan-atikah-68",
+      base: "/media/photos/irfan-atikah-68",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2225,7 +2225,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-69": {
-      base: "/assets/photos/irfan-atikah-69",
+      base: "/media/photos/irfan-atikah-69",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2234,7 +2234,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-70": {
-      base: "/assets/photos/irfan-atikah-70",
+      base: "/media/photos/irfan-atikah-70",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2243,7 +2243,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-71": {
-      base: "/assets/photos/irfan-atikah-71",
+      base: "/media/photos/irfan-atikah-71",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2252,7 +2252,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-72": {
-      base: "/assets/photos/irfan-atikah-72",
+      base: "/media/photos/irfan-atikah-72",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2261,7 +2261,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-73": {
-      base: "/assets/photos/irfan-atikah-73",
+      base: "/media/photos/irfan-atikah-73",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2270,7 +2270,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-74": {
-      base: "/assets/photos/irfan-atikah-74",
+      base: "/media/photos/irfan-atikah-74",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2279,7 +2279,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-75": {
-      base: "/assets/photos/irfan-atikah-75",
+      base: "/media/photos/irfan-atikah-75",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2288,7 +2288,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-76": {
-      base: "/assets/photos/irfan-atikah-76",
+      base: "/media/photos/irfan-atikah-76",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2297,7 +2297,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-77": {
-      base: "/assets/photos/irfan-atikah-77",
+      base: "/media/photos/irfan-atikah-77",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2306,7 +2306,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-78": {
-      base: "/assets/photos/irfan-atikah-78",
+      base: "/media/photos/irfan-atikah-78",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2315,7 +2315,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-79": {
-      base: "/assets/photos/irfan-atikah-79",
+      base: "/media/photos/irfan-atikah-79",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2324,7 +2324,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-80": {
-      base: "/assets/photos/irfan-atikah-80",
+      base: "/media/photos/irfan-atikah-80",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2333,7 +2333,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-81": {
-      base: "/assets/photos/irfan-atikah-81",
+      base: "/media/photos/irfan-atikah-81",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2342,7 +2342,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-82": {
-      base: "/assets/photos/irfan-atikah-82",
+      base: "/media/photos/irfan-atikah-82",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2351,7 +2351,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-83": {
-      base: "/assets/photos/irfan-atikah-83",
+      base: "/media/photos/irfan-atikah-83",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2360,7 +2360,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-84": {
-      base: "/assets/photos/irfan-atikah-84",
+      base: "/media/photos/irfan-atikah-84",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2369,7 +2369,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-85": {
-      base: "/assets/photos/irfan-atikah-85",
+      base: "/media/photos/irfan-atikah-85",
       w: 3072,
       h: 2048,
       pos: "48% 50%",
@@ -2378,7 +2378,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-86": {
-      base: "/assets/photos/irfan-atikah-86",
+      base: "/media/photos/irfan-atikah-86",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2387,7 +2387,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-87": {
-      base: "/assets/photos/irfan-atikah-87",
+      base: "/media/photos/irfan-atikah-87",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2396,7 +2396,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-88": {
-      base: "/assets/photos/irfan-atikah-88",
+      base: "/media/photos/irfan-atikah-88",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2405,7 +2405,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-89": {
-      base: "/assets/photos/irfan-atikah-89",
+      base: "/media/photos/irfan-atikah-89",
       w: 3078,
       h: 2048,
       pos: "50% 44%",
@@ -2414,7 +2414,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-90": {
-      base: "/assets/photos/irfan-atikah-90",
+      base: "/media/photos/irfan-atikah-90",
       w: 3078,
       h: 2048,
       pos: "42% 40%",
@@ -2423,7 +2423,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-91": {
-      base: "/assets/photos/irfan-atikah-91",
+      base: "/media/photos/irfan-atikah-91",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2432,7 +2432,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-92": {
-      base: "/assets/photos/irfan-atikah-92",
+      base: "/media/photos/irfan-atikah-92",
       w: 3072,
       h: 2048,
       pos: "50% 44%",
@@ -2441,7 +2441,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-93": {
-      base: "/assets/photos/irfan-atikah-93",
+      base: "/media/photos/irfan-atikah-93",
       w: 2048,
       h: 3078,
       pos: "50% 35%",
@@ -2450,7 +2450,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-94": {
-      base: "/assets/photos/irfan-atikah-94",
+      base: "/media/photos/irfan-atikah-94",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2459,7 +2459,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-95": {
-      base: "/assets/photos/irfan-atikah-95",
+      base: "/media/photos/irfan-atikah-95",
       w: 2048,
       h: 3072,
       pos: "50% 35%",
@@ -2468,7 +2468,7 @@ window.SINX_CONFIG = {
       altVi: "Irfan & Atikah | Đà Nẵng & Hội An — SINX PHOTO",
     },
     "irfan-atikah-96": {
-      base: "/assets/photos/irfan-atikah-96",
+      base: "/media/photos/irfan-atikah-96",
       w: 2048,
       h: 3072,
       pos: "50% 35%",

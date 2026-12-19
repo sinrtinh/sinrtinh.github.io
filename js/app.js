@@ -594,12 +594,14 @@ async function loadLiveSiteData() {
 
 function normalizeMediaUrl(u) {
   if (typeof u !== "string") return u;
-  return u.replace(/^https?:\/\/media\.sinxphoto\.com\//i, "/media/");
+  return u
+    .replace(/^https?:\/\/media\.sinxphoto\.com\//i, "/media/")
+    .replace(/^\/assets\/(photos|videos)\//i, "/media/$1/");
 }
 
 function getPhotoMeta(key) {
   const photos = CFG.photos || {};
-  const raw = photos[key] || photos["saigon-blossoms"] || { base: "/assets/photos/saigon-blossoms", pos: "50% 45%", posMobile: "50% 45%" };
+  const raw = photos[key] || photos["saigon-blossoms"] || { base: "/media/photos/saigon-blossoms", pos: "50% 45%", posMobile: "50% 45%" };
   const base = raw.base ? normalizeMediaUrl(raw.base) : raw.base;
   const url = raw.url ? normalizeMediaUrl(raw.url) : raw.url;
   if (base !== raw.base || url !== raw.url) {
@@ -609,14 +611,14 @@ function getPhotoMeta(key) {
 }
 
 function photoPrimaryUrl(meta, preferredSize = 1600) {
-  if (!meta) return "/assets/photos/saigon-blossoms-1600.jpg";
+  if (!meta) return "/media/photos/saigon-blossoms-1600.jpg";
   if (meta.url) return normalizeMediaUrl(meta.url);
   const ext = meta.format === "jpg" ? "jpg" : "webp";
   return `${normalizeMediaUrl(meta.base)}-${preferredSize}.${ext}`;
 }
 
 function photoFallbackUrl(meta, preferredSize = 1600) {
-  if (!meta) return "/assets/photos/saigon-blossoms-1600.jpg";
+  if (!meta) return "/media/photos/saigon-blossoms-1600.jpg";
   if (meta.url) return normalizeMediaUrl(meta.url);
   return `${normalizeMediaUrl(meta.base)}-${preferredSize}.jpg`;
 }

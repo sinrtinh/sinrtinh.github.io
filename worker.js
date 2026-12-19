@@ -232,7 +232,7 @@ async function computeR2Usage(env) {
   let pages = 0;
   try {
     do {
-      const list = await env.MEDIA.list({ limit: 500, cursor });
+      const list = await env.MEDIA.list({ limit: 1000, cursor });
       for (const obj of list.objects || []) {
         if (obj.key === SITE_DATA_KEY) continue;
         files += 1;
@@ -240,7 +240,7 @@ async function computeR2Usage(env) {
       }
       cursor = list.truncated ? list.cursor : undefined;
       pages += 1;
-    } while (cursor && pages < 5);
+    } while (cursor && pages < 20);
   } catch (err) {
     console.error("R2 usage list failed:", err);
   }
@@ -753,8 +753,10 @@ export default {
     if (url.pathname.startsWith("/media/")) {
       return handleR2Media(request, env, url, ctx);
     }
-    if (url.pathname.startsWith("/assets/videos/")) {
-      return handleVideoRange(request, env, url);
+    if (url.pathname.startsWith("/assets/photos/") || url.pathname.startsWith("/assets/videos/")) {
+      const rewritten = new URL(url.toString());
+      rewritten.pathname = "/media/" + url.pathname.slice("/assets/".length);
+      return handleR2Media(request, env, rewritten, ctx);
     }
     return env.ASSETS.fetch(request);
   },
