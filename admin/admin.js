@@ -175,7 +175,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 6),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 7),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
@@ -358,6 +358,14 @@
         else mergedStories.unshift(irfanAtikah);
       }
     }
+    if (savedStoriesRev < 7) {
+      const minhUyen = (base.stories || []).find((s) => s.slug === "minh-uyen-saigon");
+      if (minhUyen && !mergedStories.some((s) => s && s.slug === "minh-uyen-saigon")) {
+        const ptIdx = mergedStories.findIndex((s) => s && s.slug === "phong-thanh-saigon");
+        if (ptIdx >= 0) mergedStories.splice(ptIdx + 1, 0, minhUyen);
+        else mergedStories.unshift(minhUyen);
+      }
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -378,7 +386,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 6),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 7),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:

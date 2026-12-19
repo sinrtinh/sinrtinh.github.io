@@ -410,6 +410,14 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       else next.unshift(irfanAtikah);
     }
   }
+  if (rev < 7) {
+    const minhUyen = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "minh-uyen-saigon");
+    if (minhUyen && !next.some((s) => s && s.slug === "minh-uyen-saigon")) {
+      const ptIdx = next.findIndex((s) => s && s.slug === "phong-thanh-saigon");
+      if (ptIdx >= 0) next.splice(ptIdx + 1, 0, minhUyen);
+      else next.unshift(minhUyen);
+    }
+  }
   return next;
 }
 
