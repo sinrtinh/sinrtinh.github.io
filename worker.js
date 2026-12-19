@@ -741,6 +741,9 @@ async function handleR2Media(request, env, url, ctx) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (url.pathname === "/about-me" || url.pathname === "/about-me/" || url.pathname === "/about-me/index.html") {
+      return Response.redirect(new URL(`/about-us/${url.search}`, url), 301);
+    }
     if (url.pathname === "/api/site-data") {
       return handlePublicSiteData(request, env);
     }

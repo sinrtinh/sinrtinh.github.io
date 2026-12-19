@@ -72,7 +72,7 @@ const validPaths = [
   "/international/",
   "/blog/",
   "/info/",
-  "/about-me/",
+  "/about-us/",
   "/faq/",
   "/services/",
   "/contact/",
@@ -85,7 +85,7 @@ const routes = {
   clients: "/clients/",
   international: "/international/",
   info: "/info/",
-  about: "/about-me/",
+  about: "/about-us/",
   services: "/services/",
   contact: "/contact/",
   faq: "/faq/",
@@ -130,7 +130,7 @@ const pageTitles = {
     en: "Info | SINX PHOTO",
     vi: "Thông tin | SINX PHOTO",
   },
-  "/about-me/": {
+  "/about-us/": {
     en: "About Us | SINX PHOTO",
     vi: "Về chúng tôi | SINX PHOTO",
   },
@@ -679,6 +679,7 @@ function normalizePath(p) {
   let path = String(p || "/").replace(/\/index\.html$/, "/") || "/";
   if (!path.startsWith("/")) path = "/" + path;
   if (path !== "/" && !path.endsWith("/")) path += "/";
+  if (path === "/about-me/") path = "/about-us/";
   return path;
 }
 
@@ -3767,7 +3768,7 @@ function renderInfoPage() {
           <span class="eyebrow">01</span>
           <h3 data-en="About Us" data-vi="Về chúng tôi">About Us</h3>
           <p data-en="The story behind the lens, our documentary mindset, and how we preserve quiet, honest moments." data-vi="Câu chuyện sau ống kính, góc nhìn phóng sự và cách chúng tôi lưu giữ khoảnh khắc chân thật.">The story behind the lens, our documentary mindset, and how we preserve quiet, honest moments.</p>
-          <a class="btn light" href="/about-me/" data-en="Read About Us" data-vi="Xem giới thiệu">Read About Us</a>
+          <a class="btn light" href="/about-us/" data-en="Read About Us" data-vi="Xem giới thiệu">Read About Us</a>
         </article>
         <article class="service">
           <span class="eyebrow">02</span>
@@ -4316,7 +4317,7 @@ function updateActiveNav() {
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
     const isInfoChild =
       parsed.pathname === "/info/" &&
-      (p === "/about-me/" || p === "/faq/" || p === "/services/" || p === "/clients/" || p === "/international/");
+      (p === "/about-us/" || p === "/faq/" || p === "/services/" || p === "/clients/" || p === "/international/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -4363,7 +4364,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/international/") renderInternationalPage();
   else if (p === "/blog/") renderBlogPage();
   else if (p === "/info/") renderInfoPage();
-  else if (p === "/about-me/") renderAboutPage();
+  else if (p === "/about-us/") renderAboutPage();
   else if (p === "/faq/") renderFaqPage();
   else if (p === "/services/") renderServicesPage();
   else if (p === "/contact/") renderContactPage();
@@ -4810,7 +4811,7 @@ const searchPages = [
   { en: "Analog Film Photography", vi: "Ảnh Analog Film", path: "/portfolio/photography/?category=film", terms: "analog film 35mm medium format monochrome đen trắng máy phim" },
   { en: "Videography (Wedding Films)", vi: "Phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer couple pre-wedding elopement documentary wedding quay phim" },
   { en: "Journal & Guides (Blog)", vi: "Nhật ký & Cẩm nang", path: "/blog/", terms: "blog guide tips ao dai light nhật ký hướng dẫn" },
-  { en: "About Us", vi: "Về chúng tôi", path: "/about-me/", terms: "about photographer sinx saigon giới thiệu" },
+  { en: "About Us", vi: "Về chúng tôi", path: "/about-us/", terms: "about photographer sinx saigon giới thiệu" },
   { en: "Contact & Booking", vi: "Liên hệ & Đặt lịch", path: "/contact/", terms: "contact book inquiry whatsapp email instagram liên hệ đặt lịch" },
   { en: "FAQ", vi: "Câu hỏi thường gặp", path: "/faq/", terms: "faq questions answers deposit payment hỏi đáp" },
 ];
