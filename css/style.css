@@ -1408,11 +1408,34 @@ header.past-hero .search-hint {
   font-size: 17px;
 }
 
+.about-manifesto-wrap {
+  padding-top: 0;
+  padding-bottom: 18px;
+}
+
+.about-manifesto {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 44px;
+  padding-top: 42px;
+  border-top: 1px solid var(--line);
+}
+
+.about-quote {
+  margin: 0;
+  padding: 4px 0 4px 24px;
+  border-left: 2px solid var(--line);
+  font-style: italic;
+  font-size: 16px;
+  line-height: 1.85;
+  color: var(--ink);
+}
+
 .about-pillars {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 28px;
-  margin-top: 64px;
+  margin-top: 48px;
   padding-top: 48px;
   border-top: 1px solid var(--line);
 }
@@ -3574,21 +3597,7 @@ footer {
   100% {
     background-color: rgba(248, 246, 240, 0);
     opacity: 0;
-  }
-}
-
-/* ==========================================================================
-   Responsive Breakpoints
-   ========================================================================== */
-
-@media (max-width: 1120px) {
-  header {
-    padding-inline: max(2.2vw, env(safe-area-inset-left, 0px)) max(2.2vw, env(safe-area-inset-right, 0px));
-    gap: 10px;
-  }
-  #nav {
-    font-size: 12px;
-    letter-spacing: 1.2px;
+r-spacing: 1.2px;
     gap: 8px;
     padding-inline: 6px;
   }
@@ -4072,6 +4081,7 @@ footer {
   .services-grid,
   .services-grid.three-col,
   .testimonials-grid,
+  .about-manifesto,
   .about-pillars,
   .blog-grid,
   .film-grid,
@@ -4674,6 +4684,34 @@ img.has-zoom {
   font-family: var(--heading);
   font-weight: 500;
   margin: 22px 0 10px;
+  letter-spacing: 0.05em;
+}
+
+.rich-copy a,
+[data-rich="1"] a {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+.rich-copy p {
+  margin: 0 0 12px;
+}
+
+.rich-copy p:last-child {
+  margin-bottom: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
+  }
+}
+ 22px 0 10px;
   letter-spacing: 0.05em;
 }
 

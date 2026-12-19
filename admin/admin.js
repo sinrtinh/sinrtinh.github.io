@@ -176,6 +176,7 @@
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 6),
+      aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -358,11 +359,18 @@
       }
     }
 
+    const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
+    const mergedAbout =
+      Number(saved.aboutRevision || 0) >= 2
+        ? { ...base.about, ...savedAbout }
+        : { ...base.about, photo: savedAbout.photo || base.about.photo };
+
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 6),
+      aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
@@ -372,7 +380,7 @@
       featuredVideo: isUntouchedLegacyFv ? base.featuredVideo : mergedFv,
       weddingFilms:
         Array.isArray(saved.weddingFilms) && !isUntouchedLegacyFilms ? saved.weddingFilms : base.weddingFilms,
-      about: { ...base.about, ...(saved.about || {}) },
+      about: mergedAbout,
       homeCopy: { ...base.homeCopy, ...(saved.homeCopy || {}) },
       homeStyle: { ...base.homeStyle, ...(saved.homeStyle || {}) },
       blogPosts: Array.isArray(saved.blogPosts) ? saved.blogPosts : base.blogPosts,
@@ -2522,6 +2530,16 @@
               ${rteFieldHtml("ab-b2-en", "Đoạn giới thiệu 2 (EN)", a.body2En || "", { full: true })}
               ${rteFieldHtml("ab-b2-vi", "Đoạn giới thiệu 2 (VI)", a.body2Vi || "", { full: true })}
             </div>
+
+            <div class="grid-2">
+              ${rteFieldHtml("ab-q1-en", "Triết lý 1 — Phóng sự & Điện ảnh (EN)", a.quote1En || "", { full: true })}
+              ${rteFieldHtml("ab-q1-vi", "Triết lý 1 — Phóng sự & Điện ảnh (VI)", a.quote1Vi || "", { full: true })}
+            </div>
+
+            <div class="grid-2">
+              ${rteFieldHtml("ab-q2-en", "Triết lý 2 — Cinema on your wedding day (EN)", a.quote2En || "", { full: true })}
+              ${rteFieldHtml("ab-q2-vi", "Triết lý 2 — Cinema on your wedding day (VI)", a.quote2Vi || "", { full: true })}
+            </div>
           </div>
         </div>
       </div>`;
@@ -2566,6 +2584,18 @@
     });
     bindRte("ab-b2-vi", (html) => {
       a.body2Vi = html;
+    });
+    bindRte("ab-q1-en", (html) => {
+      a.quote1En = html;
+    });
+    bindRte("ab-q1-vi", (html) => {
+      a.quote1Vi = html;
+    });
+    bindRte("ab-q2-en", (html) => {
+      a.quote2En = html;
+    });
+    bindRte("ab-q2-vi", (html) => {
+      a.quote2Vi = html;
     });
   }
 

@@ -3786,25 +3786,23 @@ function renderInfoPage() {
 
 function renderAboutPage() {
   const a = CFG.about || {};
-  const titleEn = a.titleEn || "Present, quiet, and intentional.";
-  const titleVi = a.titleVi || "Hiện diện, lặng lẽ và chân thành.";
-  const body1En =
-    a.body1En ||
-    "Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.";
-  const body1Vi =
-    a.body1Vi ||
-    "Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, tận hưởng từng phút giây bên những người thân yêu.";
-  const body2En =
-    a.body2En ||
-    "Based in Saigon and available across Da Lat, Phu Quoc, Hoi An, and wherever your story takes you — serving both local and international couples in English and Vietnamese.";
-  const body2Vi =
-    a.body2Vi ||
-    "Hoạt động tại Sài Gòn và sẵn sàng đồng hành tại Đà Lạt, Phú Quốc, Hội An hay bất cứ nơi nào câu chuyện của hai bạn diễn ra.";
+  const defA = DEFAULT_CFG_SNAPSHOT.about || {};
+  const titleEn = a.titleEn || defA.titleEn || "Life is all about people, moments & emotions that we want to hold on to.";
+  const titleVi = a.titleVi || defA.titleVi || "Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.";
+  const body1En = a.body1En || defA.body1En || "";
+  const body1Vi = a.body1Vi || defA.body1Vi || "";
+  const body2En = a.body2En || defA.body2En || "";
+  const body2Vi = a.body2Vi || defA.body2Vi || "";
+  const quote1En = a.quote1En || defA.quote1En || "";
+  const quote1Vi = a.quote1Vi || defA.quote1Vi || "";
+  const quote2En = a.quote2En || defA.quote2En || "";
+  const quote2Vi = a.quote2Vi || defA.quote2Vi || "";
+  const hasQuotes = Boolean(quote1En || quote1Vi || quote2En || quote2Vi);
   $("main").innerHTML = `
     <section id="about" class="section about">
-      ${pictureMarkup(a.photo || "saigon-balcony", "Behind the lens at SINX PHOTO")}
+      ${pictureMarkup(a.photo || "saigon-balcony", "Tinh — Founder of SINX PHOTO")}
       <div>
-        <span class="eyebrow" data-en="BEHIND THE LENS" data-vi="SAU ỐNG KÍNH">BEHIND THE LENS</span>
+        <span class="eyebrow" data-en="ABOUT US · BEHIND THE LENS" data-vi="VỀ CHÚNG TÔI · SAU ỐNG KÍNH">ABOUT US · BEHIND THE LENS</span>
         <h2 data-en="${escHtml(titleEn)}" data-vi="${escHtml(titleVi)}">${escHtml(lang === "vi" ? titleVi : titleEn)}</h2>
         <div class="rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body1En)}" data-vi="${escHtml(body1Vi)}">${sanitizeRichHtml(lang === "vi" ? body1Vi : body1En)}</div>
         <div class="muted rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body2En)}" data-vi="${escHtml(body2Vi)}">${sanitizeRichHtml(lang === "vi" ? body2Vi : body2En)}</div>
@@ -3814,22 +3812,32 @@ function renderAboutPage() {
         </div>
       </div>
     </section>
+    ${
+      hasQuotes
+        ? `<section class="section about-manifesto-wrap">
+      <div class="about-manifesto">
+        <blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(quote1En)}" data-vi="${escHtml(quote1Vi)}">${sanitizeRichHtml(lang === "vi" ? quote1Vi : quote1En)}</blockquote>
+        <blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(quote2En)}" data-vi="${escHtml(quote2Vi)}">${sanitizeRichHtml(lang === "vi" ? quote2Vi : quote2En)}</blockquote>
+      </div>
+    </section>`
+        : ""
+    }
     <section class="section" style="padding-top:0">
       <div class="about-pillars">
         <div>
           <span class="eyebrow">01</span>
-          <h3 data-en="Documentary Eye" data-vi="Góc nhìn phóng sự">Documentary Eye</h3>
-          <p class="muted" data-en="Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments." data-vi="Ghi lại câu chuyện liền mạch, giữ trọn những giọt nước mắt, tiếng cười và những khoảnh khắc lắng đọng.">Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments.</p>
+          <h3 data-en="Reportage &amp; Documentary" data-vi="Phong cách phóng sự">Reportage &amp; Documentary</h3>
+          <p class="muted" data-en="Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments you might not even notice." data-vi="Ghi lại câu chuyện liền mạch, giữ trọn những giọt nước mắt, tiếng cười và những khoảnh khắc lắng đọng khó lặp lại.">Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments you might not even notice.</p>
         </div>
         <div>
           <span class="eyebrow">02</span>
-          <h3 data-en="Natural Light" data-vi="Ánh sáng tự nhiên">Natural Light</h3>
-          <p class="muted" data-en="Honest colors and timeless monochrome frames crafted to feel just as warm decades from now." data-vi="Màu sắc trung thực cùng sắc độ đen trắng dịu mắt để nhiều thập kỷ sau nhìn lại vẫn vẹn nguyên cảm xúc.">Honest colors and timeless monochrome frames crafted to feel just as warm decades from now.</p>
+          <h3 data-en="Cinema on Your Wedding Day" data-vi="Chất điện ảnh chân thật">Cinema on Your Wedding Day</h3>
+          <p class="muted" data-en="Cinematic photos and films with honest colors — crafted like a movie, yet every single emotion is real." data-vi="Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — đẹp như một bộ phim nhưng mọi cảm xúc đều hoàn toàn thật.">Cinematic photos and films with honest colors — crafted like a movie, yet every single emotion is real.</p>
         </div>
         <div>
           <span class="eyebrow">03</span>
-          <h3 data-en="Bilingual Care" data-vi="Giao tiếp song ngữ">Bilingual Care</h3>
-          <p class="muted" data-en="Seamless English &amp; Vietnamese coordination for mixed-culture weddings, overseas couples, and visiting travelers." data-vi="Giao tiếp mượt mà cả tiếng Việt và tiếng Anh, đặc biệt thuận tiện cho đám cưới đa văn hóa và khách quốc tế.">Seamless English &amp; Vietnamese coordination for mixed-culture weddings, overseas couples, and visiting travelers.</p>
+          <h3 data-en="Dedicated Team · Worldwide" data-vi="Đội ngũ chuyên nghiệp · Toàn cầu">Dedicated Team · Worldwide</h3>
+          <p class="muted" data-en="Based in Ho Chi Minh City with a dedicated photography &amp; film team available across Vietnam and worldwide, in English and Vietnamese." data-vi="Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, sẵn sàng đồng hành khắp Việt Nam và quốc tế với giao tiếp song ngữ Anh – Việt.">Based in Ho Chi Minh City with a dedicated photography &amp; film team available across Vietnam and worldwide, in English and Vietnamese.</p>
         </div>
       </div>
     </section>`;

@@ -34,17 +34,28 @@ window.SINX_CONFIG = {
     responseTimeVi: "Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)",
   },
 
+  aboutRevision: 2,
+
   about: {
     photo: "saigon-balcony",
-    titleEn: "Present, quiet, and intentional.",
-    titleVi: "Hiện diện, lặng lẽ và chân thành.",
+    titleEn: "Life is all about people, moments & emotions that we want to hold on to.",
+    titleVi: "Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.",
     body1En:
-      "Sinx Photographer is about real moments rather than stiff poses. My approach is to let you be yourselves, slow down, and enjoy every minute with the people you love.",
+      "I'm Tinh, founder of Sinx Photo — a wedding photographer based in Ho Chi Minh City, Vietnam, available throughout Vietnam and worldwide. Alongside me is a professional team working together to ensure the highest quality in every story we tell.",
     body1Vi:
-      "Phong cách Sinx Photographer hướng về những khoảnh khắc thật thay vì tạo dáng gượng gạo. Tôi muốn hai bạn được là chính mình, sống chậm lại và tận hưởng từng phút giây bên người thương.",
-    body2En: "Based in Saigon and available across Vietnam — Da Lat, Hoi An, Phu Quoc, Ha Long — and worldwide.",
+      "Tôi là Tình, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.",
+    body2En:
+      "Somehow, I feel lucky to be a photographer — maybe because I love photographing everything, especially people and what connects them together: passion, love, and couples.",
     body2Vi:
-      "Hoạt động tại Sài Gòn và sẵn sàng đồng hành khắp Việt Nam — Đà Lạt, Hội An, Phú Quốc, Hạ Long — cùng các điểm đến quốc tế.",
+      "Bằng một cách nào đó, tôi thấy mình thật may mắn khi được làm nhiếp ảnh gia — có lẽ bởi tôi yêu việc chụp mọi thứ xung quanh, đặc biệt là con người và những điều kết nối họ lại với nhau: đam mê, tình yêu và các cặp đôi.",
+    quote1En:
+      "To me, a wedding is like a separate and special movie for each individual, with a beginning, a climax, and an end. I shoot in a reportage style so I can capture real moments, emotions — and even the quiet things you can't always see. Telling your love story through more cinematic photos and films is what we're always aiming for.",
+    quote1Vi:
+      "Với tôi, mỗi đám cưới giống như một bộ phim riêng biệt và đặc biệt của từng người — có mở đầu, có cao trào và có kết thúc. Tôi chụp theo phong cách phóng sự để lưu giữ trọn vẹn khoảnh khắc, cảm xúc và cả những điều tinh tế mà đôi khi chính bạn chưa kịp nhìn thấy. Kể lại câu chuyện tình yêu của hai bạn qua những khung hình và thước phim giàu chất điện ảnh là điều chúng tôi luôn hướng tới.",
+    quote2En:
+      "\"Cinema on your wedding day.\" That is what we always want to bring you — the most cinematic footage and photographs, yet unlike the movies you often watch, these moments are all real. A wedding is not a photo session; above all, it is an important milestone in your life: the moments, emotions, and love from the people closest to you, especially precious because it can never be repeated again.",
+    quote2Vi:
+      "“Điện ảnh trong chính ngày cưới của bạn.” Đó là điều chúng tôi luôn mong muốn mang đến — những thước phim và bức ảnh đậm chất điện ảnh, nhưng khác với phim ảnh thông thường, mọi khoảnh khắc ở đây đều là thật. Đám cưới không phải là một buổi chụp hình sắp đặt; hơn hết, đó là một sự kiện trọng đại trong cuộc đời — nơi hội tụ khoảnh khắc, cảm xúc và yêu thương từ những người thân yêu nhất, vô cùng quý giá bởi không bao giờ có thể lặp lại lần thứ hai.",
   },
 
   homeCopy: {
