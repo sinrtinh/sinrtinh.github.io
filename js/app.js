@@ -441,7 +441,14 @@ function applySiteData(remote) {
     );
   }
   if (remote.about && typeof remote.about === "object") {
-    CFG.about = { ...DEFAULT_CFG_SNAPSHOT.about, ...remote.about };
+    if (Number(remote.aboutRevision || 0) >= 2) {
+      CFG.about = { ...DEFAULT_CFG_SNAPSHOT.about, ...remote.about };
+    } else {
+      CFG.about = {
+        ...DEFAULT_CFG_SNAPSHOT.about,
+        photo: remote.about.photo || DEFAULT_CFG_SNAPSHOT.about.photo,
+      };
+    }
   }
   if (remote.homeCopy && typeof remote.homeCopy === "object") {
     CFG.homeCopy = { ...DEFAULT_CFG_SNAPSHOT.homeCopy, ...remote.homeCopy };
