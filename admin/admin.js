@@ -172,7 +172,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 3),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 4),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -328,12 +328,20 @@
         else mergedStories.unshift(bhuvanChetna);
       }
     }
+    if (savedStoriesRev < 4) {
+      const binhHa = (base.stories || []).find((s) => s.slug === "binh-ha-dalat");
+      if (binhHa && !mergedStories.some((s) => s && s.slug === "binh-ha-dalat")) {
+        mergedStories = mergedStories.some((s) => s && s.slug === "pre-wedding-vietnam")
+          ? mergedStories.map((s) => (s && s.slug === "pre-wedding-vietnam" ? binhHa : s))
+          : [...mergedStories, binhHa];
+      }
+    }
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 3),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 4),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero

@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  if (rev >= 3) return remoteStories;
+  if (rev >= 4) return remoteStories;
 
   let next = remoteStories.slice();
   if (rev < 2) {
@@ -382,6 +382,13 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       const blIdx = next.findIndex((s) => s && s.slug === "ben-lily-saigon");
       if (blIdx >= 0) next.splice(blIdx + 1, 0, bhuvanChetna);
       else next.unshift(bhuvanChetna);
+    }
+  }
+  if (rev < 4) {
+    const binhHa = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "binh-ha-dalat");
+    if (binhHa && !next.some((s) => s && s.slug === "binh-ha-dalat")) {
+      const hasLegacyPre = next.some((s) => s && s.slug === "pre-wedding-vietnam");
+      next = hasLegacyPre ? next.map((s) => (s && s.slug === "pre-wedding-vietnam" ? binhHa : s)) : [...next, binhHa];
     }
   }
   return next;
@@ -2727,7 +2734,11 @@ function getStorySets(story) {
 function renderStoryPage() {
   const list = CFG.stories || [];
   const rawId = currentRoute.searchParams.get("id");
-  const idParam = rawId === "saigon-ao-dai-couple" ? "ben-lily-saigon" : rawId;
+  const slugAliases = {
+    "saigon-ao-dai-couple": "ben-lily-saigon",
+    "pre-wedding-vietnam": "binh-ha-dalat",
+  };
+  const idParam = slugAliases[rawId] || rawId;
   const story = list.find((s) => s.slug === idParam) || list[0];
   if (!story) return;
 
