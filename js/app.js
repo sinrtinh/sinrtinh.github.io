@@ -441,12 +441,19 @@ function applySiteData(remote) {
     );
   }
   if (remote.about && typeof remote.about === "object") {
+    const defAbout = DEFAULT_CFG_SNAPSHOT.about || {};
+    const defPillars = Array.isArray(defAbout.pillars) ? defAbout.pillars.map((p) => ({ ...p })) : [];
     if (Number(remote.aboutRevision || 0) >= 2) {
-      CFG.about = { ...DEFAULT_CFG_SNAPSHOT.about, ...remote.about };
+      CFG.about = {
+        ...defAbout,
+        ...remote.about,
+        pillars: Array.isArray(remote.about.pillars) ? remote.about.pillars : defPillars,
+      };
     } else {
       CFG.about = {
-        ...DEFAULT_CFG_SNAPSHOT.about,
-        photo: remote.about.photo || DEFAULT_CFG_SNAPSHOT.about.photo,
+        ...defAbout,
+        photo: remote.about.photo || defAbout.photo,
+        pillars: defPillars,
       };
     }
   }
@@ -553,6 +560,53 @@ function applyHomeStyle() {
     banner.style.setProperty("--banner-bg", safeHex(st.bannerBg, "#30392d"));
     banner.style.setProperty("--banner-text-color", safeHex(st.bannerTextColor, "#f8f6f0"));
   }
+}
+
+const ABOUT_RATIO_MAP = {
+  "4/5": "4 / 5",
+  "3/4": "3 / 4",
+  "2/3": "2 / 3",
+  "1/1": "1 / 1",
+  "4/3": "4 / 3",
+  "3/2": "3 / 2",
+  auto: "auto",
+};
+
+function applyAboutSectionStyle(sec, aboutCfg, options = {}) {
+  if (!sec) return;
+  const a = aboutCfg || CFG.about || {};
+  const clampNum = (v, min, max, fallback) => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(min, Math.min(max, n)) : fallback;
+  };
+
+  if (options.isHome) {
+    sec.hidden = a.showOnHome === false;
+  } else {
+    sec.hidden = false;
+  }
+
+  const photoSide = a.homePhotoSide === "right" ? "right" : "left";
+  const align = ["left", "center", "right"].includes(a.textAlign) ? a.textAlign : "left";
+  const ratioPcKey = Object.prototype.hasOwnProperty.call(ABOUT_RATIO_MAP, a.photoRatioPc) ? a.photoRatioPc : "4/5";
+  const ratioMobKey = Object.prototype.hasOwnProperty.call(ABOUT_RATIO_MAP, a.photoRatioMobile)
+    ? a.photoRatioMobile
+    : "4/5";
+
+  sec.classList.add("has-about-style");
+  sec.classList.toggle("is-ratio-auto-pc", ratioPcKey === "auto");
+  sec.classList.toggle("is-ratio-auto-mobile", ratioMobKey === "auto");
+  sec.setAttribute("data-photo-side", photoSide);
+  sec.setAttribute("data-about-align", align);
+  sec.style.setProperty("--about-ratio-pc", ABOUT_RATIO_MAP[ratioPcKey]);
+  sec.style.setProperty("--about-ratio-mobile", ABOUT_RATIO_MAP[ratioMobKey]);
+  sec.style.setProperty("--about-align", align);
+  sec.style.setProperty("--about-title-scale", String(clampNum(a.titleScale, 70, 140, 100) / 100));
+  sec.style.setProperty("--about-title-weight", a.titleBold ? "600" : "300");
+  sec.style.setProperty("--about-title-style", a.titleItalic ? "italic" : "normal");
+  sec.style.setProperty("--about-body-scale", String(clampNum(a.bodyScale, 80, 130, 100) / 100));
+  sec.style.setProperty("--about-body-weight", a.bodyBold ? "600" : "400");
+  sec.style.setProperty("--about-body-style", a.bodyItalic ? "italic" : "normal");
 }
 
 function applyCachedSiteData() {
@@ -2573,37 +2627,79 @@ function renderHome() {
     $("home-intl-photo").innerHTML = pictureMarkup("saigon-riverside", "", { sizes: "(max-width:900px) 100vw, 45vw" });
   }
   const aboutCfg = CFG.about || {};
+  const defAbout = DEFAULT_CFG_SNAPSHOT.about || {};
   if ($("home-about-photo")) {
     $("home-about-photo").innerHTML = pictureMarkup(aboutCfg.photo || "saigon-balcony", "", {
       sizes: "(max-width:900px) 100vw, 45vw",
     });
   }
   const homeAboutSec = $("about");
-  if (homeAboutSec && (aboutCfg.titleEn || aboutCfg.titleVi || aboutCfg.body1En || aboutCfg.body1Vi)) {
-    const h2 = homeAboutSec.querySelector("h2");
-    const ps = homeAboutSec.querySelectorAll("p");
-    if (h2) {
-      if (aboutCfg.titleEn) h2.setAttribute("data-en", aboutCfg.titleEn);
-      if (aboutCfg.titleVi) h2.setAttribute("data-vi", aboutCfg.titleVi);
+  if (homeAboutSec) {
+    const copyCol = homeAboutSec.children[1];
+    if (copyCol) {
+      copyCol.classList.add("about-copy");
+      const ebEn = aboutCfg.eyebrowHomeEn !== undefined ? aboutCfg.eyebrowHomeEn : defAbout.eyebrowHomeEn || "BEHIND THE LENS";
+      const ebVi = aboutCfg.eyebrowHomeVi !== undefined ? aboutCfg.eyebrowHomeVi : defAbout.eyebrowHomeVi || "SAU ỐNG KÍNH";
+      const titleEn = aboutCfg.titleEn || defAbout.titleEn || "";
+      const titleVi = aboutCfg.titleVi || defAbout.titleVi || "";
+      const b1En = aboutCfg.body1En !== undefined ? aboutCfg.body1En : defAbout.body1En || "";
+      const b1Vi = aboutCfg.body1Vi !== undefined ? aboutCfg.body1Vi : defAbout.body1Vi || "";
+      const b2En = aboutCfg.body2En !== undefined ? aboutCfg.body2En : defAbout.body2En || "";
+      const b2Vi = aboutCfg.body2Vi !== undefined ? aboutCfg.body2Vi : defAbout.body2Vi || "";
+      const q1En = aboutCfg.quote1En !== undefined ? aboutCfg.quote1En : defAbout.quote1En || "";
+      const q1Vi = aboutCfg.quote1Vi !== undefined ? aboutCfg.quote1Vi : defAbout.quote1Vi || "";
+      const q2En = aboutCfg.quote2En !== undefined ? aboutCfg.quote2En : defAbout.quote2En || "";
+      const q2Vi = aboutCfg.quote2Vi !== undefined ? aboutCfg.quote2Vi : defAbout.quote2Vi || "";
+      const cta1En = aboutCfg.ctaPrimaryEn !== undefined ? aboutCfg.ctaPrimaryEn : defAbout.ctaPrimaryEn || "Let's get to know each other";
+      const cta1Vi = aboutCfg.ctaPrimaryVi !== undefined ? aboutCfg.ctaPrimaryVi : defAbout.ctaPrimaryVi || "Cùng trò chuyện";
+      const cta2En = aboutCfg.ctaHomeSecondaryEn !== undefined ? aboutCfg.ctaHomeSecondaryEn : defAbout.ctaHomeSecondaryEn || "Our approach";
+      const cta2Vi = aboutCfg.ctaHomeSecondaryVi !== undefined ? aboutCfg.ctaHomeSecondaryVi : defAbout.ctaHomeSecondaryVi || "Tìm hiểu thêm";
+
+      const showBody2 = aboutCfg.homeShowBody2 !== false && Boolean(b2En || b2Vi);
+      const showQuotes = aboutCfg.homeShowQuotes === true && Boolean(q1En || q1Vi || q2En || q2Vi);
+      const hasEb = Boolean(ebEn || ebVi);
+      const hasCta1 = Boolean(cta1En || cta1Vi);
+      const hasCta2 = Boolean(cta2En || cta2Vi);
+
+      copyCol.innerHTML = `
+        ${hasEb ? `<span class="eyebrow" data-en="${escHtml(ebEn)}" data-vi="${escHtml(ebVi)}">${escHtml(lang === "vi" ? ebVi : ebEn)}</span>` : ""}
+        <h2 data-en="${escHtml(titleEn)}" data-vi="${escHtml(titleVi)}">${escHtml(lang === "vi" ? titleVi : titleEn)}</h2>
+        ${
+          b1En || b1Vi
+            ? `<div class="rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(b1En)}" data-vi="${escHtml(b1Vi)}">${sanitizeRichHtml(lang === "vi" ? b1Vi : b1En)}</div>`
+            : ""
+        }
+        ${
+          showBody2
+            ? `<div class="muted rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(b2En)}" data-vi="${escHtml(b2Vi)}">${sanitizeRichHtml(lang === "vi" ? b2Vi : b2En)}</div>`
+            : ""
+        }
+        ${
+          showQuotes
+            ? `<div class="about-home-quotes">
+                ${
+                  q1En || q1Vi
+                    ? `<blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(q1En)}" data-vi="${escHtml(q1Vi)}">${sanitizeRichHtml(lang === "vi" ? q1Vi : q1En)}</blockquote>`
+                    : ""
+                }
+                ${
+                  q2En || q2Vi
+                    ? `<blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(q2En)}" data-vi="${escHtml(q2Vi)}">${sanitizeRichHtml(lang === "vi" ? q2Vi : q2En)}</blockquote>`
+                    : ""
+                }
+              </div>`
+            : ""
+        }
+        ${
+          hasCta1 || hasCta2
+            ? `<div class="about-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:24px">
+                ${hasCta1 ? `<a href="/contact/" class="btn" data-en="${escHtml(cta1En)}" data-vi="${escHtml(cta1Vi)}">${escHtml(lang === "vi" ? cta1Vi : cta1En)}</a>` : ""}
+                ${hasCta2 ? `<a href="/about-us/" class="btn light" data-en="${escHtml(cta2En)}" data-vi="${escHtml(cta2Vi)}">${escHtml(lang === "vi" ? cta2Vi : cta2En)}</a>` : ""}
+              </div>`
+            : ""
+        }`;
     }
-    if (ps[0]) {
-      const d1 = document.createElement("div");
-      d1.className = `${ps[0].className ? ps[0].className + " " : ""}rich-copy`;
-      d1.style.margin = "0 0 16px";
-      d1.setAttribute("data-rich", "1");
-      d1.setAttribute("data-en", aboutCfg.body1En || ps[0].getAttribute("data-en") || ps[0].textContent);
-      d1.setAttribute("data-vi", aboutCfg.body1Vi || ps[0].getAttribute("data-vi") || ps[0].textContent);
-      ps[0].replaceWith(d1);
-    }
-    if (ps[1]) {
-      const d2 = document.createElement("div");
-      d2.className = `${ps[1].className ? ps[1].className + " " : ""}rich-copy`;
-      d2.style.margin = "0 0 16px";
-      d2.setAttribute("data-rich", "1");
-      d2.setAttribute("data-en", aboutCfg.body2En || ps[1].getAttribute("data-en") || ps[1].textContent);
-      d2.setAttribute("data-vi", aboutCfg.body2Vi || ps[1].getAttribute("data-vi") || ps[1].textContent);
-      ps[1].replaceWith(d2);
-    }
+    applyAboutSectionStyle(homeAboutSec, aboutCfg, { isHome: true });
   }
 
   const hc = CFG.homeCopy || {};
@@ -3795,60 +3891,105 @@ function renderInfoPage() {
 function renderAboutPage() {
   const a = CFG.about || {};
   const defA = DEFAULT_CFG_SNAPSHOT.about || {};
-  const titleEn = a.titleEn || defA.titleEn || "Life is all about people, moments & emotions that we want to hold on to.";
-  const titleVi = a.titleVi || defA.titleVi || "Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.";
-  const body1En = a.body1En || defA.body1En || "";
-  const body1Vi = a.body1Vi || defA.body1Vi || "";
-  const body2En = a.body2En || defA.body2En || "";
-  const body2Vi = a.body2Vi || defA.body2Vi || "";
-  const quote1En = a.quote1En || defA.quote1En || "";
-  const quote1Vi = a.quote1Vi || defA.quote1Vi || "";
-  const quote2En = a.quote2En || defA.quote2En || "";
-  const quote2Vi = a.quote2Vi || defA.quote2Vi || "";
-  const hasQuotes = Boolean(quote1En || quote1Vi || quote2En || quote2Vi);
+  const pickField = (key, fallback = "") => (a[key] !== undefined ? a[key] : defA[key] !== undefined ? defA[key] : fallback);
+  const ebEn = pickField("eyebrowPageEn", "ABOUT US · BEHIND THE LENS");
+  const ebVi = pickField("eyebrowPageVi", "VỀ CHÚNG TÔI · SAU ỐNG KÍNH");
+  const titleEn = pickField("titleEn", "Life is all about people, moments & emotions that we want to hold on to.");
+  const titleVi = pickField("titleVi", "Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.");
+  const body1En = pickField("body1En", "");
+  const body1Vi = pickField("body1Vi", "");
+  const body2En = pickField("body2En", "");
+  const body2Vi = pickField("body2Vi", "");
+  const quote1En = pickField("quote1En", "");
+  const quote1Vi = pickField("quote1Vi", "");
+  const quote2En = pickField("quote2En", "");
+  const quote2Vi = pickField("quote2Vi", "");
+  const cta1En = pickField("ctaPrimaryEn", "Let's get to know each other");
+  const cta1Vi = pickField("ctaPrimaryVi", "Cùng trò chuyện");
+  const cta2En = pickField("ctaPageSecondaryEn", "View Photography");
+  const cta2Vi = pickField("ctaPageSecondaryVi", "Xem Nhiếp ảnh");
+
+  const hasEb = Boolean(ebEn || ebVi);
+  const hasCta1 = Boolean(cta1En || cta1Vi);
+  const hasCta2 = Boolean(cta2En || cta2Vi);
+  const quoteBlocks = [];
+  if (quote1En || quote1Vi) {
+    quoteBlocks.push(
+      `<blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(quote1En)}" data-vi="${escHtml(quote1Vi)}">${sanitizeRichHtml(lang === "vi" ? quote1Vi : quote1En)}</blockquote>`,
+    );
+  }
+  if (quote2En || quote2Vi) {
+    quoteBlocks.push(
+      `<blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(quote2En)}" data-vi="${escHtml(quote2Vi)}">${sanitizeRichHtml(lang === "vi" ? quote2Vi : quote2En)}</blockquote>`,
+    );
+  }
+
+  const rawPillars = Array.isArray(a.pillars) ? a.pillars : Array.isArray(defA.pillars) ? defA.pillars : [];
+  const visiblePillars = rawPillars.filter(
+    (item) => item && (item.titleEn || item.titleVi || item.bodyEn || item.bodyVi || item.num),
+  );
+  const showPillars = a.showPillars !== false && visiblePillars.length > 0;
+  const pillarsCols = Math.min(3, Math.max(1, visiblePillars.length));
+
   $("main").innerHTML = `
     <section id="about" class="section about">
       ${pictureMarkup(a.photo || "saigon-balcony", "Tinh — Founder of SINX PHOTO")}
-      <div>
-        <span class="eyebrow" data-en="ABOUT US · BEHIND THE LENS" data-vi="VỀ CHÚNG TÔI · SAU ỐNG KÍNH">ABOUT US · BEHIND THE LENS</span>
+      <div class="about-copy">
+        ${hasEb ? `<span class="eyebrow" data-en="${escHtml(ebEn)}" data-vi="${escHtml(ebVi)}">${escHtml(lang === "vi" ? ebVi : ebEn)}</span>` : ""}
         <h2 data-en="${escHtml(titleEn)}" data-vi="${escHtml(titleVi)}">${escHtml(lang === "vi" ? titleVi : titleEn)}</h2>
-        <div class="rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body1En)}" data-vi="${escHtml(body1Vi)}">${sanitizeRichHtml(lang === "vi" ? body1Vi : body1En)}</div>
-        <div class="muted rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body2En)}" data-vi="${escHtml(body2Vi)}">${sanitizeRichHtml(lang === "vi" ? body2Vi : body2En)}</div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
-          <a href="/contact/" class="btn" data-en="Let's get to know each other" data-vi="Cùng trò chuyện">Let's get to know each other</a>
-          <a href="/portfolio/photography/" class="btn light" data-en="View Photography" data-vi="Xem Nhiếp ảnh">View Photography</a>
-        </div>
+        ${
+          body1En || body1Vi
+            ? `<div class="rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body1En)}" data-vi="${escHtml(body1Vi)}">${sanitizeRichHtml(lang === "vi" ? body1Vi : body1En)}</div>`
+            : ""
+        }
+        ${
+          body2En || body2Vi
+            ? `<div class="muted rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(body2En)}" data-vi="${escHtml(body2Vi)}">${sanitizeRichHtml(lang === "vi" ? body2Vi : body2En)}</div>`
+            : ""
+        }
+        ${
+          hasCta1 || hasCta2
+            ? `<div class="about-actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:26px">
+                ${hasCta1 ? `<a href="/contact/" class="btn" data-en="${escHtml(cta1En)}" data-vi="${escHtml(cta1Vi)}">${escHtml(lang === "vi" ? cta1Vi : cta1En)}</a>` : ""}
+                ${hasCta2 ? `<a href="/portfolio/photography/" class="btn light" data-en="${escHtml(cta2En)}" data-vi="${escHtml(cta2Vi)}">${escHtml(lang === "vi" ? cta2Vi : cta2En)}</a>` : ""}
+              </div>`
+            : ""
+        }
       </div>
     </section>
     ${
-      hasQuotes
+      quoteBlocks.length
         ? `<section class="section about-manifesto-wrap">
-      <div class="about-manifesto">
-        <blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(quote1En)}" data-vi="${escHtml(quote1Vi)}">${sanitizeRichHtml(lang === "vi" ? quote1Vi : quote1En)}</blockquote>
-        <blockquote class="about-quote rich-copy" data-rich="1" data-en="${escHtml(quote2En)}" data-vi="${escHtml(quote2Vi)}">${sanitizeRichHtml(lang === "vi" ? quote2Vi : quote2En)}</blockquote>
+      <div class="about-manifesto${quoteBlocks.length === 1 ? " is-single" : ""}">
+        ${quoteBlocks.join("")}
       </div>
     </section>`
         : ""
     }
-    <section class="section" style="padding-top:0">
-      <div class="about-pillars">
-        <div>
-          <span class="eyebrow">01</span>
-          <h3 data-en="Reportage &amp; Documentary" data-vi="Phong cách phóng sự">Reportage &amp; Documentary</h3>
-          <p class="muted" data-en="Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments you might not even notice." data-vi="Ghi lại câu chuyện liền mạch, giữ trọn những giọt nước mắt, tiếng cười và những khoảnh khắc lắng đọng khó lặp lại.">Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments you might not even notice.</p>
-        </div>
-        <div>
-          <span class="eyebrow">02</span>
-          <h3 data-en="Cinema on Your Wedding Day" data-vi="Chất điện ảnh chân thật">Cinema on Your Wedding Day</h3>
-          <p class="muted" data-en="Cinematic photos and films with honest colors — crafted like a movie, yet every single emotion is real." data-vi="Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — đẹp như một bộ phim nhưng mọi cảm xúc đều hoàn toàn thật.">Cinematic photos and films with honest colors — crafted like a movie, yet every single emotion is real.</p>
-        </div>
-        <div>
-          <span class="eyebrow">03</span>
-          <h3 data-en="Dedicated Team · Worldwide" data-vi="Đội ngũ chuyên nghiệp · Toàn cầu">Dedicated Team · Worldwide</h3>
-          <p class="muted" data-en="Based in Ho Chi Minh City with a dedicated photography &amp; film team available across Vietnam and worldwide, in English and Vietnamese." data-vi="Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, sẵn sàng đồng hành khắp Việt Nam và quốc tế với giao tiếp song ngữ Anh – Việt.">Based in Ho Chi Minh City with a dedicated photography &amp; film team available across Vietnam and worldwide, in English and Vietnamese.</p>
-        </div>
+    ${
+      showPillars
+        ? `<section class="section" style="padding-top:0">
+      <div class="about-pillars" style="--pillars-cols:${pillarsCols}">
+        ${visiblePillars
+          .map((item, idx) => {
+            const num = item.num !== undefined && item.num !== "" ? item.num : String(idx + 1).padStart(2, "0");
+            const pTitleEn = item.titleEn || item.titleVi || "";
+            const pTitleVi = item.titleVi || item.titleEn || "";
+            const pBodyEn = item.bodyEn || item.bodyVi || "";
+            const pBodyVi = item.bodyVi || item.bodyEn || "";
+            return `<div>
+              ${num ? `<span class="eyebrow">${escHtml(num)}</span>` : ""}
+              ${pTitleEn || pTitleVi ? `<h3 data-en="${escHtml(pTitleEn)}" data-vi="${escHtml(pTitleVi)}">${escHtml(lang === "vi" ? pTitleVi : pTitleEn)}</h3>` : ""}
+              ${pBodyEn || pBodyVi ? `<div class="muted rich-copy" data-rich="1" data-en="${escHtml(pBodyEn)}" data-vi="${escHtml(pBodyVi)}">${sanitizeRichHtml(lang === "vi" ? pBodyVi : pBodyEn)}</div>` : ""}
+            </div>`;
+          })
+          .join("")}
       </div>
-    </section>`;
+    </section>`
+        : ""
+    }`;
+
+  applyAboutSectionStyle($("about"), a, { isHome: false });
 }
 
 function renderServicesPage() {

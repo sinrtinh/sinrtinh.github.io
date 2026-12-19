@@ -203,21 +203,23 @@
               </div>
               <input type="range" id="focal-zoom-range" min="100" max="160" step="1" value="100" />
               <div class="focal-quick-row">
-                <button type="button" id="focal-reset-btn" class="btn small">Đặt lại mặc định (50% · 100%)</button>
+                <button type="button" id="focal-preset-top" class="btn small">Ưu tiên khuôn mặt (Trên)</button>
+                <button type="button" id="focal-preset-center" class="btn small">Chính giữa (50%)</button>
+                <button type="button" id="focal-reset-btn" class="btn small">Đặt lại mặc định (100%)</button>
               </div>
             </div>
           </div>
 
           <div class="focal-previews">
             <div class="focal-preview-card active" id="focal-card-desktop">
-              <div class="focal-preview-label">Xem trước PC (16:9)</div>
-              <div class="focal-frame focal-frame-pc">
+              <div class="focal-preview-label" id="focal-label-desktop">Xem trước PC (16:9)</div>
+              <div class="focal-frame focal-frame-pc" id="focal-frame-pc">
                 <img id="focal-prev-desktop" alt="Xem trước PC" />
               </div>
             </div>
             <div class="focal-preview-card" id="focal-card-mobile">
-              <div class="focal-preview-label">Xem trước Mobile (9:16)</div>
-              <div class="focal-frame focal-frame-mobile">
+              <div class="focal-preview-label" id="focal-label-mobile">Xem trước Mobile (9:16)</div>
+              <div class="focal-frame focal-frame-mobile" id="focal-frame-mobile">
                 <img id="focal-prev-mobile" alt="Xem trước Mobile" />
               </div>
             </div>
@@ -233,7 +235,7 @@
 
     <div id="admin-toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20261219c"></script>
-    <script src="/admin/admin.js?v=20261219c"></script>
+    <script src="/js/config.js?v=20261219d"></script>
+    <script src="/admin/admin.js?v=20261219d"></script>
   </body>
 </html>

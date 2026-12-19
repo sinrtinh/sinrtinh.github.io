@@ -38,12 +38,16 @@ window.SINX_CONFIG = {
 
   about: {
     photo: "saigon-balcony",
+    eyebrowHomeEn: "BEHIND THE LENS",
+    eyebrowHomeVi: "SAU ỐNG KÍNH",
+    eyebrowPageEn: "ABOUT US · BEHIND THE LENS",
+    eyebrowPageVi: "VỀ CHÚNG TÔI · SAU ỐNG KÍNH",
     titleEn: "Life is all about people, moments & emotions that we want to hold on to.",
     titleVi: "Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.",
     body1En:
       "I'm Tinh, founder of Sinx Photo — a wedding photographer based in Ho Chi Minh City, Vietnam, available throughout Vietnam and worldwide. Alongside me is a professional team working together to ensure the highest quality in every story we tell.",
     body1Vi:
-      "Tôi là Tình, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.",
+      "Mình là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.",
     body2En:
       "Somehow, I feel lucky to be a photographer — maybe because I love photographing everything, especially people and what connects them together: passion, love, and couples.",
     body2Vi:
@@ -56,6 +60,55 @@ window.SINX_CONFIG = {
       "\"Cinema on your wedding day.\" That is what we always want to bring you — the most cinematic footage and photographs, yet unlike the movies you often watch, these moments are all real. A wedding is not a photo session; above all, it is an important milestone in your life: the moments, emotions, and love from the people closest to you, especially precious because it can never be repeated again.",
     quote2Vi:
       "“Điện ảnh trong chính ngày cưới của bạn.” Đó là điều chúng tôi luôn mong muốn mang đến — những thước phim và bức ảnh đậm chất điện ảnh, nhưng khác với phim ảnh thông thường, mọi khoảnh khắc ở đây đều là thật. Đám cưới không phải là một buổi chụp hình sắp đặt; hơn hết, đó là một sự kiện trọng đại trong cuộc đời — nơi hội tụ khoảnh khắc, cảm xúc và yêu thương từ những người thân yêu nhất, vô cùng quý giá bởi không bao giờ có thể lặp lại lần thứ hai.",
+    ctaPrimaryEn: "Let's get to know each other",
+    ctaPrimaryVi: "Cùng trò chuyện",
+    ctaHomeSecondaryEn: "Our approach",
+    ctaHomeSecondaryVi: "Tìm hiểu thêm",
+    ctaPageSecondaryEn: "View Photography",
+    ctaPageSecondaryVi: "Xem Nhiếp ảnh",
+    showOnHome: true,
+    homeShowBody2: true,
+    homeShowQuotes: false,
+    homePhotoSide: "left",
+    photoRatioPc: "4/5",
+    photoRatioMobile: "4/5",
+    textAlign: "left",
+    titleScale: 100,
+    titleBold: false,
+    titleItalic: false,
+    bodyScale: 100,
+    bodyBold: false,
+    bodyItalic: false,
+    showPillars: true,
+    pillars: [
+      {
+        num: "01",
+        titleEn: "Reportage & Documentary",
+        titleVi: "Phong cách phóng sự",
+        bodyEn:
+          "Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments you might not even notice.",
+        bodyVi:
+          "Ghi lại câu chuyện liền mạch, giữ trọn những giọt nước mắt, tiếng cười và những khoảnh khắc lắng đọng khó lặp lại.",
+      },
+      {
+        num: "02",
+        titleEn: "Cinema on Your Wedding Day",
+        titleVi: "Chất điện ảnh chân thật",
+        bodyEn:
+          "Cinematic photos and films with honest colors — crafted like a movie, yet every single emotion is real.",
+        bodyVi:
+          "Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — đẹp như một bộ phim nhưng mọi cảm xúc đều hoàn toàn thật.",
+      },
+      {
+        num: "03",
+        titleEn: "Dedicated Team · Worldwide",
+        titleVi: "Đội ngũ chuyên nghiệp · Toàn cầu",
+        bodyEn:
+          "Based in Ho Chi Minh City with a dedicated photography & film team available across Vietnam and worldwide, in English and Vietnamese.",
+        bodyVi:
+          "Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, sẵn sàng đồng hành khắp Việt Nam và quốc tế với giao tiếp song ngữ Anh – Việt.",
+      },
+    ],
   },
 
   homeCopy: {

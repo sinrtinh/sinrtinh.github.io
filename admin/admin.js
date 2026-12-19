@@ -360,10 +360,19 @@
     }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
+    const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
     const mergedAbout =
       Number(saved.aboutRevision || 0) >= 2
-        ? { ...base.about, ...savedAbout }
-        : { ...base.about, photo: savedAbout.photo || base.about.photo };
+        ? {
+            ...base.about,
+            ...savedAbout,
+            pillars: Array.isArray(savedAbout.pillars) ? clone(savedAbout.pillars) : defaultPillars,
+          }
+        : {
+            ...base.about,
+            photo: savedAbout.photo || base.about.photo,
+            pillars: defaultPillars,
+          };
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
@@ -393,12 +402,52 @@
     };
   }
 
-  function photoImgStyle(key) {
+  function photoImgStyle(key, device = "desktop") {
     const meta = getPhotoMeta(key);
-    const pos = meta.pos || "50% 45%";
-    const z = Number(meta.zoom);
+    const isMob = device === "mobile";
+    const pos = isMob ? meta.posMobile || meta.pos || "50% 45%" : meta.pos || "50% 45%";
+    const z = Number(isMob ? meta.zoomMobile || meta.zoom : meta.zoom);
     const zoom = Number.isFinite(z) && z >= 1 && z <= 2 ? z : 1;
     return zoom > 1.005 ? `object-position:${pos};transform:scale(${zoom});transform-origin:${pos}` : `object-position:${pos}`;
+  }
+
+  const ABOUT_RATIO_OPTIONS = [
+    { id: "4/5", css: "4 / 5", short: "4:5", label: "4:5 (Dọc chân dung)" },
+    { id: "3/4", css: "3 / 4", short: "3:4", label: "3:4 (Dọc)" },
+    { id: "2/3", css: "2 / 3", short: "2:3", label: "2:3 (Ảnh dọc 35mm)" },
+    { id: "1/1", css: "1 / 1", short: "1:1", label: "1:1 (Vuông)" },
+    { id: "4/3", css: "4 / 3", short: "4:3", label: "4:3 (Ngang)" },
+    { id: "3/2", css: "3 / 2", short: "3:2", label: "3:2 (Ngang rộng)" },
+    { id: "auto", css: "auto", short: "Gốc", label: "Nguyên bản (không cắt)" },
+  ];
+
+  function resolveAboutRatioSpec(ratioId, photoKey) {
+    const opt = ABOUT_RATIO_OPTIONS.find((r) => r.id === ratioId) || ABOUT_RATIO_OPTIONS[0];
+    if (opt.id !== "auto") return { css: opt.css, short: opt.short, numeric: evalRatioNum(opt.css) };
+    const meta = getPhotoMeta(photoKey);
+    const w = Number(meta.w) || 4;
+    const h = Number(meta.h) || 5;
+    return { css: `${w} / ${h}`, short: "Nguyên bản", numeric: w / h };
+  }
+
+  function evalRatioNum(ratioCss) {
+    const m = String(ratioCss || "").match(/(\d+(?:\.\d+)?)\s*\/\s*(\d+(?:\.\d+)?)/);
+    if (!m) return 0.8;
+    const a = Number(m[1]);
+    const b = Number(m[2]);
+    return b > 0 ? a / b : 0.8;
+  }
+
+  function getAboutFocalFrameOpts(aboutObj, photoKey) {
+    const a = aboutObj || state.about || {};
+    const pc = resolveAboutRatioSpec(a.photoRatioPc || "4/5", photoKey);
+    const mob = resolveAboutRatioSpec(a.photoRatioMobile || "4/5", photoKey);
+    return {
+      pcRatio: pc.css,
+      mobileRatio: mob.css,
+      pcLabel: `PC (Khung ${pc.short})`,
+      mobileLabel: `Mobile (Khung ${mob.short})`,
+    };
   }
 
   function photoFocalSummary(key) {
@@ -847,7 +896,7 @@
     mImg.style.transform = `scale(${focalState.mz / 100})`;
   }
 
-  function openFocalEditor(photoKey, subtitle = "", onApplied = null) {
+  function openFocalEditor(photoKey, subtitle = "", onApplied = null, frameOpts = null) {
     if (!photoKey) return;
     if (!state.photos[photoKey]) {
       const def = getPhotoMeta(photoKey);
@@ -859,9 +908,34 @@
     const dz = Math.max(100, Math.min(160, Math.round((Number(meta.zoom) || 1) * 100)));
     const mz = Math.max(100, Math.min(160, Math.round((Number(meta.zoomMobile || meta.zoom) || 1) * 100)));
 
+    const opts = frameOpts || {};
+    const pcRatio = opts.pcRatio || "16 / 9";
+    const mobileRatio = opts.mobileRatio || "9 / 16";
+    const pcLabel = opts.pcLabel || "PC (Ngang 16:9)";
+    const mobileLabel = opts.mobileLabel || "Mobile (Dọc 9:16)";
+    const pcNum = evalRatioNum(pcRatio);
+    const mobNum = evalRatioNum(mobileRatio);
+
+    $("focal-mode-desktop").textContent = pcLabel;
+    $("focal-mode-mobile").textContent = mobileLabel;
+    if ($("focal-label-desktop")) $("focal-label-desktop").textContent = `Xem trước ${pcLabel}`;
+    if ($("focal-label-mobile")) $("focal-label-mobile").textContent = `Xem trước ${mobileLabel}`;
+
+    const pcFrame = $("focal-frame-pc");
+    if (pcFrame) {
+      pcFrame.style.aspectRatio = pcRatio;
+      pcFrame.classList.toggle("is-tall", pcNum <= 1.05);
+    }
+    const mobFrame = $("focal-frame-mobile");
+    if (mobFrame) {
+      mobFrame.style.aspectRatio = mobileRatio;
+      mobFrame.classList.toggle("is-wide", mobNum >= 1.0);
+      mobFrame.classList.toggle("is-portrait-box", mobNum > 0.62 && mobNum < 1.0);
+    }
+
     focalState = {
       photoKey,
-      mode: "desktop",
+      mode: opts.initialMode === "mobile" ? "mobile" : "desktop",
       syncMobile: dPos.x === mPos.x && dPos.y === mPos.y && dz === mz,
       dx: dPos.x,
       dy: dPos.y,
@@ -973,23 +1047,32 @@
       syncFocalUi();
     };
 
-    $("focal-reset-btn").onclick = () => {
+    const applyFocalPreset = (px, py, pz = null) => {
       if (focalState.mode === "mobile") {
-        focalState.mx = 50;
-        focalState.my = 45;
-        focalState.mz = 100;
+        focalState.mx = px;
+        focalState.my = py;
+        if (pz !== null) focalState.mz = pz;
+        focalState.syncMobile = false;
       } else {
-        focalState.dx = 50;
-        focalState.dy = 45;
-        focalState.dz = 100;
+        focalState.dx = px;
+        focalState.dy = py;
+        if (pz !== null) focalState.dz = pz;
         if (focalState.syncMobile) {
-          focalState.mx = 50;
-          focalState.my = 45;
-          focalState.mz = 100;
+          focalState.mx = px;
+          focalState.my = py;
+          if (pz !== null) focalState.mz = pz;
         }
       }
       syncFocalUi();
     };
+
+    if ($("focal-preset-top")) {
+      $("focal-preset-top").onclick = () => applyFocalPreset(50, 28, 100);
+    }
+    if ($("focal-preset-center")) {
+      $("focal-preset-center").onclick = () => applyFocalPreset(50, 50, 100);
+    }
+    $("focal-reset-btn").onclick = () => applyFocalPreset(50, 45, 100);
 
     const closeModal = () => $("focal-editor-dialog").close();
     $("focal-close").onclick = closeModal;
@@ -1904,6 +1987,27 @@
       </div>
 
       <div class="card" style="margin-bottom:18px">
+        <div class="item-toolbar" style="margin-bottom:12px">
+          <h2 class="card-title" style="margin:0">Mục About Us ngay dưới Ảnh bìa Trang chủ</h2>
+          <span class="status-pill${state.about && state.about.showOnHome === false ? " is-off" : ""}">${state.about && state.about.showOnHome === false ? "Đang ẩn trên Trang chủ" : "Đang hiện trên Trang chủ"}</span>
+        </div>
+        <div class="home-about-shortcut">
+          <div class="home-about-shortcut-thumb">
+            <img src="${esc(thumbUrl((state.about && state.about.photo) || "saigon-balcony"))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl((state.about && state.about.photo) || "saigon-balcony"))}'" style="${esc(photoImgStyle((state.about && state.about.photo) || "saigon-balcony"))}" alt="About Us" />
+          </div>
+          <div>
+            <div style="font-weight:600;font-size:14px;margin-bottom:4px">${esc((state.about && (state.about.titleVi || state.about.titleEn)) || "About Us")}</div>
+            <div class="hint" style="margin-bottom:4px">Khung ảnh hiện tại: <strong>PC ${esc((state.about && state.about.photoRatioPc) || "4/5")} · Mobile ${esc((state.about && state.about.photoRatioMobile) || "4/5")}</strong></div>
+            <div class="hint">Vùng ảnh: <strong>${esc(photoFocalSummary((state.about && state.about.photo) || "saigon-balcony"))}</strong></div>
+          </div>
+          <div class="home-about-shortcut-actions" style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" id="home-about-focal-btn" class="btn small">✂ Cân chỉnh ảnh</button>
+            <button type="button" id="home-about-edit-btn" class="btn primary small">Chỉnh hiển thị &amp; nội dung About Us →</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:18px">
         <h2 class="card-title">2. Banner trích dẫn giữa trang (Chữ, Màu &amp; Canh lề)</h2>
         <div id="banner-preview-box" class="banner-preview-box">
           <span id="bp-eb" class="bp-eb"></span>
@@ -2477,75 +2581,494 @@
         markDirty(true);
       };
     });
+
+    if ($("home-about-focal-btn")) {
+      $("home-about-focal-btn").onclick = () => {
+        const ab = state.about || {};
+        const key = ab.photo || "saigon-balcony";
+        openFocalEditor(
+          key,
+          "Chỉnh vùng hiển thị & Zoom ảnh About Us trên Trang chủ & Trang About Us",
+          () => render(),
+          getAboutFocalFrameOpts(ab, key),
+        );
+      };
+    }
+
+    if ($("home-about-edit-btn")) {
+      $("home-about-edit-btn").onclick = () => {
+        activeTab = "about";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      };
+    }
   }
 
   /* --- 3. ABOUT US --- */
 
+  let aboutPreviewDevice = "desktop";
+  let aboutPreviewContext = "home";
+  let aboutPreviewLang = "vi";
+
   function renderAboutTab(root) {
     const a = state.about || {};
     state.about = a;
+    if (!Array.isArray(a.pillars)) {
+      a.pillars = clone((DEFAULT_CFG.about && DEFAULT_CFG.about.pillars) || []);
+    }
     const aboutPhoto = a.photo || "saigon-balcony";
+    const ratioPc = a.photoRatioPc || "4/5";
+    const ratioMobile = a.photoRatioMobile || "4/5";
+    const photoSide = a.homePhotoSide === "right" ? "right" : "left";
+    const align = ["left", "center", "right"].includes(a.textAlign) ? a.textAlign : "left";
+    const titleScale = Number(a.titleScale) || 100;
+    const bodyScale = Number(a.bodyScale) || 100;
+    const showOnHome = a.showOnHome !== false;
+    const homeShowBody2 = a.homeShowBody2 !== false;
+    const homeShowQuotes = a.homeShowQuotes === true;
+    const showPillars = a.showPillars !== false;
+
+    const ratioSelectOpts = (selected) =>
+      ABOUT_RATIO_OPTIONS.map(
+        (opt) => `<option value="${opt.id}"${selected === opt.id ? " selected" : ""}>${esc(opt.label)}</option>`,
+      ).join("");
+
     root.innerHTML = `
       <div class="panel-head">
         <div>
-          <h1>About Us (Sau ống kính)</h1>
-          <p>Chỉnh sửa ảnh chân dung, vùng hiển thị ảnh và đoạn giới thiệu (có in đậm, nghiêng, cỡ chữ, canh lề) trên trang chủ và trang About Us.</p>
+          <h1>About Us (Trang chủ &amp; Trang /about-us/)</h1>
+          <p>Chỉnh bố cục hiển thị trên Trang chủ, tỷ lệ khung ảnh &amp; vùng cắt riêng cho PC/Mobile, nội dung giới thiệu và phần 3 cột giá trị cuối trang About Us.</p>
+        </div>
+        <div class="panel-actions">
+          <a href="/about-us/" target="_blank" rel="noopener" class="btn ghost small">Xem trang /about-us/ ↗</a>
         </div>
       </div>
 
       <div class="card">
-        <div class="split-preview">
+        <div class="item-toolbar" style="margin-bottom:14px">
+          <h2 class="card-title" style="margin:0">1. Hiển thị trên Trang chủ, Khung ảnh &amp; Kiểu chữ (Xem trước trực tiếp)</h2>
+          <button type="button" id="ab-reset-style" class="btn small">Đặt lại kiểu mặc định</button>
+        </div>
+
+        <div class="about-studio-grid">
           <div>
-            <div class="preview-box">
-              <img src="${esc(thumbUrl(aboutPhoto))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(aboutPhoto))}'" style="${esc(photoImgStyle(aboutPhoto))}" alt="About Us" />
+            <div class="about-stage-bar">
+              <div class="segmented" role="tablist" aria-label="Thiết bị xem trước">
+                <button type="button" class="seg-btn${aboutPreviewDevice === "desktop" ? " active" : ""}" data-ab-dev="desktop">Xem trước PC</button>
+                <button type="button" class="seg-btn${aboutPreviewDevice === "mobile" ? " active" : ""}" data-ab-dev="mobile">Xem trước Mobile</button>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Ngữ cảnh xem trước">
+                <button type="button" class="seg-btn${aboutPreviewContext === "home" ? " active" : ""}" data-ab-ctx="home">Trang chủ</button>
+                <button type="button" class="seg-btn${aboutPreviewContext === "page" ? " active" : ""}" data-ab-ctx="page">Trang About Us</button>
+              </div>
+              <div class="segmented" role="tablist" aria-label="Ngôn ngữ xem trước">
+                <button type="button" class="seg-btn${aboutPreviewLang === "vi" ? " active" : ""}" data-ab-lang="vi">VI</button>
+                <button type="button" class="seg-btn${aboutPreviewLang === "en" ? " active" : ""}" data-ab-lang="en">EN</button>
+              </div>
             </div>
+
+            <div id="ab-stage-shell" class="about-stage-shell">
+              <div id="ab-stage-hidden-note" class="about-stage-hidden-note" hidden>
+                Mục About Us hiện đang TẮT trên Trang chủ (vẫn hiển thị bình thường ở trang /about-us/).
+              </div>
+              <div id="ab-stage" class="about-stage">
+                <div id="ab-stage-photo" class="about-stage-photo">
+                  <img id="ab-stage-img" src="${esc(thumbUrl(aboutPhoto))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(aboutPhoto))}'" alt="About Us" />
+                </div>
+                <div id="ab-stage-copy" class="about-stage-copy">
+                  <span id="ab-stage-eb" class="about-stage-eyebrow"></span>
+                  <div id="ab-stage-title" class="about-stage-title"></div>
+                  <div id="ab-stage-b1" class="about-stage-body"></div>
+                  <div id="ab-stage-b2" class="about-stage-body muted"></div>
+                  <div id="ab-stage-quotes"></div>
+                  <div id="ab-stage-btns" class="about-stage-btns"></div>
+                </div>
+              </div>
+            </div>
+
             <div class="preview-actions">
-              <button type="button" id="about-focal" class="btn small">✂ Chỉnh vùng ảnh</button>
-              <label class="btn primary small file-btn">
+              <button type="button" id="about-focal" class="btn primary small">✂ Cân chỉnh vùng &amp; Zoom ảnh (PC / Mobile)</button>
+              <label class="btn small file-btn">
                 + Tải ảnh mới
                 <input type="file" id="about-upload" accept="image/*" hidden />
               </label>
               <button type="button" id="about-pick" class="btn small">Chọn từ kho</button>
+              <span class="hint" id="ab-focal-summary" style="flex-basis:100%">Vùng ảnh hiện tại: <strong>${esc(photoFocalSummary(aboutPhoto))}</strong></span>
             </div>
           </div>
 
-          <div class="stack-list">
+          <div class="studio-controls">
+            <div class="check-stack">
+              <label class="check-field">
+                <input type="checkbox" id="ab-show-home"${showOnHome ? " checked" : ""} />
+                <span>Hiện mục About Us trên Trang chủ</span>
+              </label>
+              <label class="check-field">
+                <input type="checkbox" id="ab-home-b2"${homeShowBody2 ? " checked" : ""} />
+                <span>Hiện đoạn giới thiệu 2 trên Trang chủ</span>
+              </label>
+              <label class="check-field">
+                <input type="checkbox" id="ab-home-quotes"${homeShowQuotes ? " checked" : ""} />
+                <span>Hiện thêm 2 đoạn Triết lý trên Trang chủ</span>
+              </label>
+            </div>
+
             <div class="grid-2">
               <label class="field">
-                <span>Tiêu đề (Tiếng Anh)</span>
-                <input type="text" id="ab-title-en" value="${esc(a.titleEn || "")}" />
+                <span>Tỷ lệ khung ảnh trên PC</span>
+                <select id="ab-ratio-pc">${ratioSelectOpts(ratioPc)}</select>
               </label>
               <label class="field">
-                <span>Tiêu đề (Tiếng Việt)</span>
-                <input type="text" id="ab-title-vi" value="${esc(a.titleVi || "")}" />
+                <span>Tỷ lệ khung ảnh trên Mobile</span>
+                <select id="ab-ratio-mobile">${ratioSelectOpts(ratioMobile)}</select>
               </label>
             </div>
 
-            <div class="grid-2">
-              ${rteFieldHtml("ab-b1-en", "Đoạn giới thiệu 1 (EN)", a.body1En || "", { full: true })}
-              ${rteFieldHtml("ab-b1-vi", "Đoạn giới thiệu 1 (VI)", a.body1Vi || "", { full: true })}
+            <div class="studio-row">
+              <div>
+                <div class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Vị trí ảnh trên PC</div>
+                <div class="fmt-group">
+                  <button type="button" class="fmt-btn${photoSide === "left" ? " active" : ""}" data-ab-side="left">Ảnh bên trái</button>
+                  <button type="button" class="fmt-btn${photoSide === "right" ? " active" : ""}" data-ab-side="right">Ảnh bên phải</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Canh lề chữ</div>
+                <div class="fmt-group">
+                  <button type="button" class="fmt-btn${align === "left" ? " active" : ""}" data-ab-align="left">Trái</button>
+                  <button type="button" class="fmt-btn${align === "center" ? " active" : ""}" data-ab-align="center">Giữa</button>
+                  <button type="button" class="fmt-btn${align === "right" ? " active" : ""}" data-ab-align="right">Phải</button>
+                </div>
+              </div>
             </div>
 
-            <div class="grid-2">
-              ${rteFieldHtml("ab-b2-en", "Đoạn giới thiệu 2 (EN)", a.body2En || "", { full: true })}
-              ${rteFieldHtml("ab-b2-vi", "Đoạn giới thiệu 2 (VI)", a.body2Vi || "", { full: true })}
+            <div>
+              <div class="range-row">
+                <span>Cỡ chữ tiêu đề: <strong id="ab-tscale-val">${titleScale}%</strong></span>
+                <div class="fmt-group">
+                  <button type="button" class="fmt-btn${a.titleBold ? " active" : ""}" id="ab-tbold" title="In đậm tiêu đề"><strong>B</strong></button>
+                  <button type="button" class="fmt-btn${a.titleItalic ? " active" : ""}" id="ab-titalic" title="In nghiêng tiêu đề"><em>I</em></button>
+                </div>
+              </div>
+              <input type="range" id="ab-tscale" min="70" max="140" step="1" value="${titleScale}" />
             </div>
 
-            <div class="grid-2">
-              ${rteFieldHtml("ab-q1-en", "Triết lý 1 — Phóng sự & Điện ảnh (EN)", a.quote1En || "", { full: true })}
-              ${rteFieldHtml("ab-q1-vi", "Triết lý 1 — Phóng sự & Điện ảnh (VI)", a.quote1Vi || "", { full: true })}
-            </div>
-
-            <div class="grid-2">
-              ${rteFieldHtml("ab-q2-en", "Triết lý 2 — Cinema on your wedding day (EN)", a.quote2En || "", { full: true })}
-              ${rteFieldHtml("ab-q2-vi", "Triết lý 2 — Cinema on your wedding day (VI)", a.quote2Vi || "", { full: true })}
+            <div>
+              <div class="range-row">
+                <span>Cỡ chữ nội dung: <strong id="ab-bscale-val">${bodyScale}%</strong></span>
+                <div class="fmt-group">
+                  <button type="button" class="fmt-btn${a.bodyBold ? " active" : ""}" id="ab-bbold" title="In đậm nội dung"><strong>B</strong></button>
+                  <button type="button" class="fmt-btn${a.bodyItalic ? " active" : ""}" id="ab-bitalic" title="In nghiêng nội dung"><em>I</em></button>
+                </div>
+              </div>
+              <input type="range" id="ab-bscale" min="80" max="130" step="1" value="${bodyScale}" />
             </div>
           </div>
         </div>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">2. Nội dung Giới thiệu, Triết lý &amp; Nút bấm (Song ngữ EN / VI)</h2>
+        <div class="stack-list">
+          <div class="grid-2">
+            <label class="field">
+              <span>Dòng phụ nhỏ trên Trang chủ (EN)</span>
+              <input type="text" id="ab-eb-home-en" value="${esc(a.eyebrowHomeEn !== undefined ? a.eyebrowHomeEn : "BEHIND THE LENS")}" />
+            </label>
+            <label class="field">
+              <span>Dòng phụ nhỏ trên Trang chủ (VI)</span>
+              <input type="text" id="ab-eb-home-vi" value="${esc(a.eyebrowHomeVi !== undefined ? a.eyebrowHomeVi : "SAU ỐNG KÍNH")}" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Dòng phụ nhỏ trên trang /about-us/ (EN)</span>
+              <input type="text" id="ab-eb-page-en" value="${esc(a.eyebrowPageEn !== undefined ? a.eyebrowPageEn : "ABOUT US · BEHIND THE LENS")}" />
+            </label>
+            <label class="field">
+              <span>Dòng phụ nhỏ trên trang /about-us/ (VI)</span>
+              <input type="text" id="ab-eb-page-vi" value="${esc(a.eyebrowPageVi !== undefined ? a.eyebrowPageVi : "VỀ CHÚNG TÔI · SAU ỐNG KÍNH")}" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            <label class="field">
+              <span>Tiêu đề chính (Tiếng Anh)</span>
+              <input type="text" id="ab-title-en" value="${esc(a.titleEn || "")}" />
+            </label>
+            <label class="field">
+              <span>Tiêu đề chính (Tiếng Việt)</span>
+              <input type="text" id="ab-title-vi" value="${esc(a.titleVi || "")}" />
+            </label>
+          </div>
+
+          <div class="grid-2">
+            ${rteFieldHtml("ab-b1-en", "Đoạn giới thiệu 1 (EN)", a.body1En || "", { full: true })}
+            ${rteFieldHtml("ab-b1-vi", "Đoạn giới thiệu 1 (VI)", a.body1Vi || "", { full: true })}
+          </div>
+
+          <div class="grid-2">
+            ${rteFieldHtml("ab-b2-en", "Đoạn giới thiệu 2 (EN)", a.body2En || "", { full: true })}
+            ${rteFieldHtml("ab-b2-vi", "Đoạn giới thiệu 2 (VI)", a.body2Vi || "", { full: true })}
+          </div>
+
+          <div class="grid-2">
+            ${rteFieldHtml("ab-q1-en", "Triết lý 1 — Phóng sự & Điện ảnh (EN)", a.quote1En || "", { full: true })}
+            ${rteFieldHtml("ab-q1-vi", "Triết lý 1 — Phóng sự & Điện ảnh (VI)", a.quote1Vi || "", { full: true })}
+          </div>
+
+          <div class="grid-2">
+            ${rteFieldHtml("ab-q2-en", "Triết lý 2 — Cinema on your wedding day (EN)", a.quote2En || "", { full: true })}
+            ${rteFieldHtml("ab-q2-vi", "Triết lý 2 — Cinema on your wedding day (VI)", a.quote2Vi || "", { full: true })}
+          </div>
+
+          <div class="sub-heading">Nhãn các nút bấm (để trống cả EN &amp; VI nếu muốn ẩn nút)</div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Nút chính → Liên hệ (EN)</span>
+              <input type="text" id="ab-cta1-en" value="${esc(a.ctaPrimaryEn !== undefined ? a.ctaPrimaryEn : "Let's get to know each other")}" />
+            </label>
+            <label class="field">
+              <span>Nút chính → Liên hệ (VI)</span>
+              <input type="text" id="ab-cta1-vi" value="${esc(a.ctaPrimaryVi !== undefined ? a.ctaPrimaryVi : "Cùng trò chuyện")}" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Nút phụ trên Trang chủ → About Us (EN)</span>
+              <input type="text" id="ab-cta2-home-en" value="${esc(a.ctaHomeSecondaryEn !== undefined ? a.ctaHomeSecondaryEn : "Our approach")}" />
+            </label>
+            <label class="field">
+              <span>Nút phụ trên Trang chủ → About Us (VI)</span>
+              <input type="text" id="ab-cta2-home-vi" value="${esc(a.ctaHomeSecondaryVi !== undefined ? a.ctaHomeSecondaryVi : "Tìm hiểu thêm")}" />
+            </label>
+          </div>
+          <div class="grid-2">
+            <label class="field">
+              <span>Nút phụ trên trang About Us → Photography (EN)</span>
+              <input type="text" id="ab-cta2-page-en" value="${esc(a.ctaPageSecondaryEn !== undefined ? a.ctaPageSecondaryEn : "View Photography")}" />
+            </label>
+            <label class="field">
+              <span>Nút phụ trên trang About Us → Photography (VI)</span>
+              <input type="text" id="ab-cta2-page-vi" value="${esc(a.ctaPageSecondaryVi !== undefined ? a.ctaPageSecondaryVi : "Xem Nhiếp ảnh")}" />
+            </label>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="item-toolbar" style="margin-bottom:14px">
+          <div>
+            <h2 class="card-title" style="margin:0 0 4px">3. Phần cột Giá trị cốt lõi ở cuối trang /about-us/ (${a.pillars.length} mục)</h2>
+            <div class="hint">Chỉnh sửa nội dung 01 · 02 · 03 (Reportage &amp; Documentary, Cinema on Your Wedding Day, Dedicated Team...) hoặc thêm / xóa / sắp xếp lại.</div>
+          </div>
+          <div class="item-btns">
+            <button type="button" id="ab-add-pillar" class="btn primary small">+ Thêm mục mới</button>
+          </div>
+        </div>
+
+        <label class="check-field" style="margin-bottom:14px">
+          <input type="checkbox" id="ab-show-pillars"${showPillars ? " checked" : ""} />
+          <span>Hiển thị phần cột giá trị này ở cuối trang /about-us/</span>
+        </label>
+
+        <div class="stack-list">
+          ${
+            a.pillars.length
+              ? a.pillars
+                  .map(
+                    (p, idx) => `
+              <div class="pillar-item-card">
+                <div class="item-toolbar" style="margin-bottom:10px">
+                  <span class="item-index">Mục #${idx + 1}</span>
+                  <div class="item-btns">
+                    <button type="button" class="icon-btn" data-pmove="${idx}" data-dir="-1" ${idx === 0 ? "disabled" : ""} title="Đưa lên">↑</button>
+                    <button type="button" class="icon-btn" data-pmove="${idx}" data-dir="1" ${idx === a.pillars.length - 1 ? "disabled" : ""} title="Đưa xuống">↓</button>
+                    <button type="button" class="icon-btn danger" data-pdel="${idx}" title="Xóa mục này">×</button>
+                  </div>
+                </div>
+                <div class="pillar-head-grid">
+                  <label class="field">
+                    <span>Số / Nhãn nhỏ</span>
+                    <input type="text" data-pnum="${idx}" value="${esc(p.num || "")}" placeholder="0${idx + 1}" />
+                  </label>
+                  <label class="field">
+                    <span>Tiêu đề (EN)</span>
+                    <input type="text" data-pten="${idx}" value="${esc(p.titleEn || "")}" />
+                  </label>
+                  <label class="field">
+                    <span>Tiêu đề (VI)</span>
+                    <input type="text" data-ptvi="${idx}" value="${esc(p.titleVi || "")}" />
+                  </label>
+                </div>
+                <div class="grid-2">
+                  ${rteFieldHtml(`ab-pben-${idx}`, "Mô tả chi tiết (EN)", p.bodyEn || "")}
+                  ${rteFieldHtml(`ab-pbvi-${idx}`, "Mô tả chi tiết (VI)", p.bodyVi || "")}
+                </div>
+              </div>`,
+                  )
+                  .join("")
+              : `<div class="hint">Chưa có mục nào. Bấm "+ Thêm mục mới" nếu bạn muốn thêm phần giới thiệu ở cuối trang About Us.</div>`
+          }
+        </div>
       </div>`;
 
+    function syncAboutPreview() {
+      const stage = $("ab-stage");
+      const shell = $("ab-stage-shell");
+      const photoBox = $("ab-stage-photo");
+      const img = $("ab-stage-img");
+      const copy = $("ab-stage-copy");
+      if (!stage || !photoBox || !img || !copy) return;
+
+      const isMob = aboutPreviewDevice === "mobile";
+      const isHomeCtx = aboutPreviewContext === "home";
+      const isVi = aboutPreviewLang === "vi";
+      const key = a.photo || "saigon-balcony";
+
+      stage.classList.toggle("is-mobile", isMob);
+      stage.setAttribute("data-photo-side", a.homePhotoSide === "right" ? "right" : "left");
+
+      const hiddenOnHome = isHomeCtx && a.showOnHome === false;
+      shell.classList.toggle("is-hidden-home", hiddenOnHome);
+      if ($("ab-stage-hidden-note")) $("ab-stage-hidden-note").hidden = !hiddenOnHome;
+
+      const ratioId = isMob ? a.photoRatioMobile || "4/5" : a.photoRatioPc || "4/5";
+      const ratioOpt = ABOUT_RATIO_OPTIONS.find((r) => r.id === ratioId) || ABOUT_RATIO_OPTIONS[0];
+      photoBox.classList.toggle("is-auto", ratioOpt.id === "auto");
+      photoBox.style.setProperty("--stage-ratio", ratioOpt.id === "auto" ? "auto" : ratioOpt.css);
+
+      img.setAttribute("style", photoImgStyle(key, isMob ? "mobile" : "desktop"));
+
+      const curAlign = ["left", "center", "right"].includes(a.textAlign) ? a.textAlign : "left";
+      copy.style.textAlign = curAlign;
+
+      const ebText = isHomeCtx
+        ? isVi
+          ? a.eyebrowHomeVi !== undefined
+            ? a.eyebrowHomeVi
+            : "SAU ỐNG KÍNH"
+          : a.eyebrowHomeEn !== undefined
+            ? a.eyebrowHomeEn
+            : "BEHIND THE LENS"
+        : isVi
+          ? a.eyebrowPageVi !== undefined
+            ? a.eyebrowPageVi
+            : "VỀ CHÚNG TÔI · SAU ỐNG KÍNH"
+          : a.eyebrowPageEn !== undefined
+            ? a.eyebrowPageEn
+            : "ABOUT US · BEHIND THE LENS";
+      const ebEl = $("ab-stage-eb");
+      ebEl.textContent = ebText;
+      ebEl.hidden = !ebText;
+
+      const tEl = $("ab-stage-title");
+      const tScale = (Number(a.titleScale) || 100) / 100;
+      tEl.textContent = (isVi ? a.titleVi : a.titleEn) || a.titleEn || a.titleVi || "";
+      tEl.style.fontSize = `${Math.round((isMob ? 17 : 18) * tScale)}px`;
+      tEl.style.fontWeight = a.titleBold ? "600" : "300";
+      tEl.style.fontStyle = a.titleItalic ? "italic" : "normal";
+
+      const bScale = (Number(a.bodyScale) || 100) / 100;
+      const bWeight = a.bodyBold ? "600" : "400";
+      const bStyle = a.bodyItalic ? "italic" : "normal";
+
+      const b1El = $("ab-stage-b1");
+      const b1Html = isVi ? a.body1Vi || "" : a.body1En || "";
+      b1El.innerHTML = sanitizeAdminHtml(b1Html);
+      b1El.hidden = !b1Html;
+      b1El.style.fontSize = `${(11.5 * bScale).toFixed(1)}px`;
+      b1El.style.fontWeight = bWeight;
+      b1El.style.fontStyle = bStyle;
+
+      const b2El = $("ab-stage-b2");
+      const b2Html = isVi ? a.body2Vi || "" : a.body2En || "";
+      const showB2 = (!isHomeCtx || a.homeShowBody2 !== false) && Boolean(b2Html);
+      b2El.innerHTML = sanitizeAdminHtml(b2Html);
+      b2El.hidden = !showB2;
+      b2El.style.fontSize = `${(11.5 * bScale).toFixed(1)}px`;
+      b2El.style.fontWeight = bWeight;
+      b2El.style.fontStyle = bStyle;
+
+      const qWrap = $("ab-stage-quotes");
+      const showQ = isHomeCtx && a.homeShowQuotes === true;
+      const q1Html = isVi ? a.quote1Vi || "" : a.quote1En || "";
+      const q2Html = isVi ? a.quote2Vi || "" : a.quote2En || "";
+      qWrap.innerHTML = showQ
+        ? [q1Html, q2Html]
+            .filter(Boolean)
+            .map((h) => `<div class="about-stage-quote">${sanitizeAdminHtml(h)}</div>`)
+            .join("")
+        : "";
+
+      const c1 = isVi
+        ? a.ctaPrimaryVi !== undefined
+          ? a.ctaPrimaryVi
+          : "Cùng trò chuyện"
+        : a.ctaPrimaryEn !== undefined
+          ? a.ctaPrimaryEn
+          : "Let's get to know each other";
+      const c2 = isHomeCtx
+        ? isVi
+          ? a.ctaHomeSecondaryVi !== undefined
+            ? a.ctaHomeSecondaryVi
+            : "Tìm hiểu thêm"
+          : a.ctaHomeSecondaryEn !== undefined
+            ? a.ctaHomeSecondaryEn
+            : "Our approach"
+        : isVi
+          ? a.ctaPageSecondaryVi !== undefined
+            ? a.ctaPageSecondaryVi
+            : "Xem Nhiếp ảnh"
+          : a.ctaPageSecondaryEn !== undefined
+            ? a.ctaPageSecondaryEn
+            : "View Photography";
+
+      const btnsEl = $("ab-stage-btns");
+      btnsEl.style.justifyContent = curAlign === "center" ? "center" : curAlign === "right" ? "flex-end" : "flex-start";
+      btnsEl.innerHTML =
+        (c1 ? `<span class="about-stage-btn">${esc(c1)}</span>` : "") +
+        (c2 ? `<span class="about-stage-btn light">${esc(c2)}</span>` : "");
+
+      if ($("ab-focal-summary")) {
+        $("ab-focal-summary").innerHTML = `Vùng ảnh hiện tại: <strong>${esc(photoFocalSummary(key))}</strong>`;
+      }
+    }
+
+    syncAboutPreview();
+
+    root.querySelectorAll("[data-ab-dev]").forEach((btn) => {
+      btn.onclick = () => {
+        aboutPreviewDevice = btn.dataset.abDev;
+        root.querySelectorAll("[data-ab-dev]").forEach((b) => b.classList.toggle("active", b.dataset.abDev === aboutPreviewDevice));
+        syncAboutPreview();
+      };
+    });
+    root.querySelectorAll("[data-ab-ctx]").forEach((btn) => {
+      btn.onclick = () => {
+        aboutPreviewContext = btn.dataset.abCtx;
+        root.querySelectorAll("[data-ab-ctx]").forEach((b) => b.classList.toggle("active", b.dataset.abCtx === aboutPreviewContext));
+        syncAboutPreview();
+      };
+    });
+    root.querySelectorAll("[data-ab-lang]").forEach((btn) => {
+      btn.onclick = () => {
+        aboutPreviewLang = btn.dataset.abLang;
+        root.querySelectorAll("[data-ab-lang]").forEach((b) => b.classList.toggle("active", b.dataset.abLang === aboutPreviewLang));
+        syncAboutPreview();
+      };
+    });
+
     $("about-focal").onclick = () => {
-      openFocalEditor(a.photo || "saigon-balcony", "Chỉnh vùng hiển thị & Zoom ảnh chân dung About Us");
+      const key = a.photo || "saigon-balcony";
+      openFocalEditor(
+        key,
+        "Chỉnh vùng hiển thị & Zoom ảnh About Us (xem trước đúng tỷ lệ khung PC & Mobile đang chọn)",
+        () => syncAboutPreview(),
+        { ...getAboutFocalFrameOpts(a, key), initialMode: aboutPreviewDevice },
+      );
     };
 
     $("about-upload").onchange = async (e) => {
@@ -2565,37 +3088,229 @@
       });
     };
 
+    $("ab-show-home").onchange = (e) => {
+      a.showOnHome = e.target.checked;
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-home-b2").onchange = (e) => {
+      a.homeShowBody2 = e.target.checked;
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-home-quotes").onchange = (e) => {
+      a.homeShowQuotes = e.target.checked;
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-ratio-pc").onchange = (e) => {
+      a.photoRatioPc = e.target.value;
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-ratio-mobile").onchange = (e) => {
+      a.photoRatioMobile = e.target.value;
+      markDirty(true);
+      syncAboutPreview();
+    };
+
+    root.querySelectorAll("[data-ab-side]").forEach((btn) => {
+      btn.onclick = () => {
+        a.homePhotoSide = btn.dataset.abSide;
+        root.querySelectorAll("[data-ab-side]").forEach((b) => b.classList.toggle("active", b.dataset.abSide === a.homePhotoSide));
+        markDirty(true);
+        syncAboutPreview();
+      };
+    });
+
+    root.querySelectorAll("[data-ab-align]").forEach((btn) => {
+      btn.onclick = () => {
+        a.textAlign = btn.dataset.abAlign;
+        root.querySelectorAll("[data-ab-align]").forEach((b) => b.classList.toggle("active", b.dataset.abAlign === a.textAlign));
+        markDirty(true);
+        syncAboutPreview();
+      };
+    });
+
+    $("ab-tscale").oninput = () => {
+      a.titleScale = Number($("ab-tscale").value);
+      $("ab-tscale-val").textContent = `${a.titleScale}%`;
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-tbold").onclick = () => {
+      a.titleBold = !a.titleBold;
+      $("ab-tbold").classList.toggle("active", a.titleBold);
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-titalic").onclick = () => {
+      a.titleItalic = !a.titleItalic;
+      $("ab-titalic").classList.toggle("active", a.titleItalic);
+      markDirty(true);
+      syncAboutPreview();
+    };
+
+    $("ab-bscale").oninput = () => {
+      a.bodyScale = Number($("ab-bscale").value);
+      $("ab-bscale-val").textContent = `${a.bodyScale}%`;
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-bbold").onclick = () => {
+      a.bodyBold = !a.bodyBold;
+      $("ab-bbold").classList.toggle("active", a.bodyBold);
+      markDirty(true);
+      syncAboutPreview();
+    };
+    $("ab-bitalic").onclick = () => {
+      a.bodyItalic = !a.bodyItalic;
+      $("ab-bitalic").classList.toggle("active", a.bodyItalic);
+      markDirty(true);
+      syncAboutPreview();
+    };
+
+    $("ab-reset-style").onclick = () => {
+      Object.assign(a, {
+        showOnHome: true,
+        homeShowBody2: true,
+        homeShowQuotes: false,
+        homePhotoSide: "left",
+        photoRatioPc: "4/5",
+        photoRatioMobile: "4/5",
+        textAlign: "left",
+        titleScale: 100,
+        titleBold: false,
+        titleItalic: false,
+        bodyScale: 100,
+        bodyBold: false,
+        bodyItalic: false,
+      });
+      markDirty(true);
+      render();
+      showToast("Đã đặt lại bố cục & kiểu chữ About Us về mặc định!");
+    };
+
     const bind = (id, key) => {
       $(id).oninput = () => {
         a[key] = $(id).value;
         markDirty(true);
+        syncAboutPreview();
       };
     };
+    bind("ab-eb-home-en", "eyebrowHomeEn");
+    bind("ab-eb-home-vi", "eyebrowHomeVi");
+    bind("ab-eb-page-en", "eyebrowPageEn");
+    bind("ab-eb-page-vi", "eyebrowPageVi");
     bind("ab-title-en", "titleEn");
     bind("ab-title-vi", "titleVi");
+    bind("ab-cta1-en", "ctaPrimaryEn");
+    bind("ab-cta1-vi", "ctaPrimaryVi");
+    bind("ab-cta2-home-en", "ctaHomeSecondaryEn");
+    bind("ab-cta2-home-vi", "ctaHomeSecondaryVi");
+    bind("ab-cta2-page-en", "ctaPageSecondaryEn");
+    bind("ab-cta2-page-vi", "ctaPageSecondaryVi");
+
     bindRte("ab-b1-en", (html) => {
       a.body1En = html;
+      syncAboutPreview();
     });
     bindRte("ab-b1-vi", (html) => {
       a.body1Vi = html;
+      syncAboutPreview();
     });
     bindRte("ab-b2-en", (html) => {
       a.body2En = html;
+      syncAboutPreview();
     });
     bindRte("ab-b2-vi", (html) => {
       a.body2Vi = html;
+      syncAboutPreview();
     });
     bindRte("ab-q1-en", (html) => {
       a.quote1En = html;
+      syncAboutPreview();
     });
     bindRte("ab-q1-vi", (html) => {
       a.quote1Vi = html;
+      syncAboutPreview();
     });
     bindRte("ab-q2-en", (html) => {
       a.quote2En = html;
+      syncAboutPreview();
     });
     bindRte("ab-q2-vi", (html) => {
       a.quote2Vi = html;
+      syncAboutPreview();
+    });
+
+    // Bottom pillars editor
+    $("ab-show-pillars").onchange = (e) => {
+      a.showPillars = e.target.checked;
+      markDirty(true);
+    };
+
+    $("ab-add-pillar").onclick = () => {
+      const nextNum = String(a.pillars.length + 1).padStart(2, "0");
+      a.pillars.push({
+        num: nextNum,
+        titleEn: "New highlight",
+        titleVi: "Điểm nổi bật mới",
+        bodyEn: "",
+        bodyVi: "",
+      });
+      a.showPillars = true;
+      markDirty(true);
+      render();
+    };
+
+    root.querySelectorAll("[data-pmove]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.pmove);
+        const j = i + Number(btn.dataset.dir);
+        if (j < 0 || j >= a.pillars.length) return;
+        [a.pillars[i], a.pillars[j]] = [a.pillars[j], a.pillars[i]];
+        markDirty(true);
+        render();
+      };
+    });
+
+    root.querySelectorAll("[data-pdel]").forEach((btn) => {
+      btn.onclick = () => {
+        const i = Number(btn.dataset.pdel);
+        if (!confirm(`Xóa mục "${a.pillars[i].titleVi || a.pillars[i].titleEn || `#${i + 1}`}" ở cuối trang About Us?`)) return;
+        a.pillars.splice(i, 1);
+        markDirty(true);
+        render();
+      };
+    });
+
+    root.querySelectorAll("[data-pnum]").forEach((inp) => {
+      inp.oninput = () => {
+        a.pillars[Number(inp.dataset.pnum)].num = inp.value;
+        markDirty(true);
+      };
+    });
+    root.querySelectorAll("[data-pten]").forEach((inp) => {
+      inp.oninput = () => {
+        a.pillars[Number(inp.dataset.pten)].titleEn = inp.value;
+        markDirty(true);
+      };
+    });
+    root.querySelectorAll("[data-ptvi]").forEach((inp) => {
+      inp.oninput = () => {
+        a.pillars[Number(inp.dataset.ptvi)].titleVi = inp.value;
+        markDirty(true);
+      };
+    });
+
+    a.pillars.forEach((p, idx) => {
+      bindRte(`ab-pben-${idx}`, (html) => {
+        p.bodyEn = html;
+      });
+      bindRte(`ab-pbvi-${idx}`, (html) => {
+        p.bodyVi = html;
+      });
     });
   }
 
