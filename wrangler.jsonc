@@ -18,7 +18,7 @@
     "binding": "ASSETS",
     "html_handling": "auto-trailing-slash",
     "not_found_handling": "404-page",
-    "run_worker_first": ["/api/*", "/media/*", "/assets/photos/*", "/assets/videos/*", "/about-me", "/about-me/*"]
+    "run_worker_first": ["/api/*", "/media/*", "/assets/photos/*", "/assets/videos/*", "/about-me", "/about-me/*", "/portfolio/story", "/portfolio/story/*"]
   },
   "preview_urls": true,
   "previews": {}
