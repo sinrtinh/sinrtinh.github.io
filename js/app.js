@@ -2990,6 +2990,7 @@ function renderStoryPage() {
   }
   activeStorySlug = story.slug;
   filter = story.cat;
+  document.title = `${story[lang] || story.en} — SINX PHOTO`;
 
   const coverDate = lang === "vi" ? story.dateVi || story.metaVi : story.dateEn || story.metaEn;
   const setTabsHtml = sets
@@ -3911,6 +3912,7 @@ function renderBlogPage() {
   activeBlogId = postParam && posts.some((p) => p.id === postParam) ? postParam : null;
   if (activeBlogId) {
     const post = posts.find((p) => p.id === activeBlogId);
+    document.title = `${post[lang] || post.en} — SINX PHOTO`;
     const rawBody = lang === "vi" ? post.bodyVi : post.bodyEn;
     const bodyHtml = Array.isArray(rawBody)
       ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
