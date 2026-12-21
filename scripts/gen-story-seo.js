@@ -1,15 +1,36 @@
-// Regenerates the STORY_SEO & BLOG_SEO blocks in worker.js + album & blog URLs in sitemap.xml from js/config.js.
+// Regenerates:
+// 1. STORY_SEO & BLOG_SEO in worker.js (including static body text for SSR <main>)
+// 2. All 25 URLs in sitemap.xml
+// 3. Unique og:title / og:description / og:url + rich static HTML inside <main id="main"> across all 13 public routes
 // Usage: node scripts/gen-story-seo.js
-const vm = require("vm"), fs = require("fs"), path = require("path");
+const vm = require("vm");
+const fs = require("fs");
+const path = require("path");
+
 const root = path.join(__dirname, "..");
-const ctx = { window: {}, console }; vm.createContext(ctx);
+const ctx = { window: {}, console };
+vm.createContext(ctx);
 vm.runInContext(
   fs.readFileSync(path.join(root, "js/config.js"), "utf8") +
     ';this.__C=(typeof SINX_CONFIG!=="undefined"?SINX_CONFIG:(typeof CONFIG!=="undefined"?CONFIG:Object.values(window)[0]));',
   ctx
 );
 const C = ctx.__C;
-const catName = { wedding: "Wedding Day", couple: "Couple Session", pre: "Pre-Wedding", film: "Analog Film" };
+
+function esc(str) {
+  return String(str || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+const catName = {
+  wedding: "Wedding Day",
+  couple: "Couple Session",
+  pre: "Pre-Wedding",
+  film: "Analog Film",
+};
 
 const storyMap = {};
 for (const s of C.stories || []) {
@@ -17,13 +38,17 @@ for (const s of C.stories || []) {
   const base = String(p.base || "").replace(/^\/assets\//, "/media/");
   const title = `${s.en} — ${catName[s.cat] || "Story"} | SINX PHOTO`;
   const desc = String(
-    s.de || `${s.en} — ${catName[s.cat] || "photo story"} by SINX PHOTO, documentary wedding photographer in ${s.dateEn || "Vietnam"}.`
+    s.de ||
+      `${s.en} — ${catName[s.cat] || "photo story"} by SINX PHOTO, documentary wedding photographer in ${s.dateEn || "Vietnam"}.`
   ).slice(0, 300);
   storyMap[s.slug] = {
     title,
     desc,
+    descVi: String(s.dv || "").slice(0, 300),
     image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
     place: s.dateEn || "",
+    category: catName[s.cat] || "Story",
+    photoCount: Array.isArray(s.photos) ? s.photos.length : 0,
   };
 }
 
@@ -34,11 +59,13 @@ for (const b of C.blogPosts || []) {
   const base = String(p.base || "").replace(/^\/assets\//, "/media/");
   const title = `${b.en} | SINX PHOTO Journal`;
   const desc = String(b.de || `${b.en} — photography guide & wedding stories by SINX PHOTO in Vietnam.`).slice(0, 300);
+  const paras = Array.isArray(b.bodyEn) ? b.bodyEn.map((x) => String(x || "").trim()).filter(Boolean) : [];
   blogMap[b.id] = {
     title,
     desc,
     image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
     date: b.date || "",
+    paragraphs: paras.slice(0, 6),
   };
 }
 
@@ -55,20 +82,280 @@ w = /\/\/ STORY_SEO:BEGIN[\s\S]*?\/\/ STORY_SEO:END/.test(w)
   : w.replace(/(const SAFE_MEDIA_KEY_RE[^\n]*\n)/, `$1\n${block}\n`);
 fs.writeFileSync(wp, w);
 
+// Build rich, crawlable static HTML per route (replaced immediately by js/app.js on load)
+const storiesListHtml = (C.stories || [])
+  .map(
+    (s) =>
+      `<li><a href="/portfolio/story/?id=${esc(s.slug)}">${esc(s.en)}</a> (${esc(catName[s.cat] || s.cat)} · ${esc(
+        s.dateEn
+      )}) — ${esc(s.de)}</li>`
+  )
+  .join("\n          ");
+
+const blogsListHtml = (C.blogPosts || [])
+  .map((b) => `<li><a href="/blog/?post=${esc(b.id)}">${esc(b.en)}</a> — ${esc(b.de)}</li>`)
+  .join("\n          ");
+
+const packagesHtml = (C.packages || [])
+  .map((p) => {
+    const inc = Array.isArray(p.includesEn) ? p.includesEn.map((x) => `<li>${esc(x)}</li>`).join("") : "";
+    return `<article><h2>${esc(p.titleEn)} (${esc(p.tagEn)})</h2><p><strong>${esc(p.priceEn)}</strong> · ${esc(
+      p.durationEn
+    )}</p><p>${esc(p.descEn)}</p>${inc ? `<ul>${inc}</ul>` : ""}</article>`;
+  })
+  .join("\n        ");
+
+const faqHtml = (C.faqItems || [])
+  .map((f) => `<article><h2>${esc(f.qEn)}</h2><p>${esc(f.aEn)}</p><p>${esc(f.aVi)}</p></article>`)
+  .join("\n        ");
+
+const filmsHtml = (C.weddingFilms || [])
+  .map((f) => `<article><h2>${esc(f.en)}</h2><p>${esc(f.tagEn)} · ${esc(f.duration)}</p><p>${esc(f.de)}</p></article>`)
+  .join("\n        ");
+
+const destHtml = ((C.international && C.international.destinations) || [])
+  .map((d) => `<li><strong>${esc(d.nameEn)}:</strong> ${esc(d.noteEn)}</li>`)
+  .join("\n          ");
+
+const stepsHtml = ((C.international && C.international.steps) || [])
+  .map((s) => `<li><strong>${esc(s.titleEn)}:</strong> ${esc(s.bodyEn)}</li>`)
+  .join("\n          ");
+
+const pillarsHtml = ((C.about && C.about.pillars) || [])
+  .map((p) => `<article><h2>${esc(p.num)} · ${esc(p.titleEn)}</h2><p>${esc(p.bodyEn)}</p><p>${esc(p.bodyVi)}</p></article>`)
+  .join("\n        ");
+
+const contact = C.contact || {};
+const about = C.about || {};
+
+const routeStaticMain = {
+  "index.html": `
+      <section class="section">
+        <h1>SINX PHOTO — Documentary Wedding &amp; Couple Photographer in Saigon, Vietnam</h1>
+        <p>Unscripted moments, honest emotions. Documentary wedding day, Ao Dai couple, pre-wedding, and intimate elopement photography &amp; wedding films based in Ho Chi Minh City (Saigon), available across Vietnam (Da Lat, Hoi An, Da Nang, Phu Quoc, Ha Long) and worldwide.</p>
+        <h2>About Tinh &amp; SINX PHOTO</h2>
+        <p>${esc(about.body1En)}</p>
+        <p>${esc(about.body1Vi)}</p>
+        <h2>Selected Photography Stories</h2>
+        <ul>
+          ${storiesListHtml}
+        </ul>
+        <h2>Journal &amp; Guides</h2>
+        <ul>
+          ${blogsListHtml}
+        </ul>
+        <p><a href="/about-us/">About Us</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/international/">For International Couples</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+      </section>`,
+
+  "about-us/index.html": `
+      <section class="section">
+        <span class="eyebrow">${esc(about.eyebrowPageEn || "ABOUT US · SINX PHOTO")}</span>
+        <h1>${esc(about.titleEn)}</h1>
+        <p>${esc(about.body1En)}</p>
+        <p>${esc(about.body2En)}</p>
+        <blockquote>${esc(about.quote1En)}</blockquote>
+        <blockquote>${esc(about.quote2En)}</blockquote>
+        <p>${esc(about.body1Vi)} ${esc(about.body2Vi)}</p>
+        ${pillarsHtml}
+        <p><a href="/contact/">Book a session with SINX PHOTO</a> · <a href="/portfolio/photography/">Explore our wedding photography portfolio</a></p>
+      </section>`,
+
+  "contact/index.html": `
+      <section class="section">
+        <span class="eyebrow">CONTACT &amp; BOOKING · SAIGON, VIETNAM</span>
+        <h1>Book Your Wedding, Couple, or Elopement Photographer in Vietnam</h1>
+        <p>Tell us about your wedding day, Ao Dai couple session, pre-wedding shoot, or intimate elopement in Saigon, Da Lat, Hoi An, Da Nang, Phu Quoc, or anywhere worldwide. Bilingual English &amp; Vietnamese communication.</p>
+        <p>Liên hệ đặt lịch chụp phóng sự ngày cưới, pre-wedding, cặp đôi Áo Dài hoặc elopement tại Sài Gòn và khắp Việt Nam.</p>
+        <h2>Direct Contact Channels</h2>
+        <ul>
+          <li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>
+          <li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li>
+          <li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li>
+          <li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li>
+          <li>Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide &amp; worldwide</li>
+          <li>Response time: ${esc(contact.responseTimeEn)} (${esc(contact.responseTimeVi)})</li>
+        </ul>
+        <p><a href="/services/">View Services &amp; Starting Rates</a> · <a href="/portfolio/photography/">View Photography Stories</a> · <a href="/faq/">Read FAQ</a></p>
+      </section>`,
+
+  "services/index.html": `
+      <section class="section">
+        <span class="eyebrow">SERVICES &amp; PRICING · VIETNAM WEDDING PHOTOGRAPHER</span>
+        <h1>Wedding, Couple, Ao Dai &amp; Elopement Photography Packages</h1>
+        <p>Transparent starting rates in USD and VND for documentary wedding photography, pre-wedding shoots, Saigon Ao Dai couple sessions, and destination elopements across Vietnam.</p>
+        ${packagesHtml}
+        <p><a href="/contact/">Inquire for availability &amp; custom quotes</a> · <a href="/international/">Guide for International Couples</a></p>
+      </section>`,
+
+  "portfolio/index.html": `
+      <section class="section">
+        <h1>Portfolio — Documentary Wedding Photography &amp; Films in Vietnam</h1>
+        <p>Explore wedding day reportage, Saigon &amp; Hoi An couple stories, Da Lat pre-wedding shoots, analog film series, and documentary wedding films by SINX PHOTO.</p>
+        <ul>
+          ${storiesListHtml}
+        </ul>
+        <p><a href="/portfolio/photography/">All Photography Galleries</a> · <a href="/portfolio/videography/">Wedding Films</a></p>
+      </section>`,
+
+  "portfolio/photography/index.html": `
+      <section class="section">
+        <h1>Wedding &amp; Couple Photography Galleries — SINX PHOTO Vietnam</h1>
+        <p>Full documentary wedding day stories, Saigon Ao Dai couple sessions, Da Nang &amp; Hoi An coastal shoots, Da Lat pre-wedding stories, and 35mm analog film galleries.</p>
+        <ul>
+          ${storiesListHtml}
+        </ul>
+        <p><a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Book Your Session</a></p>
+      </section>`,
+
+  "portfolio/videography/index.html": `
+      <section class="section">
+        <h1>Documentary Wedding Films — SINX PHOTO Saigon</h1>
+        <p>Story-led wedding and elopement films crafted around real voices, heartfelt vows, and natural emotion in Saigon and across Vietnam.</p>
+        ${filmsHtml}
+        <p><a href="/portfolio/photography/">Explore Photography Stories</a> · <a href="/contact/">Inquire for Wedding Film</a></p>
+      </section>`,
+
+  "international/index.html": `
+      <section class="section">
+        <h1>For International Couples Visiting Vietnam — SINX PHOTO</h1>
+        <p>Planning a couple photoshoot, Saigon Ao Dai session, engagement, or destination wedding in Vietnam from abroad? SINX PHOTO offers fluent bilingual English–Vietnamese guidance, remote planning, Ao Dai &amp; makeup coordination, and fast online gallery delivery.</p>
+        <h2>Popular Vietnam Destinations</h2>
+        <ul>
+          ${destHtml}
+        </ul>
+        <h2>How Remote Booking Works</h2>
+        <ol>
+          ${stepsHtml}
+        </ol>
+        <p><a href="/services/">View Packages in USD</a> · <a href="/contact/">Start Planning Your Vietnam Shoot</a></p>
+      </section>`,
+
+  "blog/index.html": `
+      <section class="section">
+        <h1>Journal &amp; Guides — SINX PHOTO Vietnam</h1>
+        <p>Practical guides for planning a Saigon Ao Dai couple session, documentary wedding photography notes, black &amp; white film reflections, and intimate elopement tips in Vietnam.</p>
+        <ul>
+          ${blogsListHtml}
+        </ul>
+      </section>`,
+
+  "info/index.html": `
+      <section class="section">
+        <h1>Information &amp; Quick Links — SINX PHOTO</h1>
+        <p>Everything you need to plan your wedding or couple photography session in Saigon and across Vietnam.</p>
+        <ul>
+          <li><a href="/about-us/">About Us — Meet Tinh &amp; SINX PHOTO</a></li>
+          <li><a href="/services/">Services &amp; Pricing (USD / VND)</a></li>
+          <li><a href="/international/">Guide for International Couples in Vietnam</a></li>
+          <li><a href="/faq/">Frequently Asked Questions</a></li>
+          <li><a href="/contact/">Contact &amp; Booking</a></li>
+        </ul>
+      </section>`,
+
+  "faq/index.html": `
+      <section class="section">
+        <h1>Frequently Asked Questions — SINX PHOTO</h1>
+        <p>Common questions about documentary wedding photography, posing, Saigon Ao Dai couple sessions, travel across Vietnam, booking, and photo delivery.</p>
+        ${faqHtml}
+        <p><a href="/contact/">Still have questions? Contact SINX PHOTO</a></p>
+      </section>`,
+
+  "follow/index.html": `
+      <section class="section">
+        <h1>Follow SINX PHOTO — Recent Wedding &amp; Couple Stories</h1>
+        <p>Follow our latest documentary wedding stories, Saigon couple shoots, and analog film frames on Instagram and Facebook, or reach out directly on WhatsApp.</p>
+        <ul>
+          <li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li>
+          <li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li>
+          <li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li>
+          <li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>
+        </ul>
+      </section>`,
+
+  "privacy/index.html": `
+      <section class="section">
+        <h1>Privacy Policy — SINX PHOTO</h1>
+        <p>How SINX PHOTO handles inquiry contact details, client photo galleries, image usage consent, and data privacy requests. For privacy inquiries or photo removal requests, email <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a>.</p>
+      </section>`,
+};
+
+// Update privacy description so it isn't duplicate of homepage
+const privacyPath = path.join(root, "privacy/index.html");
+let privHtml = fs.readFileSync(privacyPath, "utf8");
+privHtml = privHtml.replace(
+  /<meta\s+name="description"\s+content="[^"]*"\s*\/>/s,
+  '<meta name="description" content="Privacy policy for SINX PHOTO — how we handle booking inquiries, private client photo galleries, and client image consent." />'
+);
+fs.writeFileSync(privacyPath, privHtml);
+
+let updatedHtmlCount = 0;
+for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
+  const fullPath = path.join(root, relPath);
+  if (!fs.existsSync(fullPath)) continue;
+  let html = fs.readFileSync(fullPath, "utf8");
+
+  const titleMatch = html.match(/<title>([^<]+)<\/title>/);
+  const descMatch = html.match(/<meta\s+name="description"\s+content="([^"]+)"/s);
+  const canonMatch = html.match(/<link\s+rel="canonical"\s+href="([^"]+)"/);
+
+  if (titleMatch) {
+    html = html.replace(
+      /<meta\s+property="og:title"\s+content="[^"]*"\s*\/>/s,
+      `<meta property="og:title" content="${titleMatch[1]}" />`
+    );
+  }
+  if (descMatch) {
+    html = html.replace(
+      /<meta\s+property="og:description"\s+content="[^"]*"\s*\/>/s,
+      `<meta property="og:description" content="${descMatch[1]}" />`
+    );
+  }
+  if (canonMatch) {
+    html = html.replace(
+      /<meta\s+property="og:url"\s+content="[^"]*"\s*\/>/s,
+      `<meta property="og:url" content="${canonMatch[1]}" />`
+    );
+  }
+
+  const mainContent = `<main id="main"><!-- SEO_STATIC:BEGIN -->${staticInner}\n    <!-- SEO_STATIC:END --></main>`;
+  if (/<main id="main">[\s\S]*?<\/main>/.test(html)) {
+    html = html.replace(/<main id="main">[\s\S]*?<\/main>/, mainContent);
+  }
+  fs.writeFileSync(fullPath, html);
+  updatedHtmlCount++;
+}
+
+// Rebuild sitemap.xml with today's lastmod across all 25 URLs
 const today = new Date().toISOString().slice(0, 10);
-const sp = path.join(root, "sitemap.xml");
-let x = fs
-  .readFileSync(sp, "utf8")
-  .replace(/\s*<url><loc>https:\/\/sinxphoto\.com\/portfolio\/story\/\?id=[^<]*<\/loc>[^\n]*<\/url>/g, "")
-  .replace(/\s*<url><loc>https:\/\/sinxphoto\.com\/blog\/\?post=[^<]*<\/loc>[^\n]*<\/url>/g, "");
+const staticRoutes = [
+  "https://sinxphoto.com/",
+  "https://sinxphoto.com/portfolio/",
+  "https://sinxphoto.com/portfolio/photography/",
+  "https://sinxphoto.com/portfolio/videography/",
+  "https://sinxphoto.com/international/",
+  "https://sinxphoto.com/services/",
+  "https://sinxphoto.com/blog/",
+  "https://sinxphoto.com/info/",
+  "https://sinxphoto.com/about-us/",
+  "https://sinxphoto.com/faq/",
+  "https://sinxphoto.com/contact/",
+  "https://sinxphoto.com/follow/",
+  "https://sinxphoto.com/privacy/",
+];
+const storyUrls = Object.keys(storyMap).map((k) => `https://sinxphoto.com/portfolio/story/?id=${k}`);
+const blogUrls = Object.keys(blogMap).map((k) => `https://sinxphoto.com/blog/?post=${k}`);
+const allUrls = [...staticRoutes, ...storyUrls, ...blogUrls];
 
-const storyUrls = Object.keys(storyMap).map(
-  (k) => `  <url><loc>https://sinxphoto.com/portfolio/story/?id=${k}</loc><lastmod>${today}</lastmod></url>`
-);
-const blogUrls = Object.keys(blogMap).map(
-  (k) => `  <url><loc>https://sinxphoto.com/blog/?post=${k}</loc><lastmod>${today}</lastmod></url>`
-);
-x = x.replace("</urlset>", [...storyUrls, ...blogUrls].join("\n") + "\n</urlset>");
-fs.writeFileSync(sp, x);
+const sitemapXml =
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
+  allUrls.map((u) => `  <url><loc>${u}</loc><lastmod>${today}</lastmod></url>`).join("\n") +
+  `\n</urlset>\n`;
+fs.writeFileSync(path.join(root, "sitemap.xml"), sitemapXml);
 
-console.log("stories:", Object.keys(storyMap).length, "blogs:", Object.keys(blogMap).length);
+console.log({
+  updatedHtmlCount,
+  stories: Object.keys(storyMap).length,
+  blogs: Object.keys(blogMap).length,
+  sitemapTotal: allUrls.length,
+});

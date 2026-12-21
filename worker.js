@@ -46,50 +46,74 @@ const STORY_SEO = {
   "ben-lily-saigon": {
     "title": "Ben & Lily | Saigon — Couple Session | SINX PHOTO",
     "desc": "An afternoon wandering from blossom-lined riverside paths to vintage Saigon apartments, bustling old markets, and temple courtyards.",
+    "descVi": "Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.",
     "image": "https://sinxphoto.com/media/photos/ben-lily-03-1600.jpg",
-    "place": "Saigon, Vietnam"
+    "place": "Saigon, Vietnam",
+    "category": "Couple Session",
+    "photoCount": 40
   },
   "bhuvan-chetna-saigon": {
     "title": "Bhuvan & Chetna | Saigon — Couple Session | SINX PHOTO",
     "desc": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
+    "descVi": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
     "image": "https://sinxphoto.com/media/photos/bhuvan-chetna-03-1600.jpg",
-    "place": "Saigon, Vietnam"
+    "place": "Saigon, Vietnam",
+    "category": "Couple Session",
+    "photoCount": 16
   },
   "irfan-atikah-danang-hoian": {
     "title": "Irfan & Atikah | Da Nang & Hoi An — Couple Session | SINX PHOTO",
     "desc": "From breezy white-linen moments along Da Nang’s ocean shore to moody black outfits amidst lush hillsides and glowing Hoi An lantern streets at dusk.",
+    "descVi": "Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
     "image": "https://sinxphoto.com/media/photos/irfan-atikah-90-1600.jpg",
-    "place": "Da Nang & Hoi An, Vietnam"
+    "place": "Da Nang & Hoi An, Vietnam",
+    "category": "Couple Session",
+    "photoCount": 96
   },
   "phong-thanh-saigon": {
     "title": "Phong & Thanh | Intimate wedding in Saigon — Wedding Day | SINX PHOTO",
     "desc": "From quiet afternoon preparations and candlelight portraits to heartfelt vows beneath ‘Happily ever after’, origami cranes, and an intimate night celebration in Saigon.",
+    "descVi": "Từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng tại Sài Gòn.",
     "image": "https://sinxphoto.com/media/photos/phong-thanh-50-1600.jpg",
-    "place": "Saigon, Vietnam"
+    "place": "Saigon, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 74
   },
   "minh-uyen-saigon": {
     "title": "Minh & Uyen | Intimate Saigon — Wedding Day | SINX PHOTO",
     "desc": "A candlelit intimate wedding in Saigon — from quiet anticipation and emotional private vows to dramatic spotlight portraits under ‘Everything, In time’ and a joyful evening celebration.",
+    "descVi": "Một tiệc cưới thân mật lung linh ánh nến tại Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh dưới ánh đèn sân khấu và đêm tiệc đầy cảm xúc.",
     "image": "https://sinxphoto.com/media/photos/minh-uyen-20-1600.jpg",
-    "place": "Saigon, Vietnam"
+    "place": "Saigon, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 53
   },
   "nhat-khanh-special-ceremony": {
     "title": "Nhat & Khanh | Special Ceremony — Wedding Day | SINX PHOTO",
     "desc": "A radiant Vietnamese traditional tea ceremony and sunlit tropical garden vows — filled with bold crimson florals, heartfelt family blessings, a surprise cat cutout witness, and an unforgettable shower of flower petals.",
+    "descVi": "Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.",
     "image": "https://sinxphoto.com/media/photos/nhat-khanh-75-1600.jpg",
-    "place": "Saigon, Vietnam"
+    "place": "Saigon, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 88
   },
   "binh-ha-dalat": {
     "title": "Binh & Ha | Dalat — Pre-Wedding | SINX PHOTO",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening streets.",
+    "descVi": "Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.",
     "image": "https://sinxphoto.com/media/photos/binh-ha-06-1600.jpg",
-    "place": "Dalat, Vietnam"
+    "place": "Dalat, Vietnam",
+    "category": "Pre-Wedding",
+    "photoCount": 22
   },
   "monochrome-saigon": {
     "title": "Things Words Cannot Say — Analog Film | SINX PHOTO",
     "desc": "When color steps aside, gesture, texture, and quiet expression carry the entire story.",
+    "descVi": "Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.",
     "image": "https://sinxphoto.com/media/photos/saigon-balcony-1600.jpg",
-    "place": "35mm & Medium Format · Saigon"
+    "place": "35mm & Medium Format · Saigon",
+    "category": "Analog Film",
+    "photoCount": 8
   }
 };
 const BLOG_SEO = {
@@ -97,25 +121,41 @@ const BLOG_SEO = {
     "title": "Why unscripted moments age better than poses | SINX PHOTO Journal",
     "desc": "Notes on slowing down on your wedding morning so the people you love stay at the center of every frame.",
     "image": "https://sinxphoto.com/media/photos/saigon-apartment-1600.jpg",
-    "date": "2026 · Saigon"
+    "date": "2026 · Saigon",
+    "paragraphs": [
+      "Years after the wedding day, the frames couples return to most are rarely the ones where everyone stood stiffly looking at the lens. They are the glance between parents during the tea ceremony, a quiet laugh before walking down the aisle, and hands held tightly under the table.",
+      "Documentary photography is not about stepping back and doing nothing; it is about reading the rhythm of the room, anticipating emotion, and giving you gentle guidance only when it truly helps."
+    ]
   },
   "ao-dai-saigon-guide": {
     "title": "Planning an Ao Dai couple session in Saigon (for international visitors) | SINX PHOTO Journal",
     "desc": "Everything overseas couples should know about best hours, iconic old apartments, and renting Ao Dai in Ho Chi Minh City.",
     "image": "https://sinxphoto.com/media/photos/saigon-blossoms-1600.jpg",
-    "date": "2026 · Travel Guide"
+    "date": "2026 · Travel Guide",
+    "paragraphs": [
+      "Saigon offers an unforgettable contrast for couples visiting Vietnam: heritage yellow-and-teal apartment balconies tucked minutes away from a modern riverfront skyline.",
+      "Starting early around 6:30 AM or catching golden hour from 3:30 PM gives you gentle light, cooler air, and quiet streets. We also share trusted local Ao Dai rental boutiques and makeup artists who speak English so you can travel light."
+    ]
   },
   "black-and-white": {
     "title": "The quiet honesty of black & white frames | SINX PHOTO Journal",
     "desc": "When color steps aside, gesture, texture, and expression carry the entire story.",
     "image": "https://sinxphoto.com/media/photos/saigon-balcony-1600.jpg",
-    "date": "2026 · Notes"
+    "date": "2026 · Notes",
+    "paragraphs": [
+      "Some moments feel timeless the second they happen. Stripping away distractions in monochrome draws the eye straight to a tear, a warm embrace, or the grain of afternoon light across a room.",
+      "Every Sinx Photographer gallery blends warm, true-to-life color photographs with carefully curated black-and-white frames so your story feels cohesive from morning to late night."
+    ]
   },
   "intimate-elopement": {
     "title": "Designing an intimate elopement in Vietnam that feels like you | SINX PHOTO Journal",
     "desc": "How smaller celebrations create space for meaningful vows and unhurried memories.",
     "image": "https://sinxphoto.com/media/photos/saigon-riverside-1600.jpg",
-    "date": "2026 · Elopement"
+    "date": "2026 · Elopement",
+    "paragraphs": [
+      "An elopement can mean just the two of you by the ocean at sunrise, or a long dinner table with twenty of your closest people. There is no single template to follow.",
+      "Start with the atmosphere you love most, keep the schedule unhurried, and let the photography preserve the quiet warmth of the day as it unfolds."
+    ]
   }
 };
 // STORY_SEO:END
@@ -841,6 +881,9 @@ async function handleStorySeo(request, env, url) {
     author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");
 
+  const storyName = seo.title.replace(/ \| SINX PHOTO$/, "");
+  const staticStoryMain = `<section class="section"><span class="eyebrow">${escHtml(seo.category || "Story")} · ${escHtml(seo.place || "Vietnam")}</span><h1>${escHtml(storyName)}</h1><p>${escHtml(seo.desc)}</p>${seo.descVi ? `<p>${escHtml(seo.descVi)}</p>` : ""}<p><img src="${escHtml(seo.image)}" alt="${escHtml(storyName)} — SINX PHOTO" /></p><p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/contact/">Book a session with SINX PHOTO</a></p></section>`;
+
   const res = new HTMLRewriter()
     .on("title", { element(el) { el.setInnerContent(seo.title); } })
     .on('meta[name="description"]', setContent(seo.desc))
@@ -852,6 +895,7 @@ async function handleStorySeo(request, env, url) {
     .on('meta[property="og:image:height"]', { element(el) { el.remove(); } })
     .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", pageUrl); } })
     .on("head", { element(el) { el.append(`<script type="application/ld+json">${jsonLd}</script>`, { html: true }); } })
+    .on("main#main", { element(el) { el.setInnerContent(staticStoryMain, { html: true }); } })
     .transform(assetRes);
   const headers = new Headers(res.headers);
   headers.set("Cache-Control", "public, max-age=0, must-revalidate");
@@ -867,16 +911,22 @@ async function handleBlogSeo(request, env, url) {
 
   const pageUrl = `https://sinxphoto.com/blog/?post=${encodeURIComponent(slug)}`;
   const setContent = (value) => ({ element(el) { el.setAttribute("content", value); } });
+  const headline = seo.title.replace(/ \| SINX PHOTO Journal$/, "");
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
     "@type": "BlogPosting",
-    headline: seo.title.replace(/ \| SINX PHOTO Journal$/, ""),
+    headline,
     description: seo.desc,
     url: pageUrl,
     image: seo.image,
     author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
     publisher: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");
+
+  const parasHtml = Array.isArray(seo.paragraphs)
+    ? seo.paragraphs.map((p) => `<p>${escHtml(p)}</p>`).join("")
+    : "";
+  const staticBlogMain = `<article class="section"><span class="eyebrow">SINX PHOTO JOURNAL${seo.date ? ` · ${escHtml(seo.date)}` : ""}</span><h1>${escHtml(headline)}</h1><p>${escHtml(seo.desc)}</p><p><img src="${escHtml(seo.image)}" alt="${escHtml(headline)} — SINX PHOTO" /></p>${parasHtml}<p><a href="/blog/">All Journal Guides</a> · <a href="/contact/">Contact SINX PHOTO</a></p></article>`;
 
   const res = new HTMLRewriter()
     .on("title", { element(el) { el.setInnerContent(seo.title); } })
@@ -890,6 +940,7 @@ async function handleBlogSeo(request, env, url) {
     .on('meta[property="og:image:height"]', { element(el) { el.remove(); } })
     .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", pageUrl); } })
     .on("head", { element(el) { el.append(`<script type="application/ld+json">${jsonLd}</script>`, { html: true }); } })
+    .on("main#main", { element(el) { el.setInnerContent(staticBlogMain, { html: true }); } })
     .transform(assetRes);
   const headers = new Headers(res.headers);
   headers.set("Cache-Control", "public, max-age=0, must-revalidate");
