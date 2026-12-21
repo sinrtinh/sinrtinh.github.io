@@ -97,6 +97,15 @@ const STORY_SEO = {
     "category": "Wedding Day",
     "photoCount": 88
   },
+  "jack-jenna-danang": {
+    "title": "Jack & Jenna | Wedding Destinations in Da Nang — Wedding Day | SINX PHOTO",
+    "desc": "A joyful destination wedding on the shores of Da Nang — from champagne toasts in conical hats overlooking the bay to heartfelt garden portraits, a fairy-lit beachfront dinner, an electric Vietnamese lion dance, and barefoot dancing on the sand.",
+    "descVi": "Một đám cưới điểm đến đầy rực rỡ bên bờ biển Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung đôi lứa giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng sôi động đến đêm nhảy chân trần trên cát.",
+    "image": "https://sinxphoto.com/media/photos/jack-jenna-14-1600.jpg",
+    "place": "Da Nang, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 49
+  },
   "binh-ha-dalat": {
     "title": "Binh & Ha | Dalat — Pre-Wedding | SINX PHOTO",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening streets.",
