@@ -9276,7 +9276,7 @@ window.SINX_CONFIG = {
    * Mỗi bộ ảnh có trang Gallery riêng kiểu Pixieset: ảnh bìa full-screen + thanh chia phần (sets) + lưới ảnh Masonry tự nhiên.
    * Khi bạn thêm ảnh thật mới (không cần ghi `aspect`), website tự giữ đúng tỉ lệ ngang/dọc gốc của từng tấm ảnh.
    */
-  storiesRevision: 13,
+  storiesRevision: 14,
 
   stories: [
     {

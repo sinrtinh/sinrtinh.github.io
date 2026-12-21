@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 13);
+  const targetRev = Number(CFG.storiesRevision || 14);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -480,6 +480,20 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, quanThuy);
       else next.unshift(quanThuy);
     }
+  }
+  if (rev < 14) {
+    next = next.map((s) => {
+      if (!s || s.slug !== "quan-thuy-saigon") return s;
+      const sets = Array.isArray(s.sets)
+        ? s.sets
+            .filter((t) => t && t.id !== "portraits")
+            .map((t) => (t && t.id === "ceremony" ? { ...t, en: "Vows Ceremony", vi: "Nghi lễ trao lời thề" } : t))
+        : s.sets;
+      const photos = Array.isArray(s.photos)
+        ? s.photos.map((p) => (p && p.set === "portraits" ? { ...p, set: "reception" } : p))
+        : s.photos;
+      return { ...s, sets, photos };
+    });
   }
   return next;
 }
