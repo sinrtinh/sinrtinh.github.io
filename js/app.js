@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 10);
+  const targetRev = Number(CFG.storiesRevision || 11);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -446,6 +446,17 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       const anchorIdx = nkIdx >= 0 ? nkIdx : muIdx >= 0 ? muIdx : ptIdx;
       if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, jackJenna);
       else next.unshift(jackJenna);
+    }
+  }
+  if (rev < 11) {
+    const hoangDuyen = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "hoang-duyen-saigon");
+    if (hoangDuyen && !next.some((s) => s && s.slug === "hoang-duyen-saigon")) {
+      const jjIdx = next.findIndex((s) => s && s.slug === "jack-jenna-danang");
+      const nkIdx = next.findIndex((s) => s && s.slug === "nhat-khanh-special-ceremony");
+      const ptIdx = next.findIndex((s) => s && s.slug === "phong-thanh-saigon");
+      const anchorIdx = jjIdx >= 0 ? jjIdx : nkIdx >= 0 ? nkIdx : ptIdx;
+      if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, hoangDuyen);
+      else next.unshift(hoangDuyen);
     }
   }
   return next;

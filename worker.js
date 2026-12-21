@@ -106,6 +106,15 @@ const STORY_SEO = {
     "category": "Wedding Day",
     "photoCount": 49
   },
+  "hoang-duyen-saigon": {
+    "title": "Hoang & Duyen | Wedding Saigon — Wedding Day | SINX PHOTO",
+    "desc": "A Saigon wedding day weaving heritage and cinema — from a vintage Beetle procession and an emotional lotus-lined Vietnamese tea ceremony in the morning to a starlit ballroom ring exchange under shimmering beams and a joyful night celebration.",
+    "descVi": "Một ngày cưới Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới luồng ánh sáng lung linh giữa khán phòng đầy sao và đêm tiệc rộn ràng niềm vui.",
+    "image": "https://sinxphoto.com/media/photos/hoang-duyen-093-1600.jpg",
+    "place": "Saigon, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 131
+  },
   "binh-ha-dalat": {
     "title": "Binh & Ha | Dalat — Pre-Wedding | SINX PHOTO",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening streets.",
