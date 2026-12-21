@@ -92,6 +92,32 @@ const STORY_SEO = {
     "place": "35mm & Medium Format · Saigon"
   }
 };
+const BLOG_SEO = {
+  "saigon-morning": {
+    "title": "Why unscripted moments age better than poses | SINX PHOTO Journal",
+    "desc": "Notes on slowing down on your wedding morning so the people you love stay at the center of every frame.",
+    "image": "https://sinxphoto.com/media/photos/saigon-apartment-1600.jpg",
+    "date": "2026 · Saigon"
+  },
+  "ao-dai-saigon-guide": {
+    "title": "Planning an Ao Dai couple session in Saigon (for international visitors) | SINX PHOTO Journal",
+    "desc": "Everything overseas couples should know about best hours, iconic old apartments, and renting Ao Dai in Ho Chi Minh City.",
+    "image": "https://sinxphoto.com/media/photos/saigon-blossoms-1600.jpg",
+    "date": "2026 · Travel Guide"
+  },
+  "black-and-white": {
+    "title": "The quiet honesty of black & white frames | SINX PHOTO Journal",
+    "desc": "When color steps aside, gesture, texture, and expression carry the entire story.",
+    "image": "https://sinxphoto.com/media/photos/saigon-balcony-1600.jpg",
+    "date": "2026 · Notes"
+  },
+  "intimate-elopement": {
+    "title": "Designing an intimate elopement in Vietnam that feels like you | SINX PHOTO Journal",
+    "desc": "How smaller celebrations create space for meaningful vows and unhurried memories.",
+    "image": "https://sinxphoto.com/media/photos/saigon-riverside-1600.jpg",
+    "date": "2026 · Elopement"
+  }
+};
 // STORY_SEO:END
 
 function escHtml(str) {
@@ -832,6 +858,44 @@ async function handleStorySeo(request, env, url) {
   return new Response(res.body, { status: res.status, headers });
 }
 
+async function handleBlogSeo(request, env, url) {
+  const assetRes = await env.ASSETS.fetch(request);
+  const slug = (url.searchParams.get("post") || "").trim().toLowerCase();
+  const seo = slug && Object.prototype.hasOwnProperty.call(BLOG_SEO, slug) ? BLOG_SEO[slug] : null;
+  const type = assetRes.headers.get("Content-Type") || "";
+  if (!seo || !assetRes.ok || !type.includes("text/html")) return assetRes;
+
+  const pageUrl = `https://sinxphoto.com/blog/?post=${encodeURIComponent(slug)}`;
+  const setContent = (value) => ({ element(el) { el.setAttribute("content", value); } });
+  const jsonLd = JSON.stringify({
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: seo.title.replace(/ \| SINX PHOTO Journal$/, ""),
+    description: seo.desc,
+    url: pageUrl,
+    image: seo.image,
+    author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
+    publisher: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
+  }).replace(/</g, "\\u003c");
+
+  const res = new HTMLRewriter()
+    .on("title", { element(el) { el.setInnerContent(seo.title); } })
+    .on('meta[name="description"]', setContent(seo.desc))
+    .on('meta[property="og:type"]', setContent("article"))
+    .on('meta[property="og:title"]', setContent(seo.title))
+    .on('meta[property="og:description"]', setContent(seo.desc))
+    .on('meta[property="og:url"]', setContent(pageUrl))
+    .on('meta[property="og:image"]', setContent(seo.image))
+    .on('meta[property="og:image:width"]', setContent("1600"))
+    .on('meta[property="og:image:height"]', { element(el) { el.remove(); } })
+    .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", pageUrl); } })
+    .on("head", { element(el) { el.append(`<script type="application/ld+json">${jsonLd}</script>`, { html: true }); } })
+    .transform(assetRes);
+  const headers = new Headers(res.headers);
+  headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+  return new Response(res.body, { status: res.status, headers });
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -857,6 +921,9 @@ export default {
     }
     if (url.pathname === "/portfolio/story/" || url.pathname === "/portfolio/story/index.html") {
       return handleStorySeo(request, env, url);
+    }
+    if (url.pathname === "/blog/" || url.pathname === "/blog/index.html") {
+      return handleBlogSeo(request, env, url);
     }
     return env.ASSETS.fetch(request);
   },
