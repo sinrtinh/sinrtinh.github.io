@@ -175,7 +175,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 12),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 13),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
@@ -417,6 +417,17 @@
         else mergedStories.unshift(ngocNguyet);
       }
     }
+    if (savedStoriesRev < 13) {
+      const quanThuy = (base.stories || []).find((s) => s.slug === "quan-thuy-saigon");
+      if (quanThuy && !mergedStories.some((s) => s && s.slug === "quan-thuy-saigon")) {
+        const nnIdx = mergedStories.findIndex((s) => s && s.slug === "ngoc-nguyet-saigon");
+        const hdIdx = mergedStories.findIndex((s) => s && s.slug === "hoang-duyen-saigon");
+        const ptIdx = mergedStories.findIndex((s) => s && s.slug === "phong-thanh-saigon");
+        const anchorIdx = nnIdx >= 0 ? nnIdx : hdIdx >= 0 ? hdIdx : ptIdx;
+        if (anchorIdx >= 0) mergedStories.splice(anchorIdx + 1, 0, quanThuy);
+        else mergedStories.unshift(quanThuy);
+      }
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -437,7 +448,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 12),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 13),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:

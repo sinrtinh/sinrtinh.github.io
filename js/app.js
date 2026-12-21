@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 12);
+  const targetRev = Number(CFG.storiesRevision || 13);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -468,6 +468,17 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       const anchorIdx = hdIdx >= 0 ? hdIdx : jjIdx >= 0 ? jjIdx : ptIdx;
       if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, ngocNguyet);
       else next.unshift(ngocNguyet);
+    }
+  }
+  if (rev < 13) {
+    const quanThuy = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "quan-thuy-saigon");
+    if (quanThuy && !next.some((s) => s && s.slug === "quan-thuy-saigon")) {
+      const nnIdx = next.findIndex((s) => s && s.slug === "ngoc-nguyet-saigon");
+      const hdIdx = next.findIndex((s) => s && s.slug === "hoang-duyen-saigon");
+      const ptIdx = next.findIndex((s) => s && s.slug === "phong-thanh-saigon");
+      const anchorIdx = nnIdx >= 0 ? nnIdx : hdIdx >= 0 ? hdIdx : ptIdx;
+      if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, quanThuy);
+      else next.unshift(quanThuy);
     }
   }
   return next;

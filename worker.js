@@ -124,6 +124,15 @@ const STORY_SEO = {
     "category": "Wedding Day",
     "photoCount": 151
   },
+  "quan-thuy-saigon": {
+    "title": "Quan & Thuy | Intimate Saigon — Wedding Day | SINX PHOTO",
+    "desc": "A sunlit riverside garden wedding in Saigon — from vintage lace bridal portraits and blush-pink floral aisles to golden-hour vows, emotional hugs with best friends, a sunset recessional, and a fairy-lit night celebration full of laughter.",
+    "descVi": "Một tiệc cưới sân vườn thân mật bên sông Sài Gòn — từ những khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc dưới ánh đèn lung linh đầy tiếng cười.",
+    "image": "https://sinxphoto.com/media/photos/quan-thuy-105-1600.jpg",
+    "place": "Saigon, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 200
+  },
   "binh-ha-dalat": {
     "title": "Binh & Ha | Dalat — Pre-Wedding | SINX PHOTO",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening streets.",
