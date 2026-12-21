@@ -115,6 +115,15 @@ const STORY_SEO = {
     "category": "Wedding Day",
     "photoCount": 131
   },
+  "ngoc-nguyet-saigon": {
+    "title": "Ngoc & Nguyet | Wedding Saigon — Wedding Day | SINX PHOTO",
+    "desc": "A Saigon wedding day celebrating heritage and modern style — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh beneath falling confetti to luminous bridal portraits, dramatic spotlight shadows on stage, and a warm ‘Daily Dose of Us’ celebration.",
+    "descVi": "Một ngày cưới Sài Gòn trọn vẹn sắc màu truyền thống lẫn tinh thần hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng, bóng đổ đầy nghệ thuật trên sân khấu và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.",
+    "image": "https://sinxphoto.com/media/photos/ngoc-nguyet-085-1600.jpg",
+    "place": "Saigon, Vietnam",
+    "category": "Wedding Day",
+    "photoCount": 151
+  },
   "binh-ha-dalat": {
     "title": "Binh & Ha | Dalat — Pre-Wedding | SINX PHOTO",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening streets.",
