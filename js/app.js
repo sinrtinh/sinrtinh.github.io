@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 14);
+  const targetRev = Number(CFG.storiesRevision || 15);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -493,6 +493,13 @@ function mergeStoriesWithRevision(remoteStories, remote) {
         ? s.photos.map((p) => (p && p.set === "portraits" ? { ...p, set: "reception" } : p))
         : s.photos;
       return { ...s, sets, photos };
+    });
+  }
+  if (rev < 15) {
+    const defBySlug = new Map((DEFAULT_CFG_SNAPSHOT.stories || []).map((d) => [d.slug, d]));
+    next = next.map((s) => {
+      const def = s && defBySlug.get(s.slug);
+      return def ? { ...s, en: def.en, vi: def.vi } : s;
     });
   }
   return next;

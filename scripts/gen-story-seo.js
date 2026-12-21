@@ -32,19 +32,28 @@ const catName = {
   film: "Analog Film",
 };
 
+function trimMetaDesc(str, maxLen = 158) {
+  const clean = String(str || "").replace(/\s+/g, " ").trim();
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—]+$/, "") + "…";
+}
+
 const storyMap = {};
 for (const s of C.stories || []) {
   const p = (C.photos && C.photos[s.img]) || {};
   const base = String(p.base || "").replace(/^\/assets\//, "/media/");
-  const title = `${s.en} — ${catName[s.cat] || "Story"} | SINX PHOTO`;
-  const desc = String(
+  const title = `${s.en} — SINX PHOTO`;
+  const desc = trimMetaDesc(
     s.de ||
-      `${s.en} — ${catName[s.cat] || "photo story"} by SINX PHOTO, documentary wedding photographer in ${s.dateEn || "Vietnam"}.`
-  ).slice(0, 300);
+      `${s.en} — ${catName[s.cat] || "photo story"} by SINX PHOTO, documentary wedding photographer in ${s.dateEn || "Vietnam"}.`,
+    158
+  );
   storyMap[s.slug] = {
     title,
     desc,
-    descVi: String(s.dv || "").slice(0, 300),
+    descVi: String(s.dv || "").slice(0, 260),
     image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
     place: s.dateEn || "",
     category: catName[s.cat] || "Story",
