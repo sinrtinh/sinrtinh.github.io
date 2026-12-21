@@ -106,6 +106,15 @@ const STORY_SEO = {
     "category": "Pre-Wedding",
     "photoCount": 22
   },
+  "huy-diu-dak-nong": {
+    "title": "Huy & Diu | Elopement in Dak Nong — Pre-Wedding | SINX PHOTO",
+    "desc": "An intimate two-day elopement across the wild highlands of Dak Nong — from handwritten vows beneath a towering waterfall framed in crimson florals to golden reed hills, glowing sunset silhouettes, and sparkler fountains under the night sky.",
+    "descVi": "Hành trình elopement hai ngày giữa thiên nhiên hùng vĩ Đắk Nông — từ những lời thề nguyện viết tay dưới chân thác nước rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.",
+    "image": "https://sinxphoto.com/media/photos/huy-diu-40-1600.jpg",
+    "place": "Dak Nong, Vietnam",
+    "category": "Pre-Wedding",
+    "photoCount": 74
+  },
   "monochrome-saigon": {
     "title": "Things Words Cannot Say — Analog Film | SINX PHOTO",
     "desc": "When color steps aside, gesture, texture, and quiet expression carry the entire story.",
