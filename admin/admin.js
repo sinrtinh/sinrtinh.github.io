@@ -44,6 +44,8 @@
   let editingBlogId = null;
   let editingClientIdx = null;
   let heroPreviewIdx = 0;
+  let heroPreviewDevice = "pc";
+  let heroPreviewLang = "en";
   let dirty = false;
   let saving = false;
   let uploading = false;
@@ -216,12 +218,20 @@
           heroX: 10,
           heroY: 82,
           heroAlign: "left",
+          heroMaxWidth: 64,
+          heroMobilePosMode: "auto",
+          heroMobileX: 50,
+          heroMobileY: 82,
+          heroMobileAlign: "auto",
+          heroEyebrowNoWrap: false,
           heroTitleScale: 100,
           heroTitleBold: false,
           heroTitleItalic: false,
+          heroTitleNoWrap: false,
           heroDescScale: 100,
           heroDescBold: false,
           heroDescItalic: false,
+          heroDescNoWrap: false,
           heroTextColor: "#ffffff",
           heroOverlay: 55,
           bannerAlign: "center",
@@ -1941,8 +1951,18 @@
 
         <div class="hero-studio">
           <div>
-            <div id="hero-stage" class="hero-stage">
-              <img id="hero-stage-img" class="hero-stage-img" src="${esc(thumbUrl(activeSlidePhotoKey))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(activeSlidePhotoKey))}'" style="${esc(photoImgStyle(activeSlidePhotoKey))}" alt="" />
+            <div class="hero-stage-toolbar">
+              <div class="fmt-group" role="group" aria-label="Xem trước thiết bị">
+                <button type="button" class="fmt-btn${heroPreviewDevice === "pc" ? " active" : ""}" data-hdev="pc">🖥 PC (16:9)</button>
+                <button type="button" class="fmt-btn${heroPreviewDevice === "mobile" ? " active" : ""}" data-hdev="mobile">📱 Mobile (9:16)</button>
+              </div>
+              <div class="fmt-group" role="group" aria-label="Xem trước ngôn ngữ">
+                <button type="button" class="fmt-btn${heroPreviewLang === "en" ? " active" : ""}" data-hlang="en">EN</button>
+                <button type="button" class="fmt-btn${heroPreviewLang === "vi" ? " active" : ""}" data-hlang="vi">VI</button>
+              </div>
+            </div>
+            <div id="hero-stage" class="hero-stage${heroPreviewDevice === "mobile" ? " is-mobile" : ""}">
+              <img id="hero-stage-img" class="hero-stage-img" src="${esc(thumbUrl(activeSlidePhotoKey))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(activeSlidePhotoKey))}'" style="${esc(photoImgStyle(activeSlidePhotoKey, heroPreviewDevice === "mobile" ? "mobile" : "desktop"))}" alt="" />
               <div id="hero-stage-scrim" class="hero-stage-scrim"></div>
               <span class="hero-stage-hint" id="hero-stage-pos-badge">Kéo khung chữ để di chuyển tự do</span>
               <div id="hero-stage-copy" class="hero-stage-copy">
@@ -1973,14 +1993,14 @@
             <div class="preview-actions">
               <button type="button" id="hero-stage-focal-btn" class="btn primary small">✂ Chỉnh vùng hiển thị ảnh bìa #${heroPreviewIdx + 1}</button>
               <button type="button" id="hero-jump-list-btn" class="btn small">Danh sách ${list.length} ảnh bìa ↓</button>
-              <span class="hint" style="align-self:center;flex-basis:100%">Chọn ảnh #1–#${list.length} ở thanh trên để xem trước &amp; chỉnh khung từng tấm, hoặc kéo khung chữ nét đứt.</span>
+              <span class="hint" style="align-self:center;flex-basis:100%">Chuyển PC / Mobile hoặc EN / VI ở trên để xem &amp; kéo đặt vị trí riêng, hoặc kéo thanh trượt X / Y bên phải.</span>
             </div>
           </div>
 
           <div class="studio-controls">
             <div class="studio-row">
               <div>
-                <div class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Vị trí cụm chữ (9 góc / giữa)</div>
+                <div class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Vị trí nhanh (9 góc / giữa)</div>
                 <div class="anchor-grid-9" id="hs-anchor-grid">
                   ${ANCHORS.map(
                     (a) =>
@@ -1990,11 +2010,48 @@
               </div>
 
               <div>
-                <div class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px">Canh lề chữ</div>
+                <div class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.06em;margin-bottom:6px" id="hs-align-label">${heroPreviewDevice === "mobile" ? "Canh lề trên Mobile" : "Canh lề chữ (PC)"}</div>
                 <div class="fmt-group">
                   <button type="button" class="fmt-btn${(hs.heroAlign || "left") === "left" ? " active" : ""}" data-halign="left">Trái</button>
                   <button type="button" class="fmt-btn${hs.heroAlign === "center" ? " active" : ""}" data-halign="center">Giữa</button>
                   <button type="button" class="fmt-btn${hs.heroAlign === "right" ? " active" : ""}" data-halign="right">Phải</button>
+                </div>
+                <button type="button" id="hs-mobile-sync" class="btn small" style="margin-top:8px;${heroPreviewDevice === "mobile" && hs.heroMobilePosMode === "custom" ? "" : "display:none"}">↺ Dùng vị trí giống PC</button>
+              </div>
+            </div>
+
+            <div class="hero-xy-grid">
+              <div>
+                <div class="range-row">
+                  <span>Ngang X: <strong id="hs-x-val">${Math.round(heroPreviewDevice === "mobile" && hs.heroMobilePosMode === "custom" ? hs.heroMobileX ?? 50 : hs.heroX ?? 10)}%</strong></span>
+                </div>
+                <input type="range" id="hs-x" min="2" max="98" step="1" value="${Math.round(heroPreviewDevice === "mobile" && hs.heroMobilePosMode === "custom" ? hs.heroMobileX ?? 50 : hs.heroX ?? 10)}" />
+              </div>
+              <div>
+                <div class="range-row">
+                  <span>Dọc Y: <strong id="hs-y-val">${Math.round(heroPreviewDevice === "mobile" && hs.heroMobilePosMode === "custom" ? hs.heroMobileY ?? 82 : hs.heroY ?? 82)}%</strong></span>
+                </div>
+                <input type="range" id="hs-y" min="8" max="94" step="1" value="${Math.round(heroPreviewDevice === "mobile" && hs.heroMobilePosMode === "custom" ? hs.heroMobileY ?? 82 : hs.heroY ?? 82)}" />
+              </div>
+            </div>
+
+            <div>
+              <div class="range-row">
+                <span>Độ rộng khung chữ (PC): <strong id="hs-maxw-val">${hs.heroMaxWidth || 64}%</strong></span>
+                <div class="fmt-group">
+                  <button type="button" class="fmt-btn" data-hmaxw="50" title="Khung hẹp gọn">Hẹp</button>
+                  <button type="button" class="fmt-btn" data-hmaxw="64" title="Khung tiêu chuẩn">Vừa</button>
+                  <button type="button" class="fmt-btn" data-hmaxw="92" title="Mở rộng toàn hàng ngang">Rộng</button>
+                </div>
+              </div>
+              <input type="range" id="hs-maxw" min="40" max="96" step="1" value="${hs.heroMaxWidth || 64}" />
+            </div>
+
+            <div>
+              <div class="range-row">
+                <span>Dòng phụ trên tiêu đề</span>
+                <div class="fmt-group">
+                  <button type="button" class="fmt-btn${hs.heroEyebrowNoWrap ? " active" : ""}" id="hs-eb-nowrap" title="Giữ dòng phụ nằm trên cùng 1 hàng (PC)">1 hàng</button>
                 </div>
               </div>
             </div>
@@ -2005,9 +2062,10 @@
                 <div class="fmt-group">
                   <button type="button" class="fmt-btn${hs.heroTitleBold ? " active" : ""}" id="hs-tbold" title="In đậm tiêu đề"><strong>B</strong></button>
                   <button type="button" class="fmt-btn${hs.heroTitleItalic ? " active" : ""}" id="hs-titalic" title="In nghiêng tiêu đề"><em>I</em></button>
+                  <button type="button" class="fmt-btn${hs.heroTitleNoWrap ? " active" : ""}" id="hs-tnowrap" title="Giữ tiêu đề trên cùng 1 hàng (trừ chỗ bạn bấm Enter xuống dòng)">1 hàng</button>
                 </div>
               </div>
-              <input type="range" id="hs-tscale" min="65" max="150" step="1" value="${hs.heroTitleScale || 100}" />
+              <input type="range" id="hs-tscale" min="55" max="150" step="1" value="${hs.heroTitleScale || 100}" />
             </div>
 
             <div>
@@ -2016,6 +2074,7 @@
                 <div class="fmt-group">
                   <button type="button" class="fmt-btn${hs.heroDescBold ? " active" : ""}" id="hs-dbold" title="In đậm mô tả"><strong>B</strong></button>
                   <button type="button" class="fmt-btn${hs.heroDescItalic ? " active" : ""}" id="hs-ditalic" title="In nghiêng mô tả"><em>I</em></button>
+                  <button type="button" class="fmt-btn${hs.heroDescNoWrap ? " active" : ""}" id="hs-dnowrap" title="Giữ mô tả nằm trên cùng 1 hàng trên PC">1 hàng</button>
                 </div>
               </div>
               <input type="range" id="hs-dscale" min="80" max="140" step="1" value="${hs.heroDescScale || 100}" />
@@ -2042,30 +2101,31 @@
         </div>
 
         <div class="sub-heading">Nội dung chữ trên Ảnh bìa (Song ngữ EN / VI)</div>
+        <div class="hint" style="margin-bottom:10px">Mẹo: Bấm <strong>Enter</strong> trong ô Dòng phụ hoặc Tiêu đề chính để xuống dòng viết riêng; bật nút <strong>1 hàng</strong> ở trên để chữ không bị tự động gãy dòng.</div>
         <div class="stack-list">
           <div class="grid-2">
             <label class="field">
-              <span>Dòng phụ trên ảnh bìa (EN)</span>
-              <input type="text" id="hc-hero-eyebrow-en" value="${esc(hc.heroEyebrowEn || "")}" />
+              <span>Dòng phụ trên ảnh bìa (EN — bấm Enter để xuống dòng)</span>
+              <textarea id="hc-hero-eyebrow-en" class="hero-multiline-input" rows="2">${esc(hc.heroEyebrowEn || "")}</textarea>
             </label>
             <label class="field">
-              <span>Dòng phụ trên ảnh bìa (VI)</span>
-              <input type="text" id="hc-hero-eyebrow-vi" value="${esc(hc.heroEyebrowVi || "")}" />
+              <span>Dòng phụ trên ảnh bìa (VI — bấm Enter để xuống dòng)</span>
+              <textarea id="hc-hero-eyebrow-vi" class="hero-multiline-input" rows="2">${esc(hc.heroEyebrowVi || "")}</textarea>
             </label>
           </div>
           <div class="grid-2">
             <label class="field">
-              <span>Tiêu đề chính ảnh bìa (EN)</span>
-              <input type="text" id="hc-hero-title-en" value="${esc(hc.heroTitleEn || "")}" />
+              <span>Tiêu đề chính / Slogan ảnh bìa (EN — bấm Enter để xuống dòng)</span>
+              <textarea id="hc-hero-title-en" class="hero-multiline-input" rows="2">${esc(hc.heroTitleEn || "")}</textarea>
             </label>
             <label class="field">
-              <span>Tiêu đề chính ảnh bìa (VI)</span>
-              <input type="text" id="hc-hero-title-vi" value="${esc(hc.heroTitleVi || "")}" />
+              <span>Tiêu đề chính / Slogan ảnh bìa (VI — bấm Enter để xuống dòng)</span>
+              <textarea id="hc-hero-title-vi" class="hero-multiline-input" rows="2">${esc(hc.heroTitleVi || "")}</textarea>
             </label>
           </div>
           <div class="grid-2">
-            ${rteFieldHtml("hc-hero-desc-en", "Mô tả dưới tiêu đề bìa (EN — có B/I/Cỡ chữ)", hc.heroDescEn || "")}
-            ${rteFieldHtml("hc-hero-desc-vi", "Mô tả dưới tiêu đề bìa (VI — có B/I/Cỡ chữ)", hc.heroDescVi || "")}
+            ${rteFieldHtml("hc-hero-desc-en", "Mô tả dưới tiêu đề bìa (EN — có Enter xuống dòng, B/I/Cỡ chữ)", hc.heroDescEn || "")}
+            ${rteFieldHtml("hc-hero-desc-vi", "Mô tả dưới tiêu đề bìa (VI — có Enter xuống dòng, B/I/Cỡ chữ)", hc.heroDescVi || "")}
           </div>
         </div>
       </div>
@@ -2215,9 +2275,15 @@
       </div>`;
 
     function syncHeroStage() {
+      const stage = $("hero-stage");
       const copy = $("hero-stage-copy");
       const scrim = $("hero-stage-scrim");
-      if (!copy || !scrim) return;
+      if (!stage || !copy || !scrim) return;
+
+      const isMobile = heroPreviewDevice === "mobile";
+      const isVi = heroPreviewLang === "vi";
+      stage.classList.toggle("is-mobile", isMobile);
+
       const ov = hs.heroOverlay != null ? Number(hs.heroOverlay) : 55;
       const ovR = ov / 55;
       const ovTop = Math.min(0.85, 0.3 * ovR).toFixed(3);
@@ -2231,31 +2297,85 @@
         const a = ANCHORS.find((it) => it.id === (hs.heroAnchor || "bottom-left")) || ANCHORS[6];
         px = a.x;
         py = a.y;
-        $("hero-stage-pos-badge").textContent = `Vị trí: ${a.label} (hoặc kéo tự do)`;
       } else {
-        px = Number.isFinite(px) ? Math.max(4, Math.min(96, px)) : 10;
-        py = Number.isFinite(py) ? Math.max(12, Math.min(92, py)) : 82;
-        $("hero-stage-pos-badge").textContent = `Kéo tự do: X ${Math.round(px)}% · Y ${Math.round(py)}%`;
+        px = Number.isFinite(px) ? Math.max(2, Math.min(98, px)) : 10;
+        py = Number.isFinite(py) ? Math.max(8, Math.min(94, py)) : 82;
       }
 
-      copy.style.left = `${px}%`;
-      copy.style.top = `${py}%`;
-      copy.style.transform = `translate(-${px}%, -${py}%)`;
-      copy.style.textAlign = hs.heroAlign || "left";
-      copy.style.color = hs.heroTextColor || "#ffffff";
+      let activeX = px;
+      let activeY = py;
+      let activeAlign = hs.heroAlign || "left";
+      if (isMobile) {
+        if (hs.heroMobilePosMode === "custom") {
+          activeX = Number.isFinite(Number(hs.heroMobileX)) ? Math.max(4, Math.min(96, Number(hs.heroMobileX))) : 50;
+          activeY = Number.isFinite(Number(hs.heroMobileY)) ? Math.max(10, Math.min(94, Number(hs.heroMobileY))) : 82;
+          $("hero-stage-pos-badge").textContent = `Mobile riêng: X ${Math.round(activeX)}% · Y ${Math.round(activeY)}%`;
+        } else {
+          $("hero-stage-pos-badge").textContent = `Mobile theo PC: X ${Math.round(activeX)}% · Y ${Math.round(activeY)}% (kéo để chỉnh riêng)`;
+        }
+        if (["left", "center", "right"].includes(hs.heroMobileAlign)) {
+          activeAlign = hs.heroMobileAlign;
+        }
+      } else if (hs.heroPosMode !== "free") {
+        const a = ANCHORS.find((it) => it.id === (hs.heroAnchor || "bottom-left")) || ANCHORS[6];
+        $("hero-stage-pos-badge").textContent = `PC: ${a.label} (X ${Math.round(activeX)}% · Y ${Math.round(activeY)}%)`;
+      } else {
+        $("hero-stage-pos-badge").textContent = `PC tự do: X ${Math.round(activeX)}% · Y ${Math.round(activeY)}%`;
+      }
 
-      $("hero-stage-eb").textContent = hc.heroEyebrowEn || hc.heroEyebrowVi || "DOCUMENTARY WEDDING PHOTOGRAPHY";
+      const maxW = Math.max(40, Math.min(96, Number(hs.heroMaxWidth) || 64));
+      const anyNoWrap = !isMobile && Boolean(hs.heroEyebrowNoWrap || hs.heroTitleNoWrap || hs.heroDescNoWrap);
+      copy.style.left = `${activeX}%`;
+      copy.style.top = `${activeY}%`;
+      copy.style.transform = `translate(-${activeX}%, -${activeY}%)`;
+      copy.style.textAlign = activeAlign;
+      copy.style.color = hs.heroTextColor || "#ffffff";
+      copy.style.maxWidth = isMobile ? "92%" : anyNoWrap ? "96%" : `${maxW}%`;
+      copy.style.width = anyNoWrap ? "max-content" : "";
+
+      const ebText = isVi ? hc.heroEyebrowVi ?? "" : hc.heroEyebrowEn ?? "";
+      const titleText = isVi ? hc.heroTitleVi ?? "" : hc.heroTitleEn ?? "";
+      const descHtml = isVi ? hc.heroDescVi ?? "" : hc.heroDescEn ?? "";
+
+      const ebEl = $("hero-stage-eb");
+      ebEl.innerHTML = esc(ebText).replace(/\r?\n/g, "<br>");
+      ebEl.style.display = ebText.trim() ? "block" : "none";
+      ebEl.classList.toggle("is-nowrap", !isMobile && Boolean(hs.heroEyebrowNoWrap));
+
       const h1El = $("hero-stage-h1");
-      h1El.textContent = hc.heroTitleEn || hc.heroTitleVi || "For all that remains.";
-      h1El.style.fontSize = `${Math.round(24 * ((hs.heroTitleScale || 100) / 100))}px`;
+      h1El.innerHTML = esc(titleText || (isVi ? "Những điều còn mãi." : "For all that remains.")).replace(/\r?\n/g, "<br>");
+      const baseTitlePx = isMobile ? 16 : 22;
+      h1El.style.fontSize = `${Math.round(baseTitlePx * ((hs.heroTitleScale || 100) / 100))}px`;
       h1El.style.fontWeight = hs.heroTitleBold ? "600" : "300";
       h1El.style.fontStyle = hs.heroTitleItalic ? "italic" : "normal";
+      h1El.classList.toggle("is-nowrap", !isMobile && Boolean(hs.heroTitleNoWrap));
 
       const dEl = $("hero-stage-desc");
-      dEl.innerHTML = sanitizeAdminHtml(hc.heroDescEn || hc.heroDescVi || "");
-      dEl.style.fontSize = `${Math.round(11.5 * ((hs.heroDescScale || 100) / 100))}px`;
+      dEl.innerHTML = sanitizeAdminHtml(descHtml);
+      dEl.style.display = descHtml.trim() ? "block" : "none";
+      const baseDescPx = isMobile ? 9.5 : 11;
+      dEl.style.fontSize = `${Math.round(baseDescPx * ((hs.heroDescScale || 100) / 100))}px`;
       dEl.style.fontWeight = hs.heroDescBold ? "600" : "400";
       dEl.style.fontStyle = hs.heroDescItalic ? "italic" : "normal";
+      dEl.classList.toggle("is-nowrap", !isMobile && Boolean(hs.heroDescNoWrap));
+
+      // Keep controls synced
+      const xSlider = $("hs-x");
+      const ySlider = $("hs-y");
+      if (xSlider) xSlider.value = String(Math.round(activeX));
+      if (ySlider) ySlider.value = String(Math.round(activeY));
+      if ($("hs-x-val")) $("hs-x-val").textContent = `${Math.round(activeX)}%`;
+      if ($("hs-y-val")) $("hs-y-val").textContent = `${Math.round(activeY)}%`;
+      if ($("hs-maxw-val")) $("hs-maxw-val").textContent = `${Math.round(maxW)}%`;
+      if ($("hs-maxw")) $("hs-maxw").value = String(Math.round(maxW));
+      if ($("hs-align-label")) $("hs-align-label").textContent = isMobile ? "Canh lề trên Mobile" : "Canh lề chữ (PC)";
+      const mSyncBtn = $("hs-mobile-sync");
+      if (mSyncBtn) mSyncBtn.style.display = isMobile && (hs.heroMobilePosMode === "custom" || ["left", "center", "right"].includes(hs.heroMobileAlign)) ? "" : "none";
+      root.querySelectorAll("[data-halign]").forEach((b) => b.classList.toggle("active", b.dataset.halign === activeAlign));
+      root.querySelectorAll("[data-anchor]").forEach((b) => {
+        const act = !isMobile && hs.heroPosMode !== "free" && (hs.heroAnchor || "bottom-left") === b.dataset.anchor;
+        b.classList.toggle("active", act);
+      });
     }
 
     function syncBannerPreview() {
@@ -2282,35 +2402,59 @@
     syncHeroStage();
     syncBannerPreview();
 
-    // Dragging the Hero text block directly on the visual stage
+    // Smooth delta-based dragging directly on the visual stage (supports PC & Mobile separately)
     const stageEl = $("hero-stage");
     const copyEl = $("hero-stage-copy");
     let heroDragging = false;
-    function updateHeroDrag(clientX, clientY) {
-      const rect = stageEl.getBoundingClientRect();
-      if (!rect.width || !rect.height) return;
-      hs.heroPosMode = "free";
-      hs.heroX = Math.max(6, Math.min(94, Math.round(((clientX - rect.left) / rect.width) * 100)));
-      hs.heroY = Math.max(14, Math.min(90, Math.round(((clientY - rect.top) / rect.height) * 100)));
-      root.querySelectorAll("[data-anchor]").forEach((b) => b.classList.remove("active"));
-      markDirty(true);
-      syncHeroStage();
-    }
+    let dragStartX = 0;
+    let dragStartY = 0;
+    let dragOrigX = 10;
+    let dragOrigY = 82;
+
     copyEl.addEventListener("pointerdown", (e) => {
       e.preventDefault();
       heroDragging = true;
+      dragStartX = e.clientX;
+      dragStartY = e.clientY;
+      if (heroPreviewDevice === "mobile") {
+        if (hs.heroMobilePosMode === "custom") {
+          dragOrigX = Number(hs.heroMobileX ?? 50);
+          dragOrigY = Number(hs.heroMobileY ?? 82);
+        } else {
+          const a = ANCHORS.find((it) => it.id === (hs.heroAnchor || "bottom-left")) || ANCHORS[6];
+          dragOrigX = hs.heroPosMode === "free" ? Number(hs.heroX ?? 10) : a.x;
+          dragOrigY = hs.heroPosMode === "free" ? Number(hs.heroY ?? 82) : a.y;
+        }
+      } else {
+        const a = ANCHORS.find((it) => it.id === (hs.heroAnchor || "bottom-left")) || ANCHORS[6];
+        dragOrigX = hs.heroPosMode === "free" ? Number(hs.heroX ?? 10) : a.x;
+        dragOrigY = hs.heroPosMode === "free" ? Number(hs.heroY ?? 82) : a.y;
+      }
       copyEl.classList.add("is-dragging");
       try {
         copyEl.setPointerCapture(e.pointerId);
       } catch {
         // ignore
       }
-      updateHeroDrag(e.clientX, e.clientY);
     });
     copyEl.addEventListener("pointermove", (e) => {
       if (!heroDragging) return;
       e.preventDefault();
-      updateHeroDrag(e.clientX, e.clientY);
+      const rect = stageEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      const dxPct = ((e.clientX - dragStartX) / rect.width) * 100;
+      const dyPct = ((e.clientY - dragStartY) / rect.height) * 100;
+      if (heroPreviewDevice === "mobile") {
+        hs.heroMobilePosMode = "custom";
+        hs.heroMobileX = Math.max(4, Math.min(96, Math.round(dragOrigX + dxPct)));
+        hs.heroMobileY = Math.max(10, Math.min(94, Math.round(dragOrigY + dyPct)));
+      } else {
+        hs.heroPosMode = "free";
+        hs.heroX = Math.max(2, Math.min(98, Math.round(dragOrigX + dxPct)));
+        hs.heroY = Math.max(8, Math.min(94, Math.round(dragOrigY + dyPct)));
+      }
+      markDirty(true);
+      syncHeroStage();
     });
     const endHeroDrag = () => {
       heroDragging = false;
@@ -2318,6 +2462,27 @@
     };
     copyEl.addEventListener("pointerup", endHeroDrag);
     copyEl.addEventListener("pointercancel", endHeroDrag);
+
+    // PC / Mobile & EN / VI preview switches
+    root.querySelectorAll("[data-hdev]").forEach((btn) => {
+      btn.onclick = () => {
+        heroPreviewDevice = btn.dataset.hdev === "mobile" ? "mobile" : "pc";
+        root.querySelectorAll("[data-hdev]").forEach((b) => b.classList.toggle("active", b.dataset.hdev === heroPreviewDevice));
+        const currentKey = (list[heroPreviewIdx] && list[heroPreviewIdx].photo) || activeSlidePhotoKey;
+        const stageImg = $("hero-stage-img");
+        if (stageImg) {
+          stageImg.setAttribute("style", photoImgStyle(currentKey, heroPreviewDevice === "mobile" ? "mobile" : "desktop"));
+        }
+        syncHeroStage();
+      };
+    });
+    root.querySelectorAll("[data-hlang]").forEach((btn) => {
+      btn.onclick = () => {
+        heroPreviewLang = btn.dataset.hlang === "vi" ? "vi" : "en";
+        root.querySelectorAll("[data-hlang]").forEach((b) => b.classList.toggle("active", b.dataset.hlang === heroPreviewLang));
+        syncHeroStage();
+      };
+    });
 
     function setHeroPreviewSlide(nextIdx) {
       if (!list.length) return;
@@ -2331,7 +2496,7 @@
           stageImg.src = fallbackThumbUrl(key);
         };
         stageImg.src = thumbUrl(key);
-        stageImg.setAttribute("style", photoImgStyle(key));
+        stageImg.setAttribute("style", photoImgStyle(key, heroPreviewDevice === "mobile" ? "mobile" : "desktop"));
       }
       const focalBtn = $("hero-stage-focal-btn");
       if (focalBtn) {
@@ -2382,17 +2547,23 @@
       btn.onclick = () => {
         const id = btn.dataset.anchor;
         const a = ANCHORS.find((it) => it.id === id);
-        hs.heroPosMode = "grid";
-        hs.heroAnchor = id;
-        if (a) {
-          hs.heroX = a.x;
-          hs.heroY = a.y;
+        const autoAlign = id.endsWith("-left") ? "left" : id.endsWith("-right") ? "right" : "center";
+        if (heroPreviewDevice === "mobile") {
+          hs.heroMobilePosMode = "custom";
+          if (a) {
+            hs.heroMobileX = a.x;
+            hs.heroMobileY = a.y;
+          }
+          hs.heroMobileAlign = autoAlign;
+        } else {
+          hs.heroPosMode = "grid";
+          hs.heroAnchor = id;
+          if (a) {
+            hs.heroX = a.x;
+            hs.heroY = a.y;
+          }
+          hs.heroAlign = autoAlign;
         }
-        if (id.endsWith("-left")) hs.heroAlign = "left";
-        else if (id.endsWith("-right")) hs.heroAlign = "right";
-        else hs.heroAlign = "center";
-        root.querySelectorAll("[data-anchor]").forEach((b) => b.classList.toggle("active", b.dataset.anchor === id));
-        root.querySelectorAll("[data-halign]").forEach((b) => b.classList.toggle("active", b.dataset.halign === hs.heroAlign));
         markDirty(true);
         syncHeroStage();
       };
@@ -2400,12 +2571,74 @@
 
     root.querySelectorAll("[data-halign]").forEach((btn) => {
       btn.onclick = () => {
-        hs.heroAlign = btn.dataset.halign;
-        root.querySelectorAll("[data-halign]").forEach((b) => b.classList.toggle("active", b.dataset.halign === hs.heroAlign));
+        if (heroPreviewDevice === "mobile") {
+          hs.heroMobileAlign = btn.dataset.halign;
+        } else {
+          hs.heroAlign = btn.dataset.halign;
+        }
         markDirty(true);
         syncHeroStage();
       };
     });
+
+    const mSyncBtn = $("hs-mobile-sync");
+    if (mSyncBtn) {
+      mSyncBtn.onclick = () => {
+        hs.heroMobilePosMode = "auto";
+        hs.heroMobileAlign = "auto";
+        markDirty(true);
+        syncHeroStage();
+        showToast("Đã đồng bộ vị trí Mobile theo PC!");
+      };
+    }
+
+    $("hs-x").oninput = () => {
+      const val = Number($("hs-x").value);
+      if (heroPreviewDevice === "mobile") {
+        hs.heroMobilePosMode = "custom";
+        hs.heroMobileX = Math.max(4, Math.min(96, val));
+        if (!Number.isFinite(Number(hs.heroMobileY))) hs.heroMobileY = Number(hs.heroY ?? 82);
+      } else {
+        hs.heroPosMode = "free";
+        hs.heroX = Math.max(2, Math.min(98, val));
+      }
+      markDirty(true);
+      syncHeroStage();
+    };
+
+    $("hs-y").oninput = () => {
+      const val = Number($("hs-y").value);
+      if (heroPreviewDevice === "mobile") {
+        hs.heroMobilePosMode = "custom";
+        hs.heroMobileY = Math.max(10, Math.min(94, val));
+        if (!Number.isFinite(Number(hs.heroMobileX))) hs.heroMobileX = Number(hs.heroX ?? 50);
+      } else {
+        hs.heroPosMode = "free";
+        hs.heroY = Math.max(8, Math.min(94, val));
+      }
+      markDirty(true);
+      syncHeroStage();
+    };
+
+    $("hs-maxw").oninput = () => {
+      hs.heroMaxWidth = Number($("hs-maxw").value);
+      markDirty(true);
+      syncHeroStage();
+    };
+    root.querySelectorAll("[data-hmaxw]").forEach((btn) => {
+      btn.onclick = () => {
+        hs.heroMaxWidth = Number(btn.dataset.hmaxw);
+        markDirty(true);
+        syncHeroStage();
+      };
+    });
+
+    $("hs-eb-nowrap").onclick = () => {
+      hs.heroEyebrowNoWrap = !hs.heroEyebrowNoWrap;
+      $("hs-eb-nowrap").classList.toggle("active", hs.heroEyebrowNoWrap);
+      markDirty(true);
+      syncHeroStage();
+    };
 
     $("hs-tscale").oninput = () => {
       hs.heroTitleScale = Number($("hs-tscale").value);
@@ -2425,6 +2658,12 @@
       markDirty(true);
       syncHeroStage();
     };
+    $("hs-tnowrap").onclick = () => {
+      hs.heroTitleNoWrap = !hs.heroTitleNoWrap;
+      $("hs-tnowrap").classList.toggle("active", hs.heroTitleNoWrap);
+      markDirty(true);
+      syncHeroStage();
+    };
 
     $("hs-dscale").oninput = () => {
       hs.heroDescScale = Number($("hs-dscale").value);
@@ -2441,6 +2680,12 @@
     $("hs-ditalic").onclick = () => {
       hs.heroDescItalic = !hs.heroDescItalic;
       $("hs-ditalic").classList.toggle("active", hs.heroDescItalic);
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-dnowrap").onclick = () => {
+      hs.heroDescNoWrap = !hs.heroDescNoWrap;
+      $("hs-dnowrap").classList.toggle("active", hs.heroDescNoWrap);
       markDirty(true);
       syncHeroStage();
     };
@@ -2471,12 +2716,20 @@
         heroX: 10,
         heroY: 82,
         heroAlign: "left",
+        heroMaxWidth: 64,
+        heroMobilePosMode: "auto",
+        heroMobileX: 50,
+        heroMobileY: 82,
+        heroMobileAlign: "auto",
+        heroEyebrowNoWrap: false,
         heroTitleScale: 100,
         heroTitleBold: false,
         heroTitleItalic: false,
+        heroTitleNoWrap: false,
         heroDescScale: 100,
         heroDescBold: false,
         heroDescItalic: false,
+        heroDescNoWrap: false,
         heroTextColor: "#ffffff",
         heroOverlay: 55,
       });

@@ -599,8 +599,14 @@ function applyHomeStyle() {
       ? st.heroAnchor
       : "bottom-left";
     const align = ["left", "center", "right"].includes(st.heroAlign) ? st.heroAlign : "left";
-    const hx = clampNum(st.heroX, 4, 96, 10);
-    const hy = clampNum(st.heroY, 12, 92, 82);
+    const hx = clampNum(st.heroX, 2, 98, 10);
+    const hy = clampNum(st.heroY, 8, 94, 82);
+    const maxW = clampNum(st.heroMaxWidth, 40, 96, 64);
+    const customWidth = st.heroMaxWidth != null && Math.round(Number(st.heroMaxWidth)) !== 64;
+    const mobileFree = st.heroMobilePosMode === "custom";
+    const hmx = clampNum(st.heroMobileX, 4, 96, 50);
+    const hmy = clampNum(st.heroMobileY, 10, 94, 82);
+    const mAlign = ["left", "center", "right"].includes(st.heroMobileAlign) ? st.heroMobileAlign : "";
     const ov = clampNum(st.heroOverlay, 0, 88, 55);
     const ovRatio = ov / 55;
     const ovTop = Math.min(0.85, 0.3 * ovRatio).toFixed(3);
@@ -609,6 +615,11 @@ function applyHomeStyle() {
 
     hero.classList.add("has-custom-style");
     hero.classList.toggle("is-free-pos", posMode === "free");
+    hero.classList.toggle("is-mobile-free-pos", mobileFree);
+    hero.classList.toggle("has-custom-width", customWidth);
+    hero.classList.toggle("is-hero-eyebrow-nowrap", Boolean(st.heroEyebrowNoWrap));
+    hero.classList.toggle("is-hero-title-nowrap", Boolean(st.heroTitleNoWrap));
+    hero.classList.toggle("is-hero-desc-nowrap", Boolean(st.heroDescNoWrap));
     if (posMode === "grid") {
       hero.setAttribute("data-anchor", anchor);
     } else {
@@ -616,8 +627,13 @@ function applyHomeStyle() {
     }
     hero.style.setProperty("--hero-x", `${hx}%`);
     hero.style.setProperty("--hero-y", `${hy}%`);
+    hero.style.setProperty("--hero-mx", `${hmx}%`);
+    hero.style.setProperty("--hero-my", `${hmy}%`);
+    hero.style.setProperty("--hero-max-w", `${maxW}vw`);
     hero.style.setProperty("--hero-align", align);
-    hero.style.setProperty("--hero-title-scale", String(clampNum(st.heroTitleScale, 60, 160, 100) / 100));
+    if (mAlign) hero.style.setProperty("--hero-m-align", mAlign);
+    else hero.style.removeProperty("--hero-m-align");
+    hero.style.setProperty("--hero-title-scale", String(clampNum(st.heroTitleScale, 55, 160, 100) / 100));
     hero.style.setProperty("--hero-title-weight", st.heroTitleBold ? "600" : "300");
     hero.style.setProperty("--hero-title-style", st.heroTitleItalic ? "italic" : "normal");
     hero.style.setProperty("--hero-desc-scale", String(clampNum(st.heroDescScale, 75, 150, 100) / 100));
@@ -627,7 +643,11 @@ function applyHomeStyle() {
     hero.style.setProperty("--hero-ov-top", ovTop);
     hero.style.setProperty("--hero-ov-mid", ovMid);
     hero.style.setProperty("--hero-ov-bot", ovBot);
-    if (content) content.setAttribute("data-align", align);
+    if (content) {
+      content.setAttribute("data-align", align);
+      if (mAlign) content.setAttribute("data-mobile-align", mAlign);
+      else content.removeAttribute("data-mobile-align");
+    }
   }
 
   const banner = document.querySelector("#main .banner");
@@ -2794,17 +2814,19 @@ function renderHome() {
     const h1 = heroContent.querySelector("h1");
     const p = heroContent.querySelector("p");
     if (eb) {
-      if (hc.heroEyebrowEn) eb.setAttribute("data-en", hc.heroEyebrowEn);
-      if (hc.heroEyebrowVi) eb.setAttribute("data-vi", hc.heroEyebrowVi);
+      eb.setAttribute("data-multiline", "1");
+      if (hc.heroEyebrowEn !== undefined) eb.setAttribute("data-en", hc.heroEyebrowEn);
+      if (hc.heroEyebrowVi !== undefined) eb.setAttribute("data-vi", hc.heroEyebrowVi);
     }
     if (h1) {
-      if (hc.heroTitleEn) h1.setAttribute("data-en", hc.heroTitleEn);
-      if (hc.heroTitleVi) h1.setAttribute("data-vi", hc.heroTitleVi);
+      h1.setAttribute("data-multiline", "1");
+      if (hc.heroTitleEn !== undefined) h1.setAttribute("data-en", hc.heroTitleEn);
+      if (hc.heroTitleVi !== undefined) h1.setAttribute("data-vi", hc.heroTitleVi);
     }
     if (p) {
       p.setAttribute("data-rich", "1");
-      if (hc.heroDescEn) p.setAttribute("data-en", hc.heroDescEn);
-      if (hc.heroDescVi) p.setAttribute("data-vi", hc.heroDescVi);
+      if (hc.heroDescEn !== undefined) p.setAttribute("data-en", hc.heroDescEn);
+      if (hc.heroDescVi !== undefined) p.setAttribute("data-vi", hc.heroDescVi);
     }
   }
   const homeBanner = document.querySelector("#main .banner");
@@ -4623,6 +4645,8 @@ function renderLanguageContent() {
   document.querySelectorAll("[data-vi][data-en]").forEach((el) => {
     if (el.dataset.rich === "1") {
       el.innerHTML = sanitizeRichHtml(el.dataset[lang]);
+    } else if (el.dataset.multiline === "1") {
+      el.innerHTML = escHtml(el.dataset[lang] || "").replace(/\r?\n/g, "<br>");
     } else {
       el.textContent = el.dataset[lang];
     }

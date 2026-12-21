@@ -4572,6 +4572,7 @@ img.has-zoom {
 
 .hero.has-custom-style .hero-content {
   text-align: var(--hero-align, left);
+  max-width: min(var(--hero-max-w, 64vw), calc(100vw - 48px));
 }
 
 .hero.has-custom-style .hero-content p {
@@ -4580,6 +4581,11 @@ img.has-zoom {
   font-size: calc(18px * var(--hero-desc-scale, 1));
   font-weight: var(--hero-desc-weight, 400);
   font-style: var(--hero-desc-style, normal);
+  max-width: var(--hero-desc-max-w, 540px);
+}
+
+.hero.has-custom-style.has-custom-width .hero-content p {
+  max-width: 100%;
 }
 
 .hero.has-custom-style .hero-content[data-align="center"] p {
@@ -4609,6 +4615,25 @@ img.has-zoom {
 .hero.has-custom-style .hero-content .eyebrow {
   color: var(--hero-text-color, #ffffff);
   opacity: 0.9;
+}
+
+@media (min-width: 769px) {
+  .hero.has-custom-style.is-hero-eyebrow-nowrap .hero-content .eyebrow {
+    white-space: nowrap;
+  }
+  .hero.has-custom-style.is-hero-title-nowrap .hero-content h1 {
+    white-space: nowrap;
+  }
+  .hero.has-custom-style.is-hero-desc-nowrap .hero-content p {
+    white-space: nowrap;
+    max-width: none;
+  }
+  .hero.has-custom-style.is-hero-eyebrow-nowrap .hero-content,
+  .hero.has-custom-style.is-hero-title-nowrap .hero-content,
+  .hero.has-custom-style.is-hero-desc-nowrap .hero-content {
+    width: max-content;
+    max-width: calc(100vw - 48px);
+  }
 }
 
 /* 9-point anchors */
@@ -4644,15 +4669,18 @@ img.has-zoom {
 
 .hero.is-free-pos .hero-content {
   position: absolute;
-  left: clamp(24px, var(--hero-x, 10%), calc(100% - 24px));
-  top: clamp(calc(var(--masthead-height) + 28px), var(--hero-y, 82%), calc(100% - 58px));
+  left: clamp(20px, var(--hero-x, 10%), calc(100% - 20px));
+  top: clamp(calc(var(--masthead-height) + 20px), var(--hero-y, 82%), calc(100% - 48px));
   transform: translate(calc(-1 * var(--hero-x, 10%)), calc(-1 * var(--hero-y, 82%)));
   padding: 16px 24px;
-  max-width: min(820px, calc(100vw - 48px));
+  max-width: min(var(--hero-max-w, 64vw), calc(100vw - 40px));
   width: max-content;
 }
 
 @media (max-width: 768px) {
+  .hero.has-custom-style .hero-content {
+    max-width: min(92vw, 540px);
+  }
   .hero.has-custom-style .hero-content h1 {
     font-size: calc(36px * var(--hero-title-scale, 1));
   }
@@ -4663,8 +4691,47 @@ img.has-zoom {
     width: min(92vw, 540px);
     max-width: 92vw;
     padding: 12px 16px;
-    left: clamp(16px, var(--hero-x, 10%), calc(100% - 16px));
-    top: clamp(calc(var(--masthead-height) + 18px), var(--hero-y, 80%), calc(100% - 68px));
+    left: clamp(14px, var(--hero-x, 10%), calc(100% - 14px));
+    top: clamp(calc(var(--masthead-height) + 16px), var(--hero-y, 80%), calc(100% - 58px));
+  }
+  .hero.is-mobile-free-pos {
+    display: block;
+  }
+  .hero.is-mobile-free-pos .hero-content {
+    position: absolute;
+    width: min(92vw, 540px);
+    max-width: 92vw;
+    padding: 12px 16px;
+    left: clamp(14px, var(--hero-mx, 50%), calc(100% - 14px));
+    top: clamp(calc(var(--masthead-height) + 16px), var(--hero-my, 82%), calc(100% - 58px));
+    transform: translate(calc(-1 * var(--hero-mx, 50%)), calc(-1 * var(--hero-my, 82%)));
+    text-align: var(--hero-m-align, var(--hero-align, left));
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="left"] {
+    text-align: left;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="left"] .hero-actions {
+    justify-content: flex-start;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="center"] {
+    text-align: center;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="center"] p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="center"] .hero-actions {
+    justify-content: center;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="right"] {
+    text-align: right;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="right"] p {
+    margin-left: auto;
+    margin-right: 0;
+  }
+  .hero.has-custom-style .hero-content[data-mobile-align="right"] .hero-actions {
+    justify-content: flex-end;
   }
 }
 

@@ -1453,6 +1453,21 @@ a {
   touch-action: none;
 }
 
+.hero-stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 10px;
+}
+
+.hero-stage.is-mobile {
+  aspect-ratio: 9 / 16;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
 .hero-stage-img {
   position: absolute;
   inset: 0;
@@ -1527,6 +1542,27 @@ a {
   font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   line-height: 1.45;
   opacity: 0.92;
+}
+
+.hero-stage-copy .is-nowrap {
+  white-space: nowrap;
+}
+
+.hero-xy-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.hero-multiline-input {
+  min-height: 58px;
+  resize: vertical;
+  line-height: 1.45;
+  font-family: inherit;
 }
 
 .hero-stage-switcher {
