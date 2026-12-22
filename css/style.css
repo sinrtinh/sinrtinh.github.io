@@ -4147,6 +4147,7 @@ r-spacing: 1.2px;
   .blog-grid,
   .film-grid,
   .portfolio-choices,
+  .portfolio-choices.is-3col,
   .dest-grid {
     grid-template-columns: 1fr;
     gap: 28px;
