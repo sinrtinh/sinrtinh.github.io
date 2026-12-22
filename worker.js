@@ -53,7 +53,7 @@ const STORY_SEO = {
     "photoCount": 40
   },
   "bhuvan-chetna-saigon": {
-    "title": "Saigon Couple Session | Bhuvan & Chetna — SINX PHOTO",
+    "title": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
     "desc": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
     "descVi": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
     "image": "https://sinxphoto.com/media/photos/bhuvan-chetna-03-1600.jpg",
@@ -71,18 +71,18 @@ const STORY_SEO = {
     "photoCount": 96
   },
   "phong-thanh-saigon": {
-    "title": "Intimate Wedding in Saigon | Phong & Thanh — SINX PHOTO",
-    "desc": "From quiet afternoon preparations and candlelight portraits to heartfelt vows beneath ‘Happily ever after’, origami cranes, and an intimate night…",
-    "descVi": "Từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng tại Sài Gòn.",
+    "title": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — SINX PHOTO",
+    "desc": "An intimate wedding at GEM Center Saigon — from quiet afternoon preparations and candlelight portraits to heartfelt vows beneath ‘Happily ever after’…",
+    "descVi": "Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.",
     "image": "https://sinxphoto.com/media/photos/phong-thanh-50-1600.jpg",
     "place": "Saigon, Vietnam",
     "category": "Wedding Day",
     "photoCount": 74
   },
   "minh-uyen-saigon": {
-    "title": "Intimate Wedding in Saigon | Minh & Uyen — SINX PHOTO",
-    "desc": "A candlelit intimate wedding in Saigon — from quiet anticipation and emotional private vows to dramatic spotlight portraits under ‘Everything, In time’ and…",
-    "descVi": "Một tiệc cưới thân mật lung linh ánh nến tại Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh dưới ánh đèn sân khấu và đêm tiệc đầy cảm xúc.",
+    "title": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — SINX PHOTO",
+    "desc": "A candlelit intimate wedding at The Myst Dong Khoi Saigon — from quiet anticipation and emotional private vows to dramatic spotlight portraits under…",
+    "descVi": "Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.",
     "image": "https://sinxphoto.com/media/photos/minh-uyen-20-1600.jpg",
     "place": "Saigon, Vietnam",
     "category": "Wedding Day",
@@ -98,36 +98,36 @@ const STORY_SEO = {
     "photoCount": 88
   },
   "jack-jenna-danang": {
-    "title": "Destination Wedding in Da Nang | Jack & Jenna — SINX PHOTO",
-    "desc": "A joyful destination wedding on the shores of Da Nang — from champagne toasts in conical hats overlooking the bay to heartfelt garden portraits, a fairy-lit…",
-    "descVi": "Một đám cưới điểm đến đầy rực rỡ bên bờ biển Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung đôi lứa giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng sôi động đến đêm nhảy chân trần trên cát.",
+    "title": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — SINX PHOTO",
+    "desc": "A joyful destination beach wedding at InterContinental Da Nang — from champagne toasts in conical hats overlooking the bay to heartfelt garden portraits, a…",
+    "descVi": "Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.",
     "image": "https://sinxphoto.com/media/photos/jack-jenna-14-1600.jpg",
     "place": "Da Nang, Vietnam",
     "category": "Wedding Day",
     "photoCount": 49
   },
   "hoang-duyen-saigon": {
-    "title": "Saigon Wedding Day | Hoang & Duyen — SINX PHOTO",
-    "desc": "A Saigon wedding day weaving heritage and cinema — from a vintage Beetle procession and an emotional lotus-lined Vietnamese tea ceremony in the morning to a…",
-    "descVi": "Một ngày cưới Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới luồng ánh sáng lung linh giữa khán phòng đầy sao và đêm tiệc rộn ràng niềm vui.",
+    "title": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — SINX PHOTO",
+    "desc": "Documentary wedding photography at Asiana Plaza Saigon weaving heritage and cinema — from a vintage Beetle procession and lotus-lined Vietnamese tea…",
+    "descVi": "Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.",
     "image": "https://sinxphoto.com/media/photos/hoang-duyen-093-1600.jpg",
     "place": "Saigon, Vietnam",
     "category": "Wedding Day",
     "photoCount": 131
   },
   "ngoc-nguyet-saigon": {
-    "title": "Traditional & Modern Wedding Saigon | Ngoc & Nguyet — SINX PHOTO",
-    "desc": "A Saigon wedding day celebrating heritage and modern style — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh beneath falling confetti to…",
-    "descVi": "Một ngày cưới Sài Gòn trọn vẹn sắc màu truyền thống lẫn tinh thần hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng, bóng đổ đầy nghệ thuật trên sân khấu và bữa tiệc ‘Daily ",
+    "title": "Traditional Wedding at Rex Hotel Ho Chi Minh | Ngoc & Nguyet — SINX PHOTO",
+    "desc": "A traditional Vietnamese wedding at Rex Hotel Ho Chi Minh celebrating heritage and modern style — from a dawn procession in crimson Ao Dai and royal teal…",
+    "descVi": "Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.",
     "image": "https://sinxphoto.com/media/photos/ngoc-nguyet-085-1600.jpg",
     "place": "Saigon, Vietnam",
     "category": "Wedding Day",
     "photoCount": 151
   },
   "quan-thuy-saigon": {
-    "title": "Intimate Riverside Wedding Saigon | Quan & Thuy — SINX PHOTO",
-    "desc": "A sunlit riverside garden wedding in Saigon — from vintage lace bridal portraits and blush-pink floral aisles to golden-hour vows, emotional hugs with best…",
-    "descVi": "Một tiệc cưới sân vườn thân mật bên sông Sài Gòn — từ những khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc dưới ánh đèn lung linh đầy tiếng cười.",
+    "title": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — SINX PHOTO",
+    "desc": "A sunlit riverside documentary wedding at SOFÉ Coffee garden in Saigon — from vintage lace bridal portraits and blush-pink floral aisles to golden-hour…",
+    "descVi": "Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.",
     "image": "https://sinxphoto.com/media/photos/quan-thuy-105-1600.jpg",
     "place": "Saigon, Vietnam",
     "category": "Wedding Day",

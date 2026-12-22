@@ -177,7 +177,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 15),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 16),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
@@ -459,6 +459,22 @@
         return def ? { ...s, en: def.en, vi: def.vi } : s;
       });
     }
+    if (savedStoriesRev < 16) {
+      const venueSlugs = new Set([
+        "bhuvan-chetna-saigon",
+        "phong-thanh-saigon",
+        "minh-uyen-saigon",
+        "jack-jenna-danang",
+        "hoang-duyen-saigon",
+        "ngoc-nguyet-saigon",
+        "quan-thuy-saigon",
+      ]);
+      const defBySlug = new Map((base.stories || []).map((d) => [d.slug, d]));
+      mergedStories = mergedStories.map((s) => {
+        const def = s && venueSlugs.has(s.slug) ? defBySlug.get(s.slug) : null;
+        return def ? { ...s, en: def.en, vi: def.vi, de: def.de, dv: def.dv } : s;
+      });
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -479,7 +495,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 15),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 16),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
