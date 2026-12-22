@@ -96,15 +96,15 @@ const routes = {
 const pageTitles = {
   "/": {
     en: "SINX PHOTO | Vietnam Wedding Photographer",
-    vi: "SINX PHOTO | Vietnam Wedding Photographer",
+    vi: "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới & Cặp Đôi Sài Gòn",
   },
   "/portfolio/": {
     en: "Portfolio | SINX PHOTO",
-    vi: "Bộ sưu tập | SINX PHOTO",
+    vi: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
   },
   "/portfolio/photography/": {
     en: "Photography | SINX PHOTO",
-    vi: "Nhiếp ảnh | SINX PHOTO",
+    vi: "Album Phóng Sự Cưới, Cặp Đôi & Elopement | SINX PHOTO",
   },
   "/portfolio/story/": {
     en: "Wedding Story | SINX PHOTO",
@@ -112,7 +112,7 @@ const pageTitles = {
   },
   "/portfolio/videography/": {
     en: "Videography | SINX PHOTO",
-    vi: "Phim cưới | SINX PHOTO",
+    vi: "Phim Cưới Phóng Sự Sài Gòn & Việt Nam | SINX PHOTO",
   },
   "/clients/": {
     en: "Client Gallery | SINX PHOTO",
@@ -120,39 +120,39 @@ const pageTitles = {
   },
   "/international/": {
     en: "For International Couples | SINX PHOTO",
-    vi: "Dành cho Khách Quốc Tế | SINX PHOTO",
+    vi: "Chụp Ảnh Cưới & Áo Dài Tại Việt Nam Cho Việt Kiều | SINX PHOTO",
   },
   "/blog/": {
     en: "Journal & Guides | SINX PHOTO",
-    vi: "Nhật ký & Cẩm nang | SINX PHOTO",
+    vi: "Nhật Ký & Cẩm Nang Chụp Ảnh Cưới | SINX PHOTO",
   },
   "/info/": {
     en: "Info | SINX PHOTO",
-    vi: "Thông tin | SINX PHOTO",
+    vi: "Thông Tin & Hướng Dẫn Chụp Ảnh | SINX PHOTO",
   },
   "/about-us/": {
     en: "About Us | SINX PHOTO",
-    vi: "Về chúng tôi | SINX PHOTO",
+    vi: "Về Chúng Tôi — Nhiếp Ảnh Gia Phóng Sự Cưới Sài Gòn | SINX PHOTO",
   },
   "/faq/": {
     en: "FAQ | SINX PHOTO",
-    vi: "Hỏi đáp | SINX PHOTO",
+    vi: "Câu Hỏi Thường Gặp Về Chụp Ảnh Cưới | SINX PHOTO",
   },
   "/services/": {
     en: "Services & Pricing | SINX PHOTO",
-    vi: "Dịch vụ & Bảng giá | SINX PHOTO",
+    vi: "Dịch Vụ & Bảng Giá Chụp Ảnh Phóng Sự Cưới | SINX PHOTO",
   },
   "/contact/": {
     en: "Contact & Booking | SINX PHOTO",
-    vi: "Liên hệ & Đặt lịch | SINX PHOTO",
+    vi: "Liên Hệ & Đặt Lịch Chụp Ảnh Cưới Sài Gòn | SINX PHOTO",
   },
   "/follow/": {
     en: "Follow Us | SINX PHOTO",
-    vi: "Theo dõi | SINX PHOTO",
+    vi: "Theo Dõi SINX PHOTO — Album Cưới Mới Nhất",
   },
   "/privacy/": {
     en: "Privacy Policy | SINX PHOTO",
-    vi: "Chính sách bảo mật | SINX PHOTO",
+    vi: "Chính Sách Bảo Mật | SINX PHOTO",
   },
 };
 
@@ -3934,7 +3934,7 @@ function renderBlogPage() {
   activeBlogId = postParam && posts.some((p) => p.id === postParam) ? postParam : null;
   if (activeBlogId) {
     const post = posts.find((p) => p.id === activeBlogId);
-    document.title = `${post[lang] || post.en} — SINX PHOTO`;
+    document.title = `${post[lang] || post.en} | ${lang === "vi" ? "Cẩm nang SINX PHOTO" : "SINX PHOTO Journal"}`;
     const rawBody = lang === "vi" ? post.bodyVi : post.bodyEn;
     const bodyHtml = Array.isArray(rawBody)
       ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
@@ -4781,6 +4781,9 @@ function navigateTo(href, push = true) {
   if (currentRoute.searchParams.get("view") === "desktop" && !parsed.searchParams.has("view")) {
     parsed.searchParams.set("view", "desktop");
   }
+  if (lang === "vi" && currentRoute.searchParams.get("lang") === "vi" && !parsed.searchParams.has("lang")) {
+    parsed.searchParams.set("lang", "vi");
+  }
   const samePage = routeKey(parsed) === routeKey(currentRoute) && !parsed.hash;
 
   closeDesktopDropdowns();
@@ -4823,6 +4826,19 @@ document.querySelectorAll("[data-language]").forEach((b) => {
     try {
       localStorage.setItem("sinx-language", lang);
     } catch {}
+    if (isHttp && history && typeof history.replaceState === "function" && currentRoute.searchParams.has("lang")) {
+      if (lang === "en") {
+        currentRoute.searchParams.delete("lang");
+      } else {
+        currentRoute.searchParams.set("lang", "vi");
+      }
+      const qs = currentRoute.searchParams.toString();
+      const cleanUrl = currentRoute.pathname + (qs ? "?" + qs : "") + currentRoute.hash;
+      lastAppliedUrl = cleanUrl;
+      try {
+        history.replaceState({ route: cleanUrl }, "", cleanUrl);
+      } catch {}
+    }
     renderLanguageContent();
   };
 });
