@@ -2081,6 +2081,10 @@ details[open] summary::after {
   gap: 26px;
 }
 
+.portfolio-choices.is-3col {
+  grid-template-columns: repeat(3, 1fr);
+}
+
 .portfolio-choice {
   display: flex;
   flex-direction: column;

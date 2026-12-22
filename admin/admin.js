@@ -4676,6 +4676,17 @@
             </label>
           </div>
 
+          <div class="grid-2">
+            <label class="field">
+              <span>Tên Pinterest (@handle)</span>
+              <input type="text" id="ct-pin-handle" value="${esc(c.pinterestHandle || "@sinxphoto")}" placeholder="@sinxphoto" />
+            </label>
+            <label class="field">
+              <span>Đường dẫn trang Pinterest</span>
+              <input type="url" id="ct-pin-url" value="${esc(c.pinterestUrl || "https://www.pinterest.com/sinxphoto/")}" placeholder="https://www.pinterest.com/sinxphoto/" />
+            </label>
+          </div>
+
           <div class="grid-3">
             <label class="field">
               <span>Số Zalo (để trống nếu không dùng)</span>
@@ -4736,6 +4747,8 @@
     bindC("ct-fb-url", "facebookUrl");
     bindC("ct-ig-handle", "instagramHandle");
     bindC("ct-ig-url", "instagramUrl");
+    bindC("ct-pin-handle", "pinterestHandle");
+    bindC("ct-pin-url", "pinterestUrl");
     bindC("ct-zalo", "zalo");
     bindC("ct-resp-en", "responseTimeEn");
     bindC("ct-resp-vi", "responseTimeVi");
