@@ -366,7 +366,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 16);
+  const targetRev = Number(CFG.storiesRevision || 17);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -517,6 +517,12 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       const def = s && venueSlugs.has(s.slug) ? defBySlug.get(s.slug) : null;
       return def ? { ...s, en: def.en, vi: def.vi, de: def.de, dv: def.dv } : s;
     });
+  }
+  if (rev < 17) {
+    const defNn = (DEFAULT_CFG_SNAPSHOT.stories || []).find((d) => d.slug === "ngoc-nguyet-saigon");
+    if (defNn) {
+      next = next.map((s) => (s && s.slug === "ngoc-nguyet-saigon" ? { ...s, en: defNn.en, de: defNn.de } : s));
+    }
   }
   return next;
 }

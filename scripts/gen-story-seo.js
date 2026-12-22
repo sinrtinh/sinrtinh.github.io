@@ -52,6 +52,7 @@ for (const s of C.stories || []) {
   );
   storyMap[s.slug] = {
     title,
+    titleVi: String(s.vi || ""),
     desc,
     descVi: String(s.dv || "").slice(0, 260),
     image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
@@ -95,7 +96,7 @@ fs.writeFileSync(wp, w);
 const storiesListHtml = (C.stories || [])
   .map(
     (s) =>
-      `<li><a href="/portfolio/story/?id=${esc(s.slug)}">${esc(s.en)}</a> (${esc(catName[s.cat] || s.cat)} · ${esc(
+      `<li><a href="/portfolio/story/?id=${esc(s.slug)}">${esc(s.en)}</a>${s.vi ? ` · ${esc(s.vi)}` : ""} (${esc(catName[s.cat] || s.cat)} · ${esc(
         s.dateEn
       )}) — ${esc(s.de)}</li>`
   )

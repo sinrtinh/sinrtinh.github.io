@@ -45,6 +45,7 @@ const SAFE_MEDIA_KEY_RE = /^(photos|videos)\/[a-z0-9][a-z0-9._/-]{1,160}\.(webp|
 const STORY_SEO = {
   "ben-lily-saigon": {
     "title": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+    "titleVi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily",
     "desc": "An afternoon wandering from blossom-lined riverside paths to vintage Saigon apartments, bustling old markets, and temple courtyards.",
     "descVi": "Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.",
     "image": "https://sinxphoto.com/media/photos/ben-lily-03-1600.jpg",
@@ -54,6 +55,7 @@ const STORY_SEO = {
   },
   "bhuvan-chetna-saigon": {
     "title": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+    "titleVi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna",
     "desc": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
     "descVi": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
     "image": "https://sinxphoto.com/media/photos/bhuvan-chetna-03-1600.jpg",
@@ -63,6 +65,7 @@ const STORY_SEO = {
   },
   "irfan-atikah-danang-hoian": {
     "title": "Da Nang & Hoi An Couple Session | Irfan & Atikah — SINX PHOTO",
+    "titleVi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah",
     "desc": "From breezy white-linen moments along Da Nang’s ocean shore to moody black outfits amidst lush hillsides and glowing Hoi An lantern streets at dusk.",
     "descVi": "Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
     "image": "https://sinxphoto.com/media/photos/irfan-atikah-90-1600.jpg",
@@ -72,6 +75,7 @@ const STORY_SEO = {
   },
   "phong-thanh-saigon": {
     "title": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — SINX PHOTO",
+    "titleVi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh",
     "desc": "An intimate wedding at GEM Center Saigon — from quiet afternoon preparations and candlelight portraits to heartfelt vows beneath ‘Happily ever after’…",
     "descVi": "Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.",
     "image": "https://sinxphoto.com/media/photos/phong-thanh-50-1600.jpg",
@@ -81,6 +85,7 @@ const STORY_SEO = {
   },
   "minh-uyen-saigon": {
     "title": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — SINX PHOTO",
+    "titleVi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên",
     "desc": "A candlelit intimate wedding at The Myst Dong Khoi Saigon — from quiet anticipation and emotional private vows to dramatic spotlight portraits under…",
     "descVi": "Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.",
     "image": "https://sinxphoto.com/media/photos/minh-uyen-20-1600.jpg",
@@ -90,6 +95,7 @@ const STORY_SEO = {
   },
   "nhat-khanh-special-ceremony": {
     "title": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — SINX PHOTO",
+    "titleVi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh",
     "desc": "A radiant Vietnamese traditional tea ceremony and sunlit tropical garden vows — filled with bold crimson florals, heartfelt family blessings, a surprise cat…",
     "descVi": "Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.",
     "image": "https://sinxphoto.com/media/photos/nhat-khanh-75-1600.jpg",
@@ -99,6 +105,7 @@ const STORY_SEO = {
   },
   "jack-jenna-danang": {
     "title": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — SINX PHOTO",
+    "titleVi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna",
     "desc": "A joyful destination beach wedding at InterContinental Da Nang — from champagne toasts in conical hats overlooking the bay to heartfelt garden portraits, a…",
     "descVi": "Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.",
     "image": "https://sinxphoto.com/media/photos/jack-jenna-14-1600.jpg",
@@ -108,6 +115,7 @@ const STORY_SEO = {
   },
   "hoang-duyen-saigon": {
     "title": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — SINX PHOTO",
+    "titleVi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên",
     "desc": "Documentary wedding photography at Asiana Plaza Saigon weaving heritage and cinema — from a vintage Beetle procession and lotus-lined Vietnamese tea…",
     "descVi": "Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.",
     "image": "https://sinxphoto.com/media/photos/hoang-duyen-093-1600.jpg",
@@ -116,8 +124,9 @@ const STORY_SEO = {
     "photoCount": 131
   },
   "ngoc-nguyet-saigon": {
-    "title": "Traditional Wedding at Rex Hotel Ho Chi Minh | Ngoc & Nguyet — SINX PHOTO",
-    "desc": "A traditional Vietnamese wedding at Rex Hotel Ho Chi Minh celebrating heritage and modern style — from a dawn procession in crimson Ao Dai and royal teal…",
+    "title": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — SINX PHOTO",
+    "titleVi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt",
+    "desc": "A Vietnamese tea ceremony at home and evening wedding reception at Rex Hotel Ho Chi Minh — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh…",
     "descVi": "Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.",
     "image": "https://sinxphoto.com/media/photos/ngoc-nguyet-085-1600.jpg",
     "place": "Saigon, Vietnam",
@@ -126,6 +135,7 @@ const STORY_SEO = {
   },
   "quan-thuy-saigon": {
     "title": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — SINX PHOTO",
+    "titleVi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy",
     "desc": "A sunlit riverside documentary wedding at SOFÉ Coffee garden in Saigon — from vintage lace bridal portraits and blush-pink floral aisles to golden-hour…",
     "descVi": "Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.",
     "image": "https://sinxphoto.com/media/photos/quan-thuy-105-1600.jpg",
@@ -135,6 +145,7 @@ const STORY_SEO = {
   },
   "binh-ha-dalat": {
     "title": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+    "titleVi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening…",
     "descVi": "Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.",
     "image": "https://sinxphoto.com/media/photos/binh-ha-06-1600.jpg",
@@ -144,6 +155,7 @@ const STORY_SEO = {
   },
   "huy-diu-dak-nong": {
     "title": "Elopement in Dak Nong | Huy & Diu — SINX PHOTO",
+    "titleVi": "Elopement Đắk Nông | Huy & Dịu",
     "desc": "An intimate two-day elopement across the wild highlands of Dak Nong — from handwritten vows beneath a towering waterfall framed in crimson florals to golden…",
     "descVi": "Hành trình elopement hai ngày giữa thiên nhiên hùng vĩ Đắk Nông — từ những lời thề nguyện viết tay dưới chân thác nước rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.",
     "image": "https://sinxphoto.com/media/photos/huy-diu-40-1600.jpg",
@@ -153,6 +165,7 @@ const STORY_SEO = {
   },
   "monochrome-saigon": {
     "title": "35mm Analog Film Saigon | Things Words Cannot Say — SINX PHOTO",
+    "titleVi": "Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời",
     "desc": "When color steps aside, gesture, texture, and quiet expression carry the entire story.",
     "descVi": "Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.",
     "image": "https://sinxphoto.com/media/photos/saigon-balcony-1600.jpg",
@@ -919,6 +932,7 @@ async function handleStorySeo(request, env, url) {
     "@context": "https://schema.org",
     "@type": "ImageGallery",
     name: seo.title.replace(/ (?:—|\|) SINX PHOTO$/, ""),
+    alternateName: seo.titleVi || undefined,
     description: seo.desc,
     url: pageUrl,
     image: seo.image,
@@ -927,7 +941,7 @@ async function handleStorySeo(request, env, url) {
   }).replace(/</g, "\\u003c");
 
   const storyName = seo.title.replace(/ (?:—|\|) SINX PHOTO$/, "");
-  const staticStoryMain = `<section class="section"><span class="eyebrow">${escHtml(seo.category || "Story")} · ${escHtml(seo.place || "Vietnam")}</span><h1>${escHtml(storyName)}</h1><p>${escHtml(seo.desc)}</p>${seo.descVi ? `<p>${escHtml(seo.descVi)}</p>` : ""}<p><img src="${escHtml(seo.image)}" alt="${escHtml(storyName)} — SINX PHOTO" /></p><p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/contact/">Book a session with SINX PHOTO</a></p></section>`;
+  const staticStoryMain = `<section class="section"><span class="eyebrow">${escHtml(seo.category || "Story")} · ${escHtml(seo.place || "Vietnam")}</span><h1>${escHtml(storyName)}</h1>${seo.titleVi ? `<h2>${escHtml(seo.titleVi)}</h2>` : ""}<p>${escHtml(seo.desc)}</p>${seo.descVi ? `<p>${escHtml(seo.descVi)}</p>` : ""}<p><img src="${escHtml(seo.image)}" alt="${escHtml(storyName)} — SINX PHOTO" /></p><p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/contact/">Book a session with SINX PHOTO</a></p></section>`;
 
   const res = new HTMLRewriter()
     .on("title", { element(el) { el.setInnerContent(seo.title); } })

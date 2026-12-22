@@ -9284,7 +9284,7 @@ window.SINX_CONFIG = {
    * Mỗi bộ ảnh có trang Gallery riêng kiểu Pixieset: ảnh bìa full-screen + thanh chia phần (sets) + lưới ảnh Masonry tự nhiên.
    * Khi bạn thêm ảnh thật mới (không cần ghi `aspect`), website tự giữ đúng tỉ lệ ngang/dọc gốc của từng tấm ảnh.
    */
-  storiesRevision: 16,
+  storiesRevision: 17,
 
   stories: [
     {
@@ -10021,9 +10021,9 @@ window.SINX_CONFIG = {
       labelVi: "Phóng sự ngày cưới · Sài Gòn",
       metaEn: "Saigon · Heritage & Modern Wedding",
       metaVi: "Sài Gòn · Lễ gia tiên & Tiệc cưới",
-      en: "Traditional Wedding at Rex Hotel Ho Chi Minh | Ngoc & Nguyet",
+      en: "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet",
       vi: "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt",
-      de: "A traditional Vietnamese wedding at Rex Hotel Ho Chi Minh celebrating heritage and modern style — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh beneath falling confetti to luminous bridal portraits and a warm ‘Daily Dose of Us’ celebration.",
+      de: "A Vietnamese tea ceremony at home and evening wedding reception at Rex Hotel Ho Chi Minh — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh beneath falling confetti to luminous bridal portraits and a warm ‘Daily Dose of Us’ celebration.",
       dv: "Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.",
       sets: [
         { id: "highlights", en: "Highlights", vi: "Highlights" },
