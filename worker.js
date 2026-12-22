@@ -333,12 +333,12 @@ const ROUTE_SEO_VI = {
   "/contact/": {
     "title": "Liên Hệ & Đặt Lịch Chụp Ảnh Cưới Sài Gòn | SINX PHOTO",
     "desc": "Liên hệ SINX PHOTO để kiểm tra lịch trống và nhận tư vấn chụp phóng sự cưới, tiệc cưới thân mật, cặp đôi Áo Dài, pre-wedding tại Sài Gòn và khắp Việt Nam.",
-    "mainHtml": "<section class=\"section\"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href=\"mailto:sinx.photo@gmail.com\">sinx.photo@gmail.com</a></li><li>WhatsApp: <a href=\"https://wa.me/84358969306\">+84 358 969 306</a></li><li>Instagram: <a href=\"https://www.instagram.com/sinx.photo/\">@sinx.photo</a></li><li>Facebook: <a href=\"https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr\">SINX PHOTO</a></li><li>Pinterest: <a href=\"https://www.pinterest.com/sinxphoto/\">@sinxphoto</a></li><li>Thời gian phản hồi: Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)</li></ul><p><a href=\"/services/?lang=vi\">Xem dịch vụ &amp; bảng giá</a> · <a href=\"/portfolio/photography/?lang=vi\">Xem album ảnh</a></p></section>"
+    "mainHtml": "<section class=\"section\"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href=\"mailto:sinx.photo@gmail.com\">sinx.photo@gmail.com</a></li><li>WhatsApp: <a href=\"https://wa.me/84358969306\">+84 358 969 306</a></li><li>Instagram: <a href=\"https://www.instagram.com/sinx.photo/\">@sinx.photo</a></li><li>Facebook: <a href=\"https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr\">SINX PHOTO</a></li><li>Pinterest: <a href=\"https://www.pinterest.com/sinxphoto/\">@sinxphoto</a></li><li>YouTube: <a href=\"https://www.youtube.com/@sinxphoto\">@sinxphoto</a></li><li>Thời gian phản hồi: Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)</li></ul><p><a href=\"/services/?lang=vi\">Xem dịch vụ &amp; bảng giá</a> · <a href=\"/portfolio/photography/?lang=vi\">Xem album ảnh</a></p></section>"
   },
   "/follow/": {
     "title": "Theo Dõi SINX PHOTO — Album Cưới Mới Nhất",
     "desc": "Theo dõi những bộ ảnh phóng sự cưới, cặp đôi Áo Dài Sài Gòn và ảnh film 35mm mới nhất của SINX PHOTO trên Instagram, Facebook và WhatsApp.",
-    "mainHtml": "<section class=\"section\"><h1>Theo Dõi SINX PHOTO — Những Câu Chuyện Ảnh Mới Nhất</h1><p>Cập nhật các bộ ảnh phóng sự cưới, cặp đôi Sài Gòn và khung hình film mới nhất trên Instagram và Facebook.</p><ul><li>Instagram: <a href=\"https://www.instagram.com/sinx.photo/\">@sinx.photo</a></li><li>Facebook: <a href=\"https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr\">SINX PHOTO</a></li><li>Pinterest: <a href=\"https://www.pinterest.com/sinxphoto/\">@sinxphoto</a></li><li>WhatsApp: <a href=\"https://wa.me/84358969306\">+84 358 969 306</a></li><li>Email: <a href=\"mailto:sinx.photo@gmail.com\">sinx.photo@gmail.com</a></li></ul></section>"
+    "mainHtml": "<section class=\"section\"><h1>Theo Dõi SINX PHOTO — Những Câu Chuyện Ảnh Mới Nhất</h1><p>Cập nhật các bộ ảnh phóng sự cưới, cặp đôi Sài Gòn và khung hình film mới nhất trên Instagram và Facebook.</p><ul><li>Instagram: <a href=\"https://www.instagram.com/sinx.photo/\">@sinx.photo</a></li><li>Facebook: <a href=\"https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr\">SINX PHOTO</a></li><li>Pinterest: <a href=\"https://www.pinterest.com/sinxphoto/\">@sinxphoto</a></li><li>YouTube: <a href=\"https://www.youtube.com/@sinxphoto\">@sinxphoto</a></li><li>WhatsApp: <a href=\"https://wa.me/84358969306\">+84 358 969 306</a></li><li>Email: <a href=\"mailto:sinx.photo@gmail.com\">sinx.photo@gmail.com</a></li></ul></section>"
   },
   "/privacy/": {
     "title": "Chính Sách Bảo Mật | SINX PHOTO",
@@ -1247,6 +1247,16 @@ async function handleStaticRouteSeo(request, env, url) {
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
+    if (
+      url.hostname === "www.sinxphoto.com" ||
+      (url.hostname === "sinxphoto.com" && url.protocol === "http:")
+    ) {
+      const targetPath =
+        url.pathname === "/about-me" || url.pathname === "/about-me/" || url.pathname === "/about-me/index.html"
+          ? "/about-us/"
+          : url.pathname;
+      return Response.redirect(`https://sinxphoto.com${targetPath}${url.search}`, 301);
+    }
     if (url.pathname === "/about-me" || url.pathname === "/about-me/" || url.pathname === "/about-me/index.html") {
       return Response.redirect(new URL(`/about-us/${url.search}`, url), 301);
     }

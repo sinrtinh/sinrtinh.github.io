@@ -32,6 +32,8 @@ window.SINX_CONFIG = {
     facebookUrl: "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr",
     pinterestHandle: "@sinxphoto",
     pinterestUrl: "https://www.pinterest.com/sinxphoto/",
+    youtubeHandle: "@sinxphoto",
+    youtubeUrl: "https://www.youtube.com/@sinxphoto",
     responseTimeEn: "Usually replies within 24 hours (ICT · GMT+7)",
     responseTimeVi: "Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)",
   },

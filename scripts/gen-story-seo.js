@@ -285,7 +285,7 @@ const routeSeoVi = {
       "Liên hệ SINX PHOTO để kiểm tra lịch trống và nhận tư vấn chụp phóng sự cưới, tiệc cưới thân mật, cặp đôi Áo Dài, pre-wedding tại Sài Gòn và khắp Việt Nam.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>Thời gian phản hồi: ${esc(contact.responseTimeVi)}</li></ul><p><a href="/services/?lang=vi">Xem dịch vụ &amp; bảng giá</a> · <a href="/portfolio/photography/?lang=vi">Xem album ảnh</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li><li>Thời gian phản hồi: ${esc(contact.responseTimeVi)}</li></ul><p><a href="/services/?lang=vi">Xem dịch vụ &amp; bảng giá</a> · <a href="/portfolio/photography/?lang=vi">Xem album ảnh</a></p></section>`,
   },
   "/follow/": {
     title: "Theo Dõi SINX PHOTO — Album Cưới Mới Nhất",
@@ -293,7 +293,7 @@ const routeSeoVi = {
       "Theo dõi những bộ ảnh phóng sự cưới, cặp đôi Áo Dài Sài Gòn và ảnh film 35mm mới nhất của SINX PHOTO trên Instagram, Facebook và WhatsApp.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Theo Dõi SINX PHOTO — Những Câu Chuyện Ảnh Mới Nhất</h1><p>Cập nhật các bộ ảnh phóng sự cưới, cặp đôi Sài Gòn và khung hình film mới nhất trên Instagram và Facebook.</p><ul><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li></ul></section>`,
+    mainHtml: `<section class="section"><h1>Theo Dõi SINX PHOTO — Những Câu Chuyện Ảnh Mới Nhất</h1><p>Cập nhật các bộ ảnh phóng sự cưới, cặp đôi Sài Gòn và khung hình film mới nhất trên Instagram và Facebook.</p><ul><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li></ul></section>`,
   },
   "/privacy/": {
     title: "Chính Sách Bảo Mật | SINX PHOTO",
@@ -364,6 +364,7 @@ const routeStaticMain = {
           <li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li>
           <li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li>
           <li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li>
+          <li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li>
           <li>Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide &amp; worldwide</li>
           <li>Response time: ${esc(contact.responseTimeEn)} (${esc(contact.responseTimeVi)})</li>
         </ul>
@@ -460,6 +461,7 @@ const routeStaticMain = {
           <li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li>
           <li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li>
           <li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li>
+          <li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li>
           <li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li>
           <li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>
         </ul>

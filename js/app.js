@@ -273,6 +273,8 @@ function syncGlobalChromeFromConfig() {
   const igHandle = c.instagramHandle || "@sinx.photo";
   const pinUrl = c.pinterestUrl || "https://www.pinterest.com/sinxphoto/";
   const pinHandle = c.pinterestHandle || "@sinxphoto";
+  const ytUrl = c.youtubeUrl || "https://www.youtube.com/@sinxphoto";
+  const ytHandle = c.youtubeHandle || "@sinxphoto";
   const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
   const waUrl = waNum ? `https://wa.me/${waNum}` : "";
   const waDisp = c.whatsappDisplay || (waNum ? `+${waNum}` : "");
@@ -288,6 +290,7 @@ function syncGlobalChromeFromConfig() {
     if (links[0] && fbUrl) links[0].href = fbUrl;
     if (links[1] && igUrl) links[1].href = igUrl;
     if (links[2] && pinUrl) links[2].href = pinUrl;
+    if (links[3] && ytUrl) links[3].href = ytUrl;
   }
 
   // Mobile drawer icon links
@@ -300,6 +303,9 @@ function syncGlobalChromeFromConfig() {
     });
     mobileNav.querySelectorAll('a[aria-label="Pinterest"]').forEach((a) => {
       if (pinUrl) a.href = pinUrl;
+    });
+    mobileNav.querySelectorAll('a[aria-label="YouTube"]').forEach((a) => {
+      if (ytUrl) a.href = ytUrl;
     });
   }
 
@@ -328,9 +334,15 @@ function syncGlobalChromeFromConfig() {
       const sp = pinLink.querySelector("span");
       if (sp) sp.textContent = pinHandle;
     }
+    const ytLink = desktopContact.querySelector('a.footer-contact-value[data-social="youtube"]');
+    if (ytLink && ytUrl) {
+      ytLink.href = ytUrl;
+      const sp = ytLink.querySelector("span");
+      if (sp) sp.textContent = ytHandle;
+    }
     const waLink =
       desktopContact.querySelector('a.footer-contact-value[data-social="whatsapp"]') ||
-      (values.length >= 5 ? values[4] : values[3]);
+      (values.length >= 6 ? values[5] : values[values.length - 1]);
     if (waLink && waUrl) {
       waLink.href = waUrl;
       const sp = waLink.querySelector("span");
@@ -344,10 +356,12 @@ function syncGlobalChromeFromConfig() {
     const fb = mobSocials.querySelector('a[aria-label="Facebook"]');
     const ig = mobSocials.querySelector('a[aria-label="Instagram"]');
     const pin = mobSocials.querySelector('a[aria-label="Pinterest"]');
+    const yt = mobSocials.querySelector('a[aria-label="YouTube"]');
     const wa = mobSocials.querySelector('a[aria-label="WhatsApp"]');
     if (fb && fbUrl) fb.href = fbUrl;
     if (ig && igUrl) ig.href = igUrl;
     if (pin && pinUrl) pin.href = pinUrl;
+    if (yt && ytUrl) yt.href = ytUrl;
     if (wa && waUrl) wa.href = waUrl;
   }
 }
@@ -2000,18 +2014,28 @@ function renderContactChannels(targetId) {
   const pinBtn = pinUrl
     ? `<a class="btn light btn-sm" href="${escHtml(pinUrl)}" target="_blank" rel="noopener noreferrer">Pinterest</a>`
     : "";
+  const ytUrl = c.youtubeUrl || "https://www.youtube.com/@sinxphoto";
+  const ytHandle = c.youtubeHandle || "@sinxphoto";
+  const ytLink = ytUrl
+    ? `<a href="${escHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">YouTube · ${escHtml(ytHandle)}</a>`
+    : "";
+  const ytBtn = ytUrl
+    ? `<a class="btn light btn-sm" href="${escHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">YouTube</a>`
+    : "";
   el.innerHTML = `
     <span class="eyebrow">${lang === "vi" ? "KÊNH LIÊN HỆ TRỰC TIẾP" : "DIRECT CHANNELS"}</span>
     <a href="mailto:${escHtml(c.email)}">Email · ${escHtml(c.email)}</a>
     <a href="${escHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram · ${escHtml(c.instagramHandle)}</a>
     <a href="${escHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer">Facebook · ${escHtml(c.facebookHandle)}</a>
     ${pinLink}
+    ${ytLink}
     ${waLink}
     <span class="muted">${escHtml(lang === "vi" ? c.responseTimeVi : c.responseTimeEn)}</span>
     <div class="channel-pills">
       <a class="btn light btn-sm" href="${escHtml(c.instagramUrl)}" target="_blank" rel="noopener noreferrer">Instagram DM</a>
       <a class="btn light btn-sm" href="${escHtml(c.facebookUrl)}" target="_blank" rel="noopener noreferrer">Messenger / FB</a>
       ${pinBtn}
+      ${ytBtn}
       ${waBtn}
       ${zaloBtn}
     </div>`;
@@ -4225,14 +4249,16 @@ function renderFollowPage() {
   const igHandle = c.instagramHandle || "@sinx.photo";
   const pinUrl = c.pinterestUrl || "https://www.pinterest.com/sinxphoto/";
   const pinHandle = c.pinterestHandle || "@sinxphoto";
+  const ytUrl = c.youtubeUrl || "https://www.youtube.com/@sinxphoto";
+  const ytHandle = c.youtubeHandle || "@sinxphoto";
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead">
         <span class="eyebrow" data-en="FOLLOW US" data-vi="THEO DÕI CHÚNG TÔI">FOLLOW US</span>
         <h2 data-en="Stay close to our latest stories." data-vi="Đồng hành cùng những câu chuyện mới nhất.">Stay close to our latest stories.</h2>
-        <p class="muted" data-en="Recent weddings, Ao Dai sessions, curated inspiration boards, and direct messages from Saigon and beyond." data-vi="Cập nhật những bộ ảnh cưới gần đây, bảng ý tưởng trên Pinterest và nhắn tin trực tiếp cùng SINX PHOTO.">Recent weddings, Ao Dai sessions, curated inspiration boards, and direct messages from Saigon and beyond.</p>
+        <p class="muted" data-en="Recent weddings, documentary films, curated Pinterest boards, and direct messages from Saigon and beyond." data-vi="Cập nhật những bộ ảnh cưới, phim cưới phóng sự trên YouTube, bảng ý tưởng Pinterest và nhắn tin trực tiếp cùng SINX PHOTO.">Recent weddings, documentary films, curated Pinterest boards, and direct messages from Saigon and beyond.</p>
       </div>
-      <div class="portfolio-choices is-3col">
+      <div class="portfolio-choices">
         <a class="portfolio-choice" href="${escHtml(igUrl)}" target="_blank" rel="noopener noreferrer">
           ${pictureMarkup("saigon-balcony", "SINX PHOTO on Instagram")}
           <div>
@@ -4255,6 +4281,14 @@ function renderFollowPage() {
             <span class="eyebrow">PINTEREST</span>
             <h3>${escHtml(pinHandle)}</h3>
             <p class="muted" data-en="Curated wedding inspiration boards, Saigon Ao Dai lookbooks, and destination venues." data-vi="Các bảng cảm hứng cưới chọn lọc, ý tưởng Áo Dài Sài Gòn và địa điểm tiệc cưới đẹp.">Curated wedding inspiration boards, Saigon Ao Dai lookbooks, and destination venues.</p>
+          </div>
+        </a>
+        <a class="portfolio-choice" href="${escHtml(ytUrl)}" target="_blank" rel="noopener noreferrer">
+          ${pictureMarkup("saigon-riverside", "SINX PHOTO on YouTube")}
+          <div>
+            <span class="eyebrow">YOUTUBE</span>
+            <h3>${escHtml(ytHandle)}</h3>
+            <p class="muted" data-en="Documentary wedding films, heartfelt vows, and full-motion stories across Vietnam." data-vi="Những thước phim cưới phóng sự, lời thề nguyện và câu chuyện chuyển động khắp Việt Nam.">Documentary wedding films, heartfelt vows, and full-motion stories across Vietnam.</p>
           </div>
         </a>
       </div>

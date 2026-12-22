@@ -4687,6 +4687,17 @@
             </label>
           </div>
 
+          <div class="grid-2">
+            <label class="field">
+              <span>Tên YouTube (@handle)</span>
+              <input type="text" id="ct-yt-handle" value="${esc(c.youtubeHandle || "@sinxphoto")}" placeholder="@sinxphoto" />
+            </label>
+            <label class="field">
+              <span>Đường dẫn kênh YouTube</span>
+              <input type="url" id="ct-yt-url" value="${esc(c.youtubeUrl || "https://www.youtube.com/@sinxphoto")}" placeholder="https://www.youtube.com/@sinxphoto" />
+            </label>
+          </div>
+
           <div class="grid-3">
             <label class="field">
               <span>Số Zalo (để trống nếu không dùng)</span>
@@ -4749,6 +4760,8 @@
     bindC("ct-ig-url", "instagramUrl");
     bindC("ct-pin-handle", "pinterestHandle");
     bindC("ct-pin-url", "pinterestUrl");
+    bindC("ct-yt-handle", "youtubeHandle");
+    bindC("ct-yt-url", "youtubeUrl");
     bindC("ct-zalo", "zalo");
     bindC("ct-resp-en", "responseTimeEn");
     bindC("ct-resp-vi", "responseTimeVi");
