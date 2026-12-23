@@ -588,11 +588,19 @@ function applySiteData(remote) {
   if (remote.about && typeof remote.about === "object") {
     const defAbout = DEFAULT_CFG_SNAPSHOT.about || {};
     const defPillars = Array.isArray(defAbout.pillars) ? defAbout.pillars.map((p) => ({ ...p })) : [];
-    if (Number(remote.aboutRevision || 0) >= 2) {
+    const aboutRev = Number(remote.aboutRevision || 0);
+    if (aboutRev >= 3) {
       CFG.about = {
         ...defAbout,
         ...remote.about,
         pillars: Array.isArray(remote.about.pillars) ? remote.about.pillars : defPillars,
+      };
+    } else if (aboutRev >= 2) {
+      CFG.about = {
+        ...defAbout,
+        ...remote.about,
+        body1Vi: defAbout.body1Vi,
+        pillars: defPillars,
       };
     } else {
       CFG.about = {

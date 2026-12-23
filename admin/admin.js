@@ -178,7 +178,7 @@
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
-      aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
+      aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -486,25 +486,33 @@
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
+    const savedAboutRev = Number(saved.aboutRevision || 0);
     const mergedAbout =
-      Number(saved.aboutRevision || 0) >= 2
+      savedAboutRev >= 3
         ? {
             ...base.about,
             ...savedAbout,
             pillars: Array.isArray(savedAbout.pillars) ? clone(savedAbout.pillars) : defaultPillars,
           }
-        : {
-            ...base.about,
-            photo: savedAbout.photo || base.about.photo,
-            pillars: defaultPillars,
-          };
+        : savedAboutRev >= 2
+          ? {
+              ...base.about,
+              ...savedAbout,
+              body1Vi: base.about.body1Vi,
+              pillars: defaultPillars,
+            }
+          : {
+              ...base.about,
+              photo: savedAbout.photo || base.about.photo,
+              pillars: defaultPillars,
+            };
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
-      aboutRevision: Number(DEFAULT_CFG.aboutRevision || 2),
+      aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero

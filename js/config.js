@@ -38,7 +38,7 @@ window.SINX_CONFIG = {
     responseTimeVi: "Thường phản hồi trong vòng 24 giờ (Giờ Việt Nam)",
   },
 
-  aboutRevision: 2,
+  aboutRevision: 3,
 
   about: {
     photo: "saigon-balcony",
@@ -51,7 +51,7 @@ window.SINX_CONFIG = {
     body1En:
       "I'm Tinh, founder of Sinx Photo — a wedding photographer based in Ho Chi Minh City, Vietnam, available throughout Vietnam and worldwide. Alongside me is a professional team working together to ensure the highest quality in every story we tell.",
     body1Vi:
-      "Mình là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.",
+      "Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.",
     body2En:
       "Somehow, I feel lucky to be a photographer — maybe because I love photographing everything, especially people and what connects them together: passion, love, and couples.",
     body2Vi:
@@ -90,27 +90,27 @@ window.SINX_CONFIG = {
         titleEn: "Reportage & Documentary",
         titleVi: "Phong cách phóng sự",
         bodyEn:
-          "Uninterrupted storytelling that preserves genuine tears, laughter, and quiet in-between moments you might not even notice.",
+          "Uninterrupted storytelling that naturally captures genuine tears, laughter, and unscripted moments — without ever staging a scene.",
         bodyVi:
-          "Ghi lại câu chuyện liền mạch, giữ trọn những giọt nước mắt, tiếng cười và những khoảnh khắc lắng đọng khó lặp lại.",
+          "Ghi lại câu chuyện liền mạch, bắt trọn khoảnh khắc tự nhiên với những giọt nước mắt, tiếng cười mà không hề sắp đặt.",
       },
       {
         num: "02",
         titleEn: "Cinema on Your Wedding Day",
         titleVi: "Chất điện ảnh chân thật",
         bodyEn:
-          "Cinematic photos and films with honest colors — crafted like a movie, yet every single emotion is real.",
+          "Cinematic photos and films with honest, true-to-life colors — turning your love story into a film filled with genuine emotion.",
         bodyVi:
-          "Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — đẹp như một bộ phim nhưng mọi cảm xúc đều hoàn toàn thật.",
+          "Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — biến câu chuyện tình yêu của bạn thành một bộ phim với những cảm xúc chân thật.",
       },
       {
         num: "03",
-        titleEn: "Dedicated Team · Worldwide",
-        titleVi: "Đội ngũ chuyên nghiệp · Toàn cầu",
+        titleEn: "Professional Team",
+        titleVi: "Đội ngũ chuyên nghiệp",
         bodyEn:
-          "Based in Ho Chi Minh City with a dedicated photography & film team available across Vietnam and worldwide, in English and Vietnamese.",
+          "Based in Ho Chi Minh City with a dedicated team that listens closely and supports you in crafting deeply emotional photos and films — ready to travel across Vietnam with bilingual English–Vietnamese communication.",
         bodyVi:
-          "Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, sẵn sàng đồng hành khắp Việt Nam và quốc tế với giao tiếp song ngữ Anh – Việt.",
+          "Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, luôn lắng nghe và hỗ trợ để tạo nên những khung hình, thước phim đầy cảm xúc — sẵn sàng đồng hành khắp Việt Nam với giao tiếp song ngữ Anh – Việt.",
       },
     ],
   },
