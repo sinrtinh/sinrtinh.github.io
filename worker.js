@@ -831,10 +831,11 @@ async function handleAdmin(request, env, url, ctx) {
         cacheControl: "public, max-age=15, must-revalidate",
       },
     });
+    liveSiteDataCache = { ts: Date.now(), updatedAt, data: dataObj };
     if (ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(pingIndexNowOnSave(dataObj));
     }
-    return jsonResponse({ success: true, updatedAt, indexNow: true });
+    return jsonResponse({ success: true, updatedAt, indexNow: true, seoSynced: true });
   }
 
   if (path === "/api/admin/upload" && request.method === "POST") {
@@ -1222,8 +1223,238 @@ async function handleR2Media(request, env, url, ctx) {
 }
 
 /* ==========================================================================
-   Bilingual SEO (EN default + ?lang=vi) with self-canonical & hreflang tags
+   Dynamic Bilingual SEO (Live R2 Sync: SSR, Sitemap, RSS, llms.txt, FAQ LD)
    ========================================================================== */
+
+const LIVE_DATA_TTL_MS = 30 * 1000;
+let liveSiteDataCache = { ts: 0, updatedAt: null, data: null };
+
+const CAT_NAME_EN = {
+  wedding: "Wedding Day",
+  couple: "Couple Session",
+  pre: "Pre-Wedding",
+  film: "Analog Film",
+};
+
+const CAT_NAME_VI = {
+  wedding: "Phóng sự cưới",
+  couple: "Chụp cặp đôi",
+  pre: "Pre-Wedding & Elopement",
+  film: "Ảnh Film 35mm",
+};
+
+const STATIC_SITEMAP_ROUTES = [
+  "https://sinxphoto.com/",
+  "https://sinxphoto.com/portfolio/",
+  "https://sinxphoto.com/portfolio/photography/",
+  "https://sinxphoto.com/portfolio/videography/",
+  "https://sinxphoto.com/international/",
+  "https://sinxphoto.com/services/",
+  "https://sinxphoto.com/blog/",
+  "https://sinxphoto.com/info/",
+  "https://sinxphoto.com/about-us/",
+  "https://sinxphoto.com/faq/",
+  "https://sinxphoto.com/contact/",
+  "https://sinxphoto.com/follow/",
+  "https://sinxphoto.com/privacy/",
+];
+
+async function getLiveSiteData(env) {
+  const now = Date.now();
+  if (liveSiteDataCache.data && now - liveSiteDataCache.ts < LIVE_DATA_TTL_MS) {
+    return { data: liveSiteDataCache.data, updatedAt: liveSiteDataCache.updatedAt };
+  }
+  if (!env || !env.MEDIA) {
+    return { data: null, updatedAt: null };
+  }
+  try {
+    const obj = await env.MEDIA.get(SITE_DATA_KEY);
+    if (!obj) {
+      liveSiteDataCache = { ts: now, updatedAt: null, data: null };
+      return { data: null, updatedAt: null };
+    }
+    const parsed = await obj.json();
+    const data = parsed && typeof parsed.data === "object" && parsed.data !== null ? parsed.data : parsed;
+    const updatedAt = parsed && parsed.updatedAt ? String(parsed.updatedAt) : null;
+    if (data && typeof data === "object" && !Array.isArray(data)) {
+      liveSiteDataCache = { ts: now, updatedAt, data };
+      return { data, updatedAt };
+    }
+  } catch (err) {
+    console.warn("Live R2 SEO read fallback:", err && err.message ? err.message : err);
+  }
+  return { data: liveSiteDataCache.data || null, updatedAt: liveSiteDataCache.updatedAt || null };
+}
+
+function stripHtmlTags(str) {
+  return String(str || "")
+    .replace(/<[^>]*>/g, " ")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;/gi, "'")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+function trimSeoDesc(str, maxLen = 158) {
+  const clean = stripHtmlTags(str);
+  if (clean.length <= maxLen) return clean;
+  const cut = clean.slice(0, maxLen - 1);
+  const lastSpace = cut.lastIndexOf(" ");
+  return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—]+$/, "") + "…";
+}
+
+function sanitizeSsrBlogHtml(raw) {
+  return String(raw || "")
+    .replace(/<(script|style|iframe|object|embed)[^>]*>[\s\S]*?<\/\1>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(/javascript\s*:/gi, "");
+}
+
+function renderLiveBlogBlocks(blocks) {
+  if (Array.isArray(blocks)) {
+    return blocks
+      .map((raw) => {
+        const s = String(raw || "").trim();
+        if (!s) return "";
+        if (/^<(p|h3|h4|ul|ol|div)\b/i.test(s)) return sanitizeSsrBlogHtml(s);
+        return `<p>${escHtml(s)}</p>`;
+      })
+      .filter(Boolean)
+      .join("");
+  }
+  const str = String(blocks || "").trim();
+  if (!str) return "";
+  if (/<(p|h3|h4|ul|ol|div)\b/i.test(str)) return sanitizeSsrBlogHtml(str);
+  return `<p>${escHtml(str)}</p>`;
+}
+
+function resolveSeoImage(photos, imgKey, fallbackImg) {
+  const p = photos && imgKey && photos[imgKey];
+  if (p && p.base) {
+    const base = String(p.base).replace(/^\/assets\//, "/media/");
+    if (base.startsWith("http://") || base.startsWith("https://")) return `${base}-1600.jpg`;
+    return `https://sinxphoto.com${base.startsWith("/") ? base : "/" + base}-1600.jpg`;
+  }
+  return fallbackImg || "https://sinxphoto.com/assets/og-cover.jpg";
+}
+
+function storyRecordToSeo(s, photos, fallbackSeo) {
+  const slug = String(s.slug || "").trim().toLowerCase();
+  const titleEnBase = stripHtmlTags(s.en || s.vi || slug);
+  const titleViBase = stripHtmlTags(s.vi || s.en || slug);
+  const placeEn = stripHtmlTags(s.dateEn || "");
+  const placeVi = stripHtmlTags(s.dateVi || s.dateEn || "");
+  const catEn = CAT_NAME_EN[s.cat] || "Story";
+  const catVi = CAT_NAME_VI[s.cat] || "Câu chuyện ảnh";
+  const descEnFull =
+    stripHtmlTags(s.de || "") ||
+    `${titleEnBase} — ${catEn} by SINX PHOTO, documentary wedding photographer in ${placeEn || "Vietnam"}.`;
+  const descViFull =
+    stripHtmlTags(s.dv || "") ||
+    `${titleViBase} — ${catVi} thực hiện bởi SINX PHOTO tại ${placeVi || placeEn || "Việt Nam"}.`;
+  return {
+    title: `${titleEnBase} — SINX PHOTO`,
+    titleVi: `${titleViBase} — SINX PHOTO`,
+    desc: trimSeoDesc(descEnFull, 158),
+    descVi: trimSeoDesc(descViFull, 158),
+    descViFull: descViFull.slice(0, 320),
+    image: resolveSeoImage(photos, s.img, fallbackSeo && fallbackSeo.image),
+    place: placeEn,
+    placeVi,
+    category: catEn,
+    categoryVi: catVi,
+    photoCount: Array.isArray(s.photos) ? s.photos.length : (fallbackSeo && fallbackSeo.photoCount) || 0,
+  };
+}
+
+function blogRecordToSeo(b, photos, fallbackSeo) {
+  const id = String(b.id || "").trim().toLowerCase();
+  const titleEnBase = stripHtmlTags(b.en || b.vi || id);
+  const titleViBase = stripHtmlTags(b.vi || b.en || id);
+  const descEn = trimSeoDesc(
+    b.de || `${titleEnBase} — photography guide & wedding stories by SINX PHOTO in Vietnam.`,
+    158,
+  );
+  const descVi = trimSeoDesc(
+    b.dv || `${titleViBase} — cẩm nang chụp ảnh cưới và câu chuyện thực tế từ SINX PHOTO Sài Gòn.`,
+    158,
+  );
+  return {
+    title: `${titleEnBase} | SINX PHOTO Journal`,
+    titleVi: `${titleViBase} | Cẩm nang SINX PHOTO`,
+    desc: descEn,
+    descVi,
+    image: resolveSeoImage(photos, b.img, fallbackSeo && fallbackSeo.image),
+    date: stripHtmlTags(b.date || ""),
+    bodyHtml: renderLiveBlogBlocks(b.bodyEn),
+    bodyHtmlVi: renderLiveBlogBlocks(b.bodyVi),
+  };
+}
+
+function getMergedStoriesSeo(liveData) {
+  const photos = (liveData && liveData.photos) || null;
+  if (liveData && Array.isArray(liveData.stories) && liveData.stories.length) {
+    const rev = Number(liveData.storiesRevision || 0);
+    if (rev >= 17) {
+      const map = {};
+      for (const s of liveData.stories) {
+        if (!s || !s.slug) continue;
+        const slug = String(s.slug).trim().toLowerCase();
+        if (!slug) continue;
+        const fb = Object.prototype.hasOwnProperty.call(STORY_SEO, slug) ? STORY_SEO[slug] : null;
+        map[slug] = storyRecordToSeo(s, photos, fb);
+      }
+      if (Object.keys(map).length) return map;
+    } else {
+      const map = { ...STORY_SEO };
+      for (const s of liveData.stories) {
+        if (!s || !s.slug) continue;
+        const slug = String(s.slug).trim().toLowerCase();
+        if (slug && !Object.prototype.hasOwnProperty.call(map, slug)) {
+          map[slug] = storyRecordToSeo(s, photos, null);
+        }
+      }
+      return map;
+    }
+  }
+  return STORY_SEO;
+}
+
+function getMergedBlogsSeo(liveData) {
+  const photos = (liveData && liveData.photos) || null;
+  if (liveData && Array.isArray(liveData.blogPosts) && liveData.blogPosts.length) {
+    const rev = Number(liveData.blogRevision || 0);
+    const map = {};
+    for (const b of liveData.blogPosts) {
+      if (!b || !b.id) continue;
+      const id = String(b.id).trim().toLowerCase();
+      if (!id) continue;
+      const fb = Object.prototype.hasOwnProperty.call(BLOG_SEO, id) ? BLOG_SEO[id] : null;
+      map[id] = blogRecordToSeo(b, photos, fb);
+    }
+    if (rev < 2) {
+      for (const [id, entry] of Object.entries(BLOG_SEO)) {
+        if (!Object.prototype.hasOwnProperty.call(map, id)) {
+          map[id] = entry;
+        }
+      }
+    }
+    if (Object.keys(map).length) return map;
+  }
+  return BLOG_SEO;
+}
+
+function xmlEsc(u) {
+  return String(u || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
 
 function buildHreflangHtml(enUrl, viUrl) {
   return (
@@ -1239,6 +1470,210 @@ function normalizeRoutePath(pathname) {
   if (!p.startsWith("/")) p = "/" + p;
   if (!p.endsWith("/")) p += "/";
   return p;
+}
+
+async function handleDynamicSitemap(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  const live = await getLiveSiteData(env);
+  const storiesMap = getMergedStoriesSeo(live.data);
+  const blogsMap = getMergedBlogsSeo(live.data);
+  const lastmod = (live.updatedAt || new Date().toISOString()).slice(0, 10);
+
+  const storyUrls = Object.keys(storiesMap).map(
+    (k) => `https://sinxphoto.com/portfolio/story/?id=${encodeURIComponent(k)}`,
+  );
+  const blogUrls = Object.keys(blogsMap).map(
+    (k) => `https://sinxphoto.com/blog/?post=${encodeURIComponent(k)}`,
+  );
+  const baseUrls = [...STATIC_SITEMAP_ROUTES, ...storyUrls, ...blogUrls];
+
+  const entries = [];
+  for (const enUrl of baseUrls) {
+    const viUrl = `${enUrl}${enUrl.includes("?") ? "&" : "?"}lang=vi`;
+    for (const loc of [enUrl, viUrl]) {
+      entries.push(
+        `  <url>\n` +
+          `    <loc>${xmlEsc(loc)}</loc>\n` +
+          `    <lastmod>${lastmod}</lastmod>\n` +
+          `    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(enUrl)}" />\n` +
+          `    <xhtml:link rel="alternate" hreflang="vi" href="${xmlEsc(viUrl)}" />\n` +
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(enUrl)}" />\n` +
+          `  </url>`,
+      );
+    }
+  }
+
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
+    `        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    entries.join("\n") +
+    `\n</urlset>\n`;
+
+  const headers = {
+    "Content-Type": "application/xml; charset=utf-8",
+    "Cache-Control": "public, max-age=60, must-revalidate",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return new Response(request.method === "HEAD" ? null : xml, { status: 200, headers });
+}
+
+async function handleDynamicRss(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  const live = await getLiveSiteData(env);
+  const storiesMap = getMergedStoriesSeo(live.data);
+  const blogsMap = getMergedBlogsSeo(live.data);
+  const pubDate = live.updatedAt ? new Date(live.updatedAt).toUTCString() : new Date().toUTCString();
+
+  const items = [];
+  for (const [id, b] of Object.entries(blogsMap)) {
+    const link = `https://sinxphoto.com/blog/?post=${encodeURIComponent(id)}`;
+    const title = b.title.replace(/ \| SINX PHOTO Journal$/, "");
+    items.push(
+      `    <item>\n` +
+        `      <title>${xmlEsc(title)}</title>\n` +
+        `      <link>${xmlEsc(link)}</link>\n` +
+        `      <guid isPermaLink="true">${xmlEsc(link)}</guid>\n` +
+        `      <description>${xmlEsc(b.desc || title)}</description>\n` +
+        `      <enclosure url="${xmlEsc(b.image)}" type="image/jpeg" />\n` +
+        `      <pubDate>${pubDate}</pubDate>\n` +
+        `    </item>`,
+    );
+  }
+  for (const [slug, s] of Object.entries(storiesMap)) {
+    const link = `https://sinxphoto.com/portfolio/story/?id=${encodeURIComponent(slug)}`;
+    const title = s.title.replace(/ (?:—|\|) SINX PHOTO$/, "");
+    items.push(
+      `    <item>\n` +
+        `      <title>${xmlEsc(title)}</title>\n` +
+        `      <link>${xmlEsc(link)}</link>\n` +
+        `      <guid isPermaLink="true">${xmlEsc(link)}</guid>\n` +
+        `      <description>${xmlEsc(s.desc || title)}</description>\n` +
+        `      <enclosure url="${xmlEsc(s.image)}" type="image/jpeg" />\n` +
+        `      <pubDate>${pubDate}</pubDate>\n` +
+        `    </item>`,
+    );
+  }
+
+  const xml =
+    `<?xml version="1.0" encoding="UTF-8"?>\n` +
+    `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
+    `  <channel>\n` +
+    `    <title>SINX PHOTO — Vietnam Wedding Photography &amp; Films</title>\n` +
+    `    <link>https://sinxphoto.com/</link>\n` +
+    `    <atom:link href="https://sinxphoto.com/rss.xml" rel="self" type="application/rss+xml" />\n` +
+    `    <description>Documentary wedding stories, Ao Dai couple sessions, destination weddings across Vietnam, and planning guides by SINX PHOTO Saigon.</description>\n` +
+    `    <language>en-us</language>\n` +
+    `    <lastBuildDate>${pubDate}</lastBuildDate>\n` +
+    items.join("\n") +
+    `\n  </channel>\n` +
+    `</rss>\n`;
+
+  const headers = {
+    "Content-Type": "application/rss+xml; charset=utf-8",
+    "Cache-Control": "public, max-age=60, must-revalidate",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return new Response(request.method === "HEAD" ? null : xml, { status: 200, headers });
+}
+
+async function handleDynamicLlms(request, env) {
+  if (request.method !== "GET" && request.method !== "HEAD") {
+    return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
+  }
+  const live = await getLiveSiteData(env);
+  if (!live.data) {
+    return env.ASSETS.fetch(request);
+  }
+  const storiesMap = getMergedStoriesSeo(live.data);
+  const blogsMap = getMergedBlogsSeo(live.data);
+  const storyEntries = Object.entries(storiesMap);
+  const blogEntries = Object.entries(blogsMap);
+  const contact = (live.data && live.data.contact) || {};
+  const pkgs = Array.isArray(live.data && live.data.packages) ? live.data.packages : [];
+
+  let llmsFaq = "";
+  if (Number(live.data.faqRevision || 0) >= 2 && Array.isArray(live.data.faqItems) && live.data.faqItems.length) {
+    llmsFaq = live.data.faqItems
+      .filter((f) => f && (f.qEn || f.qVi))
+      .map((f) => `- **${stripHtmlTags(f.qEn || f.qVi)}** ${stripHtmlTags(f.aEn || f.aVi)}`)
+      .join("\n");
+  } else {
+    try {
+      const staticRes = await env.ASSETS.fetch(new Request("https://sinxphoto.com/llms.txt", { method: "GET" }));
+      if (staticRes.ok) {
+        const staticTxt = await staticRes.text();
+        const m = staticTxt.match(/## Key FAQ Highlights\n([\s\S]*?)\n\n## Contact/);
+        if (m && m[1]) llmsFaq = m[1].trim();
+      }
+    } catch {
+      llmsFaq = "";
+    }
+  }
+
+  const llmsPackages = pkgs
+    .map(
+      (p) =>
+        `- **${stripHtmlTags(p.titleEn)}** (${stripHtmlTags(p.titleVi || p.titleEn)}): Starting from ${stripHtmlTags(
+          p.priceEn,
+        )} (${stripHtmlTags(p.priceVi || p.priceEn)}) · ${stripHtmlTags(p.durationEn)}. ${stripHtmlTags(p.descEn)}`,
+    )
+    .join("\n");
+
+  const llmsStories = storyEntries
+    .map(([slug, s]) => {
+      const name = s.title.replace(/ (?:—|\|) SINX PHOTO$/, "");
+      return `- [${name}](https://sinxphoto.com/portfolio/story/?id=${encodeURIComponent(slug)}) ([Tiếng Việt](https://sinxphoto.com/portfolio/story/?id=${encodeURIComponent(slug)}&lang=vi)) — ${s.category} · ${s.place || "Vietnam"} · ${s.photoCount || 0} photos. ${s.desc}`;
+    })
+    .join("\n");
+
+  const llmsBlogs = blogEntries
+    .map(([id, b]) => {
+      const name = b.title.replace(/ \| SINX PHOTO Journal$/, "");
+      return `- [${name}](https://sinxphoto.com/blog/?post=${encodeURIComponent(id)}) ([Tiếng Việt](https://sinxphoto.com/blog/?post=${encodeURIComponent(id)}&lang=vi)): ${b.desc}`;
+    })
+    .join("\n");
+
+  const txt =
+    `# SINX PHOTO — Vietnam Wedding Photographer & Documentary Videographer\n\n` +
+    `> SINX PHOTO (founded by Tinh / Tịnh) is a documentary wedding photography & videography studio based in Ho Chi Minh City (Saigon), Vietnam. Specializing in candid wedding day reportage, Vietnamese Tea Ceremonies (Lễ Gia Tiên), destination beach & resort weddings (Da Nang, Phu Quoc, Hoi An, Da Lat, Dak Nong, Ha Long), Indian & cross-cultural weddings, Ao Dai couple shoots, surprise proposals, 35mm analog film photography, and sound-driven documentary wedding films (including Same Day Edit / SDE and unified Photo + Film teams). Fluent English & Vietnamese communication with transparent upfront pricing and zero hidden fees.\n\n` +
+    `## Core Pages (English & Vietnamese)\n` +
+    `- [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/?lang=vi): Overview of SINX PHOTO documentary wedding photography & films.\n` +
+    `- [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/portfolio/photography/?lang=vi): All ${storyEntries.length} curated wedding, couple, pre-wedding, elopement & 35mm film galleries.\n` +
+    `- [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/portfolio/videography/?lang=vi): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and vertical Reels highlights across Saigon, Da Nang, Da Lat & Phu Quoc.\n` +
+    `- [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/services/?lang=vi): Transparent starting packages in USD and VND with zero hidden fees.\n` +
+    `- [For International Couples](https://sinxphoto.com/international/) · [Cho Việt Kiều & Quốc Tế (VI)](https://sinxphoto.com/international/?lang=vi): Remote planning, Ao Dai rental & makeup tips, surprise proposals, and destination wedding guidance in Vietnam.\n` +
+    `- [About Us](https://sinxphoto.com/about-us/) · [Về Chúng Tôi (VI)](https://sinxphoto.com/about-us/?lang=vi): Meet founder Tinh and our reportage-cinematic philosophy.\n` +
+    `- [FAQ](https://sinxphoto.com/faq/) · [Hỏi Đáp (VI)](https://sinxphoto.com/faq/?lang=vi): Frequently asked questions on style, booking, travel, and delivery.\n` +
+    `- [Contact & Booking](https://sinxphoto.com/contact/) · [Liên Hệ (VI)](https://sinxphoto.com/contact/?lang=vi): Direct booking inquiry form and contact channels.\n\n` +
+    (llmsPackages ? `## Services & Starting Rates\n${llmsPackages}\n\n` : "") +
+    `## Featured Wedding & Couple Galleries (by Venue & Destination)\n${llmsStories}\n\n` +
+    `## Journal & Planning Guides\n${llmsBlogs}\n\n` +
+    (llmsFaq ? `## Key FAQ Highlights\n${llmsFaq}\n\n` : "") +
+    `## Contact & Official Channels\n` +
+    `- Website: https://sinxphoto.com/ (English default & \`?lang=vi\` Vietnamese)\n` +
+    `- Sitemap: https://sinxphoto.com/sitemap.xml\n` +
+    `- RSS Feed: https://sinxphoto.com/rss.xml\n` +
+    `- Email: ${contact.email || "sinx.photo@gmail.com"}\n` +
+    `- WhatsApp: ${contact.whatsappDisplay || "+84 358 969 306"} (https://wa.me/${contact.whatsapp || "84358969306"})\n` +
+    `- Instagram: ${contact.instagramUrl || "https://www.instagram.com/sinx.photo/"} (${contact.instagramHandle || "@sinx.photo"})\n` +
+    `- Facebook: ${contact.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr"}\n` +
+    `- Pinterest: ${contact.pinterestUrl || "https://www.pinterest.com/sinxphoto/"} (${contact.pinterestHandle || "@sinxphoto"})\n` +
+    `- YouTube: ${contact.youtubeUrl || "https://www.youtube.com/@sinxphoto"} (${contact.youtubeHandle || "@sinxphoto"})\n` +
+    `- Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide & worldwide\n` +
+    `- Languages: English, Vietnamese\n` +
+    `- Response Time: ${contact.responseTimeEn || "Usually replies within 24 hours (ICT · GMT+7)"}\n`;
+
+  const headers = {
+    "Content-Type": "text/plain; charset=utf-8",
+    "Cache-Control": "public, max-age=60, must-revalidate",
+    "X-Content-Type-Options": "nosniff",
+  };
+  return new Response(request.method === "HEAD" ? null : txt, { status: 200, headers });
 }
 
 const LEGACY_STORY_ALIASES = {
@@ -1264,8 +1699,9 @@ async function handleStorySeo(request, env, url) {
     );
   }
 
-  const assetRes = await env.ASSETS.fetch(request);
-  const seo = Object.prototype.hasOwnProperty.call(STORY_SEO, slug) ? STORY_SEO[slug] : null;
+  const [assetRes, live] = await Promise.all([env.ASSETS.fetch(request), getLiveSiteData(env)]);
+  const storiesMap = getMergedStoriesSeo(live.data);
+  const seo = Object.prototype.hasOwnProperty.call(storiesMap, slug) ? storiesMap[slug] : null;
   const type = assetRes.headers.get("Content-Type") || "";
   if (!seo || !assetRes.ok || !type.includes("text/html")) return assetRes;
 
@@ -1328,11 +1764,15 @@ async function handleStorySeo(request, env, url) {
 
 async function handleBlogSeo(request, env, url) {
   const slug = (url.searchParams.get("post") || "").trim().toLowerCase();
-  const seo = slug && Object.prototype.hasOwnProperty.call(BLOG_SEO, slug) ? BLOG_SEO[slug] : null;
+  if (!slug) {
+    return handleStaticRouteSeo(request, env, url);
+  }
+  const [assetRes, live] = await Promise.all([env.ASSETS.fetch(request), getLiveSiteData(env)]);
+  const blogsMap = getMergedBlogsSeo(live.data);
+  const seo = Object.prototype.hasOwnProperty.call(blogsMap, slug) ? blogsMap[slug] : null;
   if (!seo) {
     return handleStaticRouteSeo(request, env, url);
   }
-  const assetRes = await env.ASSETS.fetch(request);
   const type = assetRes.headers.get("Content-Type") || "";
   if (!assetRes.ok || !type.includes("text/html")) return assetRes;
 
@@ -1400,17 +1840,67 @@ async function handleBlogSeo(request, env, url) {
   return new Response(res.body, { status: res.status, headers });
 }
 
+function buildDynamicFaqSchema(liveData, langCode) {
+  if (!liveData || Number(liveData.faqRevision || 0) < 2 || !Array.isArray(liveData.faqItems) || !liveData.faqItems.length) {
+    return null;
+  }
+  const isVi = langCode === "vi";
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    inLanguage: isVi ? "vi" : "en",
+    mainEntity: liveData.faqItems
+      .filter((f) => f && (f.qEn || f.qVi))
+      .map((f) => ({
+        "@type": "Question",
+        name: stripHtmlTags(isVi ? f.qVi || f.qEn : f.qEn || f.qVi),
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: stripHtmlTags(isVi ? f.aVi || f.aEn : f.aEn || f.aVi),
+        },
+      })),
+  };
+}
+
 async function handleStaticRouteSeo(request, env, url) {
   const assetRes = await env.ASSETS.fetch(request);
-  if (url.searchParams.get("lang") !== "vi") return assetRes;
-
   const type = assetRes.headers.get("Content-Type") || "";
+  if (!assetRes.ok || !type.includes("text/html")) return assetRes;
+
   const routeKey = normalizeRoutePath(url.pathname);
+  const isVi = url.searchParams.get("lang") === "vi";
+
+  // Refresh FAQ JSON-LD dynamically on EN /faq/ when updated in Admin Studio
+  if (!isVi) {
+    if (routeKey === "/faq/") {
+      const live = await getLiveSiteData(env);
+      const dynFaq = buildDynamicFaqSchema(live.data, "en");
+      if (dynFaq) {
+        const faqTag = `<script id="faq-jsonld" type="application/ld+json">${JSON.stringify(dynFaq).replace(/</g, "\\u003c")}</script>`;
+        const res = new HTMLRewriter()
+          .on("script#faq-jsonld", { element(el) { el.remove(); } })
+          .on("head", { element(el) { el.append(faqTag, { html: true }); } })
+          .transform(assetRes);
+        const headers = new Headers(res.headers);
+        headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+        return new Response(res.body, { status: res.status, headers });
+      }
+    }
+    return assetRes;
+  }
+
   const viSeo =
     typeof ROUTE_SEO_VI !== "undefined" && Object.prototype.hasOwnProperty.call(ROUTE_SEO_VI, routeKey)
       ? ROUTE_SEO_VI[routeKey]
       : null;
-  if (!viSeo || !assetRes.ok || !type.includes("text/html")) return assetRes;
+  if (!viSeo) return assetRes;
+
+  let faqJsonLd = viSeo.faqJsonLd || null;
+  if (routeKey === "/faq/") {
+    const live = await getLiveSiteData(env);
+    const dynFaqVi = buildDynamicFaqSchema(live.data, "vi");
+    if (dynFaqVi) faqJsonLd = dynFaqVi;
+  }
 
   const enUrl = `https://sinxphoto.com${routeKey}`;
   const viUrl = `${enUrl}?lang=vi`;
@@ -1425,8 +1915,8 @@ async function handleStaticRouteSeo(request, env, url) {
     isPartOf: { "@type": "WebSite", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");
 
-  const faqLdTag = viSeo.faqJsonLd
-    ? `<script id="faq-jsonld" type="application/ld+json">${JSON.stringify(viSeo.faqJsonLd).replace(/</g, "\\u003c")}</script>`
+  const faqLdTag = faqJsonLd
+    ? `<script id="faq-jsonld" type="application/ld+json">${JSON.stringify(faqJsonLd).replace(/</g, "\\u003c")}</script>`
     : "";
 
   const headExtra =
@@ -1449,7 +1939,7 @@ async function handleStaticRouteSeo(request, env, url) {
     .on("head", { element(el) { el.append(headExtra, { html: true }); } })
     .on("main#main", { element(el) { el.setInnerContent(viSeo.mainHtml, { html: true }); } });
 
-  if (viSeo.faqJsonLd) {
+  if (faqJsonLd) {
     rewriter = rewriter.on("script#faq-jsonld", { element(el) { el.remove(); } });
   }
 
@@ -1474,6 +1964,15 @@ export default {
     }
     if (url.pathname === "/about-me" || url.pathname === "/about-me/" || url.pathname === "/about-me/index.html") {
       return Response.redirect(new URL(`/about-us/${url.search}`, url), 301);
+    }
+    if (url.pathname === "/sitemap.xml") {
+      return handleDynamicSitemap(request, env);
+    }
+    if (url.pathname === "/rss.xml") {
+      return handleDynamicRss(request, env);
+    }
+    if (url.pathname === "/llms.txt") {
+      return handleDynamicLlms(request, env);
     }
     if (url.pathname === "/api/site-data") {
       return handlePublicSiteData(request, env);
