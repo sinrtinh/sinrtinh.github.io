@@ -1558,6 +1558,38 @@ a {
   border: 1px solid var(--border);
 }
 
+.hero-sub-card {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: 8px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+}
+
+.hero-eb-fine-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.hero-eb-color-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding-top: 4px;
+  border-top: 1px dashed var(--border);
+}
+
+@media (max-width: 640px) {
+  .hero-eb-fine-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .hero-multiline-input {
   min-height: 58px;
   resize: vertical;

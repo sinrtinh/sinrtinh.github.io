@@ -701,6 +701,16 @@ function applyHomeStyle() {
     hero.style.setProperty("--hero-align", align);
     if (mAlign) hero.style.setProperty("--hero-m-align", mAlign);
     else hero.style.removeProperty("--hero-m-align");
+    hero.style.setProperty("--hero-eb-scale", String(clampNum(st.heroEyebrowScale, 60, 200, 100) / 100));
+    hero.style.setProperty("--hero-eb-weight", st.heroEyebrowBold ? "700" : "500");
+    hero.style.setProperty("--hero-eb-style", st.heroEyebrowItalic ? "italic" : "normal");
+    hero.style.setProperty("--hero-eb-transform", st.heroEyebrowUppercase === false ? "none" : "uppercase");
+    hero.style.setProperty("--hero-eb-tracking", `${(clampNum(st.heroEyebrowTracking, 0, 45, 22) / 100).toFixed(2)}em`);
+    hero.style.setProperty("--hero-eb-ox", `${Math.round(clampNum(st.heroEyebrowOffsetX, -150, 150, 0))}px`);
+    hero.style.setProperty("--hero-eb-oy", `${Math.round(clampNum(st.heroEyebrowOffsetY, -120, 120, 0))}px`);
+    const ebCol = safeHex(st.heroEyebrowColor, "");
+    if (ebCol) hero.style.setProperty("--hero-eb-color", ebCol);
+    else hero.style.removeProperty("--hero-eb-color");
     hero.style.setProperty("--hero-title-scale", String(clampNum(st.heroTitleScale, 55, 160, 100) / 100));
     hero.style.setProperty("--hero-title-weight", st.heroTitleBold ? "600" : "300");
     hero.style.setProperty("--hero-title-style", st.heroTitleItalic ? "italic" : "normal");

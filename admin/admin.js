@@ -2086,12 +2086,50 @@
               <input type="range" id="hs-maxw" min="40" max="96" step="1" value="${hs.heroMaxWidth || 64}" />
             </div>
 
-            <div>
+            <div class="hero-sub-card">
               <div class="range-row">
-                <span>Dòng phụ trên tiêu đề</span>
+                <span>Dòng phụ (trên tiêu đề): <strong id="hs-eb-scale-val">${hs.heroEyebrowScale || 100}%</strong></span>
                 <div class="fmt-group">
-                  <button type="button" class="fmt-btn${hs.heroEyebrowNoWrap ? " active" : ""}" id="hs-eb-nowrap" title="Giữ dòng phụ nằm trên cùng 1 hàng (PC)">1 hàng</button>
+                  <button type="button" class="fmt-btn${hs.heroEyebrowBold ? " active" : ""}" id="hs-eb-bold" title="In đậm dòng phụ"><strong>B</strong></button>
+                  <button type="button" class="fmt-btn${hs.heroEyebrowItalic ? " active" : ""}" id="hs-eb-italic" title="In nghiêng dòng phụ"><em>I</em></button>
+                  <button type="button" class="fmt-btn${hs.heroEyebrowUppercase !== false ? " active" : ""}" id="hs-eb-upper" title="Bật/tắt tự động viết IN HOA dòng phụ">AA</button>
+                  <button type="button" class="fmt-btn${hs.heroEyebrowNoWrap ? " active" : ""}" id="hs-eb-nowrap" title="Giữ dòng phụ nằm trên cùng 1 hàng">1 hàng</button>
                 </div>
+              </div>
+              <input type="range" id="hs-eb-scale" min="60" max="200" step="1" value="${hs.heroEyebrowScale || 100}" />
+
+              <div class="hero-eb-fine-grid">
+                <div>
+                  <div class="range-row">
+                    <span>Giãn chữ: <strong id="hs-eb-track-val">${((hs.heroEyebrowTracking != null ? hs.heroEyebrowTracking : 22) / 100).toFixed(2)}em</strong></span>
+                  </div>
+                  <input type="range" id="hs-eb-track" min="0" max="45" step="1" value="${hs.heroEyebrowTracking != null ? hs.heroEyebrowTracking : 22}" />
+                </div>
+                <div>
+                  <div class="range-row">
+                    <span>Dịch ngang X: <strong id="hs-eb-ox-val">${Math.round(hs.heroEyebrowOffsetX || 0)}px</strong></span>
+                  </div>
+                  <input type="range" id="hs-eb-ox" min="-150" max="150" step="2" value="${Math.round(hs.heroEyebrowOffsetX || 0)}" />
+                </div>
+                <div>
+                  <div class="range-row">
+                    <span>Dịch dọc Y: <strong id="hs-eb-oy-val">${Math.round(hs.heroEyebrowOffsetY || 0)}px</strong></span>
+                  </div>
+                  <input type="range" id="hs-eb-oy" min="-120" max="120" step="2" value="${Math.round(hs.heroEyebrowOffsetY || 0)}" />
+                </div>
+              </div>
+
+              <div class="hero-eb-color-row">
+                <span class="hint" style="font-weight:700;text-transform:uppercase;letter-spacing:.05em">Màu riêng</span>
+                <div class="color-swatches">
+                  <button type="button" class="fmt-btn${!hs.heroEyebrowColor ? " active" : ""}" id="hs-eb-color-auto" title="Dùng chung màu chữ ảnh bìa">Theo màu chung</button>
+                  ${HERO_COLORS.map(
+                    (col) =>
+                      `<button type="button" class="swatch-btn${(hs.heroEyebrowColor || "").toLowerCase() === col ? " active" : ""}" data-hebcolor="${col}" style="background:${col}" title="${col}"></button>`,
+                  ).join("")}
+                  <input type="color" id="hs-eb-color" class="color-input" value="${esc(hs.heroEyebrowColor || hs.heroTextColor || "#ffffff")}" aria-label="Chọn màu riêng cho dòng phụ" />
+                </div>
+                <button type="button" class="btn small" id="hs-eb-reset" title="Đặt lại riêng dòng phụ về mặc định">↺ Mặc định dòng phụ</button>
               </div>
             </div>
 
@@ -2378,8 +2416,20 @@
 
       const ebEl = $("hero-stage-eb");
       ebEl.innerHTML = esc(ebText).replace(/\r?\n/g, "<br>");
-      ebEl.style.display = ebText.trim() ? "block" : "none";
-      ebEl.classList.toggle("is-nowrap", !isMobile && Boolean(hs.heroEyebrowNoWrap));
+      ebEl.style.display = ebText.trim() ? "inline-block" : "none";
+      const baseEbPx = isMobile ? 7.5 : 9;
+      const ebScale = Math.max(60, Math.min(200, Number(hs.heroEyebrowScale) || 100)) / 100;
+      const ebTrack = (hs.heroEyebrowTracking != null ? Number(hs.heroEyebrowTracking) : 22) / 100;
+      const ebOx = Math.round((Number(hs.heroEyebrowOffsetX) || 0) * (isMobile ? 0.55 : 0.45));
+      const ebOy = Math.round((Number(hs.heroEyebrowOffsetY) || 0) * (isMobile ? 0.55 : 0.45));
+      ebEl.style.fontSize = `${(baseEbPx * ebScale).toFixed(1)}px`;
+      ebEl.style.fontWeight = hs.heroEyebrowBold ? "700" : "500";
+      ebEl.style.fontStyle = hs.heroEyebrowItalic ? "italic" : "normal";
+      ebEl.style.textTransform = hs.heroEyebrowUppercase === false ? "none" : "uppercase";
+      ebEl.style.letterSpacing = `${ebTrack.toFixed(2)}em`;
+      ebEl.style.color = hs.heroEyebrowColor || hs.heroTextColor || "#ffffff";
+      ebEl.style.transform = `translate(${ebOx}px, ${ebOy}px)`;
+      ebEl.classList.toggle("is-nowrap", Boolean(hs.heroEyebrowNoWrap));
 
       const h1El = $("hero-stage-h1");
       h1El.innerHTML = esc(titleText || (isVi ? "Những điều còn mãi." : "For all that remains.")).replace(/\r?\n/g, "<br>");
@@ -2672,11 +2722,84 @@
       };
     });
 
+    $("hs-eb-scale").oninput = () => {
+      hs.heroEyebrowScale = Number($("hs-eb-scale").value);
+      $("hs-eb-scale-val").textContent = `${hs.heroEyebrowScale}%`;
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-eb-bold").onclick = () => {
+      hs.heroEyebrowBold = !hs.heroEyebrowBold;
+      $("hs-eb-bold").classList.toggle("active", hs.heroEyebrowBold);
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-eb-italic").onclick = () => {
+      hs.heroEyebrowItalic = !hs.heroEyebrowItalic;
+      $("hs-eb-italic").classList.toggle("active", hs.heroEyebrowItalic);
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-eb-upper").onclick = () => {
+      hs.heroEyebrowUppercase = hs.heroEyebrowUppercase === false;
+      $("hs-eb-upper").classList.toggle("active", hs.heroEyebrowUppercase !== false);
+      markDirty(true);
+      syncHeroStage();
+    };
     $("hs-eb-nowrap").onclick = () => {
       hs.heroEyebrowNoWrap = !hs.heroEyebrowNoWrap;
       $("hs-eb-nowrap").classList.toggle("active", hs.heroEyebrowNoWrap);
       markDirty(true);
       syncHeroStage();
+    };
+    $("hs-eb-track").oninput = () => {
+      hs.heroEyebrowTracking = Number($("hs-eb-track").value);
+      $("hs-eb-track-val").textContent = `${(hs.heroEyebrowTracking / 100).toFixed(2)}em`;
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-eb-ox").oninput = () => {
+      hs.heroEyebrowOffsetX = Number($("hs-eb-ox").value);
+      $("hs-eb-ox-val").textContent = `${Math.round(hs.heroEyebrowOffsetX)}px`;
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-eb-oy").oninput = () => {
+      hs.heroEyebrowOffsetY = Number($("hs-eb-oy").value);
+      $("hs-eb-oy-val").textContent = `${Math.round(hs.heroEyebrowOffsetY)}px`;
+      markDirty(true);
+      syncHeroStage();
+    };
+    const setHeroEyebrowColor = (col) => {
+      hs.heroEyebrowColor = col || "";
+      $("hs-eb-color").value = col || hs.heroTextColor || "#ffffff";
+      $("hs-eb-color-auto").classList.toggle("active", !hs.heroEyebrowColor);
+      root.querySelectorAll("[data-hebcolor]").forEach((b) => {
+        b.classList.toggle("active", Boolean(hs.heroEyebrowColor) && b.dataset.hebcolor === hs.heroEyebrowColor.toLowerCase());
+      });
+      markDirty(true);
+      syncHeroStage();
+    };
+    $("hs-eb-color-auto").onclick = () => setHeroEyebrowColor("");
+    root.querySelectorAll("[data-hebcolor]").forEach((btn) => {
+      btn.onclick = () => setHeroEyebrowColor(btn.dataset.hebcolor);
+    });
+    $("hs-eb-color").oninput = () => setHeroEyebrowColor($("hs-eb-color").value);
+    $("hs-eb-reset").onclick = () => {
+      Object.assign(hs, {
+        heroEyebrowScale: 100,
+        heroEyebrowBold: false,
+        heroEyebrowItalic: false,
+        heroEyebrowUppercase: true,
+        heroEyebrowNoWrap: false,
+        heroEyebrowTracking: 22,
+        heroEyebrowOffsetX: 0,
+        heroEyebrowOffsetY: 0,
+        heroEyebrowColor: "",
+      });
+      markDirty(true);
+      render();
+      showToast("Đã đặt lại riêng Dòng phụ về mặc định!");
     };
 
     $("hs-tscale").oninput = () => {
@@ -2739,6 +2862,7 @@
     const setHeroColor = (col) => {
       hs.heroTextColor = col;
       $("hs-color").value = col;
+      if (!hs.heroEyebrowColor && $("hs-eb-color")) $("hs-eb-color").value = col;
       root.querySelectorAll("[data-hcolor]").forEach((b) => b.classList.toggle("active", b.dataset.hcolor === col.toLowerCase()));
       markDirty(true);
       syncHeroStage();
@@ -2760,7 +2884,15 @@
         heroMobileX: 50,
         heroMobileY: 82,
         heroMobileAlign: "auto",
+        heroEyebrowScale: 100,
+        heroEyebrowBold: false,
+        heroEyebrowItalic: false,
+        heroEyebrowUppercase: true,
         heroEyebrowNoWrap: false,
+        heroEyebrowTracking: 22,
+        heroEyebrowOffsetX: 0,
+        heroEyebrowOffsetY: 0,
+        heroEyebrowColor: "",
         heroTitleScale: 100,
         heroTitleBold: false,
         heroTitleItalic: false,

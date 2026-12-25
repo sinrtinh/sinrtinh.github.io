@@ -4618,14 +4618,22 @@ img.has-zoom {
 }
 
 .hero.has-custom-style .hero-content .eyebrow {
-  color: var(--hero-text-color, #ffffff);
-  opacity: 0.9;
+  display: inline-block;
+  font-size: calc(11.5px * var(--hero-eb-scale, 1));
+  font-weight: var(--hero-eb-weight, 500);
+  font-style: var(--hero-eb-style, normal);
+  text-transform: var(--hero-eb-transform, uppercase);
+  letter-spacing: var(--hero-eb-tracking, 0.22em);
+  color: var(--hero-eb-color, var(--hero-text-color, #ffffff));
+  transform: translate(var(--hero-eb-ox, 0px), var(--hero-eb-oy, 0px));
+  opacity: 0.94;
+}
+
+.hero.has-custom-style.is-hero-eyebrow-nowrap .hero-content .eyebrow {
+  white-space: nowrap;
 }
 
 @media (min-width: 769px) {
-  .hero.has-custom-style.is-hero-eyebrow-nowrap .hero-content .eyebrow {
-    white-space: nowrap;
-  }
   .hero.has-custom-style.is-hero-title-nowrap .hero-content h1 {
     white-space: nowrap;
   }
