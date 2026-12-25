@@ -198,6 +198,34 @@ const pillarsHtmlVi = ((C.about && C.about.pillars) || [])
 const contact = C.contact || {};
 const about = C.about || {};
 
+const faqSchemaEn = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: (C.faqItems || []).map((f) => ({
+    "@type": "Question",
+    name: String(f.qEn || "").trim(),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: String(f.aEn || "").trim(),
+    },
+  })),
+};
+
+const faqSchemaVi = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "vi",
+  mainEntity: (C.faqItems || []).map((f) => ({
+    "@type": "Question",
+    name: String(f.qVi || f.qEn || "").trim(),
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: String(f.aVi || f.aEn || "").trim(),
+    },
+  })),
+};
+
 const routeSeoVi = {
   "/": {
     title: "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới & Cặp Đôi Sài Gòn",
@@ -205,7 +233,7 @@ const routeSeoVi = {
       "SINX PHOTO — Nhiếp ảnh gia phóng sự cưới, chụp cặp đôi Áo Dài, pre-wedding, elopement và ảnh film 35mm tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Hội An.",
       158
     ),
-    mainHtml: `<section class="section"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tình &amp; SINX PHOTO</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul>${blogsListHtmlVi}</ul><p><a href="/about-us/?lang=vi">Về chúng tôi</a> · <a href="/services/?lang=vi">Dịch vụ &amp; Bảng giá</a> · <a href="/contact/?lang=vi">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul>${blogsListHtmlVi}</ul><p><a href="/about-us/?lang=vi">Về chúng tôi</a> · <a href="/services/?lang=vi">Dịch vụ &amp; Bảng giá</a> · <a href="/contact/?lang=vi">Liên hệ đặt lịch</a></p></section>`,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -261,12 +289,12 @@ const routeSeoVi = {
       "Tổng hợp thông tin về SINX PHOTO Sài Gòn: giới thiệu nhiếp ảnh gia, bảng giá dịch vụ, cẩm nang khách quốc tế, câu hỏi thường gặp và kênh đặt lịch.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Thông Tin &amp; Liên Kết Nhanh — SINX PHOTO Sài Gòn</h1><p>Mọi thông tin cần thiết để chuẩn bị cho ngày cưới, buổi chụp cặp đôi hoặc elopement của bạn tại Việt Nam.</p><ul><li><a href="/about-us/?lang=vi">Về chúng tôi — Giới thiệu Tình &amp; SINX PHOTO</a></li><li><a href="/services/?lang=vi">Dịch vụ &amp; Bảng giá</a></li><li><a href="/international/?lang=vi">Hướng dẫn cho cặp đôi Việt kiều &amp; quốc tế</a></li><li><a href="/faq/?lang=vi">Câu hỏi thường gặp</a></li><li><a href="/contact/?lang=vi">Liên hệ &amp; Đặt lịch</a></li></ul></section>`,
+    mainHtml: `<section class="section"><h1>Thông Tin &amp; Liên Kết Nhanh — SINX PHOTO Sài Gòn</h1><p>Mọi thông tin cần thiết để chuẩn bị cho ngày cưới, buổi chụp cặp đôi hoặc elopement của bạn tại Việt Nam.</p><ul><li><a href="/about-us/?lang=vi">Về chúng tôi — Giới thiệu Tịnh &amp; SINX PHOTO</a></li><li><a href="/services/?lang=vi">Dịch vụ &amp; Bảng giá</a></li><li><a href="/international/?lang=vi">Hướng dẫn cho cặp đôi Việt kiều &amp; quốc tế</a></li><li><a href="/faq/?lang=vi">Câu hỏi thường gặp</a></li><li><a href="/contact/?lang=vi">Liên hệ &amp; Đặt lịch</a></li></ul></section>`,
   },
   "/about-us/": {
     title: "Về Chúng Tôi — Nhiếp Ảnh Gia Phóng Sự Cưới Sài Gòn | SINX PHOTO",
     desc: trimMetaDesc(
-      "Tìm hiểu về Tình và SINX PHOTO — phong cách nhiếp ảnh phóng sự cưới tự nhiên, tinh tế và giàu cảm xúc tại Sài Gòn (TP.HCM) và khắp Việt Nam.",
+      "Tìm hiểu về Tịnh và SINX PHOTO — phong cách nhiếp ảnh phóng sự cưới tự nhiên, tinh tế và giàu cảm xúc tại Sài Gòn (TP.HCM) và khắp Việt Nam.",
       158
     ),
     mainHtml: `<section class="section"><h1>${esc(about.titleVi || "Về Chúng Tôi — SINX PHOTO")}</h1><p>${esc(about.body1Vi)}</p><p>${esc(about.body2Vi)}</p><blockquote>${esc(about.quote1Vi)}</blockquote><blockquote>${esc(about.quote2Vi)}</blockquote>${pillarsHtmlVi}<p><a href="/contact/?lang=vi">Đặt lịch cùng SINX PHOTO</a> · <a href="/portfolio/photography/?lang=vi">Xem bộ sưu tập ảnh cưới</a></p></section>`,
@@ -278,6 +306,7 @@ const routeSeoVi = {
       158
     ),
     mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp — SINX PHOTO</h1><p>Những giải đáp rõ ràng về phong cách phóng sự tự nhiên, hướng dẫn tạo dáng nhẹ nhàng, chụp Áo Dài Sài Gòn, lịch trình ngoại tỉnh và bàn giao ảnh.</p>${faqHtmlVi}<p><a href="/contact/?lang=vi">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
+    faqJsonLd: faqSchemaVi,
   },
   "/contact/": {
     title: "Liên Hệ & Đặt Lịch Chụp Ảnh Cưới Sài Gòn | SINX PHOTO",
@@ -528,6 +557,21 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
   if (/<main id="main">[\s\S]*?<\/main>/.test(html)) {
     html = html.replace(/<main id="main">[\s\S]*?<\/main>/, mainContent);
   }
+
+  if (relPath === "faq/index.html") {
+    const faqScript =
+      `<!-- FAQ_SCHEMA:BEGIN -->\n    <script id="faq-jsonld" type="application/ld+json">\n${JSON.stringify(
+        faqSchemaEn,
+        null,
+        2
+      ).replace(/</g, "\\u003c")}\n    </script>\n    <!-- FAQ_SCHEMA:END -->`;
+    if (/<!-- FAQ_SCHEMA:BEGIN -->[\s\S]*?<!-- FAQ_SCHEMA:END -->/.test(html)) {
+      html = html.replace(/<!-- FAQ_SCHEMA:BEGIN -->[\s\S]*?<!-- FAQ_SCHEMA:END -->/, faqScript);
+    } else {
+      html = html.replace(/([ \t]*<\/head>)/, `    ${faqScript}\n$1`);
+    }
+  }
+
   fs.writeFileSync(fullPath, html);
   updatedHtmlCount++;
 }
@@ -584,10 +628,80 @@ const sitemapXml =
   `\n</urlset>\n`;
 fs.writeFileSync(path.join(root, "sitemap.xml"), sitemapXml);
 
+// Generate /llms.txt following the llmstxt.org specification for AI search engines
+const llmsPackages = (C.packages || [])
+  .map(
+    (p) =>
+      `- **${p.titleEn}** (${p.titleVi || p.titleEn}): Starting from ${p.priceEn} (${p.priceVi || p.priceEn}) · ${p.durationEn}. ${p.descEn}`
+  )
+  .join("\n");
+
+const llmsStories = (C.stories || [])
+  .map(
+    (s) =>
+      `- [${s.en}](https://sinxphoto.com/portfolio/story/?id=${s.slug}) ([Tiếng Việt](https://sinxphoto.com/portfolio/story/?id=${s.slug}&lang=vi)) — ${
+        catNameEn[s.cat] || s.cat
+      } · ${s.dateEn || "Vietnam"} · ${Array.isArray(s.photos) ? s.photos.length : 0} photos. ${s.de}`
+  )
+  .join("\n");
+
+const llmsBlogs = (C.blogPosts || [])
+  .map(
+    (b) =>
+      `- [${b.en}](https://sinxphoto.com/blog/?post=${b.id}) ([Tiếng Việt](https://sinxphoto.com/blog/?post=${b.id}&lang=vi)): ${b.de}`
+  )
+  .join("\n");
+
+const llmsFaq = (C.faqItems || [])
+  .map((f) => `- **${f.qEn}** ${f.aEn}`)
+  .join("\n");
+
+const llmsTxt = `# SINX PHOTO — Vietnam Wedding & Couple Photographer
+
+> SINX PHOTO (founded by Tinh / Tịnh) is a documentary wedding, Ao Dai couple, pre-wedding, elopement, and 35mm analog film photography & videography studio based in Ho Chi Minh City (Saigon), Vietnam. Serving local Vietnamese, Viet Kieu, and international couples across Saigon, Da Nang, Hoi An, Da Lat, Dak Nong, Phu Quoc, Ha Long, and worldwide with fluent bilingual English & Vietnamese communication.
+
+## Core Pages (English & Vietnamese)
+- [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/?lang=vi): Overview of SINX PHOTO documentary wedding photography & films.
+- [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/portfolio/photography/?lang=vi): All 13 curated wedding, couple, pre-wedding, elopement & 35mm film galleries.
+- [Wedding Films](https://sinxphoto.com/portfolio/videography/) · [Phim Cưới (VI)](https://sinxphoto.com/portfolio/videography/?lang=vi): Documentary wedding & elopement films.
+- [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/services/?lang=vi): Transparent starting packages in USD and VND.
+- [For International Couples](https://sinxphoto.com/international/) · [Cho Việt Kiều & Quốc Tế (VI)](https://sinxphoto.com/international/?lang=vi): Remote planning, Ao Dai rental & makeup tips for overseas couples visiting Vietnam.
+- [About Us](https://sinxphoto.com/about-us/) · [Về Chúng Tôi (VI)](https://sinxphoto.com/about-us/?lang=vi): Meet founder Tinh and our reportage-cinematic philosophy.
+- [FAQ](https://sinxphoto.com/faq/) · [Hỏi Đáp (VI)](https://sinxphoto.com/faq/?lang=vi): Frequently asked questions on style, booking, travel, and delivery.
+- [Contact & Booking](https://sinxphoto.com/contact/) · [Liên Hệ (VI)](https://sinxphoto.com/contact/?lang=vi): Direct booking inquiry form and contact channels.
+
+## Services & Starting Rates
+${llmsPackages}
+
+## Featured Wedding & Couple Galleries (by Venue & Destination)
+${llmsStories}
+
+## Journal & Planning Guides
+${llmsBlogs}
+
+## Key FAQ Highlights
+${llmsFaq}
+
+## Contact & Official Channels
+- Website: https://sinxphoto.com/ (English default & \`?lang=vi\` Vietnamese)
+- Email: ${contact.email || "sinx.photo@gmail.com"}
+- WhatsApp: ${contact.whatsappDisplay || "+84 358 969 306"} (https://wa.me/${contact.whatsapp || "84358969306"})
+- Instagram: ${contact.instagramUrl || "https://www.instagram.com/sinx.photo/"} (${contact.instagramHandle || "@sinx.photo"})
+- Facebook: ${contact.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr"}
+- Pinterest: ${contact.pinterestUrl || "https://www.pinterest.com/sinxphoto/"} (${contact.pinterestHandle || "@sinxphoto"})
+- YouTube: ${contact.youtubeUrl || "https://www.youtube.com/@sinxphoto"} (${contact.youtubeHandle || "@sinxphoto"})
+- Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide & worldwide
+- Languages: English, Vietnamese
+- Response Time: ${contact.responseTimeEn || "Usually replies within 24 hours (ICT · GMT+7)"}
+`;
+fs.writeFileSync(path.join(root, "llms.txt"), llmsTxt, "utf8");
+
 console.log({
   updatedHtmlCount,
   stories: Object.keys(storyMap).length,
   blogs: Object.keys(blogMap).length,
   viRoutes: Object.keys(routeSeoVi).length,
+  faqCount: (C.faqItems || []).length,
   sitemapTotal: sitemapEntries.length,
+  llmsTxtBytes: Buffer.byteLength(llmsTxt, "utf8"),
 });

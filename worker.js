@@ -283,7 +283,7 @@ const ROUTE_SEO_VI = {
   "/": {
     "title": "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới & Cặp Đôi Sài Gòn",
     "desc": "SINX PHOTO — Nhiếp ảnh gia phóng sự cưới, chụp cặp đôi Áo Dài, pre-wedding, elopement và ảnh film 35mm tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Hội An.",
-    "mainHtml": "<section class=\"section\"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tình &amp; SINX PHOTO</h2><p>Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul><li><a href=\"/portfolio/story/?id=ben-lily-saigon&amp;lang=vi\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/portfolio/story/?id=bhuvan-chetna-saigon&amp;lang=vi\">Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.</li><li><a href=\"/portfolio/story/?id=irfan-atikah-danang-hoian&amp;lang=vi\">Chụp Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/portfolio/story/?id=phong-thanh-saigon&amp;lang=vi\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/portfolio/story/?id=minh-uyen-saigon&amp;lang=vi\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/portfolio/story/?id=nhat-khanh-special-ceremony&amp;lang=vi\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/portfolio/story/?id=jack-jenna-danang&amp;lang=vi\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/portfolio/story/?id=hoang-duyen-saigon&amp;lang=vi\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/portfolio/story/?id=ngoc-nguyet-saigon&amp;lang=vi\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/portfolio/story/?id=quan-thuy-saigon&amp;lang=vi\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/portfolio/story/?id=binh-ha-dalat&amp;lang=vi\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/portfolio/story/?id=huy-diu-dak-nong&amp;lang=vi\">Elopement Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Đắk Nông, Việt Nam) — Hành trình elopement hai ngày giữa thiên nhiên hùng vĩ Đắk Nông — từ những lời thề nguyện viết tay dưới chân thác nước rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/portfolio/story/?id=monochrome-saigon&amp;lang=vi\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul><li><a href=\"/blog/?post=saigon-morning&amp;lang=vi\">Vì sao những khoảnh khắc tự nhiên luôn bền đẹp hơn tạo dáng</a> — Vài ghi chép nhỏ về việc sống chậm lại trong buổi sáng ngày cưới để cảm xúc và người thân luôn là trung tâm của từng khung hình.</li><li><a href=\"/blog/?post=ao-dai-saigon-guide&amp;lang=vi\">Hướng dẫn chụp bộ ảnh Áo Dài tại Sài Gòn cho cặp đôi quốc tế</a> — Những lưu ý hữu ích về khung giờ ánh sáng đẹp, chung cư cũ và cách thuê áo dài tại TP. Hồ Chí Minh.</li><li><a href=\"/blog/?post=black-and-white&amp;lang=vi\">Sự chân thật lặng lẽ của những khung hình đen trắng</a> — Khi màu sắc lùi lại phía sau, ánh nhìn, cử chỉ và cảm xúc sẽ kể trọn vẹn câu chuyện.</li><li><a href=\"/blog/?post=intimate-elopement&amp;lang=vi\">Tổ chức một buổi elopement riêng tư tại Việt Nam mang dấu ấn của hai bạn</a> — Vì sao những buổi lễ nhỏ gọn lại mở ra nhiều không gian hơn cho lời hẹn ước và ký ức trọn vẹn.</li></ul><p><a href=\"/about-us/?lang=vi\">Về chúng tôi</a> · <a href=\"/services/?lang=vi\">Dịch vụ &amp; Bảng giá</a> · <a href=\"/contact/?lang=vi\">Liên hệ đặt lịch</a></p></section>"
+    "mainHtml": "<section class=\"section\"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul><li><a href=\"/portfolio/story/?id=ben-lily-saigon&amp;lang=vi\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/portfolio/story/?id=bhuvan-chetna-saigon&amp;lang=vi\">Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.</li><li><a href=\"/portfolio/story/?id=irfan-atikah-danang-hoian&amp;lang=vi\">Chụp Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/portfolio/story/?id=phong-thanh-saigon&amp;lang=vi\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/portfolio/story/?id=minh-uyen-saigon&amp;lang=vi\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/portfolio/story/?id=nhat-khanh-special-ceremony&amp;lang=vi\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/portfolio/story/?id=jack-jenna-danang&amp;lang=vi\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/portfolio/story/?id=hoang-duyen-saigon&amp;lang=vi\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/portfolio/story/?id=ngoc-nguyet-saigon&amp;lang=vi\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/portfolio/story/?id=quan-thuy-saigon&amp;lang=vi\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/portfolio/story/?id=binh-ha-dalat&amp;lang=vi\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/portfolio/story/?id=huy-diu-dak-nong&amp;lang=vi\">Elopement Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Đắk Nông, Việt Nam) — Hành trình elopement hai ngày giữa thiên nhiên hùng vĩ Đắk Nông — từ những lời thề nguyện viết tay dưới chân thác nước rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/portfolio/story/?id=monochrome-saigon&amp;lang=vi\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul><li><a href=\"/blog/?post=saigon-morning&amp;lang=vi\">Vì sao những khoảnh khắc tự nhiên luôn bền đẹp hơn tạo dáng</a> — Vài ghi chép nhỏ về việc sống chậm lại trong buổi sáng ngày cưới để cảm xúc và người thân luôn là trung tâm của từng khung hình.</li><li><a href=\"/blog/?post=ao-dai-saigon-guide&amp;lang=vi\">Hướng dẫn chụp bộ ảnh Áo Dài tại Sài Gòn cho cặp đôi quốc tế</a> — Những lưu ý hữu ích về khung giờ ánh sáng đẹp, chung cư cũ và cách thuê áo dài tại TP. Hồ Chí Minh.</li><li><a href=\"/blog/?post=black-and-white&amp;lang=vi\">Sự chân thật lặng lẽ của những khung hình đen trắng</a> — Khi màu sắc lùi lại phía sau, ánh nhìn, cử chỉ và cảm xúc sẽ kể trọn vẹn câu chuyện.</li><li><a href=\"/blog/?post=intimate-elopement&amp;lang=vi\">Tổ chức một buổi elopement riêng tư tại Việt Nam mang dấu ấn của hai bạn</a> — Vì sao những buổi lễ nhỏ gọn lại mở ra nhiều không gian hơn cho lời hẹn ước và ký ức trọn vẹn.</li></ul><p><a href=\"/about-us/?lang=vi\">Về chúng tôi</a> · <a href=\"/services/?lang=vi\">Dịch vụ &amp; Bảng giá</a> · <a href=\"/contact/?lang=vi\">Liên hệ đặt lịch</a></p></section>"
   },
   "/portfolio/": {
     "title": "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -318,17 +318,64 @@ const ROUTE_SEO_VI = {
   "/info/": {
     "title": "Thông Tin & Hướng Dẫn Chụp Ảnh | SINX PHOTO",
     "desc": "Tổng hợp thông tin về SINX PHOTO Sài Gòn: giới thiệu nhiếp ảnh gia, bảng giá dịch vụ, cẩm nang khách quốc tế, câu hỏi thường gặp và kênh đặt lịch.",
-    "mainHtml": "<section class=\"section\"><h1>Thông Tin &amp; Liên Kết Nhanh — SINX PHOTO Sài Gòn</h1><p>Mọi thông tin cần thiết để chuẩn bị cho ngày cưới, buổi chụp cặp đôi hoặc elopement của bạn tại Việt Nam.</p><ul><li><a href=\"/about-us/?lang=vi\">Về chúng tôi — Giới thiệu Tình &amp; SINX PHOTO</a></li><li><a href=\"/services/?lang=vi\">Dịch vụ &amp; Bảng giá</a></li><li><a href=\"/international/?lang=vi\">Hướng dẫn cho cặp đôi Việt kiều &amp; quốc tế</a></li><li><a href=\"/faq/?lang=vi\">Câu hỏi thường gặp</a></li><li><a href=\"/contact/?lang=vi\">Liên hệ &amp; Đặt lịch</a></li></ul></section>"
+    "mainHtml": "<section class=\"section\"><h1>Thông Tin &amp; Liên Kết Nhanh — SINX PHOTO Sài Gòn</h1><p>Mọi thông tin cần thiết để chuẩn bị cho ngày cưới, buổi chụp cặp đôi hoặc elopement của bạn tại Việt Nam.</p><ul><li><a href=\"/about-us/?lang=vi\">Về chúng tôi — Giới thiệu Tịnh &amp; SINX PHOTO</a></li><li><a href=\"/services/?lang=vi\">Dịch vụ &amp; Bảng giá</a></li><li><a href=\"/international/?lang=vi\">Hướng dẫn cho cặp đôi Việt kiều &amp; quốc tế</a></li><li><a href=\"/faq/?lang=vi\">Câu hỏi thường gặp</a></li><li><a href=\"/contact/?lang=vi\">Liên hệ &amp; Đặt lịch</a></li></ul></section>"
   },
   "/about-us/": {
     "title": "Về Chúng Tôi — Nhiếp Ảnh Gia Phóng Sự Cưới Sài Gòn | SINX PHOTO",
-    "desc": "Tìm hiểu về Tình và SINX PHOTO — phong cách nhiếp ảnh phóng sự cưới tự nhiên, tinh tế và giàu cảm xúc tại Sài Gòn (TP.HCM) và khắp Việt Nam.",
+    "desc": "Tìm hiểu về Tịnh và SINX PHOTO — phong cách nhiếp ảnh phóng sự cưới tự nhiên, tinh tế và giàu cảm xúc tại Sài Gòn (TP.HCM) và khắp Việt Nam.",
     "mainHtml": "<section class=\"section\"><h1>Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.</h1><p>Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.</p><p>Bằng một cách nào đó, tôi thấy mình thật may mắn khi được làm nhiếp ảnh gia — có lẽ bởi tôi yêu việc chụp mọi thứ xung quanh, đặc biệt là con người và những điều kết nối họ lại với nhau: đam mê, tình yêu và các cặp đôi.</p><blockquote>Với tôi, mỗi đám cưới giống như một bộ phim riêng biệt và đặc biệt của từng người — có mở đầu, có cao trào và có kết thúc. Tôi chụp theo phong cách phóng sự để lưu giữ trọn vẹn khoảnh khắc, cảm xúc và cả những điều tinh tế mà đôi khi chính bạn chưa kịp nhìn thấy. Kể lại câu chuyện tình yêu của hai bạn qua những khung hình và thước phim giàu chất điện ảnh là điều chúng tôi luôn hướng tới.</blockquote><blockquote>“Điện ảnh trong chính ngày cưới của bạn.” Đó là điều chúng tôi luôn mong muốn mang đến — những thước phim và bức ảnh đậm chất điện ảnh, nhưng khác với phim ảnh thông thường, mọi khoảnh khắc ở đây đều là thật. Đám cưới không phải là một buổi chụp hình sắp đặt; hơn hết, đó là một sự kiện trọng đại trong cuộc đời — nơi hội tụ khoảnh khắc, cảm xúc và yêu thương từ những người thân yêu nhất, vô cùng quý giá bởi không bao giờ có thể lặp lại lần thứ hai.</blockquote><article><h2>01 · Phong cách phóng sự</h2><p>Ghi lại câu chuyện liền mạch, bắt trọn khoảnh khắc tự nhiên với những giọt nước mắt, tiếng cười mà không hề sắp đặt.</p></article><article><h2>02 · Chất điện ảnh chân thật</h2><p>Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — biến câu chuyện tình yêu của bạn thành một bộ phim với những cảm xúc chân thật.</p></article><article><h2>03 · Đội ngũ chuyên nghiệp</h2><p>Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, luôn lắng nghe và hỗ trợ để tạo nên những khung hình, thước phim đầy cảm xúc — sẵn sàng đồng hành khắp Việt Nam với giao tiếp song ngữ Anh – Việt.</p></article><p><a href=\"/contact/?lang=vi\">Đặt lịch cùng SINX PHOTO</a> · <a href=\"/portfolio/photography/?lang=vi\">Xem bộ sưu tập ảnh cưới</a></p></section>"
   },
   "/faq/": {
     "title": "Câu Hỏi Thường Gặp Về Chụp Ảnh Cưới | SINX PHOTO",
     "desc": "Giải đáp các câu hỏi thường gặp khi đặt chụp phóng sự cưới, chụp cặp đôi Áo Dài Sài Gòn, chi phí di chuyển ngoại tỉnh và thời gian nhận ảnh.",
-    "mainHtml": "<section class=\"section\"><h1>Câu Hỏi Thường Gặp — SINX PHOTO</h1><p>Những giải đáp rõ ràng về phong cách phóng sự tự nhiên, hướng dẫn tạo dáng nhẹ nhàng, chụp Áo Dài Sài Gòn, lịch trình ngoại tỉnh và bàn giao ảnh.</p><article><h2>Nếu chúng tôi không quen tạo dáng?</h2><p>Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.</p></article><article><h2>Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?</h2><p>Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao.</p></article><article><h2>Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?</h2><p>Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín.</p></article><article><h2>Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?</h2><p>Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần.</p></article><article><h2>Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?</h2><p>Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.</p></article><p><a href=\"/contact/?lang=vi\">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>"
+    "mainHtml": "<section class=\"section\"><h1>Câu Hỏi Thường Gặp — SINX PHOTO</h1><p>Những giải đáp rõ ràng về phong cách phóng sự tự nhiên, hướng dẫn tạo dáng nhẹ nhàng, chụp Áo Dài Sài Gòn, lịch trình ngoại tỉnh và bàn giao ảnh.</p><article><h2>Nếu chúng tôi không quen tạo dáng?</h2><p>Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.</p></article><article><h2>Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?</h2><p>Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao.</p></article><article><h2>Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?</h2><p>Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín.</p></article><article><h2>Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?</h2><p>Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần.</p></article><article><h2>Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?</h2><p>Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.</p></article><p><a href=\"/contact/?lang=vi\">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>",
+    "faqJsonLd": {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "inLanguage": "vi",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Nếu chúng tôi không quen tạo dáng?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng."
+          }
+        }
+      ]
+    }
   },
   "/contact/": {
     "title": "Liên Hệ & Đặt Lịch Chụp Ảnh Cưới Sài Gòn | SINX PHOTO",
@@ -1065,14 +1112,34 @@ function normalizeRoutePath(pathname) {
   return p;
 }
 
+const LEGACY_STORY_ALIASES = {
+  "saigon-ao-dai-couple": "ben-lily-saigon",
+  "pre-wedding-vietnam": "binh-ha-dalat",
+  "wedding-day-saigon": "phong-thanh-saigon",
+};
+
 async function handleStorySeo(request, env, url) {
-  const assetRes = await env.ASSETS.fetch(request);
+  const isVi = url.searchParams.get("lang") === "vi";
   const slug = (url.searchParams.get("id") || "").trim().toLowerCase();
-  const seo = slug && Object.prototype.hasOwnProperty.call(STORY_SEO, slug) ? STORY_SEO[slug] : null;
+  if (!slug) {
+    return Response.redirect(
+      `https://sinxphoto.com/portfolio/photography/${isVi ? "?lang=vi" : ""}`,
+      301,
+    );
+  }
+  if (Object.prototype.hasOwnProperty.call(LEGACY_STORY_ALIASES, slug)) {
+    const canonicalSlug = LEGACY_STORY_ALIASES[slug];
+    return Response.redirect(
+      `https://sinxphoto.com/portfolio/story/?id=${encodeURIComponent(canonicalSlug)}${isVi ? "&lang=vi" : ""}`,
+      301,
+    );
+  }
+
+  const assetRes = await env.ASSETS.fetch(request);
+  const seo = Object.prototype.hasOwnProperty.call(STORY_SEO, slug) ? STORY_SEO[slug] : null;
   const type = assetRes.headers.get("Content-Type") || "";
   if (!seo || !assetRes.ok || !type.includes("text/html")) return assetRes;
 
-  const isVi = url.searchParams.get("lang") === "vi";
   const enUrl = `https://sinxphoto.com/portfolio/story/?id=${encodeURIComponent(slug)}`;
   const viUrl = `${enUrl}&lang=vi`;
   const pageUrl = isVi ? viUrl : enUrl;
@@ -1115,6 +1182,7 @@ async function handleStorySeo(request, env, url) {
     .on('meta[name="description"]', setContent(pageDesc))
     .on('meta[property="og:title"]', setContent(pageTitle))
     .on('meta[property="og:description"]', setContent(pageDesc))
+    .on('meta[name="twitter:title"]', setContent(pageTitle))
     .on('meta[property="og:url"]', setContent(pageUrl))
     .on('meta[property="og:image"]', setContent(seo.image))
     .on('meta[property="og:image:width"]', setContent("1600"))
@@ -1182,6 +1250,7 @@ async function handleBlogSeo(request, env, url) {
     .on('meta[property="og:type"]', setContent("article"))
     .on('meta[property="og:title"]', setContent(pageTitle))
     .on('meta[property="og:description"]', setContent(pageDesc))
+    .on('meta[name="twitter:title"]', setContent(pageTitle))
     .on('meta[property="og:url"]', setContent(pageUrl))
     .on('meta[property="og:image"]', setContent(seo.image))
     .on('meta[property="og:image:width"]', setContent("1600"))
@@ -1221,24 +1290,35 @@ async function handleStaticRouteSeo(request, env, url) {
     isPartOf: { "@type": "WebSite", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");
 
+  const faqLdTag = viSeo.faqJsonLd
+    ? `<script id="faq-jsonld" type="application/ld+json">${JSON.stringify(viSeo.faqJsonLd).replace(/</g, "\\u003c")}</script>`
+    : "";
+
   const headExtra =
     buildHreflangHtml(enUrl, viUrl) +
     `<meta property="og:locale" content="vi_VN" />` +
     `<meta property="og:locale:alternate" content="en_US" />` +
-    `<script type="application/ld+json">${jsonLd}</script>`;
+    `<script type="application/ld+json">${jsonLd}</script>` +
+    faqLdTag;
 
-  const res = new HTMLRewriter()
+  let rewriter = new HTMLRewriter()
     .on("html", { element(el) { el.setAttribute("lang", "vi"); } })
     .on("title", { element(el) { el.setInnerContent(viSeo.title); } })
     .on('meta[name="description"]', setContent(viSeo.desc))
     .on('meta[property="og:title"]', setContent(viSeo.title))
     .on('meta[property="og:description"]', setContent(viSeo.desc))
+    .on('meta[name="twitter:title"]', setContent(viSeo.title))
     .on('meta[property="og:url"]', setContent(viUrl))
     .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", viUrl); } })
     .on('link[rel="alternate"][hreflang]', { element(el) { el.remove(); } })
     .on("head", { element(el) { el.append(headExtra, { html: true }); } })
-    .on("main#main", { element(el) { el.setInnerContent(viSeo.mainHtml, { html: true }); } })
-    .transform(assetRes);
+    .on("main#main", { element(el) { el.setInnerContent(viSeo.mainHtml, { html: true }); } });
+
+  if (viSeo.faqJsonLd) {
+    rewriter = rewriter.on("script#faq-jsonld", { element(el) { el.remove(); } });
+  }
+
+  const res = rewriter.transform(assetRes);
   const headers = new Headers(res.headers);
   headers.set("Cache-Control", "public, max-age=0, must-revalidate");
   return new Response(res.body, { status: res.status, headers });
@@ -1277,7 +1357,11 @@ export default {
       rewritten.pathname = "/media/" + url.pathname.slice("/assets/".length);
       return handleR2Media(request, env, rewritten, ctx);
     }
-    if (url.pathname === "/portfolio/story/" || url.pathname === "/portfolio/story/index.html") {
+    if (
+      url.pathname === "/portfolio/story" ||
+      url.pathname === "/portfolio/story/" ||
+      url.pathname === "/portfolio/story/index.html"
+    ) {
       return handleStorySeo(request, env, url);
     }
     if (url.pathname === "/blog/" || url.pathname === "/blog/index.html") {
