@@ -180,6 +180,7 @@
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -520,6 +521,9 @@
       }
     }
 
+    const savedFaqRev = Number(saved.faqRevision || 0);
+    const mergedFaqItems = savedFaqRev >= 2 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
+
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
@@ -527,6 +531,7 @@
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
@@ -542,7 +547,7 @@
       blogPosts: mergedBlogs,
       packages: Array.isArray(saved.packages) ? saved.packages : base.packages,
       testimonials: normalizedTestimonials,
-      faqItems: Array.isArray(saved.faqItems) ? saved.faqItems : base.faqItems,
+      faqItems: mergedFaqItems,
       clientGalleries: Array.isArray(saved.clientGalleries) ? saved.clientGalleries : base.clientGalleries,
       contact: { ...base.contact, ...(saved.contact || {}) },
       instagramFeed: mergedIg,
@@ -4679,12 +4684,18 @@
   function renderFaqTab(root) {
     const list = state.faqItems || [];
     state.faqItems = list;
+    const FAQ_GROUP_OPTS = [
+      { id: "approach", label: "01 · Phong cách, Ekip & Quay phim" },
+      { id: "planning", label: "02 · Địa điểm, Áo Dài & Cầu hôn" },
+      { id: "booking", label: "03 · Chi phí, Đặt lịch & Bảo toàn dữ liệu" },
+      { id: "delivery", label: "04 · Bàn giao ảnh, File & Quyền riêng tư" },
+    ];
 
     root.innerHTML = `
       <div class="panel-head">
         <div>
           <h1>Câu hỏi thường gặp (FAQ)</h1>
-          <p>Thêm, sửa hoặc sắp xếp các câu hỏi hiển thị tại trang <a href="/faq/" target="_blank" rel="noopener" style="text-decoration:underline">/faq/</a>.</p>
+          <p>Thêm, sửa, phân nhóm hoặc sắp xếp các câu hỏi hiển thị tại trang <a href="/faq/" target="_blank" rel="noopener" style="text-decoration:underline">/faq/</a>.</p>
         </div>
         <div class="panel-actions">
           <a href="/faq/" target="_blank" rel="noopener" class="btn ghost small">Xem trang FAQ ↗</a>
@@ -4706,6 +4717,14 @@
               </div>
             </div>
             <div class="stack-list">
+              <label class="field">
+                <span>Nhóm chuyên mục</span>
+                <select data-qfield="${idx}" data-key="group">
+                  ${FAQ_GROUP_OPTS.map(
+                    (g) => `<option value="${g.id}" ${(item.group || "approach") === g.id ? "selected" : ""}>${g.label}</option>`,
+                  ).join("")}
+                </select>
+              </label>
               <div class="grid-2">
                 <label class="field">
                   <span>Câu hỏi (Tiếng Anh)</span>
@@ -4734,6 +4753,7 @@
 
     $("add-faq-btn").onclick = () => {
       list.push({
+        group: "approach",
         qEn: "New question...",
         qVi: "Câu hỏi mới...",
         aEn: "Write your clear answer here.",
@@ -4744,10 +4764,12 @@
     };
 
     root.querySelectorAll("[data-qfield]").forEach((el) => {
-      el.oninput = () => {
+      const syncField = () => {
         list[Number(el.dataset.qfield)][el.dataset.key] = el.value;
         markDirty(true);
       };
+      el.oninput = syncField;
+      el.onchange = syncField;
     });
 
     root.querySelectorAll("[data-qmove]").forEach((btn) => {

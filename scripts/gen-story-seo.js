@@ -313,12 +313,12 @@ const routeSeoVi = {
     mainHtml: `<section class="section"><h1>${esc(about.titleVi || "Về Chúng Tôi — SINX PHOTO")}</h1><p>${esc(about.body1Vi)}</p><p>${esc(about.body2Vi)}</p><blockquote>${esc(about.quote1Vi)}</blockquote><blockquote>${esc(about.quote2Vi)}</blockquote>${pillarsHtmlVi}<p><a href="/contact/?lang=vi">Đặt lịch cùng SINX PHOTO</a> · <a href="/portfolio/photography/?lang=vi">Xem bộ sưu tập ảnh cưới</a></p></section>`,
   },
   "/faq/": {
-    title: "Câu Hỏi Thường Gặp Về Chụp Ảnh Cưới | SINX PHOTO",
+    title: "Câu Hỏi Thường Gặp Về Chụp Ảnh & Quay Phim Cưới | SINX PHOTO",
     desc: trimMetaDesc(
-      "Giải đáp các câu hỏi thường gặp khi đặt chụp phóng sự cưới, chụp cặp đôi Áo Dài Sài Gòn, chi phí di chuyển ngoại tỉnh và thời gian nhận ảnh.",
+      "Giải đáp chi tiết về chụp ảnh & quay phim phóng sự cưới Sài Gòn, combo Chụp + Quay, không phí ẩn, thuê Áo Dài, cầu hôn, film 35mm, sao lưu và bàn giao ảnh.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp — SINX PHOTO</h1><p>Những giải đáp rõ ràng về phong cách phóng sự tự nhiên, hướng dẫn tạo dáng nhẹ nhàng, chụp Áo Dài Sài Gòn, lịch trình ngoại tỉnh và bàn giao ảnh.</p>${faqHtmlVi}<p><a href="/contact/?lang=vi">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp Về Chụp Ảnh &amp; Quay Phim Cưới — SINX PHOTO</h1><p>Mọi giải đáp rõ ràng về phong cách phóng sự tự nhiên, combo Chụp + Quay &amp; SDE, chụp Áo Dài &amp; cầu hôn Sài Gòn, đám cưới điểm đến, chính sách không phí ẩn, sao lưu dữ liệu và thời gian nhận ảnh/phim.</p>${faqHtmlVi}<p><a href="/services/?lang=vi">Xem dịch vụ &amp; bảng giá</a> · <a href="/contact/?lang=vi">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
     faqJsonLd: faqSchemaVi,
   },
   "/contact/": {
@@ -503,10 +503,10 @@ const routeStaticMain = {
 
   "faq/index.html": `
       <section class="section">
-        <h1>Frequently Asked Questions — SINX PHOTO</h1>
-        <p>Common questions about documentary wedding photography, posing, Saigon Ao Dai couple sessions, travel across Vietnam, booking, and photo delivery.</p>
+        <h1>Wedding Photography &amp; Film FAQ — SINX PHOTO Vietnam</h1>
+        <p>Clear answers on documentary photography and wedding videography in Saigon and across Vietnam — unified Photo + Film teams, Ao Dai &amp; makeup referrals, surprise proposals, 35mm analog film, transparent pricing with zero hidden fees, dual-card backup, and delivery timelines.</p>
         ${faqHtmlEn}
-        <p><a href="/contact/">Still have questions? Contact SINX PHOTO</a></p>
+        <p><a href="/services/">View Services &amp; Pricing</a> · <a href="/contact/">Still have questions? Contact SINX PHOTO</a></p>
       </section>`,
 
   "follow/index.html": `

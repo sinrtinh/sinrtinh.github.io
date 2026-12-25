@@ -342,9 +342,9 @@ const ROUTE_SEO_VI = {
     "mainHtml": "<section class=\"section\"><h1>Cuộc sống là con người, khoảnh khắc và những cảm xúc ta muốn giữ mãi.</h1><p>Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.</p><p>Bằng một cách nào đó, tôi thấy mình thật may mắn khi được làm nhiếp ảnh gia — có lẽ bởi tôi yêu việc chụp mọi thứ xung quanh, đặc biệt là con người và những điều kết nối họ lại với nhau: đam mê, tình yêu và các cặp đôi.</p><blockquote>Với tôi, mỗi đám cưới giống như một bộ phim riêng biệt và đặc biệt của từng người — có mở đầu, có cao trào và có kết thúc. Tôi chụp theo phong cách phóng sự để lưu giữ trọn vẹn khoảnh khắc, cảm xúc và cả những điều tinh tế mà đôi khi chính bạn chưa kịp nhìn thấy. Kể lại câu chuyện tình yêu của hai bạn qua những khung hình và thước phim giàu chất điện ảnh là điều chúng tôi luôn hướng tới.</blockquote><blockquote>“Điện ảnh trong chính ngày cưới của bạn.” Đó là điều chúng tôi luôn mong muốn mang đến — những thước phim và bức ảnh đậm chất điện ảnh, nhưng khác với phim ảnh thông thường, mọi khoảnh khắc ở đây đều là thật. Đám cưới không phải là một buổi chụp hình sắp đặt; hơn hết, đó là một sự kiện trọng đại trong cuộc đời — nơi hội tụ khoảnh khắc, cảm xúc và yêu thương từ những người thân yêu nhất, vô cùng quý giá bởi không bao giờ có thể lặp lại lần thứ hai.</blockquote><article><h2>01 · Phong cách phóng sự</h2><p>Ghi lại câu chuyện liền mạch, bắt trọn khoảnh khắc tự nhiên với những giọt nước mắt, tiếng cười mà không hề sắp đặt.</p></article><article><h2>02 · Chất điện ảnh chân thật</h2><p>Khung hình và thước phim giàu chất điện ảnh với màu sắc trung thực — biến câu chuyện tình yêu của bạn thành một bộ phim với những cảm xúc chân thật.</p></article><article><h2>03 · Đội ngũ chuyên nghiệp</h2><p>Hoạt động tại TP. Hồ Chí Minh cùng đội ngũ chuyên nghiệp, luôn lắng nghe và hỗ trợ để tạo nên những khung hình, thước phim đầy cảm xúc — sẵn sàng đồng hành khắp Việt Nam với giao tiếp song ngữ Anh – Việt.</p></article><p><a href=\"/contact/?lang=vi\">Đặt lịch cùng SINX PHOTO</a> · <a href=\"/portfolio/photography/?lang=vi\">Xem bộ sưu tập ảnh cưới</a></p></section>"
   },
   "/faq/": {
-    "title": "Câu Hỏi Thường Gặp Về Chụp Ảnh Cưới | SINX PHOTO",
-    "desc": "Giải đáp các câu hỏi thường gặp khi đặt chụp phóng sự cưới, chụp cặp đôi Áo Dài Sài Gòn, chi phí di chuyển ngoại tỉnh và thời gian nhận ảnh.",
-    "mainHtml": "<section class=\"section\"><h1>Câu Hỏi Thường Gặp — SINX PHOTO</h1><p>Những giải đáp rõ ràng về phong cách phóng sự tự nhiên, hướng dẫn tạo dáng nhẹ nhàng, chụp Áo Dài Sài Gòn, lịch trình ngoại tỉnh và bàn giao ảnh.</p><article><h2>Nếu chúng tôi không quen tạo dáng?</h2><p>Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần.</p></article><article><h2>Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?</h2><p>Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao.</p></article><article><h2>Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?</h2><p>Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín.</p></article><article><h2>Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?</h2><p>Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần.</p></article><article><h2>Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?</h2><p>Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.</p></article><p><a href=\"/contact/?lang=vi\">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>",
+    "title": "Câu Hỏi Thường Gặp Về Chụp Ảnh & Quay Phim Cưới | SINX PHOTO",
+    "desc": "Giải đáp chi tiết về chụp ảnh & quay phim phóng sự cưới Sài Gòn, combo Chụp + Quay, không phí ẩn, thuê Áo Dài, cầu hôn, film 35mm, sao lưu và bàn giao ảnh.",
+    "mainHtml": "<section class=\"section\"><h1>Câu Hỏi Thường Gặp Về Chụp Ảnh &amp; Quay Phim Cưới — SINX PHOTO</h1><p>Mọi giải đáp rõ ràng về phong cách phóng sự tự nhiên, combo Chụp + Quay &amp; SDE, chụp Áo Dài &amp; cầu hôn Sài Gòn, đám cưới điểm đến, chính sách không phí ẩn, sao lưu dữ liệu và thời gian nhận ảnh/phim.</p><article><h2>Phong cách chụp &amp; quay của SINX PHOTO là gì? Nếu tụi mình không quen tạo dáng thì sao?</h2><p>Phong cách của SINX PHOTO kết hợp giữa phóng sự cưới tự nhiên (documentary) và chân dung giàu cảm xúc. Hai bạn hoàn toàn không cần biết tạo dáng — chúng tôi tập trung bắt trọn tương tác thật, ánh nhìn của ba mẹ và nhịp cảm xúc tự nhiên, chỉ gợi ý nhẹ nhàng khi cần tận dụng ánh sáng đẹp. Với ảnh gia đình và họ hàng hai bên, ekip vẫn điều phối gọn gàng để ông bà, ba mẹ có đầy đủ khung hình lưu niệm chỉn chu.</p></article><article><h2>SINX PHOTO có nhận trọn gói cả Chụp ảnh và Quay phim phóng sự cưới không?</h2><p>Có — rất nhiều cặp đôi chọn combo Chụp ảnh &amp; Quay phim phóng sự đồng bộ của SINX PHOTO để đồng nhất màu sắc, nhịp kể chuyện và tránh tình trạng hai ekip khác nhau che góc máy của nhau. Phim cưới tập trung thu âm thật lời thề nguyện, lời dặn dò trong lễ gia tiên và phát biểu tiệc tối, kèm tùy chọn dựng nhanh SDE chiếu ngay tối tiệc và clip dọc ngắn cho Reels/TikTok.</p></article><article><h2>Ai sẽ trực tiếp chụp cho tụi mình? Ekip ngày cưới thường gồm mấy người?</h2><p>Tịnh (người sáng lập SINX PHOTO) trực tiếp dẫn dắt góc nhìn sáng tạo cùng đội ngũ cộng sự gắn bó lâu năm. Với chụp cặp đôi, Áo Dài hay elopement, 1 nhiếp ảnh gia chính sẽ giúp không khí thật riêng tư và thoải mái. Với ngày cưới đầy đủ, số lượng máy chụp và quay sẽ được tư vấn vừa vặn theo quy mô khách mời và lịch trình lễ – tiệc của hai bạn.</p></article><article><h2>SINX PHOTO có nhận chụp &amp; quay ngoại tỉnh, đám cưới điểm đến hoặc tiệc cưới nhiều ngày không?</h2><p>Có! Ngoài trụ sở tại TP.HCM (Sài Gòn), chúng tôi thường xuyên đồng hành cùng các đám cưới điểm đến và elopement tại Đà Nẵng, Hội An, Đà Lạt, Đắk Nông, Phú Quốc, Hạ Long, Nha Trang và quốc tế. Ekip giàu kinh nghiệm với Lễ Gia Tiên truyền thống, tiệc cưới sân vườn, đám cưới biển tại resort và tiệc cưới đa văn hóa / Ấn Độ nhiều ngày. Chi phí vé máy bay và lưu trú ngoại tỉnh luôn được báo rõ theo chi phí thực tế ngay từ đầu.</p></article><article><h2>Khách nước ngoài hoặc Việt kiều về chụp Áo Dài có được hỗ trợ gợi ý thuê đồ và makeup không?</h2><p>Hoàn toàn được. Ekip song ngữ Anh – Việt của SINX PHOTO sẽ cùng bạn lên lộ trình chụp vào khung giờ nắng đẹp, ít đông tại các chung cư cũ, khu phố xưa và bờ sông Sài Gòn — đồng thời giới thiệu trực tiếp các tiệm thuê Áo Dài / cổ phục Nhật Bình và chuyên viên trang điểm uy tín (có thể giao tiếp tiếng Anh) hoàn toàn minh bạch, không kê giá hay thu phí trung gian.</p></article><article><h2>SINX PHOTO có nhận chụp cầu hôn bí mật, engagement và chụp máy film 35mm không?</h2><p>Có! Với chụp cầu hôn bí mật tại Sài Gòn, Hội An hay Đà Nẵng, chúng tôi sẽ thống nhất kịch bản kín đáo qua Zalo/WhatsApp từ trước — gửi tọa độ đứng đón sáng đẹp, có mặt sớm hòa vào không gian, sau đó đồng hành thêm 60–90 phút dạo phố chụp ảnh đính hôn tự nhiên. Hai bạn cũng có thể chọn chụp song song cuộn film 35mm màu hoặc đen trắng cùng máy số để giữ trọn chất ảnh hoài niệm nguyên bản.</p></article><article><h2>Báo giá của SINX PHOTO đã trọn gói chưa, có phát sinh phí ẩn nào không?</h2><p>Tuyệt đối không có phí ẩn. Mọi báo giá đều được ghi rõ bằng VND hoặc USD trước khi đặt cọc — nêu cụ thể số giờ chụp/quay, nhân sự ekip, số lượng sản phẩm bàn giao, chi phí di chuyển ngoại tỉnh thực tế (nếu có) và đơn giá tăng giờ minh bạch trong trường hợp tiệc kéo dài. Toàn bộ ảnh chỉnh sửa độ phân giải cao đều bàn giao đầy đủ quyền tải và in ấn cá nhân, không tính phí mở khóa từng ảnh.</p></article><article><h2>Nên đặt lịch trước bao lâu và quy trình cọc giữ ngày (trong nước &amp; quốc tế) như thế nào?</h2><p>Với ngày cưới mùa cao điểm (tháng 11 – tháng 4), hai bạn nên giữ lịch trước 6–12 tháng; với chụp cặp đôi, Áo Dài hay cầu hôn tại Sài Gòn, thường chỉ cần đặt trước 2–6 tuần. Quy trình rất gọn: gửi ngày và địa điểm dự kiến → nhận báo giá chi tiết và tư vấn (chat hoặc gọi video) → xác nhận bằng thỏa thuận song ngữ rõ ràng và cọc giữ ngày qua chuyển khoản ngân hàng Việt Nam, Wise hoặc PayPal.</p></article><article><h2>Nếu đổi ngày cưới, trời mưa hoặc máy ảnh / thẻ nhớ gặp sự cố thì xử lý ra sao?</h2><p>Dữ liệu ngày cưới luôn được bảo vệ nhiều lớp: toàn bộ máy chụp chính đều ghi song song 2 thẻ nhớ cùng lúc, sao lưu ngay vào nhiều ổ SSD và đám mây sau khi kết thúc buổi chụp, kèm thân máy và ống kính dự phòng tại hiện trường. Nếu gặp mưa khi chụp ngoại cảnh, ekip luôn có sẵn phương án góc mái hiên/trong nhà đẹp; nếu cần dời lịch cưới, khoản cọc sẽ được hỗ trợ bảo lưu sang ngày mới còn trống theo thỏa thuận rõ ràng.</p></article><article><h2>Sau bao lâu tụi mình nhận được ảnh preview và trọn bộ ảnh hoặc phim hoàn chỉnh?</h2><p>Bộ ảnh preview chọn lọc sẽ được gửi trong vòng 48–72 giờ để hai bạn kịp chia sẻ niềm vui với gia đình và bạn bè. Trọn bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao online sau 1–2 tuần (với gói couple/Áo Dài) và 2–5 tuần (với phóng sự ngày cưới). Phim phóng sự cưới hoàn thiện thường bàn giao trong 4–6 tuần (hoặc chiếu ngay trong tiệc tối nếu chọn thêm gói dựng nóng SDE).</p></article><article><h2>Tụi mình nhận được bao nhiêu ảnh chỉnh sửa? Có giao file chất lượng cao hay file RAW không?</h2><p>Chúng tôi không giới hạn cứng số lượng khoảnh khắc đẹp: gói chụp couple/cầu hôn 2–3 giờ thường bàn giao 80–150+ ảnh chỉnh sửa chất lượng cao, còn phóng sự ngày cưới trọn vẹn thường đạt 500–900+ ảnh chọn lọc hài hòa giữa màu tự nhiên và đen trắng — bàn giao qua thư viện online riêng tư để tải file độ phân giải cao không logo và chia sẻ dễ dàng cho người thân ở xa. Chúng tôi không giao file RAW thô chưa xử lý vì khâu cân màu hậu kỳ là một phần quan trọng tạo nên chất ảnh hoàn chỉnh; ngoài ra có nhận in album photobook cao cấp theo yêu cầu.</p></article><article><h2>Hình ảnh của tụi mình có đăng lên mạng xã hội không? Có thể giữ riêng tư hoàn toàn không?</h2><p>Quyền riêng tư của hai bạn luôn được tôn trọng tuyệt đối. Dù việc chia sẻ các bộ ảnh chọn lọc giúp những cặp đôi mới hiểu rõ hơn phong cách của SINX PHOTO, chúng tôi hoàn toàn sẵn lòng giữ kín 100% hình ảnh đám cưới, cầu hôn hoặc chân dung gia đình nếu hai bạn mong muốn — chỉ cần nhắn trước khi đặt lịch hoặc trước ngày bàn giao.</p></article><p><a href=\"/services/?lang=vi\">Xem dịch vụ &amp; bảng giá</a> · <a href=\"/contact/?lang=vi\">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>",
     "faqJsonLd": {
       "@context": "https://schema.org",
       "@type": "FAQPage",
@@ -352,42 +352,98 @@ const ROUTE_SEO_VI = {
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Nếu chúng tôi không quen tạo dáng?",
+          "name": "Phong cách chụp & quay của SINX PHOTO là gì? Nếu tụi mình không quen tạo dáng thì sao?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Bạn không cần biết tạo dáng. Phong cách documentary tập trung vào tương tác tự nhiên và hướng dẫn nhẹ nhàng khi cần."
+            "text": "Phong cách của SINX PHOTO kết hợp giữa phóng sự cưới tự nhiên (documentary) và chân dung giàu cảm xúc. Hai bạn hoàn toàn không cần biết tạo dáng — chúng tôi tập trung bắt trọn tương tác thật, ánh nhìn của ba mẹ và nhịp cảm xúc tự nhiên, chỉ gợi ý nhẹ nhàng khi cần tận dụng ánh sáng đẹp. Với ảnh gia đình và họ hàng hai bên, ekip vẫn điều phối gọn gàng để ông bà, ba mẹ có đầy đủ khung hình lưu niệm chỉn chu."
           }
         },
         {
           "@type": "Question",
-          "name": "Chúng tôi xem và tải ảnh gốc trên Client Gallery như thế nào?",
+          "name": "SINX PHOTO có nhận trọn gói cả Chụp ảnh và Quay phim phóng sự cưới không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Khi hoàn thiện hậu kỳ, chúng tôi sẽ gửi bạn mã truy cập riêng vào mục Ảnh khách hàng. Bạn có thể xem trọn bộ, thả tim chọn ảnh in album và tải ảnh chất lượng cao."
+            "text": "Có — rất nhiều cặp đôi chọn combo Chụp ảnh & Quay phim phóng sự đồng bộ của SINX PHOTO để đồng nhất màu sắc, nhịp kể chuyện và tránh tình trạng hai ekip khác nhau che góc máy của nhau. Phim cưới tập trung thu âm thật lời thề nguyện, lời dặn dò trong lễ gia tiên và phát biểu tiệc tối, kèm tùy chọn dựng nhanh SDE chiếu ngay tối tiệc và clip dọc ngắn cho Reels/TikTok."
           }
         },
         {
           "@type": "Question",
-          "name": "Có thể đặt chụp Áo dài hoặc đi tỉnh khác ngoài Sài Gòn không?",
+          "name": "Ai sẽ trực tiếp chụp cho tụi mình? Ekip ngày cưới thường gồm mấy người?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Có! Ngoài Sài Gòn, chúng tôi thường xuyên chụp tại Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và luôn sẵn lòng gợi ý nơi thuê áo dài, makeup uy tín."
+            "text": "Tịnh (người sáng lập SINX PHOTO) trực tiếp dẫn dắt góc nhìn sáng tạo cùng đội ngũ cộng sự gắn bó lâu năm. Với chụp cặp đôi, Áo Dài hay elopement, 1 nhiếp ảnh gia chính sẽ giúp không khí thật riêng tư và thoải mái. Với ngày cưới đầy đủ, số lượng máy chụp và quay sẽ được tư vấn vừa vặn theo quy mô khách mời và lịch trình lễ – tiệc của hai bạn."
           }
         },
         {
           "@type": "Question",
-          "name": "Khi nào chúng tôi nhận được bộ ảnh hoàn chỉnh?",
+          "name": "SINX PHOTO có nhận chụp & quay ngoại tỉnh, đám cưới điểm đến hoặc tiệc cưới nhiều ngày không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ảnh preview được gửi trong vòng 48 giờ, và toàn bộ bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao qua thư viện online trong khoảng 2–5 tuần."
+            "text": "Có! Ngoài trụ sở tại TP.HCM (Sài Gòn), chúng tôi thường xuyên đồng hành cùng các đám cưới điểm đến và elopement tại Đà Nẵng, Hội An, Đà Lạt, Đắk Nông, Phú Quốc, Hạ Long, Nha Trang và quốc tế. Ekip giàu kinh nghiệm với Lễ Gia Tiên truyền thống, tiệc cưới sân vườn, đám cưới biển tại resort và tiệc cưới đa văn hóa / Ấn Độ nhiều ngày. Chi phí vé máy bay và lưu trú ngoại tỉnh luôn được báo rõ theo chi phí thực tế ngay từ đầu."
           }
         },
         {
           "@type": "Question",
-          "name": "Khách hàng ở nước ngoài thanh toán giữ lịch bằng cách nào?",
+          "name": "Khách nước ngoài hoặc Việt kiều về chụp Áo Dài có được hỗ trợ gợi ý thuê đồ và makeup không?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Chúng tôi hỗ trợ thanh toán linh hoạt qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng."
+            "text": "Hoàn toàn được. Ekip song ngữ Anh – Việt của SINX PHOTO sẽ cùng bạn lên lộ trình chụp vào khung giờ nắng đẹp, ít đông tại các chung cư cũ, khu phố xưa và bờ sông Sài Gòn — đồng thời giới thiệu trực tiếp các tiệm thuê Áo Dài / cổ phục Nhật Bình và chuyên viên trang điểm uy tín (có thể giao tiếp tiếng Anh) hoàn toàn minh bạch, không kê giá hay thu phí trung gian."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "SINX PHOTO có nhận chụp cầu hôn bí mật, engagement và chụp máy film 35mm không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Có! Với chụp cầu hôn bí mật tại Sài Gòn, Hội An hay Đà Nẵng, chúng tôi sẽ thống nhất kịch bản kín đáo qua Zalo/WhatsApp từ trước — gửi tọa độ đứng đón sáng đẹp, có mặt sớm hòa vào không gian, sau đó đồng hành thêm 60–90 phút dạo phố chụp ảnh đính hôn tự nhiên. Hai bạn cũng có thể chọn chụp song song cuộn film 35mm màu hoặc đen trắng cùng máy số để giữ trọn chất ảnh hoài niệm nguyên bản."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Báo giá của SINX PHOTO đã trọn gói chưa, có phát sinh phí ẩn nào không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Tuyệt đối không có phí ẩn. Mọi báo giá đều được ghi rõ bằng VND hoặc USD trước khi đặt cọc — nêu cụ thể số giờ chụp/quay, nhân sự ekip, số lượng sản phẩm bàn giao, chi phí di chuyển ngoại tỉnh thực tế (nếu có) và đơn giá tăng giờ minh bạch trong trường hợp tiệc kéo dài. Toàn bộ ảnh chỉnh sửa độ phân giải cao đều bàn giao đầy đủ quyền tải và in ấn cá nhân, không tính phí mở khóa từng ảnh."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nên đặt lịch trước bao lâu và quy trình cọc giữ ngày (trong nước & quốc tế) như thế nào?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Với ngày cưới mùa cao điểm (tháng 11 – tháng 4), hai bạn nên giữ lịch trước 6–12 tháng; với chụp cặp đôi, Áo Dài hay cầu hôn tại Sài Gòn, thường chỉ cần đặt trước 2–6 tuần. Quy trình rất gọn: gửi ngày và địa điểm dự kiến → nhận báo giá chi tiết và tư vấn (chat hoặc gọi video) → xác nhận bằng thỏa thuận song ngữ rõ ràng và cọc giữ ngày qua chuyển khoản ngân hàng Việt Nam, Wise hoặc PayPal."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Nếu đổi ngày cưới, trời mưa hoặc máy ảnh / thẻ nhớ gặp sự cố thì xử lý ra sao?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Dữ liệu ngày cưới luôn được bảo vệ nhiều lớp: toàn bộ máy chụp chính đều ghi song song 2 thẻ nhớ cùng lúc, sao lưu ngay vào nhiều ổ SSD và đám mây sau khi kết thúc buổi chụp, kèm thân máy và ống kính dự phòng tại hiện trường. Nếu gặp mưa khi chụp ngoại cảnh, ekip luôn có sẵn phương án góc mái hiên/trong nhà đẹp; nếu cần dời lịch cưới, khoản cọc sẽ được hỗ trợ bảo lưu sang ngày mới còn trống theo thỏa thuận rõ ràng."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Sau bao lâu tụi mình nhận được ảnh preview và trọn bộ ảnh hoặc phim hoàn chỉnh?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Bộ ảnh preview chọn lọc sẽ được gửi trong vòng 48–72 giờ để hai bạn kịp chia sẻ niềm vui với gia đình và bạn bè. Trọn bộ ảnh chỉnh sửa hoàn chỉnh được bàn giao online sau 1–2 tuần (với gói couple/Áo Dài) và 2–5 tuần (với phóng sự ngày cưới). Phim phóng sự cưới hoàn thiện thường bàn giao trong 4–6 tuần (hoặc chiếu ngay trong tiệc tối nếu chọn thêm gói dựng nóng SDE)."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Tụi mình nhận được bao nhiêu ảnh chỉnh sửa? Có giao file chất lượng cao hay file RAW không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Chúng tôi không giới hạn cứng số lượng khoảnh khắc đẹp: gói chụp couple/cầu hôn 2–3 giờ thường bàn giao 80–150+ ảnh chỉnh sửa chất lượng cao, còn phóng sự ngày cưới trọn vẹn thường đạt 500–900+ ảnh chọn lọc hài hòa giữa màu tự nhiên và đen trắng — bàn giao qua thư viện online riêng tư để tải file độ phân giải cao không logo và chia sẻ dễ dàng cho người thân ở xa. Chúng tôi không giao file RAW thô chưa xử lý vì khâu cân màu hậu kỳ là một phần quan trọng tạo nên chất ảnh hoàn chỉnh; ngoài ra có nhận in album photobook cao cấp theo yêu cầu."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Hình ảnh của tụi mình có đăng lên mạng xã hội không? Có thể giữ riêng tư hoàn toàn không?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Quyền riêng tư của hai bạn luôn được tôn trọng tuyệt đối. Dù việc chia sẻ các bộ ảnh chọn lọc giúp những cặp đôi mới hiểu rõ hơn phong cách của SINX PHOTO, chúng tôi hoàn toàn sẵn lòng giữ kín 100% hình ảnh đám cưới, cầu hôn hoặc chân dung gia đình nếu hai bạn mong muốn — chỉ cần nhắn trước khi đặt lịch hoặc trước ngày bàn giao."
           }
         }
       ]

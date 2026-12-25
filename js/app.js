@@ -135,8 +135,8 @@ const pageTitles = {
     vi: "Về Chúng Tôi — Nhiếp Ảnh Gia Phóng Sự Cưới Sài Gòn | SINX PHOTO",
   },
   "/faq/": {
-    en: "FAQ | SINX PHOTO",
-    vi: "Câu Hỏi Thường Gặp Về Chụp Ảnh Cưới | SINX PHOTO",
+    en: "Wedding Photography & Film FAQ Vietnam | SINX PHOTO Saigon",
+    vi: "Câu Hỏi Thường Gặp Về Chụp Ảnh & Quay Phim Cưới | SINX PHOTO",
   },
   "/services/": {
     en: "Services & Pricing | SINX PHOTO",
@@ -639,7 +639,12 @@ function applySiteData(remote) {
     CFG.testimonials = remote.testimonials;
   }
   if (Array.isArray(remote.faqItems)) {
-    CFG.faqItems = remote.faqItems;
+    const faqRev = Number(remote.faqRevision || 0);
+    if (faqRev >= 2) {
+      CFG.faqItems = remote.faqItems;
+    } else {
+      CFG.faqItems = DEFAULT_CFG_SNAPSHOT.faqItems;
+    }
   }
   if (Array.isArray(remote.clientGalleries)) {
     CFG.clientGalleries = remote.clientGalleries;
@@ -4277,24 +4282,82 @@ function renderServicesPage() {
   renderTestimonialsGrid("services-testimonials-grid");
 }
 
+const FAQ_GROUPS = [
+  { id: "approach", num: "01", en: "Style, Team & Film", vi: "Phong cách, Ekip & Quay phim" },
+  { id: "planning", num: "02", en: "Destinations, Ao Dai & Proposals", vi: "Địa điểm, Áo Dài & Cầu hôn" },
+  { id: "booking", num: "03", en: "Pricing, Booking & Backup", vi: "Chi phí, Đặt lịch & Bảo toàn dữ liệu" },
+  { id: "delivery", num: "04", en: "Delivery, Files & Privacy", vi: "Bàn giao ảnh, File & Quyền riêng tư" },
+];
+
 function renderFaqPage() {
   const items = Array.isArray(CFG.faqItems) && CFG.faqItems.length ? CFG.faqItems : DEFAULT_CFG_SNAPSHOT.faqItems || [];
-  const itemsHtml = items
-    .map(
-      (item, idx) => `
-      <details${idx === 0 ? " open" : ""}>
-        <summary data-en="${escHtml(item.qEn || "")}" data-vi="${escHtml(item.qVi || "")}">${escHtml(lang === "vi" ? item.qVi || item.qEn : item.qEn || item.qVi)}</summary>
-        <p data-en="${escHtml(item.aEn || "")}" data-vi="${escHtml(item.aVi || "")}">${escHtml(lang === "vi" ? item.aVi || item.aEn : item.aEn || item.aVi)}</p>
-      </details>`,
-    )
-    .join("");
+  const hasGroups = items.some((it) => it && it.group);
+  let sectionsHtml = "";
+  let jumpHtml = "";
+
+  if (hasGroups) {
+    const knownIds = new Set(FAQ_GROUPS.map((g) => g.id));
+    const grouped = FAQ_GROUPS.map((g) => ({
+      ...g,
+      items: items.filter((it) => it && (it.group === g.id || (!knownIds.has(it.group) && g.id === "approach"))),
+    })).filter((g) => g.items.length);
+
+    jumpHtml = `<nav class="faq-jump" aria-label="FAQ sections">${grouped
+      .map(
+        (g) =>
+          `<a class="faq-jump-chip" href="#faq-${g.id}" data-en="${escHtml(g.num + " · " + g.en)}" data-vi="${escHtml(g.num + " · " + g.vi)}">${escHtml(g.num + " · " + (lang === "vi" ? g.vi : g.en))}</a>`,
+      )
+      .join("")}</nav>`;
+
+    let globalIdx = 0;
+    sectionsHtml = grouped
+      .map((g) => {
+        const listHtml = g.items
+          .map((item) => {
+            const isOpen = globalIdx === 0;
+            globalIdx++;
+            return `
+            <details${isOpen ? " open" : ""}>
+              <summary data-en="${escHtml(item.qEn || "")}" data-vi="${escHtml(item.qVi || "")}">${escHtml(lang === "vi" ? item.qVi || item.qEn : item.qEn || item.qVi)}</summary>
+              <p data-en="${escHtml(item.aEn || "")}" data-vi="${escHtml(item.aVi || "")}">${escHtml(lang === "vi" ? item.aVi || item.aEn : item.aEn || item.aVi)}</p>
+            </details>`;
+          })
+          .join("");
+        return `
+          <div class="faq-group" id="faq-${g.id}">
+            <div class="faq-group-head">
+              <span class="eyebrow">${g.num}</span>
+              <h2 data-en="${escHtml(g.en)}" data-vi="${escHtml(g.vi)}">${escHtml(lang === "vi" ? g.vi : g.en)}</h2>
+            </div>
+            ${listHtml}
+          </div>`;
+      })
+      .join("");
+  } else {
+    sectionsHtml = items
+      .map(
+        (item, idx) => `
+        <details${idx === 0 ? " open" : ""}>
+          <summary data-en="${escHtml(item.qEn || "")}" data-vi="${escHtml(item.qVi || "")}">${escHtml(lang === "vi" ? item.qVi || item.qEn : item.qEn || item.qVi)}</summary>
+          <p data-en="${escHtml(item.aEn || "")}" data-vi="${escHtml(item.aVi || "")}">${escHtml(lang === "vi" ? item.aVi || item.aEn : item.aEn || item.aVi)}</p>
+        </details>`,
+      )
+      .join("");
+  }
+
   $("main").innerHTML = `
     <section id="faq" class="section faq">
-      <span class="eyebrow">FAQ</span>
-      <h2 data-en="A few things you might wonder." data-vi="Những điều bạn có thể muốn biết.">A few things you might wonder.</h2>
-      <p class="muted" style="margin-bottom:32px" data-en="Everything you may want to know before booking your wedding or couple session with SINX PHOTO." data-vi="Những thông tin cơ bản trước khi đặt lịch chụp cưới hoặc chụp couple cùng SINX PHOTO.">Everything you may want to know before booking your wedding or couple session with SINX PHOTO.</p>
-      ${itemsHtml}
-      <div style="margin-top:42px"><a class="btn" href="/contact/" data-en="Ask us directly" data-vi="Đặt câu hỏi riêng cho chúng tôi">Ask us directly</a></div>
+      <div class="page-lead">
+        <span class="eyebrow" data-en="FAQ · FREQUENTLY ASKED QUESTIONS" data-vi="FAQ · CÂU HỎI THƯỜNG GẶP">FAQ · FREQUENTLY ASKED QUESTIONS</span>
+        <h1 data-en="A few things you might wonder." data-vi="Những điều bạn có thể muốn biết.">A few things you might wonder.</h1>
+        <p class="muted" data-en="Clear answers on our documentary photography &amp; wedding films, Vietnam destinations, transparent pricing with zero hidden fees, backup safety, and delivery timelines." data-vi="Giải đáp rõ ràng về phong cách chụp &amp; quay phóng sự cưới, lịch trình tại Sài Gòn &amp; các tỉnh thành, cam kết không phí ẩn, sao lưu dữ liệu và thời gian bàn giao.">Clear answers on our documentary photography &amp; wedding films, Vietnam destinations, transparent pricing with zero hidden fees, backup safety, and delivery timelines.</p>
+      </div>
+      ${jumpHtml}
+      ${sectionsHtml}
+      <div class="faq-cta-row">
+        <a class="btn" href="/contact/" data-en="Ask us directly" data-vi="Đặt câu hỏi riêng cho chúng tôi">Ask us directly</a>
+        <a class="btn light" href="/services/" data-en="View Services &amp; Pricing" data-vi="Xem Dịch vụ &amp; Bảng giá">View Services &amp; Pricing</a>
+      </div>
     </section>`;
 }
 
