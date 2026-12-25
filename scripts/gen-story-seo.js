@@ -723,6 +723,58 @@ ${llmsFaq}
 `;
 fs.writeFileSync(path.join(root, "llms.txt"), llmsTxt, "utf8");
 
+// Generate RSS 2.0 feed (/rss.xml) for Naver Search Advisor, Pinterest RSS, and aggregators
+const rfcNow = new Date().toUTCString();
+const rssItems = [
+  ...(C.blogPosts || []).map((b) => {
+    const p = (C.photos && C.photos[b.img]) || {};
+    const base = String(p.base || "").replace(/^\/assets\//, "/media/");
+    const imgUrl = base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg";
+    const link = `https://sinxphoto.com/blog/?post=${b.id}`;
+    return [
+      "    <item>",
+      `      <title>${esc(b.en)}</title>`,
+      `      <link>${xmlEsc(link)}</link>`,
+      `      <guid isPermaLink="true">${xmlEsc(link)}</guid>`,
+      `      <description>${esc(b.de || b.en)}</description>`,
+      `      <enclosure url="${xmlEsc(imgUrl)}" type="image/jpeg" />`,
+      `      <pubDate>${rfcNow}</pubDate>`,
+      "    </item>",
+    ].join("\n");
+  }),
+  ...(C.stories || []).map((s) => {
+    const p = (C.photos && C.photos[s.img]) || {};
+    const base = String(p.base || "").replace(/^\/assets\//, "/media/");
+    const imgUrl = base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg";
+    const link = `https://sinxphoto.com/portfolio/story/?id=${s.slug}`;
+    return [
+      "    <item>",
+      `      <title>${esc(s.en)}</title>`,
+      `      <link>${xmlEsc(link)}</link>`,
+      `      <guid isPermaLink="true">${xmlEsc(link)}</guid>`,
+      `      <description>${esc(s.de || s.en)}</description>`,
+      `      <enclosure url="${xmlEsc(imgUrl)}" type="image/jpeg" />`,
+      `      <pubDate>${rfcNow}</pubDate>`,
+      "    </item>",
+    ].join("\n");
+  }),
+];
+
+const rssXml =
+  `<?xml version="1.0" encoding="UTF-8"?>\n` +
+  `<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">\n` +
+  `  <channel>\n` +
+  `    <title>SINX PHOTO — Vietnam Wedding Photography &amp; Films</title>\n` +
+  `    <link>https://sinxphoto.com/</link>\n` +
+  `    <atom:link href="https://sinxphoto.com/rss.xml" rel="self" type="application/rss+xml" />\n` +
+  `    <description>Documentary wedding stories, Ao Dai couple sessions, destination weddings across Vietnam, and planning guides by SINX PHOTO Saigon.</description>\n` +
+  `    <language>en-us</language>\n` +
+  `    <lastBuildDate>${rfcNow}</lastBuildDate>\n` +
+  rssItems.join("\n") +
+  `\n  </channel>\n` +
+  `</rss>\n`;
+fs.writeFileSync(path.join(root, "rss.xml"), rssXml, "utf8");
+
 console.log({
   updatedHtmlCount,
   stories: Object.keys(storyMap).length,
@@ -730,5 +782,6 @@ console.log({
   viRoutes: Object.keys(routeSeoVi).length,
   faqCount: (C.faqItems || []).length,
   sitemapTotal: sitemapEntries.length,
+  rssItemCount: rssItems.length,
   llmsTxtBytes: Buffer.byteLength(llmsTxt, "utf8"),
 });

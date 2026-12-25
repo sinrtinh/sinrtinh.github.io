@@ -673,7 +673,61 @@ async function computeR2Usage(env) {
   return { files, bytes, limitBytes: 10 * 1024 * 1024 * 1024 };
 }
 
-async function handleAdmin(request, env, url) {
+const INDEXNOW_KEY = "8a4d2c9f1e7b45a6b30d9e8c7f21a5b4";
+
+async function pingIndexNowOnSave(dataObj) {
+  try {
+    const basePaths = [
+      "/",
+      "/portfolio/",
+      "/portfolio/photography/",
+      "/portfolio/videography/",
+      "/international/",
+      "/services/",
+      "/blog/",
+      "/about-us/",
+      "/faq/",
+      "/contact/",
+    ];
+    const urlSet = new Set();
+    for (const p of basePaths) {
+      urlSet.add(`https://sinxphoto.com${p}`);
+      urlSet.add(`https://sinxphoto.com${p}?lang=vi`);
+    }
+    if (dataObj && Array.isArray(dataObj.stories)) {
+      for (const s of dataObj.stories) {
+        if (s && s.slug) {
+          const slug = encodeURIComponent(String(s.slug).trim());
+          urlSet.add(`https://sinxphoto.com/portfolio/story/?id=${slug}`);
+          urlSet.add(`https://sinxphoto.com/portfolio/story/?id=${slug}&lang=vi`);
+        }
+      }
+    }
+    if (dataObj && Array.isArray(dataObj.blogPosts)) {
+      for (const b of dataObj.blogPosts) {
+        if (b && b.id) {
+          const id = encodeURIComponent(String(b.id).trim());
+          urlSet.add(`https://sinxphoto.com/blog/?post=${id}`);
+          urlSet.add(`https://sinxphoto.com/blog/?post=${id}&lang=vi`);
+        }
+      }
+    }
+    await fetch("https://api.indexnow.org/indexnow", {
+      method: "POST",
+      headers: { "Content-Type": "application/json; charset=utf-8" },
+      body: JSON.stringify({
+        host: "sinxphoto.com",
+        key: INDEXNOW_KEY,
+        keyLocation: `https://sinxphoto.com/${INDEXNOW_KEY}.txt`,
+        urlList: Array.from(urlSet).slice(0, 200),
+      }),
+    });
+  } catch (err) {
+    console.warn("IndexNow ping skipped:", err && err.message ? err.message : err);
+  }
+}
+
+async function handleAdmin(request, env, url, ctx) {
   const path = url.pathname;
 
   if (path === "/api/admin/status" && request.method === "GET") {
@@ -777,7 +831,10 @@ async function handleAdmin(request, env, url) {
         cacheControl: "public, max-age=15, must-revalidate",
       },
     });
-    return jsonResponse({ success: true, updatedAt });
+    if (ctx && typeof ctx.waitUntil === "function") {
+      ctx.waitUntil(pingIndexNowOnSave(dataObj));
+    }
+    return jsonResponse({ success: true, updatedAt, indexNow: true });
   }
 
   if (path === "/api/admin/upload" && request.method === "POST") {
@@ -1422,7 +1479,7 @@ export default {
       return handlePublicSiteData(request, env);
     }
     if (url.pathname.startsWith("/api/admin/")) {
-      return handleAdmin(request, env, url);
+      return handleAdmin(request, env, url, ctx);
     }
     if (url.pathname === "/api/contact") {
       return handleContact(request, env);

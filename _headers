@@ -29,3 +29,11 @@ https://sinxphoto.sinx-photo.workers.dev/*
 /llms.txt
   Content-Type: text/plain; charset=utf-8
   Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/rss.xml
+  Content-Type: application/rss+xml; charset=utf-8
+  Cache-Control: public, max-age=3600, stale-while-revalidate=86400
+
+/8a4d2c9f1e7b45a6b30d9e8c7f21a5b4.txt
+  Content-Type: text/plain; charset=utf-8
+  Cache-Control: public, max-age=86400
