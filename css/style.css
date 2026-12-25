@@ -828,6 +828,7 @@ header.past-hero .search-hint {
   margin: 0 auto;
 }
 
+.section h1,
 .section h2,
 .banner h2 {
   font: 300 clamp(28px, 3.6vw, 48px) / 1.3 var(--heading);
@@ -2357,7 +2358,34 @@ details[open] summary::after {
 
 .blog-article p {
   font-size: 18px;
+  line-height: 1.82;
   margin: 0 0 20px;
+}
+
+.blog-article .rich-copy h3 {
+  font: 500 clamp(17px, 1.8vw, 22px) / 1.4 var(--heading);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink);
+  margin: 34px 0 14px;
+}
+
+.blog-article .rich-copy ul,
+.blog-article .rich-copy ol {
+  margin: 0 0 22px;
+  padding-left: 22px;
+  font-size: 17px;
+  line-height: 1.8;
+}
+
+.blog-article .rich-copy li {
+  margin: 8px 0;
+}
+
+.blog-article .rich-copy a {
+  color: var(--olive);
+  text-decoration: underline;
+  text-underline-offset: 4px;
 }
 
 /* ==========================================================================

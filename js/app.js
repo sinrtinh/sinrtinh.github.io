@@ -111,8 +111,8 @@ const pageTitles = {
     vi: "Câu chuyện ảnh | SINX PHOTO",
   },
   "/portfolio/videography/": {
-    en: "Videography | SINX PHOTO",
-    vi: "Phim Cưới Phóng Sự Sài Gòn & Việt Nam | SINX PHOTO",
+    en: "Vietnam Documentary Wedding Videographer | SINX PHOTO Saigon",
+    vi: "Quay Phim Phóng Sự Cưới Sài Gòn & Việt Nam | SINX PHOTO",
   },
   "/clients/": {
     en: "Client Gallery | SINX PHOTO",
@@ -123,7 +123,7 @@ const pageTitles = {
     vi: "Chụp Ảnh Cưới & Áo Dài Tại Việt Nam Cho Việt Kiều | SINX PHOTO",
   },
   "/blog/": {
-    en: "Journal & Guides | SINX PHOTO",
+    en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
     vi: "Nhật Ký & Cẩm Nang Chụp Ảnh Cưới | SINX PHOTO",
   },
   "/info/": {
@@ -617,7 +617,20 @@ function applySiteData(remote) {
     CFG.homeStyle = { ...DEFAULT_CFG_SNAPSHOT.homeStyle, ...remote.homeStyle };
   }
   if (Array.isArray(remote.blogPosts)) {
-    CFG.blogPosts = remote.blogPosts;
+    const blogRev = Number(remote.blogRevision || 0);
+    if (blogRev < 2) {
+      const merged = remote.blogPosts.slice();
+      const seenIds = new Set(merged.map((b) => b && b.id).filter(Boolean));
+      for (const defPost of DEFAULT_CFG_SNAPSHOT.blogPosts || []) {
+        if (defPost && defPost.id && !seenIds.has(defPost.id)) {
+          merged.push(defPost);
+          seenIds.add(defPost.id);
+        }
+      }
+      CFG.blogPosts = merged;
+    } else {
+      CFG.blogPosts = remote.blogPosts;
+    }
   }
   if (Array.isArray(remote.packages)) {
     CFG.packages = remote.packages;
@@ -3560,9 +3573,9 @@ function renderVideographyPage() {
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead">
-        <span class="eyebrow" data-en="VIDEOGRAPHY · WEDDING FILMS" data-vi="VIDEOGRAPHY · PHIM CƯỚI">VIDEOGRAPHY · WEDDING FILMS</span>
-        <h2 data-en="Videography" data-vi="Videography">Videography</h2>
-        <p class="muted" data-en="Honest pre-wedding, elopement, couple, and documentary wedding films crafted around real voices, quiet vows, and natural movement." data-vi="Những thước phim Pre-Wedding, Elopement, Couple và phóng sự cưới mộc mạc tập trung vào giọng nói thật, lời hẹn ước và cảm xúc tự nhiên.">Honest pre-wedding, elopement, couple, and documentary wedding films crafted around real voices, quiet vows, and natural movement.</p>
+        <span class="eyebrow" data-en="VIDEOGRAPHY · VIETNAM WEDDING FILMS" data-vi="VIDEOGRAPHY · QUAY PHIM PHÓNG SỰ CƯỚI">VIDEOGRAPHY · VIETNAM WEDDING FILMS</span>
+        <h1 data-en="Documentary Wedding Films" data-vi="Phim Phóng Sự Cưới">Documentary Wedding Films</h1>
+        <p class="muted" data-en="Story-led documentary wedding, elopement, pre-wedding, and couple films in Saigon (Ho Chi Minh City), Da Nang, Da Lat, Hoi An, and Phu Quoc — built around real voices, quiet vows, and natural movement." data-vi="Những thước phim phóng sự cưới, elopement, pre-wedding và couple tự nhiên tại Sài Gòn (TP.HCM), Đà Nẵng, Đà Lạt, Hội An và Phú Quốc — lưu giữ giọng nói thật, lời thề nguyện và nhịp cảm xúc nguyên bản.">Story-led documentary wedding, elopement, pre-wedding, and couple films in Saigon (Ho Chi Minh City), Da Nang, Da Lat, Hoi An, and Phu Quoc — built around real voices, quiet vows, and natural movement.</p>
       </div>
       <div class="filters" id="video-filters" role="tablist" aria-label="Videography categories">
         ${VIDEO_CATEGORIES.map(
@@ -3573,11 +3586,53 @@ function renderVideographyPage() {
       <div id="film-featured-wrap"></div>
       <div class="film-grid" id="film-grid"></div>
     </section>
+    <section class="services">
+      <div class="section">
+        <div class="page-lead">
+          <span class="eyebrow" data-en="HOW WE FILM · PHOTO + VIDEO" data-vi="PHONG CÁCH PHIM PHÓNG SỰ">HOW WE FILM · PHOTO + VIDEO</span>
+          <h2 data-en="Honest sound, calm presence, one unified team." data-vi="Âm thanh thật, hiện diện tinh tế, đồng bộ Chụp &amp; Quay.">Honest sound, calm presence, one unified team.</h2>
+          <p class="muted" data-en="Whether you are hosting a traditional Vietnamese tea ceremony and Saigon hotel banquet or a destination beach wedding in Da Nang or Phu Quoc, our films feel like living through the day again." data-vi="Dù là lễ gia tiên ấm cúng và tiệc cưới tại Sài Gòn hay đám cưới điểm đến bên biển Đà Nẵng, Phú Quốc, mỗi thước phim đều giúp hai bạn sống lại trọn vẹn cảm xúc ngày cưới.">Whether you are hosting a traditional Vietnamese tea ceremony and Saigon hotel banquet or a destination beach wedding in Da Nang or Phu Quoc, our films feel like living through the day again.</p>
+        </div>
+        <div class="services-grid three-col">
+          <article class="service">
+            <span class="eyebrow">01</span>
+            <h3 data-en="Unified Photo &amp; Film Team" data-vi="Ekip Chụp &amp; Quay Đồng Bộ">Unified Photo &amp; Film Team</h3>
+            <p data-en="Booking photography and wedding videography together with SINX PHOTO means one cohesive color palette, quiet choreography, and zero photographers and videographers crowding your aisle or stepping into each other’s frames." data-vi="Đặt combo Chụp ảnh &amp; Quay phim phóng sự cùng SINX PHOTO giúp đồng nhất màu sắc, nhịp kể chuyện tinh tế và tuyệt đối không che góc máy hay làm gián đoạn cảm xúc buổi lễ.">Booking photography and wedding videography together with SINX PHOTO means one cohesive color palette, quiet choreography, and zero photographers and videographers crowding your aisle or stepping into each other’s frames.</p>
+            <ul class="service-list">
+              <li data-en="Single bilingual EN / VI point of contact" data-vi="Một đầu mối tư vấn song ngữ Anh – Việt">Single bilingual EN / VI point of contact</li>
+              <li data-en="Seamless timing across tea ceremony &amp; reception" data-vi="Phối hợp mượt mà từ Lễ Gia Tiên đến tiệc tối">Seamless timing across tea ceremony &amp; reception</li>
+              <li data-en="Better value with combined Photo + Film packages" data-vi="Tối ưu chi phí với gói Combo Chụp + Quay minh bạch">Better value with combined Photo + Film packages</li>
+            </ul>
+          </article>
+          <article class="service">
+            <span class="eyebrow">02</span>
+            <h3 data-en="Real Voices &amp; Natural Audio" data-vi="Giọng Nói Thật &amp; Lời Thề Nguyện">Real Voices &amp; Natural Audio</h3>
+            <p data-en="Instead of generic music montages, we weave discreet lapel and room audio into your film—capturing parents’ tea-ceremony blessings, private handwritten vows, and heartfelt reception speeches cleanly." data-vi="Thay vì chỉ ghép nhạc nền rập khuôn, chúng tôi thu âm trực tiếp lời chúc phúc của cha mẹ, lời thề nguyện riêng tư và bài phát biểu trong tiệc để giọng nói thân thương còn mãi.">Instead of generic music montages, we weave discreet lapel and room audio into your film—capturing parents’ tea-ceremony blessings, private handwritten vows, and heartfelt reception speeches cleanly.</p>
+            <ul class="service-list">
+              <li data-en="Clean multi-track vow &amp; speech recording" data-vi="Thu âm đa kênh rõ nét cho lời thề &amp; phát biểu">Clean multi-track vow &amp; speech recording</li>
+              <li data-en="Ambient room emotion &amp; candid laughter" data-vi="Giữ trọn tiếng cười và không khí thật của bữa tiệc">Ambient room emotion &amp; candid laughter</li>
+              <li data-en="Licensed editorial music tailored to your mood" data-vi="Âm nhạc bản quyền chọn lọc theo đúng nhịp cảm xúc">Licensed editorial music tailored to your mood</li>
+            </ul>
+          </article>
+          <article class="service">
+            <span class="eyebrow">03</span>
+            <h3 data-en="Highlight Film, SDE &amp; Reels" data-vi="Phim Highlight, SDE &amp; Clip Reels">Highlight Film, SDE &amp; Reels</h3>
+            <p data-en="Choose deliverables that fit how you want to relive and share your wedding—from a signature 5–8 minute documentary film to an on-site Same Day Edit screened at dinner or a vertical social teaser." data-vi="Linh hoạt lựa chọn sản phẩm bàn giao phù hợp — từ phim phóng sự chính dài 5–8 phút, dựng nhanh SDE chiếu ngay tối tiệc cho đến clip ngắn dọc cho Reels/TikTok.">Choose deliverables that fit how you want to relive and share your wedding—from a signature 5–8 minute documentary film to an on-site Same Day Edit screened at dinner or a vertical social teaser.</p>
+            <ul class="service-list">
+              <li data-en="5–8 min signature documentary highlight film (4K)" data-vi="Phim phóng sự cưới highlight 5–8 phút chuẩn 4K">5–8 min signature documentary highlight film (4K)</li>
+              <li data-en="Optional Same Day Edit (SDE) for evening reception" data-vi="Tùy chọn dựng nóng SDE chiếu ngay trong tiệc tối">Optional Same Day Edit (SDE) for evening reception</li>
+              <li data-en="Optional vertical Reels teaser &amp; full speeches edit" data-vi="Tùy chọn clip ngắn dọc Reels &amp; bản full phát biểu">Optional vertical Reels teaser &amp; full speeches edit</li>
+            </ul>
+          </article>
+        </div>
+        <p class="pricing-note" data-en="Based in Ho Chi Minh City (Saigon) and filming weddings &amp; elopements across Da Nang, Hoi An, Da Lat, Phu Quoc, Ha Long, and worldwide — always with transparent upfront quotes and zero hidden travel fees." data-vi="Hoạt động tại TP.HCM (Sài Gòn) và nhận quay phim phóng sự cưới, elopement tại Đà Nẵng, Hội An, Đà Lạt, Phú Quốc, Hạ Long và quốc tế — luôn báo giá trọn gói minh bạch, không phí ẩn.">Based in Ho Chi Minh City (Saigon) and filming weddings &amp; elopements across Da Nang, Hoi An, Da Lat, Phu Quoc, Ha Long, and worldwide — always with transparent upfront quotes and zero hidden travel fees.</p>
+      </div>
+    </section>
     <section class="banner">
-      <span class="eyebrow" data-en="PRIVATE FILM REELS" data-vi="XEM PHIM MẪU RIÊNG TƯ">PRIVATE FILM REELS</span>
+      <span class="eyebrow" data-en="PRIVATE FILM REELS &amp; PHOTO + FILM COMBOS" data-vi="XEM PHIM MẪU RIÊNG TƯ &amp; COMBO CHỤP QUAY">PRIVATE FILM REELS &amp; PHOTO + FILM COMBOS</span>
       <h2 data-en="Moving memories, honest sound." data-vi="Ký ức chuyển động, âm thanh chân thật.">Moving memories, honest sound.</h2>
-      <p data-en="Share your wedding date and venue to receive private links to our full-length documentary wedding films." data-vi="Hãy nhắn ngày cưới và địa điểm để chúng tôi gửi liên kết xem trọn bộ các phim phóng sự cưới đầy đủ.">Share your wedding date and venue to receive private links to our full-length documentary wedding films.</p>
-      <a class="btn light" href="/contact/?service=Videography" data-en="Request sample films" data-vi="Yêu cầu xem phim mẫu">Request sample films</a>
+      <p data-en="Share your wedding date and venue in Saigon, Da Nang, Da Lat, or Phu Quoc to receive private links to our full-length documentary wedding films and Photo + Video quotes." data-vi="Hãy nhắn ngày cưới và địa điểm tại Sài Gòn, Đà Nẵng, Đà Lạt hay Phú Quốc để nhận đường dẫn xem trọn bộ phim phóng sự cưới đầy đủ cùng báo giá combo Chụp + Quay.">Share your wedding date and venue in Saigon, Da Nang, Da Lat, or Phu Quoc to receive private links to our full-length documentary wedding films and Photo + Video quotes.</p>
+      <a class="btn light" href="/contact/?service=Videography" data-en="Request sample films &amp; quote" data-vi="Xem phim mẫu &amp; nhận báo giá">Request sample films &amp; quote</a>
     </section>`;
   const bar = $("video-filters");
   if (bar) {
@@ -4013,7 +4068,7 @@ function renderBlogPage() {
         <article class="blog-article">
           <button type="button" class="blog-back" id="blog-back">${lang === "vi" ? "← Quay lại Cẩm nang" : "← Back to Journal"}</button>
           <span class="eyebrow" style="display:block">${escHtml(post.date)}</span>
-          <h2>${escHtml(post[lang])}</h2>
+          <h1>${escHtml(post[lang])}</h1>
           ${pictureMarkup(post.img, post[lang], { sizes: "(max-width:900px) 100vw, 820px", mono: Boolean(post.mono) })}
           <div class="rich-copy">${bodyHtml}</div>
           <div style="margin-top:34px">
@@ -4029,8 +4084,8 @@ function renderBlogPage() {
     <section class="section">
       <div class="page-lead">
         <span class="eyebrow" data-en="JOURNAL &amp; GUIDES" data-vi="NHẬT KÝ &amp; CẨM NANG">JOURNAL &amp; GUIDES</span>
-        <h2 data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</h2>
-        <p class="muted" data-en="Stories, light guides, and practical tips for wedding days and Ao Dai sessions in Saigon and beyond." data-vi="Những câu chuyện, gợi ý ánh sáng và kinh nghiệm chụp ảnh tại Sài Gòn cùng nhiều vùng đất khác.">Stories, light guides, and practical tips for wedding days and Ao Dai sessions in Saigon and beyond.</p>
+        <h1 data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</h1>
+        <p class="muted" data-en="Practical guides on Saigon Ao Dai sessions, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, transparent wedding pricing, and documentary reportage across Vietnam." data-vi="Chia sẻ kinh nghiệm chụp &amp; quay phóng sự cưới, chi phí dịch vụ minh bạch, hướng dẫn Lễ Gia Tiên, chụp cầu hôn – film 35mm và chụp Áo Dài tại Sài Gòn cùng khắp Việt Nam.">Practical guides on Saigon Ao Dai sessions, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, transparent wedding pricing, and documentary reportage across Vietnam.</p>
       </div>
       <div class="blog-grid" id="blog-grid"></div>
     </section>`;
@@ -5195,7 +5250,7 @@ const searchPages = [
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
   { en: "Photography Portfolio", vi: "Bộ sưu tập Nhiếp ảnh", path: "/portfolio/photography/", terms: "photography photo wedding couple pre-wedding elopement analog film ảnh cưới" },
   { en: "Analog Film Photography", vi: "Ảnh Analog Film", path: "/portfolio/photography/?category=film", terms: "analog film 35mm medium format monochrome đen trắng máy phim" },
-  { en: "Videography (Wedding Films)", vi: "Phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer couple pre-wedding elopement documentary wedding quay phim" },
+  { en: "Videography (Documentary Wedding Films)", vi: "Quay phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer videographer sde same day edit combo reels couple pre-wedding elopement documentary wedding quay phim phong su cuoi" },
   { en: "Journal & Guides (Blog)", vi: "Nhật ký & Cẩm nang", path: "/blog/", terms: "blog guide tips ao dai light nhật ký hướng dẫn" },
   { en: "About Us", vi: "Về chúng tôi", path: "/about-us/", terms: "about photographer sinx saigon giới thiệu" },
   { en: "Contact & Booking", vi: "Liên hệ & Đặt lịch", path: "/contact/", terms: "contact book inquiry whatsapp email instagram liên hệ đặt lịch" },

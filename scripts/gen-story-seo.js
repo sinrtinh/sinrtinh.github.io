@@ -77,6 +77,19 @@ for (const s of C.stories || []) {
   };
 }
 
+function renderBlogBlocksHtml(blocks) {
+  if (!Array.isArray(blocks)) return "";
+  return blocks
+    .map((raw) => {
+      const s = String(raw || "").trim();
+      if (!s) return "";
+      if (/^<(p|h3|h4|ul|ol|div)\b/i.test(s)) return s;
+      return `<p>${esc(s)}</p>`;
+    })
+    .filter(Boolean)
+    .join("");
+}
+
 const blogMap = {};
 for (const b of C.blogPosts || []) {
   if (!b.id) continue;
@@ -89,8 +102,8 @@ for (const b of C.blogPosts || []) {
     b.dv || `${b.vi || b.en} — cẩm nang chụp ảnh cưới và câu chuyện thực tế từ SINX PHOTO Sài Gòn.`,
     158
   );
-  const paras = Array.isArray(b.bodyEn) ? b.bodyEn.map((x) => String(x || "").trim()).filter(Boolean) : [];
-  const parasVi = Array.isArray(b.bodyVi) ? b.bodyVi.map((x) => String(x || "").trim()).filter(Boolean) : [];
+  const bodyHtmlEn = renderBlogBlocksHtml(b.bodyEn);
+  const bodyHtmlVi = renderBlogBlocksHtml(b.bodyVi);
   blogMap[b.id] = {
     title,
     titleVi,
@@ -98,8 +111,8 @@ for (const b of C.blogPosts || []) {
     descVi,
     image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
     date: b.date || "",
-    paragraphs: paras.slice(0, 6),
-    paragraphsVi: parasVi.slice(0, 6),
+    bodyHtml: bodyHtmlEn,
+    bodyHtmlVi,
   };
 }
 
@@ -252,12 +265,12 @@ const routeSeoVi = {
     mainHtml: `<section class="section"><h1>Album Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Elopement — SINX PHOTO</h1><p>Trọn bộ các câu chuyện ngày cưới, tiệc cưới sân vườn, lễ gia tiên truyền thống, chụp cặp đôi Áo Dài Sài Gòn, Đà Nẵng – Hội An, pre-wedding Đà Lạt và ảnh film 35mm.</p><ul>${storiesListHtmlVi}</ul><p><a href="/services/?lang=vi">Xem bảng giá dịch vụ</a> · <a href="/contact/?lang=vi">Đặt lịch chụp cùng SINX PHOTO</a></p></section>`,
   },
   "/portfolio/videography/": {
-    title: "Phim Cưới Phóng Sự Sài Gòn & Việt Nam | SINX PHOTO",
+    title: "Quay Phim Phóng Sự Cưới Sài Gòn & Việt Nam | SINX PHOTO",
     desc: trimMetaDesc(
-      "Quay phim cưới phóng sự tự nhiên tại Sài Gòn và khắp Việt Nam — ghi lại giọng nói thật, lời thề nguyện và cảm xúc chân thành của hai bạn.",
+      "Dịch vụ quay phim phóng sự cưới tự nhiên tại Sài Gòn (TP.HCM), Đà Nẵng, Đà Lạt, Phú Quốc — thu âm lời thề nguyện, combo Chụp + Quay đồng bộ và SDE chiếu tiệc.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Phim Cưới Phóng Sự — SINX PHOTO Sài Gòn</h1><p>Những thước phim cưới và elopement kể chuyện theo cảm xúc thật, giữ trọn âm thanh, lời thề nguyện và khoảnh khắc không sắp đặt.</p>${filmsHtmlVi}<p><a href="/portfolio/photography/?lang=vi">Xem album ảnh cưới</a> · <a href="/contact/?lang=vi">Tư vấn quay phim cưới</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Quay Phim Phóng Sự Cưới Sài Gòn &amp; Việt Nam — SINX PHOTO</h1><p>Những thước phim cưới phóng sự, pre-wedding, elopement và couple giàu cảm xúc tại TP.HCM (Sài Gòn), Đà Nẵng, Hội An, Đà Lạt và Phú Quốc — giữ trọn giọng nói thật, lời thề nguyện và nhịp thở tự nhiên của ngày cưới.</p>${filmsHtmlVi}<h2>Phong Cách Quay Phim Phóng Sự Cưới Tại SINX PHOTO</h2><article><h3>01 · Ekip Chụp &amp; Quay Đồng Bộ</h3><p>Đặt combo Chụp ảnh &amp; Quay phim cùng một ekip giúp đồng nhất màu sắc, nhịp kể chuyện và di chuyển tinh tế mà không che góc máy hay làm gián đoạn cảm xúc trong lễ gia tiên và tiệc tối.</p></article><article><h3>02 · Âm Thanh Thật &amp; Lời Thề Nguyện</h3><p>Thu âm trực tiếp lời chúc phúc của cha mẹ, lời thề nguyện riêng tư và bài phát biểu trong tiệc để mỗi thước phim đều lưu giữ giọng nói sống động nhiều năm về sau.</p></article><article><h3>03 · Phim Highlight, SDE Chiếu Tiệc &amp; Clip Reels</h3><p>Bàn giao phim phóng sự 5–8 phút chuẩn điện ảnh, tùy chọn dựng nhanh SDE (Same Day Edit) chiếu ngay tối tiệc, bản lưu trữ đầy đủ các bài phát biểu và clip ngắn dọc cho Instagram Reels / TikTok.</p></article><p>Phục vụ tại TP.HCM (GEM Center, Rex Hotel, The Myst Đồng Khởi, Asiana Plaza, SOFÉ Coffee…) và đám cưới điểm đến tại Đà Nẵng, Hội An, Đà Lạt, Phú Quốc với báo giá trọn gói minh bạch không phí ẩn.</p><p><a href="/portfolio/photography/?lang=vi">Xem album ảnh cưới</a> · <a href="/services/?lang=vi">Xem bảng giá dịch vụ</a> · <a href="/contact/?service=Videography&amp;lang=vi">Tư vấn combo Chụp + Quay phim cưới</a></p></section>`,
   },
   "/international/": {
     title: "Chụp Ảnh Cưới & Áo Dài Tại Việt Nam Cho Việt Kiều | SINX PHOTO",
@@ -278,10 +291,10 @@ const routeSeoVi = {
   "/blog/": {
     title: "Nhật Ký & Cẩm Nang Chụp Ảnh Cưới | SINX PHOTO",
     desc: trimMetaDesc(
-      "Kinh nghiệm thực tế về chụp ảnh phóng sự cưới tự nhiên, chọn giờ ánh sáng đẹp chụp Áo Dài Sài Gòn, tổ chức elopement và ảnh đen trắng.",
+      "Cẩm nang chụp & quay phóng sự cưới Sài Gòn, chi phí cưới tại Việt Nam, hướng dẫn Lễ Gia Tiên, chụp cầu hôn bí mật, Áo Dài và ảnh film 35mm.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Nhật Ký &amp; Cẩm Nang Chụp Ảnh Cưới — SINX PHOTO</h1><p>Những chia sẻ thực tế về ánh sáng, lịch trình ngày cưới, chụp ảnh cặp đôi Áo Dài tại Sài Gòn và cách tổ chức một buổi elopement trọn vẹn cảm xúc.</p><ul>${blogsListHtmlVi}</ul></section>`,
+    mainHtml: `<section class="section"><h1>Nhật Ký &amp; Cẩm Nang Chụp Ảnh Cưới — SINX PHOTO</h1><p>Tổng hợp kinh nghiệm thực tế về chụp &amp; quay phóng sự cưới tại TP.HCM, chi phí dịch vụ cưới Việt Nam, hướng dẫn Lễ Gia Tiên cho Việt kiều, chụp cầu hôn &amp; film 35mm, chụp Áo Dài Sài Gòn và tổ chức elopement.</p><ul>${blogsListHtmlVi}</ul></section>`,
   },
   "/info/": {
     title: "Thông Tin & Hướng Dẫn Chụp Ảnh | SINX PHOTO",
@@ -431,10 +444,24 @@ const routeStaticMain = {
 
   "portfolio/videography/index.html": `
       <section class="section">
-        <h1>Documentary Wedding Films — SINX PHOTO Saigon</h1>
-        <p>Story-led wedding and elopement films crafted around real voices, heartfelt vows, and natural emotion in Saigon and across Vietnam.</p>
+        <h1>Vietnam Documentary Wedding Videographer — SINX PHOTO Saigon</h1>
+        <p>Story-led documentary wedding, elopement, pre-wedding, and couple films in Ho Chi Minh City (Saigon), Da Nang, Hoi An, Da Lat, and Phu Quoc — crafted around real voices, heartfelt vows, and natural emotion.</p>
         ${filmsHtmlEn}
-        <p><a href="/portfolio/photography/">Explore Photography Stories</a> · <a href="/contact/">Inquire for Wedding Film</a></p>
+        <h2>Our Documentary Wedding Filmmaking Approach</h2>
+        <article>
+          <h3>01 · Unified Photo &amp; Film Team</h3>
+          <p>Booking wedding photography and videography together with SINX PHOTO ensures one cohesive color palette, quiet choreography, and a single bilingual English–Vietnamese point of contact across tea ceremonies and hotel receptions.</p>
+        </article>
+        <article>
+          <h3>02 · Real Voices, Vows &amp; Natural Audio</h3>
+          <p>Discreet lapel and ambient sound recording preserves parents’ Vietnamese tea-ceremony blessings, private handwritten vows, and heartfelt dinner speeches clearly.</p>
+        </article>
+        <article>
+          <h3>03 · Documentary Highlight Film, Same Day Edit (SDE) &amp; Reels</h3>
+          <p>Signature 5–8 minute 4K documentary highlight film, optional Same Day Edit (SDE) screened at your evening reception, full speeches archive, and optional vertical Reels teaser.</p>
+        </article>
+        <p>Serving Ho Chi Minh City venues (GEM Center, Rex Hotel, The Myst Dong Khoi, Asiana Plaza, SOFÉ Coffee) and destination weddings across Da Nang, Hoi An, Da Lat, and Phu Quoc with transparent upfront pricing and zero hidden fees.</p>
+        <p><a href="/portfolio/photography/">Explore Photography Stories</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/?service=Videography">Inquire for Wedding Film &amp; Photo+Video Combos</a></p>
       </section>`,
 
   "international/index.html": `
@@ -454,8 +481,8 @@ const routeStaticMain = {
 
   "blog/index.html": `
       <section class="section">
-        <h1>Journal &amp; Guides — SINX PHOTO Vietnam</h1>
-        <p>Practical guides for planning a Saigon Ao Dai couple session, documentary wedding photography notes, black &amp; white film reflections, and intimate elopement tips in Vietnam.</p>
+        <h1>Journal &amp; Wedding Guides — SINX PHOTO Vietnam</h1>
+        <p>Practical bilingual guides for planning a Saigon Ao Dai couple session, surprise proposal &amp; 35mm analog film walk, Vietnamese Tea Ceremony (Lễ Gia Tiên), Vietnam wedding photography &amp; videography pricing, documentary vs traditional coverage, and intimate elopements.</p>
         <ul>
           ${blogsListHtmlEn}
         </ul>
@@ -656,16 +683,16 @@ const llmsFaq = (C.faqItems || [])
   .map((f) => `- **${f.qEn}** ${f.aEn}`)
   .join("\n");
 
-const llmsTxt = `# SINX PHOTO — Vietnam Wedding & Couple Photographer
+const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Documentary Videographer
 
-> SINX PHOTO (founded by Tinh / Tịnh) is a documentary wedding, Ao Dai couple, pre-wedding, elopement, and 35mm analog film photography & videography studio based in Ho Chi Minh City (Saigon), Vietnam. Serving local Vietnamese, Viet Kieu, and international couples across Saigon, Da Nang, Hoi An, Da Lat, Dak Nong, Phu Quoc, Ha Long, and worldwide with fluent bilingual English & Vietnamese communication.
+> SINX PHOTO (founded by Tinh / Tịnh) is a documentary wedding photography & videography studio based in Ho Chi Minh City (Saigon), Vietnam. Specializing in candid wedding day reportage, Vietnamese Tea Ceremonies (Lễ Gia Tiên), destination beach & resort weddings (Da Nang, Phu Quoc, Hoi An, Da Lat, Dak Nong, Ha Long), Indian & cross-cultural weddings, Ao Dai couple shoots, surprise proposals, 35mm analog film photography, and sound-driven documentary wedding films (including Same Day Edit / SDE and unified Photo + Film teams). Fluent English & Vietnamese communication with transparent upfront pricing and zero hidden fees.
 
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/?lang=vi): Overview of SINX PHOTO documentary wedding photography & films.
 - [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/portfolio/photography/?lang=vi): All 13 curated wedding, couple, pre-wedding, elopement & 35mm film galleries.
-- [Wedding Films](https://sinxphoto.com/portfolio/videography/) · [Phim Cưới (VI)](https://sinxphoto.com/portfolio/videography/?lang=vi): Documentary wedding & elopement films.
-- [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/services/?lang=vi): Transparent starting packages in USD and VND.
-- [For International Couples](https://sinxphoto.com/international/) · [Cho Việt Kiều & Quốc Tế (VI)](https://sinxphoto.com/international/?lang=vi): Remote planning, Ao Dai rental & makeup tips for overseas couples visiting Vietnam.
+- [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/portfolio/videography/?lang=vi): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and vertical Reels highlights across Saigon, Da Nang, Da Lat & Phu Quoc.
+- [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/services/?lang=vi): Transparent starting packages in USD and VND with zero hidden fees.
+- [For International Couples](https://sinxphoto.com/international/) · [Cho Việt Kiều & Quốc Tế (VI)](https://sinxphoto.com/international/?lang=vi): Remote planning, Ao Dai rental & makeup tips, surprise proposals, and destination wedding guidance in Vietnam.
 - [About Us](https://sinxphoto.com/about-us/) · [Về Chúng Tôi (VI)](https://sinxphoto.com/about-us/?lang=vi): Meet founder Tinh and our reportage-cinematic philosophy.
 - [FAQ](https://sinxphoto.com/faq/) · [Hỏi Đáp (VI)](https://sinxphoto.com/faq/?lang=vi): Frequently asked questions on style, booking, travel, and delivery.
 - [Contact & Booking](https://sinxphoto.com/contact/) · [Liên Hệ (VI)](https://sinxphoto.com/contact/?lang=vi): Direct booking inquiry form and contact channels.

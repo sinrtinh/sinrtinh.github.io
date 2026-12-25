@@ -179,6 +179,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -507,12 +508,25 @@
               pillars: defaultPillars,
             };
 
+    const savedBlogRev = Number(saved.blogRevision || 0);
+    let mergedBlogs = Array.isArray(saved.blogPosts) ? clone(saved.blogPosts) : clone(base.blogPosts);
+    if (savedBlogRev < 2) {
+      const seenIds = new Set(mergedBlogs.map((b) => b && b.id).filter(Boolean));
+      for (const defPost of base.blogPosts || []) {
+        if (defPost && defPost.id && !seenIds.has(defPost.id)) {
+          mergedBlogs.push(clone(defPost));
+          seenIds.add(defPost.id);
+        }
+      }
+    }
+
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
@@ -525,7 +539,7 @@
       about: mergedAbout,
       homeCopy: { ...base.homeCopy, ...(saved.homeCopy || {}) },
       homeStyle: { ...base.homeStyle, ...(saved.homeStyle || {}) },
-      blogPosts: Array.isArray(saved.blogPosts) ? saved.blogPosts : base.blogPosts,
+      blogPosts: mergedBlogs,
       packages: Array.isArray(saved.packages) ? saved.packages : base.packages,
       testimonials: normalizedTestimonials,
       faqItems: Array.isArray(saved.faqItems) ? saved.faqItems : base.faqItems,
