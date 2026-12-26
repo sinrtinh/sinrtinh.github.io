@@ -181,7 +181,7 @@
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
-      faqRevision: Number(DEFAULT_CFG.faqRevision || 5),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -547,7 +547,7 @@
     }
 
     const savedFaqRev = Number(saved.faqRevision || 0);
-    const mergedFaqItems = savedFaqRev >= 5 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
+    const mergedFaqItems = savedFaqRev >= 6 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
@@ -557,7 +557,7 @@
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
-      faqRevision: Number(DEFAULT_CFG.faqRevision || 5),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero

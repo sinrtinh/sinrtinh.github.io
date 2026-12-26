@@ -662,7 +662,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.faqItems)) {
     const faqRev = Number(remote.faqRevision || 0);
-    if (faqRev >= 5) {
+    if (faqRev >= 6) {
       CFG.faqItems = remote.faqItems;
     } else {
       CFG.faqItems = DEFAULT_CFG_SNAPSHOT.faqItems;

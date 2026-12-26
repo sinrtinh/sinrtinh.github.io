@@ -172,7 +172,7 @@ window.SINX_CONFIG = {
     bannerTextColor: "#f8f6f0",
   },
 
-  faqRevision: 5,
+  faqRevision: 6,
 
   faqItems: [
     {
@@ -242,8 +242,8 @@ window.SINX_CONFIG = {
       group: "delivery",
       qEn: "How long does it take to receive our wedding photos, sneak peeks, and wedding film?",
       qVi: "Chụp ảnh và quay phim cưới bao lâu thì nhận được ảnh preview và file hoàn chỉnh?",
-      aEn: "You will receive a curated sneak-peek set within 48–72 hours so you can share highlights with family and friends right away. Full edited photo galleries across all photography categories (couple, proposal, Ao Dai, pre-wedding, elopement, and full wedding days) are delivered online within approximately 4 weeks. Documentary wedding films are typically delivered within 4–6 weeks (or screened the very same evening if your package includes a Same Day Edit).",
-      aVi: "Bộ ảnh preview chọn lọc sẽ được gửi trong vòng 48–72 giờ để hai bạn kịp chia sẻ niềm vui với gia đình và bạn bè ngay khi cảm xúc còn nóng hổi. Toàn bộ thư viện ảnh chỉnh sửa hoàn chỉnh cho tất cả các hạng mục hình ảnh (couple, cầu hôn, Áo Dài, pre-wedding, elopement và phóng sự ngày cưới) được bàn giao online trong khoảng 4 tuần. Phim phóng sự cưới hoàn thiện thường bàn giao sau 4–6 tuần (hoặc phát chiếu ngay tối tiệc nếu chọn thêm gói dựng nóng SDE).",
+      aEn: "You will receive a curated sneak-peek set within 48–72 hours so you can share highlights with family and friends right away. For full wedding day coverage, your edited photo gallery is delivered online within approximately 4 weeks. For all other photography categories (couple, proposal, Ao Dai, pre-wedding, and elopement), edited photos are completed and delivered within approximately 4 weeks from the date we receive your selected photo list for retouching. Documentary wedding films are typically delivered within 4–6 weeks (or screened the very same evening if your package includes a Same Day Edit).",
+      aVi: "Bộ ảnh preview chọn lọc sẽ được gửi trong vòng 48–72 giờ để hai bạn kịp chia sẻ niềm vui với gia đình và bạn bè ngay khi cảm xúc còn nóng hổi. Với phóng sự ngày cưới, thư viện ảnh chỉnh sửa hoàn chỉnh được bàn giao online trong khoảng 4 tuần. Với các hạng mục còn lại (couple, cầu hôn, Áo Dài, pre-wedding, elopement), ảnh chỉnh sửa được hoàn thiện và bàn giao trong khoảng 4 tuần kể từ lúc chúng tôi nhận được danh sách ảnh muốn chỉnh sửa từ hai bạn. Phim phóng sự cưới hoàn thiện thường bàn giao sau 4–6 tuần (hoặc phát chiếu ngay tối tiệc nếu chọn thêm gói dựng nóng SDE).",
     },
     {
       group: "delivery",
