@@ -43,6 +43,7 @@
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
       rel="stylesheet"
     />
+    <link rel="preload" as="image" href="/assets/sinx-transition-logo.png?v=20261226m" />
     <style>
       .sinx-loader {
         position: fixed;
@@ -61,8 +62,13 @@
         visibility: visible;
         pointer-events: auto;
       }
+      .sinx-loader-logo {
+        display: block;
+        width: clamp(128px, 32vw, 176px);
+        height: auto;
+      }
     </style>
-    <link rel="stylesheet" href="/css/style.css?v=20261226l" />
+    <link rel="stylesheet" href="/css/style.css?v=20261226m" />
     <noscript><style>.sinx-loader { display: none !important; }</style></noscript>
 
     <!-- Structured Data for Google (Local & International Discovery) -->
@@ -96,8 +102,15 @@
   <body>
     <div id="sinx-loader" class="sinx-loader is-visible is-animating" aria-hidden="true">
       <div class="sinx-loader-inner">
-        <span class="sinx-loader-wordmark">SINX PHOTO</span>
-        <span class="sinx-loader-sub">SAIGON</span>
+        <img
+          class="sinx-loader-logo"
+          src="/assets/sinx-transition-logo.png?v=20261226m"
+          alt="SINX PHOTO"
+          width="420"
+          height="508"
+          decoding="sync"
+          fetchpriority="high"
+        />
         <span class="sinx-loader-bar"><i></i></span>
       </div>
     </div>
@@ -658,7 +671,7 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20261226l"></script>
-    <script src="/js/app.js?v=20261226l"></script>
+    <script src="/js/config.js?v=20261226m"></script>
+    <script src="/js/app.js?v=20261226m"></script>
   </body>
 </html>

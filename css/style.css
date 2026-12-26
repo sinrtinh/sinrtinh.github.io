@@ -3760,6 +3760,14 @@ footer {
   animation: sinxLogoZoomOut 0.62s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
+.sinx-loader-logo {
+  display: block;
+  width: clamp(128px, 32vw, 176px);
+  height: auto;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 .sinx-loader-wordmark {
   font-family: var(--heading);
   font-weight: 700;
@@ -3785,7 +3793,7 @@ footer {
   display: block;
   width: 86px;
   height: 1.5px;
-  margin-top: 22px;
+  margin-top: 24px;
   background: var(--line);
   overflow: hidden;
   transition: opacity 0.2s ease;
