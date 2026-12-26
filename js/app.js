@@ -618,9 +618,13 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.blogPosts)) {
     const blogRev = Number(remote.blogRevision || 0);
-    if (blogRev < 3) {
+    if (blogRev < 4) {
       const defMap = new Map((DEFAULT_CFG_SNAPSHOT.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
+        "saigon-morning",
+        "ao-dai-saigon-guide",
+        "black-and-white",
+        "intimate-elopement",
         "saigon-proposal-35mm-film-guide",
         "vietnamese-tea-ceremony-guide",
         "vietnam-wedding-photography-cost-guide",

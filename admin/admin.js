@@ -179,7 +179,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 4),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: clone(DEFAULT_CFG.photos || {}),
@@ -512,9 +512,13 @@
 
     const savedBlogRev = Number(saved.blogRevision || 0);
     let mergedBlogs = Array.isArray(saved.blogPosts) ? clone(saved.blogPosts) : clone(base.blogPosts);
-    if (savedBlogRev < 3) {
+    if (savedBlogRev < 4) {
       const defMap = new Map((base.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
+        "saigon-morning",
+        "ao-dai-saigon-guide",
+        "black-and-white",
+        "intimate-elopement",
         "saigon-proposal-35mm-film-guide",
         "vietnamese-tea-ceremony-guide",
         "vietnam-wedding-photography-cost-guide",
@@ -555,7 +559,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 4),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: mergedPhotos,
