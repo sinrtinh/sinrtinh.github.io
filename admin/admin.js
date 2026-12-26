@@ -179,7 +179,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 5),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 6),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: clone(DEFAULT_CFG.photos || {}),
@@ -512,7 +512,7 @@
 
     const savedBlogRev = Number(saved.blogRevision || 0);
     let mergedBlogs = Array.isArray(saved.blogPosts) ? clone(saved.blogPosts) : clone(base.blogPosts);
-    if (savedBlogRev < 5) {
+    if (savedBlogRev < 6) {
       const defMap = new Map((base.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
@@ -521,10 +521,13 @@
         "intimate-elopement",
         "saigon-proposal-35mm-film-guide",
         "vietnamese-tea-ceremony-guide",
-        "vietnam-wedding-photography-cost-guide",
+        "da-nang-beach-wedding-experience",
         "phong-su-cuoi-vs-truyen-thong",
       ]);
-      mergedBlogs = mergedBlogs.map((b) => (b && syncSlugs.has(b.id) && defMap.has(b.id) ? clone(defMap.get(b.id)) : b));
+      const removedSlugs = new Set(["vietnam-wedding-photography-cost-guide"]);
+      mergedBlogs = mergedBlogs
+        .filter((b) => b && !removedSlugs.has(b.id))
+        .map((b) => (b && syncSlugs.has(b.id) && defMap.has(b.id) ? clone(defMap.get(b.id)) : b));
       const seenIds = new Set(mergedBlogs.map((b) => b && b.id).filter(Boolean));
       for (const defPost of base.blogPosts || []) {
         if (defPost && defPost.id && !seenIds.has(defPost.id)) {
@@ -559,7 +562,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 5),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 6),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: mergedPhotos,

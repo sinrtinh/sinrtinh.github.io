@@ -624,7 +624,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.blogPosts)) {
     const blogRev = Number(remote.blogRevision || 0);
-    if (blogRev < 5) {
+    if (blogRev < 6) {
       const defMap = new Map((DEFAULT_CFG_SNAPSHOT.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
@@ -633,10 +633,13 @@ function applySiteData(remote) {
         "intimate-elopement",
         "saigon-proposal-35mm-film-guide",
         "vietnamese-tea-ceremony-guide",
-        "vietnam-wedding-photography-cost-guide",
+        "da-nang-beach-wedding-experience",
         "phong-su-cuoi-vs-truyen-thong",
       ]);
-      const merged = remote.blogPosts.map((b) => (b && syncSlugs.has(b.id) && defMap.has(b.id) ? defMap.get(b.id) : b));
+      const removedSlugs = new Set(["vietnam-wedding-photography-cost-guide"]);
+      const merged = remote.blogPosts
+        .filter((b) => b && !removedSlugs.has(b.id))
+        .map((b) => (b && syncSlugs.has(b.id) && defMap.has(b.id) ? defMap.get(b.id) : b));
       const seenIds = new Set(merged.map((b) => b && b.id).filter(Boolean));
       for (const defPost of DEFAULT_CFG_SNAPSHOT.blogPosts || []) {
         if (defPost && defPost.id && !seenIds.has(defPost.id)) {
@@ -4180,7 +4183,7 @@ function renderBlogPage() {
       <div class="page-lead">
         <span class="eyebrow" data-en="JOURNAL &amp; GUIDES" data-vi="NHẬT KÝ &amp; CẨM NANG">JOURNAL &amp; GUIDES</span>
         <h1 data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</h1>
-        <p class="muted" data-en="Practical guides on Saigon Ao Dai sessions, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, transparent wedding pricing, and documentary reportage across Vietnam." data-vi="Chia sẻ kinh nghiệm chụp &amp; quay phóng sự cưới, chi phí dịch vụ minh bạch, hướng dẫn Lễ Gia Tiên, chụp cầu hôn – film 35mm và chụp Áo Dài tại Sài Gòn cùng khắp Việt Nam.">Practical guides on Saigon Ao Dai sessions, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, transparent wedding pricing, and documentary reportage across Vietnam.</p>
+        <p class="muted" data-en="Personal stories from our couples and heartfelt guides on Saigon Ao Dai walks, Da Nang beach weddings, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, and documentary storytelling across Vietnam." data-vi="Nơi chia sẻ kinh nghiệm thực tế và những câu chuyện riêng của từng cặp đôi — từ chụp &amp; quay phóng sự cưới Sài Gòn, đám cưới biển Đà Nẵng, Lễ Gia Tiên, cầu hôn – film 35mm đến Áo Dài và elopement khắp Việt Nam.">Personal stories from our couples and heartfelt guides on Saigon Ao Dai walks, Da Nang beach weddings, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, and documentary storytelling across Vietnam.</p>
       </div>
       <div class="blog-grid" id="blog-grid"></div>
     </section>`;

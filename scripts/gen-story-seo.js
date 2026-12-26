@@ -291,10 +291,10 @@ const routeSeoVi = {
   "/blog/": {
     title: "Nhật Ký & Cẩm Nang Chụp Ảnh Cưới | SINX PHOTO",
     desc: trimMetaDesc(
-      "Cẩm nang chụp & quay phóng sự cưới Sài Gòn, chi phí cưới tại Việt Nam, hướng dẫn Lễ Gia Tiên, chụp cầu hôn bí mật, Áo Dài và ảnh film 35mm.",
+      "Nơi chia sẻ kinh nghiệm chụp & quay phóng sự cưới Sài Gòn, câu chuyện ngày cưới của các cặp đôi, hướng dẫn Lễ Gia Tiên, cầu hôn, Áo Dài và ảnh film 35mm.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Nhật Ký &amp; Cẩm Nang Chụp Ảnh Cưới — SINX PHOTO</h1><p>Tổng hợp kinh nghiệm thực tế về chụp &amp; quay phóng sự cưới tại TP.HCM, chi phí dịch vụ cưới Việt Nam, hướng dẫn Lễ Gia Tiên cho Việt kiều, chụp cầu hôn &amp; film 35mm, chụp Áo Dài Sài Gòn và tổ chức elopement.</p><ul>${blogsListHtmlVi}</ul></section>`,
+    mainHtml: `<section class="section"><h1>Nhật Ký &amp; Cẩm Nang Chụp Ảnh Cưới — SINX PHOTO</h1><p>Nơi chia sẻ kinh nghiệm thực tế và những câu chuyện riêng của từng cặp đôi — từ chụp &amp; quay phóng sự cưới tại Sài Gòn, đám cưới biển Đà Nẵng, Lễ Gia Tiên, chụp cầu hôn &amp; film 35mm cho đến Áo Dài và elopement khắp Việt Nam.</p><ul>${blogsListHtmlVi}</ul></section>`,
   },
   "/info/": {
     title: "Thông Tin & Hướng Dẫn Chụp Ảnh | SINX PHOTO",
@@ -481,8 +481,8 @@ const routeStaticMain = {
 
   "blog/index.html": `
       <section class="section">
-        <h1>Journal &amp; Wedding Guides — SINX PHOTO Vietnam</h1>
-        <p>Practical bilingual guides for planning a Saigon Ao Dai couple session, surprise proposal &amp; 35mm analog film walk, Vietnamese Tea Ceremony (Lễ Gia Tiên), Vietnam wedding photography &amp; videography pricing, documentary vs traditional coverage, and intimate elopements.</p>
+        <h1>Journal &amp; Wedding Stories — SINX PHOTO Vietnam</h1>
+        <p>Personal stories from our couples and practical wedding guides across Vietnam — Saigon Ao Dai sessions, Da Nang beach weddings, surprise proposals &amp; 35mm analog film, Vietnamese Tea Ceremonies (Lễ Gia Tiên), documentary reportage, and intimate elopements.</p>
         <ul>
           ${blogsListHtmlEn}
         </ul>
