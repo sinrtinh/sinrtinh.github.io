@@ -4135,9 +4135,11 @@ function renderBlogCards() {
       b.innerHTML = `${pictureMarkup(post.img, post[lang], {
         sizes: "(max-width:900px) 100vw, 620px",
         mono: Boolean(post.mono),
-      })}<span class="eyebrow">${escHtml(post.date)}</span><h3>${escHtml(post[lang])}</h3><div class="rich-copy" style="color:var(--muted);font-size:15px;line-height:1.7">${sanitizeRichHtml(
+      })}<div class="blog-card-body"><span class="eyebrow">${escHtml(post.date)}</span><h3>${escHtml(
+        post[lang],
+      )}</h3><div class="blog-card-excerpt rich-copy">${sanitizeRichHtml(
         post[lang === "vi" ? "dv" : "de"],
-      )}</div>`;
+      )}</div><span class="blog-card-more">${lang === "vi" ? "Đọc bài viết →" : "Read article →"}</span></div>`;
       b.onclick = () => navigateTo(pageUrl("/blog/", { post: post.id }));
       return b;
     }),

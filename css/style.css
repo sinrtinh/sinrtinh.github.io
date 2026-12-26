@@ -2369,36 +2369,123 @@ details[open] summary::after {
 
 .blog-grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 44px 28px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 36px 28px;
+  align-items: stretch;
 }
 
 .blog-card {
   display: flex;
   flex-direction: column;
-  border: 0;
+  width: 100%;
+  border: 1px solid rgba(37, 43, 36, 0.09);
+  border-radius: 6px;
+  overflow: hidden;
   text-align: left;
   padding: 0;
-  background: none;
+  background: #ffffff;
   color: inherit;
+  box-shadow: 0 8px 26px rgba(27, 33, 26, 0.045);
+  transition:
+    transform 0.32s var(--ease),
+    box-shadow 0.32s var(--ease),
+    border-color 0.32s var(--ease);
+}
+
+.blog-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(89, 98, 80, 0.24);
+  box-shadow: 0 16px 38px rgba(27, 33, 26, 0.085);
+}
+
+.blog-card picture {
+  display: block;
+  width: 100%;
+  flex: none;
+  overflow: hidden;
 }
 
 .blog-card img {
+  display: block;
+  width: 100%;
   aspect-ratio: 16 / 10;
-  transition: filter 0.3s;
+  object-fit: cover;
+  transition:
+    transform 0.55s var(--ease),
+    filter 0.35s var(--ease);
+}
+
+.blog-card:hover img:not(.has-zoom) {
+  transform: scale(1.03);
 }
 
 .blog-card:hover img {
-  filter: brightness(0.9);
+  filter: brightness(0.95);
+}
+
+.blog-card-body {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 26px 28px 28px;
 }
 
 .blog-card .eyebrow {
-  margin-top: 16px;
+  margin: 0 0 12px;
+  color: var(--olive);
+  letter-spacing: 0.16em;
+}
+
+.section .blog-card h3 {
+  margin: 0 0 14px;
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: clamp(19px, 1.65vw, 22px);
+  line-height: 1.44;
+  letter-spacing: 0.005em;
+  text-transform: none;
+  color: var(--ink-deep);
+}
+
+.blog-card-excerpt {
+  margin: 0;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.76;
 }
 
 .blog-card p {
   margin: 0;
   color: var(--muted);
+}
+
+.blog-card-more {
+  display: inline-block;
+  margin-top: auto;
+  padding-top: 20px;
+  font: 500 11px/1 var(--heading);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--olive);
+  transition:
+    color 0.2s var(--ease),
+    transform 0.2s var(--ease);
+}
+
+.blog-card:hover .blog-card-more {
+  color: var(--ink-deep);
+  transform: translateX(3px);
+}
+
+@media (max-width: 768px) {
+  .blog-card-body {
+    padding: 22px 22px 24px;
+  }
+
+  .section .blog-card h3 {
+    font-size: 20px;
+    line-height: 1.42;
+  }
 }
 
 .blog-article {
