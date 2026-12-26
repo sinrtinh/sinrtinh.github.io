@@ -172,7 +172,7 @@ window.SINX_CONFIG = {
     bannerTextColor: "#f8f6f0",
   },
 
-  faqRevision: 4,
+  faqRevision: 5,
 
   faqItems: [
     {
@@ -242,22 +242,22 @@ window.SINX_CONFIG = {
       group: "delivery",
       qEn: "How long does it take to receive our wedding photos, sneak peeks, and wedding film?",
       qVi: "Chụp ảnh và quay phim cưới bao lâu thì nhận được ảnh preview và file hoàn chỉnh?",
-      aEn: "You will receive a curated sneak-peek set within 48–72 hours so you can share highlights with family and friends right away. Full edited galleries are delivered online within 1–2 weeks for couple, proposal, or Ao Dai sessions and 2–5 weeks for full wedding days. Documentary wedding films are typically delivered within 4–6 weeks (or screened the very same evening if your package includes a Same Day Edit).",
-      aVi: "Bộ ảnh preview chọn lọc sẽ được gửi trong vòng 48–72 giờ để hai bạn kịp chia sẻ niềm vui với gia đình và bạn bè ngay khi cảm xúc còn nóng hổi. Toàn bộ thư viện ảnh chỉnh sửa hoàn chỉnh được bàn giao online trong 1–2 tuần (với gói couple, cầu hôn, Áo Dài) và 2–5 tuần (với phóng sự ngày cưới). Phim phóng sự cưới hoàn thiện thường bàn giao sau 4–6 tuần (hoặc phát chiếu ngay tối tiệc nếu chọn thêm gói dựng nóng SDE).",
+      aEn: "You will receive a curated sneak-peek set within 48–72 hours so you can share highlights with family and friends right away. Full edited photo galleries across all photography categories (couple, proposal, Ao Dai, pre-wedding, elopement, and full wedding days) are delivered online within approximately 4 weeks. Documentary wedding films are typically delivered within 4–6 weeks (or screened the very same evening if your package includes a Same Day Edit).",
+      aVi: "Bộ ảnh preview chọn lọc sẽ được gửi trong vòng 48–72 giờ để hai bạn kịp chia sẻ niềm vui với gia đình và bạn bè ngay khi cảm xúc còn nóng hổi. Toàn bộ thư viện ảnh chỉnh sửa hoàn chỉnh cho tất cả các hạng mục hình ảnh (couple, cầu hôn, Áo Dài, pre-wedding, elopement và phóng sự ngày cưới) được bàn giao online trong khoảng 4 tuần. Phim phóng sự cưới hoàn thiện thường bàn giao sau 4–6 tuần (hoặc phát chiếu ngay tối tiệc nếu chọn thêm gói dựng nóng SDE).",
     },
     {
       group: "delivery",
       qEn: "How many edited photos will we receive, and do you provide high-resolution or RAW files?",
-      qVi: "Chụp phóng sự cưới nhận được bao nhiêu ảnh chỉnh sửa? Có giao toàn bộ file gốc (RAW) không?",
-      aEn: "We never artificially cap real moments: 2–3 hour Saigon couple or proposal shoots typically deliver 80–150+ edited high-resolution photos, while full wedding days average 500–900+ curated color and black-and-white frames via a private online gallery with watermark-free downloads for printing and sharing worldwide. Unedited RAW files aren't delivered because careful color grading is essential to our craft; bespoke printed photobook albums are also available on request.",
-      aVi: "Chúng tôi không giới hạn cứng những khoảnh khắc đẹp: gói chụp couple/cầu hôn 2–3 giờ thường bàn giao 80–150+ ảnh chỉnh sửa chất lượng cao, còn phóng sự ngày cưới trọn vẹn trung bình đạt 500–900+ ảnh chọn lọc hài hòa giữa tông màu tự nhiên và đen trắng — bàn giao qua thư viện online riêng tư để tải file độ phân giải cao không logo và chia sẻ cho người thân ở xa. Chúng tôi không giao file RAW thô chưa xử lý vì khâu cân màu hậu kỳ tạo nên chất ảnh hoàn chỉnh; ngoài ra có nhận thiết kế & in album photobook cao cấp theo yêu cầu.",
+      qVi: "Chụp phóng sự cưới và cặp đôi nhận được bao nhiêu ảnh? Có giao toàn bộ file gốc (RAW) không?",
+      aEn: "For couple, proposal, and Ao Dai sessions, you will receive all curated unedited photos (selected high-resolution JPEGs) along with 35–50 finely edited high-resolution images. For full documentary wedding days, we never artificially cap real moments — averaging 500–900+ curated color and black-and-white frames. All photos are delivered via a private online gallery with watermark-free downloads for printing and sharing worldwide. Unprocessed RAW camera files aren't delivered because careful color grading is essential to our craft; bespoke printed photobook albums are also available on request.",
+      aVi: "Với gói chụp cặp đôi (couple, cầu hôn, Áo Dài), hai bạn sẽ nhận được toàn bộ hình ảnh chưa chỉnh sửa đã chọn lọc (file JPEG độ phân giải cao) cùng 35–50 ảnh chỉnh sửa chất lượng cao. Với phóng sự ngày cưới trọn vẹn, chúng tôi không giới hạn cứng những khoảnh khắc đẹp — trung bình bàn giao 500–900+ ảnh chọn lọc hài hòa giữa tông màu tự nhiên và đen trắng. Toàn bộ ảnh được giao qua thư viện online riêng tư để tải file độ phân giải cao không logo và chia sẻ cho người thân ở xa. Chúng tôi không giao file RAW thô chưa xử lý vì khâu cân màu hậu kỳ tạo nên chất ảnh hoàn chỉnh; ngoài ra có nhận thiết kế & in album photobook cao cấp theo yêu cầu.",
     },
     {
       group: "delivery",
       qEn: "Can we keep our wedding photos private, and do we need to provide vendor meals on the wedding day?",
-      qVi: "Có thể giữ riêng tư hình ảnh không đăng mạng xã hội không? Ngày cưới có cần chuẩn bị bữa ăn cho ekip không?",
-      aEn: "Your privacy is always respected — while sharing selected stories helps future couples discover our style, we gladly keep your entire wedding, proposal, or family gallery 100% private and offline upon request. Regarding vendor meals: for short 2–3 hour couple shoots, no meals are needed; for full 8–12 hour wedding days, a simple crew meal (similar to what hotels provide for wedding planners and MCs) during the reception break is warmly appreciated so the team stays energized through the last dance.",
-      aVi: "Quyền riêng tư của hai bạn luôn được ưu tiên tuyệt đối — dù việc đăng tải các bộ ảnh chọn lọc giúp khách hàng mới hiểu rõ phong cách của SINX PHOTO, chúng tôi hoàn toàn sẵn lòng giữ kín 100% hình ảnh đám cưới, cầu hôn hay gia đình nếu hai bạn yêu cầu. Về bữa ăn cho ekip: với buổi chụp cặp đôi 2–3 giờ thì hoàn toàn không cần chuẩn bị; với ngày cưới dài 8–12 giờ, một phần ăn gọn nhẹ dành cho ekip (tương tự suất ăn nhân sự nhà hàng vẫn sắp xếp cho planner và MC) vào giờ nghỉ tiệc là sự chu đáo rất đáng quý để ekip giữ trọn năng lượng đến cuối đêm tiệc.",
+      qVi: "Quyền sử dụng và giữ riêng tư hình ảnh như thế nào? Ngày cưới có cần chuẩn bị bữa ăn cho ekip không?",
+      aEn: "By default, SINX PHOTO retains the right to feature selected photographs from our sessions on our portfolio, website, and social channels to showcase our work. If you prefer to keep your images private or limit public sharing, please contact us directly so we can discuss and support your privacy request. Regarding vendor meals: for short 2–3 hour couple shoots, no meals are needed; for full 8–12 hour wedding days, a simple crew meal (similar to what hotels provide for wedding planners and MCs) during the reception break is warmly appreciated so the team stays energized through the last dance.",
+      aVi: "Theo mặc định, SINX PHOTO có quyền chọn lọc và sử dụng một số hình ảnh tiêu biểu từ buổi chụp để giới thiệu trên portfolio, website và các kênh truyền thông của chúng tôi. Nếu hai bạn muốn giữ kín hình ảnh hoặc có yêu cầu riêng tư đặc biệt, hãy liên hệ và trao đổi trực tiếp với chúng tôi để được hỗ trợ phương án phù hợp nhất. Về bữa ăn cho ekip: với buổi chụp cặp đôi 2–3 giờ thì hoàn toàn không cần chuẩn bị; với ngày cưới dài 8–12 giờ, một phần ăn gọn nhẹ dành cho ekip (tương tự suất ăn nhân sự nhà hàng vẫn sắp xếp cho planner và MC) vào giờ nghỉ tiệc là sự chu đáo rất đáng quý để ekip giữ trọn năng lượng đến cuối đêm tiệc.",
     },
   ],
 
@@ -10769,7 +10769,7 @@ window.SINX_CONFIG = {
    * Bảng gói dịch vụ & giá tham khảo "Từ..." (Hiển thị USD khi xem EN, VND khi xem VI).
    * Bạn chỉnh trực tiếp mức giá bên dưới theo bảng giá thật của mình.
    */
-  packagesRevision: 2,
+  packagesRevision: 3,
 
   packages: [
     {
@@ -10787,12 +10787,12 @@ window.SINX_CONFIG = {
       descVi:
         "Lý tưởng cho cặp đôi yêu sự nhẹ nhàng hoặc khách quốc tế đến Sài Gòn. Gồm tư vấn lịch trình, gợi ý thuê áo dài và thư viện ảnh riêng trực tuyến.",
       includesEn: [
-        "100+ hand-edited high-resolution images",
+        "All curated unedited photos + 35–50 hand-edited high-resolution images",
         "Private password-protected online gallery",
         "Preview highlights delivered within 48 hours",
       ],
       includesVi: [
-        "Hơn 100 ảnh chỉnh màu tỉ mỉ độ phân giải cao",
+        "Toàn bộ hình ảnh chưa chỉnh sửa đã chọn lọc + 35–50 ảnh chỉnh sửa chất lượng cao",
         "Thư viện ảnh online riêng có mã bảo vệ",
         "Trả trước ảnh preview trong vòng 48 giờ",
       ],

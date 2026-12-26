@@ -641,12 +641,17 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.packages)) {
     const pkgRev = Number(remote.packagesRevision || 0);
-    if (pkgRev < 2) {
+    if (pkgRev < 3) {
       const defById = new Map((DEFAULT_CFG_SNAPSHOT.packages || []).map((p) => [p.id, p]));
       CFG.packages = remote.packages.map((p) => {
         const def = p && defById.get(p.id);
         if (!def) return p;
-        return { ...p, priceEn: def.priceEn, priceVi: def.priceVi };
+        const next = { ...p, priceEn: def.priceEn, priceVi: def.priceVi };
+        if (p.id === "Couple Session" && Array.isArray(def.includesEn) && Array.isArray(def.includesVi)) {
+          next.includesEn = Array.isArray(p.includesEn) && p.includesEn.length ? [def.includesEn[0], ...p.includesEn.slice(1)] : def.includesEn.slice();
+          next.includesVi = Array.isArray(p.includesVi) && p.includesVi.length ? [def.includesVi[0], ...p.includesVi.slice(1)] : def.includesVi.slice();
+        }
+        return next;
       });
     } else {
       CFG.packages = remote.packages;
@@ -657,7 +662,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.faqItems)) {
     const faqRev = Number(remote.faqRevision || 0);
-    if (faqRev >= 4) {
+    if (faqRev >= 5) {
       CFG.faqItems = remote.faqItems;
     } else {
       CFG.faqItems = DEFAULT_CFG_SNAPSHOT.faqItems;

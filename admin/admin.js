@@ -180,8 +180,8 @@
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
-      packagesRevision: Number(DEFAULT_CFG.packagesRevision || 2),
-      faqRevision: Number(DEFAULT_CFG.faqRevision || 4),
+      packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 5),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -532,17 +532,22 @@
 
     const savedPkgRev = Number(saved.packagesRevision || 0);
     let mergedPackages = Array.isArray(saved.packages) ? clone(saved.packages) : clone(base.packages);
-    if (savedPkgRev < 2) {
+    if (savedPkgRev < 3) {
       const defById = new Map((base.packages || []).map((p) => [p.id, p]));
       mergedPackages = mergedPackages.map((p) => {
         const def = p && defById.get(p.id);
         if (!def) return p;
-        return { ...p, priceEn: def.priceEn, priceVi: def.priceVi };
+        const next = { ...p, priceEn: def.priceEn, priceVi: def.priceVi };
+        if (p.id === "Couple Session" && Array.isArray(def.includesEn) && Array.isArray(def.includesVi)) {
+          next.includesEn = Array.isArray(p.includesEn) && p.includesEn.length ? [def.includesEn[0], ...p.includesEn.slice(1)] : clone(def.includesEn);
+          next.includesVi = Array.isArray(p.includesVi) && p.includesVi.length ? [def.includesVi[0], ...p.includesVi.slice(1)] : clone(def.includesVi);
+        }
+        return next;
       });
     }
 
     const savedFaqRev = Number(saved.faqRevision || 0);
-    const mergedFaqItems = savedFaqRev >= 4 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
+    const mergedFaqItems = savedFaqRev >= 5 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
@@ -551,8 +556,8 @@
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
-      packagesRevision: Number(DEFAULT_CFG.packagesRevision || 2),
-      faqRevision: Number(DEFAULT_CFG.faqRevision || 4),
+      packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 5),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
