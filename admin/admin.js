@@ -180,7 +180,7 @@
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
-      faqRevision: Number(DEFAULT_CFG.faqRevision || 2),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 3),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
       stories: clone(DEFAULT_CFG.stories || []),
@@ -522,7 +522,7 @@
     }
 
     const savedFaqRev = Number(saved.faqRevision || 0);
-    const mergedFaqItems = savedFaqRev >= 2 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
+    const mergedFaqItems = savedFaqRev >= 3 && Array.isArray(saved.faqItems) ? clone(saved.faqItems) : clone(base.faqItems);
 
     return {
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
@@ -531,7 +531,7 @@
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
-      faqRevision: Number(DEFAULT_CFG.faqRevision || 2),
+      faqRevision: Number(DEFAULT_CFG.faqRevision || 3),
       photos: mergedPhotos,
       featuredPhotos:
         Array.isArray(saved.featuredPhotos) && saved.featuredPhotos.length && !isUntouchedLegacyHero
@@ -4685,9 +4685,9 @@
     const list = state.faqItems || [];
     state.faqItems = list;
     const FAQ_GROUP_OPTS = [
-      { id: "approach", label: "01 · Phong cách, Ekip & Quay phim" },
-      { id: "planning", label: "02 · Địa điểm, Áo Dài & Cầu hôn" },
-      { id: "booking", label: "03 · Chi phí, Đặt lịch & Bảo toàn dữ liệu" },
+      { id: "approach", label: "01 · Phong cách, Số máy & Quay phim" },
+      { id: "booking", label: "02 · Bảng giá, Đặt lịch & An toàn dữ liệu" },
+      { id: "planning", label: "03 · Đi tỉnh, Áo Dài & Cầu hôn" },
       { id: "delivery", label: "04 · Bàn giao ảnh, File & Quyền riêng tư" },
     ];
 

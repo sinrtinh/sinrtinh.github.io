@@ -640,7 +640,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.faqItems)) {
     const faqRev = Number(remote.faqRevision || 0);
-    if (faqRev >= 2) {
+    if (faqRev >= 3) {
       CFG.faqItems = remote.faqItems;
     } else {
       CFG.faqItems = DEFAULT_CFG_SNAPSHOT.faqItems;
@@ -4283,9 +4283,9 @@ function renderServicesPage() {
 }
 
 const FAQ_GROUPS = [
-  { id: "approach", num: "01", en: "Style, Team & Film", vi: "Phong cách, Ekip & Quay phim" },
-  { id: "planning", num: "02", en: "Destinations, Ao Dai & Proposals", vi: "Địa điểm, Áo Dài & Cầu hôn" },
-  { id: "booking", num: "03", en: "Pricing, Booking & Backup", vi: "Chi phí, Đặt lịch & Bảo toàn dữ liệu" },
+  { id: "approach", num: "01", en: "Style, Coverage & Film", vi: "Phong cách, Số máy & Quay phim" },
+  { id: "booking", num: "02", en: "Pricing, Booking & Backup", vi: "Bảng giá, Đặt lịch & An toàn dữ liệu" },
+  { id: "planning", num: "03", en: "Destinations, Ao Dai & Proposals", vi: "Đi tỉnh, Áo Dài & Cầu hôn" },
   { id: "delivery", num: "04", en: "Delivery, Files & Privacy", vi: "Bàn giao ảnh, File & Quyền riêng tư" },
 ];
 
