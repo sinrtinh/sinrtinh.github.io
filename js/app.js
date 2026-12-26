@@ -4331,19 +4331,16 @@ function renderFaqPage() {
       )
       .join("")}</nav>`;
 
-    let globalIdx = 0;
     sectionsHtml = grouped
       .map((g) => {
         const listHtml = g.items
-          .map((item) => {
-            const isOpen = globalIdx === 0;
-            globalIdx++;
-            return `
-            <details${isOpen ? " open" : ""}>
+          .map(
+            (item) => `
+            <details>
               <summary data-en="${escHtml(item.qEn || "")}" data-vi="${escHtml(item.qVi || "")}">${escHtml(lang === "vi" ? item.qVi || item.qEn : item.qEn || item.qVi)}</summary>
               <p data-en="${escHtml(item.aEn || "")}" data-vi="${escHtml(item.aVi || "")}">${escHtml(lang === "vi" ? item.aVi || item.aEn : item.aEn || item.aVi)}</p>
-            </details>`;
-          })
+            </details>`,
+          )
           .join("");
         return `
           <div class="faq-group" id="faq-${g.id}">
@@ -4358,8 +4355,8 @@ function renderFaqPage() {
   } else {
     sectionsHtml = items
       .map(
-        (item, idx) => `
-        <details${idx === 0 ? " open" : ""}>
+        (item) => `
+        <details>
           <summary data-en="${escHtml(item.qEn || "")}" data-vi="${escHtml(item.qVi || "")}">${escHtml(lang === "vi" ? item.qVi || item.qEn : item.qEn || item.qVi)}</summary>
           <p data-en="${escHtml(item.aEn || "")}" data-vi="${escHtml(item.aVi || "")}">${escHtml(lang === "vi" ? item.aVi || item.aEn : item.aEn || item.aVi)}</p>
         </details>`,
