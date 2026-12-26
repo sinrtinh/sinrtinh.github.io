@@ -179,7 +179,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 4),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 5),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: clone(DEFAULT_CFG.photos || {}),
@@ -512,7 +512,7 @@
 
     const savedBlogRev = Number(saved.blogRevision || 0);
     let mergedBlogs = Array.isArray(saved.blogPosts) ? clone(saved.blogPosts) : clone(base.blogPosts);
-    if (savedBlogRev < 4) {
+    if (savedBlogRev < 5) {
       const defMap = new Map((base.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
@@ -559,7 +559,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 4),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 5),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: mergedPhotos,
@@ -1679,10 +1679,10 @@
         <div>
           <button type="button" id="back-albums-btn" class="btn subtle small" style="margin-bottom:8px;padding-left:0">← Quay lại danh sách Albums</button>
           <h1>${esc(story.en || story.vi || "Chỉnh sửa bộ ảnh")}</h1>
-          <p>Đường dẫn công khai: <strong>sinxphoto.com/portfolio/story/?id=${esc(story.slug)}</strong></p>
+          <p>Đường dẫn công khai: <strong>sinxphoto.com/portfolio/${esc(story.slug)}/</strong></p>
         </div>
         <div class="panel-actions">
-          <a href="/portfolio/story/?id=${encodeURIComponent(story.slug)}" target="_blank" rel="noopener" class="btn ghost small">Xem Gallery ↗</a>
+          <a href="/portfolio/${encodeURIComponent(story.slug)}/" target="_blank" rel="noopener" class="btn ghost small">Xem Gallery ↗</a>
           <button type="button" id="delete-story-btn" class="btn danger small">Xóa bộ ảnh này</button>
         </div>
       </div>

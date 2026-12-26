@@ -48,11 +48,16 @@ let lang = "en",
   toastTimer = null;
 
 try {
+  const initPath = String(location.pathname || "/");
+  const isViPath = initPath === "/vi" || initPath.startsWith("/vi/");
   const urlLang = new URLSearchParams(location.search).get("lang");
-  if (urlLang === "vi" || urlLang === "en") {
+  if (isViPath) {
+    lang = "vi";
+    localStorage.setItem("sinx-language", "vi");
+  } else if (urlLang === "vi" || urlLang === "en") {
     lang = urlLang;
     localStorage.setItem("sinx-language", lang);
-  } else if (localStorage.getItem("sinx-language") === "vi") {
+  } else if ((initPath === "/" || initPath === "/index.html") && localStorage.getItem("sinx-language") === "vi") {
     lang = "vi";
   }
 } catch {}
@@ -77,6 +82,7 @@ const validPaths = [
   "/services/",
   "/contact/",
   "/follow/",
+  "/privacy/",
 ];
 
 const routes = {
@@ -618,7 +624,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.blogPosts)) {
     const blogRev = Number(remote.blogRevision || 0);
-    if (blogRev < 4) {
+    if (blogRev < 5) {
       const defMap = new Map((DEFAULT_CFG_SNAPSHOT.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
@@ -956,6 +962,8 @@ function photoDownloadUrl(key) {
 const isHttp = location.protocol.startsWith("http");
 let currentRoute = { pathname: "/", searchParams: new URLSearchParams(location.search), hash: "" };
 
+const RESERVED_PORTFOLIO_SUBS = new Set(["photography", "videography", "story"]);
+
 function normalizePath(p) {
   let path = String(p || "/").replace(/\/index\.html$/, "/") || "/";
   if (!path.startsWith("/")) path = "/" + path;
@@ -966,13 +974,14 @@ function normalizePath(p) {
 
 function parseInternalUrl(href) {
   const raw = String(href || "/").trim();
-  if (!raw || raw === "#") return { pathname: "/", searchParams: new URLSearchParams(), hash: "" };
+  if (!raw || raw === "#") return { pathname: "/", searchParams: new URLSearchParams(), hash: "", explicitLang: null };
   if (raw.startsWith("#/")) return parseInternalUrl(raw.slice(1));
   if (raw.startsWith("#")) {
     return {
       pathname: currentRoute.pathname,
       searchParams: new URLSearchParams(currentRoute.searchParams.toString()),
       hash: raw,
+      explicitLang: null,
     };
   }
   const clean = raw.replace(/^https?:\/\/[^/]+/, "");
@@ -982,19 +991,75 @@ function parseInternalUrl(href) {
   const qIdx = beforeHash.indexOf("?");
   const pathPart = qIdx >= 0 ? beforeHash.slice(0, qIdx) : beforeHash;
   const queryPart = qIdx >= 0 ? beforeHash.slice(qIdx + 1) : "";
-  return { pathname: normalizePath(pathPart), searchParams: new URLSearchParams(queryPart), hash };
+  const searchParams = new URLSearchParams(queryPart);
+
+  let normPath = normalizePath(pathPart);
+  let explicitLang = null;
+  if (normPath === "/vi/" || normPath.startsWith("/vi/")) {
+    explicitLang = "vi";
+    normPath = normalizePath(normPath.slice(3) || "/");
+  }
+  const qLang = (searchParams.get("lang") || "").trim().toLowerCase();
+  if (qLang === "vi" || qLang === "en") {
+    explicitLang = qLang;
+    searchParams.delete("lang");
+  }
+
+  // Map clean story path /portfolio/<slug>/ -> internal /portfolio/story/?id=<slug>
+  const storyMatch = normPath.match(/^\/portfolio\/([^/]+)\/$/);
+  if (storyMatch && !RESERVED_PORTFOLIO_SUBS.has(storyMatch[1].toLowerCase())) {
+    let slug = storyMatch[1];
+    try {
+      slug = decodeURIComponent(slug);
+    } catch {}
+    normPath = "/portfolio/story/";
+    searchParams.set("id", slug);
+  }
+
+  // Map clean blog post path /blog/<slug>/ -> internal /blog/?post=<slug>
+  const blogMatch = normPath.match(/^\/blog\/([^/]+)\/$/);
+  if (blogMatch) {
+    let postSlug = blogMatch[1];
+    try {
+      postSlug = decodeURIComponent(postSlug);
+    } catch {}
+    normPath = "/blog/";
+    searchParams.set("post", postSlug);
+  }
+
+  return { pathname: normPath, searchParams, hash, explicitLang };
+}
+
+function buildBrowserUrl(parsed, targetLang = lang) {
+  const params = new URLSearchParams(parsed.searchParams.toString());
+  params.delete("lang");
+  const isVi = targetLang === "vi";
+  const prefix = isVi ? "/vi" : "";
+  let cleanPath = parsed.pathname || "/";
+
+  if (cleanPath === "/portfolio/story/" && params.get("id")) {
+    const slug = params.get("id").trim();
+    params.delete("id");
+    cleanPath = `${prefix}/portfolio/${encodeURIComponent(slug)}/`;
+  } else if (cleanPath === "/blog/" && params.get("post")) {
+    const postId = params.get("post").trim();
+    params.delete("post");
+    cleanPath = `${prefix}/blog/${encodeURIComponent(postId)}/`;
+  } else {
+    cleanPath = isVi ? `/vi${cleanPath}` : cleanPath;
+  }
+
+  const qs = params.toString();
+  const suffix = cleanPath + (qs ? "?" + qs : "") + (parsed.hash || "");
+  return isHttp ? suffix : "#" + suffix;
 }
 
 if (location.hash && location.hash.startsWith("#/")) {
   currentRoute = parseInternalUrl(location.hash.slice(1));
 } else if (isHttp) {
-  const initialPath = normalizePath(location.pathname);
-  if (validPaths.includes(initialPath)) {
-    currentRoute = {
-      pathname: initialPath,
-      searchParams: new URLSearchParams(location.search),
-      hash: location.hash || "",
-    };
+  const parsedInit = parseInternalUrl(location.pathname + location.search + location.hash);
+  if (validPaths.includes(parsedInit.pathname)) {
+    currentRoute = parsedInit;
   }
 }
 
@@ -1006,9 +1071,8 @@ function pageUrl(path, values = {}) {
   if (currentRoute.searchParams.get("view") === "desktop" && !parsed.searchParams.has("view")) {
     parsed.searchParams.set("view", "desktop");
   }
-  const qs = parsed.searchParams.toString();
-  const suffix = parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
-  return isHttp ? suffix : "#" + suffix;
+  const targetLang = parsed.explicitLang || lang;
+  return buildBrowserUrl(parsed, targetLang);
 }
 
 /* ==========================================================================
@@ -3244,7 +3308,7 @@ function renderStoryPage() {
   };
 
   $("px-share").onclick = async () => {
-    const shareUrl = `${(CFG.brand && CFG.brand.domain) || location.origin}/portfolio/story/?id=${encodeURIComponent(story.slug)}`;
+    const shareUrl = `${(CFG.brand && CFG.brand.domain) || location.origin}${lang === "vi" ? "/vi" : ""}/portfolio/${encodeURIComponent(story.slug)}/`;
     const shareTitle = `${story[lang]} — SINX PHOTO`;
     if (navigator.share) {
       try {
@@ -5013,10 +5077,15 @@ function navigateTo(href, push = true) {
   if (currentRoute.searchParams.get("view") === "desktop" && !parsed.searchParams.has("view")) {
     parsed.searchParams.set("view", "desktop");
   }
-  if (lang === "vi" && currentRoute.searchParams.get("lang") === "vi" && !parsed.searchParams.has("lang")) {
-    parsed.searchParams.set("lang", "vi");
+  const prevLang = lang;
+  if (parsed.explicitLang && parsed.explicitLang !== lang) {
+    lang = parsed.explicitLang;
+    try {
+      localStorage.setItem("sinx-language", lang);
+    } catch {}
   }
-  const samePage = routeKey(parsed) === routeKey(currentRoute) && !parsed.hash;
+  const targetLang = parsed.explicitLang || lang;
+  const samePage = routeKey(parsed) === routeKey(currentRoute) && prevLang === targetLang && !parsed.hash;
 
   closeDesktopDropdowns();
   togglePortfolio(false);
@@ -5026,8 +5095,7 @@ function navigateTo(href, push = true) {
   const applyNavigation = () => {
     currentRoute = parsed;
     if (push) {
-      const qs = parsed.searchParams.toString();
-      const targetUrl = (isHttp ? "" : "#") + parsed.pathname + (qs ? "?" + qs : "") + parsed.hash;
+      const targetUrl = buildBrowserUrl(parsed, targetLang);
       lastAppliedUrl = targetUrl;
       try {
         if (isHttp && history && typeof history.pushState === "function") {
@@ -5058,14 +5126,8 @@ document.querySelectorAll("[data-language]").forEach((b) => {
     try {
       localStorage.setItem("sinx-language", lang);
     } catch {}
-    if (isHttp && history && typeof history.replaceState === "function" && currentRoute.searchParams.has("lang")) {
-      if (lang === "en") {
-        currentRoute.searchParams.delete("lang");
-      } else {
-        currentRoute.searchParams.set("lang", "vi");
-      }
-      const qs = currentRoute.searchParams.toString();
-      const cleanUrl = currentRoute.pathname + (qs ? "?" + qs : "") + currentRoute.hash;
+    if (isHttp && history && typeof history.replaceState === "function") {
+      const cleanUrl = buildBrowserUrl(currentRoute, lang);
       lastAppliedUrl = cleanUrl;
       try {
         history.replaceState({ route: cleanUrl }, "", cleanUrl);
@@ -5183,16 +5245,27 @@ document.addEventListener(
     const node = e.target && e.target.nodeType === 1 ? e.target : e.target && e.target.parentElement;
     const a = node ? node.closest('a[href^="/"], a[href^="#/"]') : null;
     if (!a || a.target === "_blank" || a.hasAttribute("download") || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const href = a.getAttribute("href") || "";
+    if (/^\/(?:admin|api|media|assets|sitemap\.xml|rss\.xml|llms\.txt|robots\.txt)/i.test(href)) return;
     e.preventDefault();
-    navigateTo(a.getAttribute("href"));
+    navigateTo(href);
   },
   true,
 );
 
 window.addEventListener("popstate", (e) => {
-  const target = (e.state && e.state.route) || (isHttp ? location.pathname + location.search : location.hash);
+  const target = (e.state && e.state.route) || (isHttp ? location.pathname + location.search + location.hash : location.hash);
   if (target) {
     const nextRoute = parseInternalUrl(target);
+    if (isHttp) {
+      const nextLang = nextRoute.explicitLang === "vi" || location.pathname === "/vi" || location.pathname.startsWith("/vi/") ? "vi" : "en";
+      if (nextLang !== lang) {
+        lang = nextLang;
+        try {
+          localStorage.setItem("sinx-language", lang);
+        } catch {}
+      }
+    }
     if (routeKey(nextRoute) !== routeKey(currentRoute)) {
       transitionWithSinxLogo(() => {
         currentRoute = nextRoute;

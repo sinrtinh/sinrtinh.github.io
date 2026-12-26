@@ -49,7 +49,11 @@
       "/follow",
       "/follow/*",
       "/privacy",
-      "/privacy/*"
+      "/privacy/*",
+      "/clients",
+      "/clients/*",
+      "/vi",
+      "/vi/*"
     ]
   },
   "preview_urls": true,
