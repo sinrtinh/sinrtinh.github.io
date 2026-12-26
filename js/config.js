@@ -172,7 +172,7 @@ window.SINX_CONFIG = {
     bannerTextColor: "#f8f6f0",
   },
 
-  faqRevision: 3,
+  faqRevision: 4,
 
   faqItems: [
     {
@@ -186,22 +186,22 @@ window.SINX_CONFIG = {
       group: "approach",
       qEn: "How many hours of wedding photography do we need, and do we need a second photographer?",
       qVi: "Ngày cưới cần chụp bao nhiêu tiếng và nên đặt 1 máy hay 2 máy chụp phóng sự?",
-      aEn: "Coverage depends on your timeline rather than a fixed rule: 2–3 hours is ideal for a Saigon Ao Dai couple walk or surprise proposal; 4–6 hours fits an elopement or single-venue intimate wedding (under 50 guests); 8–12 hours covers a full Vietnamese Tea Ceremony (Lễ Gia Tiên) plus evening reception. One lead photographer keeps intimate shoots calm and personal, while a second photographer is strongly recommended when bride and groom get ready in separate locations, your guest count exceeds 100–120, or you want simultaneous ceremony angles from both families.",
-      aVi: "Số giờ chụp phụ thuộc trực tiếp vào lịch trình thực tế của hai bạn: gói 2–3 giờ phù hợp chụp cặp đôi Áo Dài hoặc cầu hôn tại Sài Gòn; 4–6 giờ phù hợp elopement hoặc tiệc cưới thân mật một địa điểm (dưới 50 khách); còn ngày cưới đầy đủ gồm Lễ Gia Tiên buổi sáng và tiệc tối thường cần 8–12 giờ. Với chụp cặp đôi hay tiệc nhỏ, 1 nhiếp ảnh gia chính giúp không khí thật riêng tư; còn khi hai nhà chuẩn bị ở hai nơi cùng lúc, tiệc trên 100–120 khách hoặc muốn có đa góc máy cảm xúc của cả cô dâu lẫn chú rể, đặt 2 máy phóng sự sẽ giúp không bỏ lỡ bất kỳ khoảnh khắc nào.",
+      aEn: "Coverage depends on your wedding schedule: 4–6 hours fits a single ceremony or intimate reception, while a full wedding day with a morning Vietnamese Tea Ceremony (Lễ Gia Tiên) and evening banquet typically needs 8–12 hours. For cameras, 1 photographer is only suited for a small, intimate Tea Ceremony at one home. For a full wedding day — across both photography and videography — we always recommend at least 2 photographers (and 2 cameras when filming): it comfortably covers traditional family and guest portraits alongside documentary storytelling, captures parallel preparations at both homes, and gives you richer angles and a complete, cohesive record of your entire wedding day.",
+      aVi: "Thời lượng chụp phụ thuộc vào lịch trình ngày cưới của hai bạn: khoảng 4–6 giờ cho một buổi lễ hoặc tiệc riêng lẻ, và 8–12 giờ cho ngày cưới trọn vẹn gồm Lễ Gia Tiên buổi sáng và tiệc tối. Về số lượng máy, 1 máy chụp chỉ phù hợp với những buổi Lễ Gia Tiên nhỏ gọn tại một địa điểm. Với một ngày cưới đầy đủ — cho cả chụp ảnh lẫn quay phim — chúng tôi luôn khuyên đặt ít nhất 2 máy chụp: vừa cover trọn vẹn phần chụp truyền thống cho gia đình và họ hàng hai bên, vừa ghi hình song song tại nhà trai – nhà gái và mang lại góc nhìn đa dạng, đầy đủ nội dung cảm xúc nhất cho đám cưới.",
     },
     {
       group: "approach",
       qEn: "Do you offer combined wedding photography and videography packages (including Same Day Edit / SDE)?",
       qVi: "SINX PHOTO có gói combo Chụp ảnh và Quay phim phóng sự cưới (và quay SDE chiếu tiệc) không?",
-      aEn: "Yes — booking our unified Photo + Film team ensures consistent color grading, quiet teamwork, and zero photographers and videographers stepping into each other's angles. Our documentary wedding films weave clean multi-track audio of real vows, parents' tea-ceremony blessings, and dinner speeches into a 5–8 minute 4K highlight film, with optional Same Day Edit (SDE) screening during your evening reception and vertical highlight clips for Instagram Reels.",
-      aVi: "Có — rất nhiều cặp đôi chọn combo Chụp ảnh & Quay phim phóng sự đồng bộ của SINX PHOTO để đồng nhất tông màu, phối hợp nhịp nhàng và tránh tình trạng hai ekip riêng lẻ che góc máy nhau. Phim phóng sự cưới thu âm đa kênh giọng nói thật từ lời thề nguyện, lời dặn dò trong lễ gia tiên và phát biểu tiệc tối để dựng thành phim highlight 4K dài 5–8 phút, kèm tùy chọn dựng nóng SDE chiếu ngay trong tiệc tối và clip dọc ngắn cho Reels/TikTok.",
+      aEn: "Yes — booking our unified Photo + Film team ensures consistent color grading, quiet teamwork, and zero photographers and videographers stepping into each other's angles. Our documentary wedding films weave clean multi-track audio of real vows, parents' tea-ceremony blessings, and dinner speeches into a 5–8 minute 4K highlight film, with optional Same Day Edit (SDE) screening during your evening reception.",
+      aVi: "Có — rất nhiều cặp đôi chọn combo Chụp ảnh & Quay phim phóng sự đồng bộ của SINX PHOTO để đồng nhất tông màu, phối hợp nhịp nhàng và tránh tình trạng hai ekip riêng lẻ che góc máy nhau. Phim phóng sự cưới thu âm đa kênh giọng nói thật từ lời thề nguyện, lời dặn dò trong lễ gia tiên và phát biểu tiệc tối để dựng thành phim highlight 4K dài 5–8 phút, kèm tùy chọn dựng nóng SDE chiếu ngay trong tiệc tối.",
     },
     {
       group: "booking",
       qEn: "How much does a wedding photographer cost in Vietnam, and are there any hidden fees?",
       qVi: "Chụp ảnh và quay phim phóng sự cưới tại Sài Gòn / Việt Nam giá bao nhiêu? Có phí ẩn không?",
-      aEn: "Our transparent starting reference rates in USD and VND are: Saigon couple, Ao Dai, or proposal sessions from $250 (6.5M VND); pre-wedding sessions from $650 (12M VND); intimate elopements from $900 (16M VND); and full documentary wedding days from $1,200 (22M VND), with custom Photo + Video combo quotes tailored to your guest count and schedule. Every quote is itemized upfront with zero hidden fees — including full-resolution edited files with personal print rights and clear overtime terms only if you choose to extend on the day.",
-      aVi: "Mức giá khởi điểm tham khảo minh bạch bằng VND và USD tại SINX PHOTO: chụp cặp đôi Áo Dài / cầu hôn Sài Gòn từ 6.500.000đ ($250); chụp Pre-Wedding từ 12.000.000đ ($650); Elopement riêng tư từ 16.000.000đ ($900); và phóng sự ngày cưới trọn vẹn từ 22.000.000đ ($1,200), có báo giá tối ưu riêng cho combo Chụp + Quay theo lịch trình thực tế. Mọi hạng mục đều liệt kê rõ trước khi cọc, cam kết không phí ẩn, không thu phí mở khóa file chất lượng cao và ghi rõ đơn giá tăng giờ nếu tiệc kéo dài.",
+      aEn: "Every item is listed clearly before you pay a deposit — we guarantee zero hidden fees, no extra charges to unlock high-resolution files, and transparent overtime rates if your reception runs longer. Reference starting rates at SINX PHOTO: Saigon couple, Ao Dai, or proposal sessions from $250 (6.5M VND); pre-wedding sessions from $650 (15M VND); intimate elopements from $700 (17M VND); and full documentary wedding days from $1,200 (29M VND), with tailored Photo + Video combo quotes based on your schedule. Because every wedding is unique, please message us directly so we can recommend the package that fits your day best.",
+      aVi: "Mọi hạng mục đều liệt kê rõ trước khi cọc, cam kết không phí ẩn, không thu phí mở khóa file chất lượng cao và ghi rõ đơn giá tăng giờ nếu tiệc kéo dài. Mức giá khởi điểm tham khảo minh bạch bằng VND và USD tại SINX PHOTO: chụp cặp đôi Áo Dài / cầu hôn Sài Gòn từ 6.500.000đ ($250); chụp Pre-Wedding từ 15.000.000đ ($650); Elopement riêng tư từ 17.000.000đ ($700); và phóng sự ngày cưới trọn vẹn từ 29.000.000đ ($1,200), có báo giá tối ưu riêng cho combo Chụp + Quay theo lịch trình thực tế. Hãy nhắn tin trực tiếp cho SINX PHOTO để chúng tôi tư vấn gói dịch vụ phù hợp nhất cho ngày cưới của hai bạn.",
     },
     {
       group: "booking",
