@@ -179,7 +179,8 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
+      packagesRevision: Number(DEFAULT_CFG.packagesRevision || 2),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 4),
       photos: clone(DEFAULT_CFG.photos || {}),
       featuredPhotos: clone(DEFAULT_CFG.featuredPhotos || []),
@@ -511,7 +512,15 @@
 
     const savedBlogRev = Number(saved.blogRevision || 0);
     let mergedBlogs = Array.isArray(saved.blogPosts) ? clone(saved.blogPosts) : clone(base.blogPosts);
-    if (savedBlogRev < 2) {
+    if (savedBlogRev < 3) {
+      const defMap = new Map((base.blogPosts || []).map((p) => [p.id, p]));
+      const syncSlugs = new Set([
+        "saigon-proposal-35mm-film-guide",
+        "vietnamese-tea-ceremony-guide",
+        "vietnam-wedding-photography-cost-guide",
+        "phong-su-cuoi-vs-truyen-thong",
+      ]);
+      mergedBlogs = mergedBlogs.map((b) => (b && syncSlugs.has(b.id) && defMap.has(b.id) ? clone(defMap.get(b.id)) : b));
       const seenIds = new Set(mergedBlogs.map((b) => b && b.id).filter(Boolean));
       for (const defPost of base.blogPosts || []) {
         if (defPost && defPost.id && !seenIds.has(defPost.id)) {
@@ -519,6 +528,17 @@
           seenIds.add(defPost.id);
         }
       }
+    }
+
+    const savedPkgRev = Number(saved.packagesRevision || 0);
+    let mergedPackages = Array.isArray(saved.packages) ? clone(saved.packages) : clone(base.packages);
+    if (savedPkgRev < 2) {
+      const defById = new Map((base.packages || []).map((p) => [p.id, p]));
+      mergedPackages = mergedPackages.map((p) => {
+        const def = p && defById.get(p.id);
+        if (!def) return p;
+        return { ...p, priceEn: def.priceEn, priceVi: def.priceVi };
+      });
     }
 
     const savedFaqRev = Number(saved.faqRevision || 0);
@@ -530,7 +550,8 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 2),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 3),
+      packagesRevision: Number(DEFAULT_CFG.packagesRevision || 2),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 4),
       photos: mergedPhotos,
       featuredPhotos:
@@ -545,7 +566,7 @@
       homeCopy: { ...base.homeCopy, ...(saved.homeCopy || {}) },
       homeStyle: { ...base.homeStyle, ...(saved.homeStyle || {}) },
       blogPosts: mergedBlogs,
-      packages: Array.isArray(saved.packages) ? saved.packages : base.packages,
+      packages: mergedPackages,
       testimonials: normalizedTestimonials,
       faqItems: mergedFaqItems,
       clientGalleries: Array.isArray(saved.clientGalleries) ? saved.clientGalleries : base.clientGalleries,

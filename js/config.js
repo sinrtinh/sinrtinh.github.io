@@ -10769,17 +10769,19 @@ window.SINX_CONFIG = {
    * Bảng gói dịch vụ & giá tham khảo "Từ..." (Hiển thị USD khi xem EN, VND khi xem VI).
    * Bạn chỉnh trực tiếp mức giá bên dưới theo bảng giá thật của mình.
    */
+  packagesRevision: 2,
+
   packages: [
     {
-      id: "Couple / Ao Dai Session",
-      tagEn: "SAIGON COUPLE & AO DAI",
-      tagVi: "COUPLE & ÁO DÀI SÀI GÒN",
-      titleEn: "Couple & Ao Dai Story",
-      titleVi: "Bộ ảnh Couple & Áo Dài",
-      priceEn: "From $350",
+      id: "Couple Session",
+      tagEn: "SAIGON COUPLE",
+      tagVi: "COUPLE SÀI GÒN",
+      titleEn: "Couple",
+      titleVi: "Chụp ảnh Couple",
+      priceEn: "From $250",
       priceVi: "Từ 6.500.000đ",
-      durationEn: "2 – 3 hours · 1–2 iconic Saigon spots",
-      durationVi: "2 – 3 giờ · 1–2 địa điểm Sài Gòn",
+      durationEn: "2 hours · 1–2 iconic Saigon spots",
+      durationVi: "2 giờ · 1–2 địa điểm Sài Gòn",
       descEn:
         "Ideal for visiting couples or engagements. Includes route planning, Ao Dai rental recommendations, and an online private gallery.",
       descVi:
@@ -10802,7 +10804,7 @@ window.SINX_CONFIG = {
       titleEn: "Before the Vows",
       titleVi: "Trước ngày cưới",
       priceEn: "From $650",
-      priceVi: "Từ 12.000.000đ",
+      priceVi: "Từ 15.000.000đ",
       durationEn: "Half-day or full-day · Saigon or Destination",
       durationVi: "Nửa ngày hoặc trọn ngày · Sài Gòn / Ngoại tỉnh",
       descEn:
@@ -10827,7 +10829,7 @@ window.SINX_CONFIG = {
       titleEn: "The Wedding Day",
       titleVi: "Trọn vẹn ngày cưới",
       priceEn: "From $1,200",
-      priceVi: "Từ 22.000.000đ",
+      priceVi: "Từ 29.000.000đ",
       durationEn: "8 – 12 hours · Tea ceremony to reception",
       durationVi: "8 – 12 giờ · Từ lễ gia tiên đến tiệc tối",
       descEn:
@@ -10851,8 +10853,8 @@ window.SINX_CONFIG = {
       tagVi: "ELOPEMENT RIÊNG TƯ",
       titleEn: "An Intimate Escape",
       titleVi: "Lời hẹn riêng tư",
-      priceEn: "From $900",
-      priceVi: "Từ 16.000.000đ",
+      priceEn: "From $700",
+      priceVi: "Từ 17.000.000đ",
       durationEn: "Custom coverage · Vietnam & Southeast Asia",
       durationVi: "Linh hoạt thời lượng · Khắp Việt Nam & ĐNÁ",
       descEn:
@@ -10975,7 +10977,7 @@ window.SINX_CONFIG = {
     ],
   },
 
-  blogRevision: 2,
+  blogRevision: 3,
 
   blogPosts: [
     {
@@ -11063,8 +11065,8 @@ window.SINX_CONFIG = {
         "<p>Saigon moves fast, so timing matters more than anything. Aim for <strong>6:15–8:30 AM</strong> for calm heritage streets and gentle morning sun, or <strong>4:00–6:00 PM</strong> for warm riverfront sunset and glowing blue-hour city lights. Favorite settings include heritage apartment corridors in District 1 &amp; District 5, quiet Saigon River walkways, hidden flower lanes, and private rooftop terraces overlooking the skyline.</p>",
         "<h3>3. Adding 35mm Analog Film to Your Couple Shoot</h3>",
         "<p>Many international and local couples ask for <strong>35mm film photography in Ho Chi Minh City</strong> because true film grain, soft highlights, and nostalgic color palettes match Saigon’s textures effortlessly. At SINX PHOTO, we can shoot a curated roll of 35mm color or black-and-white film alongside full digital coverage so you get both timeless film frames and reliable high-resolution files. Explore our <a href=\"/portfolio/photography/?category=film\">35mm Analog Film gallery</a> to see the look.</p>",
-        "<h3>4. Fast 48–72 Hour Previews &amp; Optional Reels Clip</h3>",
-        "<p>We know you will want to share the news with family right away while still on your trip. Every Saigon proposal and engagement session includes curated sneak-peek frames within 48–72 hours, clear upfront pricing with zero hidden fees, and an optional short vertical highlight video for Instagram Reels. <a href=\"/contact/\">Reach out to plan your proposal or 35mm couple walk in Saigon</a>.</p>",
+        "<h3>4. Fast 48–72 Hour Previews &amp; Transparent Pricing</h3>",
+        "<p>We know you will want to share the news with family right away while still on your trip. Every Saigon proposal and engagement session includes curated sneak-peek frames within 48–72 hours and clear upfront pricing with zero hidden fees. <a href=\"/contact/\">Reach out to plan your proposal or 35mm couple walk in Saigon</a>.</p>",
       ],
       bodyVi: [
         "<p>Lên kế hoạch cho một màn cầu hôn bất ngờ hay bộ ảnh engagement giữa lòng Sài Gòn không cần quá cầu kỳ hay gượng gạo. Chỉ cần chọn đúng góc sáng yên tĩnh và thống nhất kịch bản gọn gàng qua Zalo hoặc WhatsApp trước đó, nửa kia sẽ hoàn toàn bất ngờ trong khi từng ánh mắt và nụ cười vỡ òa đều được ghi lại trọn vẹn.</p>",
@@ -11074,8 +11076,8 @@ window.SINX_CONFIG = {
         "<p>Nhịp sống TP.HCM khá sôi động nên khung giờ chụp là yếu tố quyết định. Lý tưởng nhất là <strong>6:15–8:30 sáng</strong> để đón ánh nắng dịu và đường phố vắng người, hoặc <strong>16:00–18:00 chiều</strong> cho hoàng hôn ven sông và khoảnh khắc thành phố lên đèn. Các bối cảnh được yêu thích nhất gồm chung cư cũ Quận 1 &amp; Quận 5, lối đi ven sông Sài Gòn, những con hẻm nhỏ nhiều cây xanh và sân thượng ngắm skyline về chiều.</p>",
         "<h3>3. Kết hợp chụp Film 35mm cho bộ ảnh cặp đôi</h3>",
         "<p>Rất nhiều cặp đôi trong nước và khách quốc tế tìm đến <strong>chụp ảnh film 35mm tại Sài Gòn</strong> vì hạt grain mộc mạc và sắc màu hoài niệm cực kỳ hợp với kiến trúc phố thị. SINX PHOTO có thể chụp song song cuộn film 35mm màu hoặc đen trắng cùng máy số để hai bạn vừa có chất ảnh film nguyên bản, vừa yên tâm về độ sắc nét. Bạn có thể xem thêm tại <a href=\"/portfolio/photography/?category=film&amp;lang=vi\">bộ sưu tập Ảnh Film 35mm</a>.</p>",
-        "<h3>4. Nhận ảnh preview nhanh 48–72 giờ &amp; clip ngắn Reels</h3>",
-        "<p>Để hai bạn kịp chia sẻ tin vui với gia đình và bạn bè ngay trong chuyến đi, mỗi buổi chụp cầu hôn và cặp đôi đều có bộ ảnh preview chọn lọc trong 48–72 giờ, báo giá trọn gói minh bạch không phí ẩn và có thể cộng thêm clip ngắn dọc cho Reels/TikTok. <a href=\"/contact/?lang=vi\">Nhắn tin cho SINX PHOTO</a> để cùng lên kịch bản bí mật thật trọn vẹn.</p>",
+        "<h3>4. Nhận ảnh preview nhanh 48–72 giờ &amp; báo giá minh bạch</h3>",
+        "<p>Để hai bạn kịp chia sẻ tin vui với gia đình và bạn bè ngay trong chuyến đi, mỗi buổi chụp cầu hôn và cặp đôi đều có bộ ảnh preview chọn lọc trong 48–72 giờ cùng báo giá trọn gói minh bạch không phí ẩn. <a href=\"/contact/?lang=vi\">Nhắn tin cho SINX PHOTO</a> để cùng lên kịch bản bí mật thật trọn vẹn.</p>",
       ],
     },
     {
@@ -11118,21 +11120,21 @@ window.SINX_CONFIG = {
       bodyEn: [
         "<p>Whether you are a local couple planning a wedding in Ho Chi Minh City or flying into Da Nang, Phu Quoc, Hoi An, or Da Lat for a destination celebration, understanding realistic photography and videography rates in Vietnam helps you budget confidently—without worrying about surprise add-ons later.</p>",
         "<h3>1. Realistic Starting Rates Across Vietnam (USD &amp; VND)</h3>",
-        "<ul><li><strong>Saigon Ao Dai, Proposal &amp; Travel Couple Sessions (2–3 hours):</strong> Boutique documentary photographers typically start around <strong>$250–$450 USD</strong> (6.5M–11M VND), including light guidance, high-resolution edited photos, and online gallery delivery.</li><li><strong>Pre-Wedding &amp; Engagement Sessions (Half to Full Day):</strong> Usually <strong>$650–$1,100 USD</strong> (12M–25M VND) depending on whether you shoot around Saigon or travel to Da Lat, Hoi An, or the coast.</li><li><strong>Intimate Elopements (2 to 20 guests):</strong> Typically <strong>$900–$1,500 USD</strong> (16M–35M VND) for tailored half-day or full-day storytelling in highland, beach, or riverside locations.</li><li><strong>Full Documentary Wedding Day (8–12 hours):</strong> Founder-led documentary photography teams in Vietnam generally start from <strong>$1,200–$2,200+ USD</strong> (22M–50M+ VND), scaling with second shooters, multi-day Indian or cross-cultural itineraries, and resort destinations like <a href=\"/portfolio/story/?id=jack-jenna-danang\">InterContinental Da Nang</a> or Phu Quoc.</li><li><strong>Documentary Wedding Videography &amp; Photo + Film Combos:</strong> Adding a cinematic documentary film team (with real vows audio, highlight film, and optional Same Day Edit) typically adds <strong>$700–$1,600+ USD</strong> (15M–35M+ VND), with better value and seamless teamwork when booked together.</li></ul>",
+        "<ul><li><strong>Saigon Ao Dai, Proposal &amp; Travel Couple Sessions (2–3 hours):</strong> Boutique documentary photographers typically start around <strong>$250–$450 USD</strong> (6.5M–11M VND), including light guidance, high-resolution edited photos, and online gallery delivery.</li><li><strong>Pre-Wedding &amp; Engagement Sessions (Half to Full Day):</strong> Usually <strong>$650–$1,100 USD</strong> (15M–25M VND) depending on whether you shoot around Saigon or travel to Da Lat, Hoi An, or the coast.</li><li><strong>Intimate Elopements (2 to 20 guests):</strong> Typically <strong>$700–$1,500 USD</strong> (17M–35M VND) for tailored half-day or full-day storytelling in highland, beach, or riverside locations.</li><li><strong>Full Documentary Wedding Day (8–12 hours):</strong> Founder-led documentary photography teams in Vietnam generally start from <strong>$1,200–$2,200+ USD</strong> (29M–50M+ VND), scaling with at least two photographers to cover both traditional family portraits and candid storytelling, multi-day itineraries, and resort destinations like <a href=\"/portfolio/story/?id=jack-jenna-danang\">InterContinental Da Nang</a> or Phu Quoc.</li><li><strong>Documentary Wedding Videography &amp; Photo + Film Combos:</strong> Adding a cinematic documentary film team (with real vows audio, highlight film, and optional Same Day Edit) typically adds <strong>$700–$1,600+ USD</strong> (15M–35M+ VND), with better value and seamless teamwork when booked together.</li></ul>",
         "<h3>2. How to Avoid Hidden Fees When Booking in Vietnam</h3>",
         "<p>One of the biggest frustrations overseas couples mention on travel forums is encountering unexpected last-minute charges. Before signing with any studio, confirm these four points in writing:</p>",
         "<ul><li><strong>Full-resolution files included:</strong> Make sure all edited high-resolution photos are included in the package—never locked behind per-image extra fees.</li><li><strong>Clear travel &amp; accommodation terms:</strong> For destinations outside Ho Chi Minh City (Da Nang, Phu Quoc, Da Lat, Hoi An), flight and hotel costs should be quoted transparently at actual cost upfront.</li><li><strong>Honest local referrals:</strong> Ao Dai rental shops, makeup artists, and florists should be recommended directly with zero hidden studio markups.</li><li><strong>Overtime &amp; turnaround dates:</strong> Confirm hourly overtime rates, 48–72 hour sneak-peek delivery, and final gallery timelines before your wedding week.</li></ul>",
         "<h3>3. When to Book &amp; How SINX PHOTO Works</h3>",
-        "<p>Peak dry-season months in southern and central Vietnam run from <strong>November through April</strong>, so destination weddings are best reserved 6–12 months ahead, while Saigon couple shoots can often be arranged 2–6 weeks in advance. View our <a href=\"/services/\">transparent starting packages in USD &amp; VND</a>, explore our <a href=\"/portfolio/videography/\">documentary wedding films</a>, or <a href=\"/contact/\">request a tailored quote with zero hidden fees</a>.</p>",
+        "<p>Peak dry-season months in southern and central Vietnam run from <strong>November through April</strong>, so destination weddings are best reserved 6–12 months ahead, while Saigon couple shoots can often be arranged 2–6 weeks in advance. View our <a href=\"/services/\">transparent starting packages in USD &amp; VND</a>, explore our <a href=\"/portfolio/videography/\">documentary wedding films</a>, or <a href=\"/contact/\">message us directly so we can recommend the package that fits your day best</a>.</p>",
       ],
       bodyVi: [
         "<p>Dù hai bạn đang lên kế hoạch tổ chức tiệc cưới tại TP.HCM hay chuẩn bị cho một đám cưới điểm đến tại Đà Nẵng, Phú Quốc, Hội An, Đà Lạt, nắm rõ mặt bằng chi phí chụp ảnh và quay phim cưới tại Việt Nam sẽ giúp bạn chủ động ngân sách và tránh hoàn toàn những khoản phụ thu bất ngờ.</p>",
         "<h3>1. Mặt bằng chi phí tham khảo tại Việt Nam (VND &amp; USD)</h3>",
-        "<ul><li><strong>Chụp Cặp đôi Áo Dài, Cầu hôn &amp; Du lịch Sài Gòn (2–3 giờ):</strong> Các ekip chụp phong cách phóng sự tự nhiên thường khởi điểm từ <strong>6.500.000đ – 11.000.000đ</strong> ($250–$450 USD), gồm tư vấn lộ trình, chỉnh sửa ảnh chất lượng cao và thư viện online.</li><li><strong>Chụp Pre-Wedding / Engagement (nửa ngày – 1 ngày):</strong> Thường dao động <strong>12.000.000đ – 25.000.000đ</strong> ($650–$1,100 USD) tùy địa điểm tại Sài Gòn hay ngoại tỉnh như Đà Lạt, Đà Nẵng, Hội An.</li><li><strong>Elopement &amp; Tiệc cưới riêng tư (2–20 khách):</strong> Phổ biến từ <strong>16.000.000đ – 35.000.000đ</strong> ($900–$1,500 USD) cho gói đồng hành kể chuyện tại đồi núi, biển hoặc không gian sân vườn.</li><li><strong>Phóng sự Ngày cưới trọn gói (8–12 giờ):</strong> Các ekip phóng sự có nhiếp ảnh gia chính trực tiếp cầm máy thường khởi điểm từ <strong>22.000.000đ – 50.000.000đ+</strong> ($1,200–$2,200+ USD), tùy số lượng máy, lịch trình 1 hay nhiều ngày (như tiệc cưới đa văn hóa, tiệc cưới Ấn Độ) và resort điểm đến như <a href=\"/portfolio/story/?id=jack-jenna-danang&amp;lang=vi\">InterContinental Đà Nẵng</a> hay Phú Quốc.</li><li><strong>Quay phim Phóng sự cưới &amp; Combo Chụp + Quay:</strong> Cộng thêm ekip quay phim phóng sự (thu âm vows thật, phim highlight và tùy chọn SDE chiếu tiệc) thường thêm <strong>15.000.000đ – 35.000.000đ+</strong> ($700–$1,600+ USD), tiết kiệm và đồng bộ màu sắc hơn hẳn khi đặt chung 1 ekip.</li></ul>",
+        "<ul><li><strong>Chụp Cặp đôi Áo Dài, Cầu hôn &amp; Du lịch Sài Gòn (2–3 giờ):</strong> Các ekip chụp phong cách phóng sự tự nhiên thường khởi điểm từ <strong>6.500.000đ – 11.000.000đ</strong> ($250–$450 USD), gồm tư vấn lộ trình, chỉnh sửa ảnh chất lượng cao và thư viện online.</li><li><strong>Chụp Pre-Wedding / Engagement (nửa ngày – 1 ngày):</strong> Thường dao động <strong>15.000.000đ – 25.000.000đ</strong> ($650–$1,100 USD) tùy địa điểm tại Sài Gòn hay ngoại tỉnh như Đà Lạt, Đà Nẵng, Hội An.</li><li><strong>Elopement &amp; Tiệc cưới riêng tư (2–20 khách):</strong> Phổ biến từ <strong>17.000.000đ – 35.000.000đ</strong> ($700–$1,500 USD) cho gói đồng hành kể chuyện tại đồi núi, biển hoặc không gian sân vườn.</li><li><strong>Phóng sự Ngày cưới trọn gói (8–12 giờ):</strong> Các ekip phóng sự đầy đủ (thường từ 2 máy chụp để vừa cover chụp truyền thống gia đình vừa ghi trọn đa góc cảm xúc) khởi điểm từ <strong>29.000.000đ – 50.000.000đ+</strong> ($1,200–$2,200+ USD), tùy số lượng máy, lịch trình 1 hay nhiều ngày và resort điểm đến như <a href=\"/portfolio/story/?id=jack-jenna-danang&amp;lang=vi\">InterContinental Đà Nẵng</a> hay Phú Quốc.</li><li><strong>Quay phim Phóng sự cưới &amp; Combo Chụp + Quay:</strong> Cộng thêm ekip quay phim phóng sự (thu âm vows thật, phim highlight và tùy chọn SDE chiếu tiệc) thường thêm <strong>15.000.000đ – 35.000.000đ+</strong> ($700–$1,600+ USD), tiết kiệm và đồng bộ màu sắc hơn hẳn khi đặt chung 1 ekip.</li></ul>",
         "<h3>2. 4 điểm cần chốt rõ để không bao giờ gặp phí ẩn</h3>",
         "<ul><li><strong>Bàn giao file độ phân giải cao:</strong> Xác nhận rõ số lượng ảnh chỉnh sửa và quyền tải file gốc chất lượng cao, không tính thêm tiền mở khóa từng tấm.</li><li><strong>Chi phí di chuyển ngoại tỉnh minh bạch:</strong> Với các tỉnh ngoài TP.HCM (Đà Nẵng, Phú Quốc, Đà Lạt, Hội An), vé máy bay và lưu trú cần báo rõ theo chi phí thực tế ngay từ đầu.</li><li><strong>Gợi ý nhà cung cấp không kê giá:</strong> Các tiệm thuê Áo Dài, trang điểm, hoa cưới nên được giới thiệu trực tiếp để khách làm việc minh bạch.</li><li><strong>Phí phát sinh giờ &amp; lịch trả file:</strong> Ghi rõ đơn giá tăng giờ (nếu tiệc kéo dài), thời gian nhận ảnh preview 48–72 giờ và thời gian bàn giao toàn bộ album/phim.</li></ul>",
         "<h3>3. Nên đặt lịch trước bao lâu?</h3>",
-        "<p>Mùa cưới đẹp nhất tại miền Nam và miền Trung rơi vào khoảng <strong>tháng 11 đến tháng 4</strong>. Với ngày cưới, hai bạn nên giữ lịch trước 6–12 tháng; với chụp cặp đôi hoặc cầu hôn tại Sài Gòn, thường chỉ cần đặt trước 2–6 tuần. Xem chi tiết tại trang <a href=\"/services/?lang=vi\">Dịch vụ &amp; Bảng giá</a>, tham khảo thêm <a href=\"/portfolio/videography/?lang=vi\">Phim phóng sự cưới</a> hoặc <a href=\"/contact/?lang=vi\">nhắn lịch dự kiến để nhận báo giá trọn gói minh bạch</a>.</p>",
+        "<p>Mùa cưới đẹp nhất tại miền Nam và miền Trung rơi vào khoảng <strong>tháng 11 đến tháng 4</strong>. Với ngày cưới, hai bạn nên giữ lịch trước 6–12 tháng; với chụp cặp đôi hoặc cầu hôn tại Sài Gòn, thường chỉ cần đặt trước 2–6 tuần. Xem chi tiết tại trang <a href=\"/services/?lang=vi\">Dịch vụ &amp; Bảng giá</a>, tham khảo thêm <a href=\"/portfolio/videography/?lang=vi\">Phim phóng sự cưới</a> hoặc <a href=\"/contact/?lang=vi\">nhắn tin trực tiếp để SINX PHOTO tư vấn gói phù hợp nhất</a>.</p>",
       ],
     },
     {
@@ -11148,9 +11150,9 @@ window.SINX_CONFIG = {
         "<h3>1. Photography: Candid Storytelling vs Formal Record</h3>",
         "<ul><li><strong>Traditional photography (Chụp truyền thống):</strong> Focuses on structured, eye-level group portraits at every ritual and dining table so every relative is accounted for clearly looking into the lens.</li><li><strong>Documentary wedding photography (Chụp phóng sự cưới):</strong> Follows the real flow of your day—your parents’ quiet glances during the tea ceremony, laughter with bridesmaids while getting ready, cinematic light during private vows, and the energy of the evening party. You do not need to pause the ceremony to pose.</li></ul>",
         "<h3>2. Wedding Film: Full Archive vs Cinematic Story &amp; SDE</h3>",
-        "<ul><li><strong>Traditional wedding video:</strong> Records ceremonies and table greetings continuously in chronological order (often 45–90 minutes long).</li><li><strong>Documentary wedding film (Quay phim phóng sự cưới):</strong> Crafts an emotional 5–8 minute narrative woven from real vows, parents’ blessings, natural ambient audio, and thoughtful color grading. Many Saigon couples also add a <strong>Same Day Edit (SDE)</strong> edited live on location to screen during the evening reception, plus a vertical highlight cut for Reels.</li></ul>",
+        "<ul><li><strong>Traditional wedding video:</strong> Records ceremonies and table greetings continuously in chronological order (often 45–90 minutes long).</li><li><strong>Documentary wedding film (Quay phim phóng sự cưới):</strong> Crafts an emotional 5–8 minute narrative woven from real vows, parents’ blessings, natural ambient audio, and thoughtful color grading. Many Saigon couples also add a <strong>Same Day Edit (SDE)</strong> edited live on location to screen during the evening reception.</li></ul>",
         "<h3>3. Should You Combine Both Styles?</h3>",
-        "<p>For classic Vietnamese weddings with 150+ guests at venues like <a href=\"/portfolio/story/?id=hoang-duyen-saigon\">Asiana Plaza</a>, <a href=\"/portfolio/story/?id=ngoc-nguyet-saigon\">Rex Hotel</a>, or <a href=\"/portfolio/story/?id=phong-thanh-saigon\">GEM Center</a>, combining <strong>1 traditional photographer for family table portraits</strong> alongside a <strong>unified documentary Photo + Film team</strong> keeps elders happy while letting your documentary team stay completely focused on emotion and artistry. For smaller intimate garden weddings like <a href=\"/portfolio/story/?id=quan-thuy-saigon\">SOFÉ Coffee Saigon</a> or beach weddings in Da Nang, a dedicated documentary team easily covers both heartfelt moments and relaxed family portraits.</p>",
+        "<p>For classic Vietnamese weddings with 150+ guests at venues like <a href=\"/portfolio/story/?id=hoang-duyen-saigon\">Asiana Plaza</a>, <a href=\"/portfolio/story/?id=ngoc-nguyet-saigon\">Rex Hotel</a>, or <a href=\"/portfolio/story/?id=phong-thanh-saigon\">GEM Center</a>, booking at least <strong>2 photographers</strong> alongside your film crew lets us cover traditional family and guest portraits cleanly while keeping documentary storytelling rich and diverse from both homes. For smaller intimate garden weddings like <a href=\"/portfolio/story/?id=quan-thuy-saigon\">SOFÉ Coffee Saigon</a> or beach weddings in Da Nang, a dedicated documentary team easily covers both heartfelt moments and relaxed family portraits.</p>",
         "<h3>4. Four Things to Check Before Booking Your Saigon Team</h3>",
         "<ul><li>Ask to view <strong>2–3 complete wedding galleries</strong> from morning prep to late-night party, not just 10 highlight images.</li><li>Check how the team handles <strong>low-light banquet halls and candlelit receptions</strong> without flat, harsh flash.</li><li>Confirm whether your photographer and videographer work together as <strong>one coordinated team</strong> so they never block each other’s angles.</li><li>Verify exact deliverables, turnaround times, and music/audio quality in <a href=\"/portfolio/videography/\">real wedding films</a> before paying a deposit.</li></ul>",
       ],
@@ -11159,11 +11161,11 @@ window.SINX_CONFIG = {
         "<h3>1. Về Chụp ảnh: Lưu giữ cảm xúc hay ghi nhận đầy đủ đội hình</h3>",
         "<ul><li><strong>Chụp ảnh truyền thống:</strong> Tập trung chụp ngay ngắn, đủ mặt tất cả quan khách theo từng nghi thức và từng bàn tiệc, mọi người nhìn thẳng ống kính — rất hợp để in album lưu niệm cho ông bà, cha mẹ.</li><li><strong>Chụp ảnh phóng sự cưới (Documentary):</strong> Theo sát mạch cảm xúc thật suốt cả ngày — từ giây phút chuẩn bị buổi sáng, giọt nước mắt của ba mẹ trong lễ gia tiên, ánh mắt hai bạn khi đọc lời thề đến không khí bùng nổ của tiệc tối. Hai bạn được sống trọn khoảnh khắc mà không phải liên tục dừng lại tạo dáng.</li></ul>",
         "<h3>2. Về Quay phim: Ghi hình tuần tự hay phim kể chuyện &amp; SDE</h3>",
-        "<ul><li><strong>Quay phim truyền thống:</strong> Ghi lại trọn vẹn diễn biến lễ cưới và tiệc theo trình tự thời gian (thường dài 45–90 phút).</li><li><strong>Quay phim phóng sự cưới:</strong> Dựng thành một bộ phim giàu cảm xúc dài 5–8 phút kết hợp <strong>âm thanh thật của lời thề nguyện, lời dặn dò của gia đình</strong> cùng màu phim điện ảnh. Nhiều cặp đôi tại TP.HCM còn chọn thêm gói <strong>SDE (Same Day Edit)</strong> — dựng nóng ngay trong ngày để phát chiếu trực tiếp vào tối tiệc, kèm clip dọc ngắn cho Reels/TikTok.</li></ul>",
-        "<h3>3. Khi nào nên kết hợp cả hai phong cách?</h3>",
-        "<p>Với các đám cưới đông khách (150–400+ khách) tổ chức tại trung tâm hội nghị hay khách sạn lớn như <a href=\"/portfolio/story/?id=hoang-duyen-saigon&amp;lang=vi\">Asiana Plaza</a>, <a href=\"/portfolio/story/?id=ngoc-nguyet-saigon&amp;lang=vi\">Rex Hotel</a>, <a href=\"/portfolio/story/?id=phong-thanh-saigon&amp;lang=vi\">GEM Center</a>, giải pháp tối ưu nhất là bố trí <strong>1 thợ chụp truyền thống lo phần ảnh gia đình &amp; bàn tiệc</strong>, kết hợp cùng <strong>ekip Chụp + Quay phóng sự đồng bộ</strong> để toàn tâm bắt trọn cảm xúc và ánh sáng đẹp. Riêng với tiệc cưới thân mật dưới 80 khách hoặc tiệc sân vườn như <a href=\"/portfolio/story/?id=quan-thuy-saigon&amp;lang=vi\">SOFÉ Coffee Sài Gòn</a>, một ekip phóng sự chuyên nghiệp hoàn toàn có thể lo trọn cả khoảnh khắc tự nhiên lẫn ảnh lưu niệm gia đình thật gọn nhẹ.</p>",
+        "<ul><li><strong>Quay phim truyền thống:</strong> Ghi lại trọn vẹn diễn biến lễ cưới và tiệc theo trình tự thời gian (thường dài 45–90 phút).</li><li><strong>Quay phim phóng sự cưới:</strong> Dựng thành một bộ phim giàu cảm xúc dài 5–8 phút kết hợp <strong>âm thanh thật của lời thề nguyện, lời dặn dò của gia đình</strong> cùng màu phim điện ảnh. Nhiều cặp đôi tại TP.HCM còn chọn thêm gói <strong>SDE (Same Day Edit)</strong> — dựng nóng ngay trong ngày để phát chiếu trực tiếp vào tối tiệc.</li></ul>",
+        "<h3>3. Khi nào nên đặt từ 2 máy để kết hợp hài hòa cả hai?</h3>",
+        "<p>Với các đám cưới đầy đủ lễ và tiệc tại trung tâm hội nghị hay khách sạn như <a href=\"/portfolio/story/?id=hoang-duyen-saigon&amp;lang=vi\">Asiana Plaza</a>, <a href=\"/portfolio/story/?id=ngoc-nguyet-saigon&amp;lang=vi\">Rex Hotel</a>, <a href=\"/portfolio/story/?id=phong-thanh-saigon&amp;lang=vi\">GEM Center</a>, lựa chọn tối ưu nhất là bố trí <strong>ít nhất 2 máy chụp</strong> (và đồng bộ ekip quay nếu có quay phim): vừa cover trọn vẹn phần chụp truyền thống gia đình &amp; quan khách, vừa ghi hình song song hai nhà cho góc nhìn đa dạng và đầy đủ nội dung cảm xúc. Riêng với các buổi Lễ Gia Tiên nhỏ gọn hoặc tiệc sân vườn như <a href=\"/portfolio/story/?id=quan-thuy-saigon&amp;lang=vi\">SOFÉ Coffee Sài Gòn</a>, ekip phóng sự hoàn toàn có thể linh hoạt tối ưu nhân sự gọn nhẹ nhất.</p>",
         "<h3>4. 4 tiêu chí kiểm tra nhanh trước khi chốt ekip tại TP.HCM</h3>",
-        "<ul><li>Xin xem <strong>2–3 bộ ảnh đầy đủ từ sáng đến tối</strong> của các đám cưới thật, thay vì chỉ xem vài tấm đẹp nhất trên mạng xã hội.</li><li>Kiểm tra chất lượng ảnh trong <strong>không gian tiệc tối, ánh nến hoặc sảnh đèn phức tạp</strong>.</li><li>Ưu tiên <strong>ekip Chụp + Quay làm việc chung thường xuyên</strong> để không che góc máy của nhau và giữ đồng nhất màu sắc.</li><li>Xem trước <a href=\"/portfolio/videography/?lang=vi\">các phim phóng sự mẫu</a> và hỏi rõ số lượng file, thời gian bàn giao cũng như lịch trình ngày cưới tại <a href=\"/contact/?lang=vi\">SINX PHOTO</a> trước khi đặt cọc.</li></ul>",
+        "<ul><li>Xin xem <strong>2–3 bộ ảnh đầy đủ từ sáng đến tối</strong> của các đám cưới thật, thay vì chỉ xem vài tấm đẹp nhất trên mạng xã hội.</li><li>Kiểm tra chất lượng ảnh trong <strong>không gian tiệc tối, ánh nến hoặc sảnh đèn phức tạp</strong>.</li><li>Ưu tiên <strong>ekip Chụp + Quay làm việc chung thường xuyên</strong> để không che góc máy của nhau và giữ đồng nhất màu sắc.</li><li>Xem trước <a href=\"/portfolio/videography/?lang=vi\">các phim phóng sự mẫu</a> và nhắn tin cho <a href=\"/contact/?lang=vi\">SINX PHOTO</a> để được tư vấn gói dịch vụ, số lượng máy và lịch trình ngày cưới phù hợp nhất trước khi đặt cọc.</li></ul>",
       ],
     },
   ],
