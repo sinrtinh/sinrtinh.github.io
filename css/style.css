@@ -699,6 +699,7 @@ header.past-hero .search-hint {
 
 .hero-slide picture,
 .hero-slide img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
@@ -706,6 +707,32 @@ header.past-hero .search-hint {
   -webkit-user-drag: none;
   user-select: none;
   pointer-events: none;
+}
+
+.hero-slide picture {
+  transform: scale(1);
+  transform-origin: center center;
+  will-change: transform;
+}
+
+.hero-slide.is-active picture {
+  animation: sinxCoverZoomIn 8s ease forwards;
+}
+
+@keyframes sinxCoverZoomIn {
+  0% {
+    transform: scale(1);
+  }
+  100% {
+    transform: scale(1.08);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-slide.is-active picture,
+  .px-cover-bg picture {
+    animation: none !important;
+  }
 }
 
 .hero::after {
@@ -2569,10 +2596,17 @@ details[open] summary::after {
 
 .px-cover-bg picture,
 .px-cover-bg img {
+  display: block;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: var(--pos, 50% 42%);
+}
+
+.px-cover-bg picture {
+  transform-origin: center center;
+  will-change: transform;
+  animation: sinxCoverZoomIn 8.5s ease forwards;
 }
 
 .px-cover::after {

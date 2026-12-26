@@ -1972,6 +1972,37 @@ function bindHeroSlider() {
     }),
   );
 
+  const slideEls = Array.from(track.querySelectorAll(".hero-slide"));
+  let zoomCleanupTimer = null;
+
+  function syncHeroZoom(activeIdx, keepOutgoing) {
+    if (!slideEls.length) return;
+    clearTimeout(zoomCleanupTimer);
+    const keepSet = new Set([activeIdx]);
+    if (hasMultiple) {
+      if (activeIdx === list.length + 1) keepSet.add(1);
+      else if (activeIdx === 0) keepSet.add(list.length);
+    }
+
+    keepSet.forEach((idx) => {
+      const el = slideEls[idx];
+      if (!el || el.classList.contains("is-active")) return;
+      el.classList.add("is-active");
+    });
+
+    const resetOffscreen = () => {
+      slideEls.forEach((el, idx) => {
+        if (!keepSet.has(idx)) el.classList.remove("is-active");
+      });
+    };
+
+    if (keepOutgoing) {
+      zoomCleanupTimer = setTimeout(resetOffscreen, 820);
+    } else {
+      resetOffscreen();
+    }
+  }
+
   function updateDots() {
     const realIdx = hasMultiple ? (heroIndex - 1 + list.length) % list.length : 0;
     dots.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
@@ -1981,6 +2012,7 @@ function bindHeroSlider() {
     track.style.transition = animate ? `transform ${durationSec}s cubic-bezier(.22,1,.36,1)` : "none";
     track.style.transform = `translate3d(-${heroIndex * 100}%, 0, 0)`;
     updateDots();
+    syncHeroZoom(heroIndex, Boolean(animate));
   }
 
   function normalizeEdge() {
@@ -2033,7 +2065,7 @@ function bindHeroSlider() {
 
   function startAuto() {
     if (heroTimer) clearInterval(heroTimer);
-    if (hasMultiple) heroTimer = setInterval(stepNext, 4600);
+    if (hasMultiple) heroTimer = setInterval(stepNext, 5500);
   }
   function stopAuto() {
     if (heroTimer) {
