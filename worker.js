@@ -3806,64 +3806,6 @@ function buildImageObjectSchema(url, caption, pageUrl, isVi) {
   };
 }
 
-function getRecommendedGuidesForStory(cat, isVi) {
-  const guidesByCat = {
-    wedding: [
-      {
-        slug: "saigon-morning",
-        en: "Wedding Photography Styles Explained: Traditional, Candid Documentary & Guided Portraits",
-        vi: "Kinh Nghiệm Chụp Phóng Sự Cưới, Ảnh Truyền Thống & Chân Dung: Giải Mã Các Thể Loại Chụp Hình Cưới",
-      },
-      {
-        slug: "vietnamese-tea-ceremony-guide",
-        en: "Vietnamese Tea Ceremony (Lễ Gia Tiên) Step-by-Step Guide & Timeline",
-        vi: "Trình Tự Nghi Thức Lễ Gia Tiên Đám Cưới Việt Nam: Kinh Nghiệm Cho Cặp Đôi & Việt Kiều",
-      },
-    ],
-    couple: [
-      {
-        slug: "ao-dai-saigon-guide",
-        en: "Top 10 Best Photo Spots in Saigon (Ho Chi Minh City): Couple, Ao Dai & Pre-Wedding Guide",
-        vi: "Top 10 Địa Điểm Chụp Ảnh Đẹp Ở Sài Gòn (TP.HCM): Ảnh Cưới, Áo Dài & Cặp Đôi Kèm Lộ Trình",
-      },
-      {
-        slug: "saigon-proposal-35mm-film-guide",
-        en: "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon",
-        vi: "Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn & Ảnh Film 35mm Tại Sài Gòn",
-      },
-    ],
-    pre: [
-      {
-        slug: "intimate-elopement",
-        en: "How to Elope in Vietnam: Best Places & Intimate Wedding Guide",
-        vi: "Elopement Wedding Là Gì? Kinh Nghiệm Tổ Chức Đám Cưới Riêng Tư Tại Đà Lạt, Đắk Nông & Biển Việt Nam",
-      },
-      {
-        slug: "ao-dai-saigon-guide",
-        en: "Top 10 Best Photo Spots in Saigon (Ho Chi Minh City): Couple, Ao Dai & Pre-Wedding Guide",
-        vi: "Top 10 Địa Điểm Chụp Ảnh Đẹp Ở Sài Gòn (TP.HCM): Ảnh Cưới, Áo Dài & Cặp Đôi Kèm Lộ Trình",
-      },
-    ],
-    film: [
-      {
-        slug: "black-and-white",
-        en: "Black and White Wedding Photography: Why Timeless Monochrome & 35mm Film Feel So Emotional",
-        vi: "Ảnh Cưới Đen Trắng Nghệ Thuật: Vì Sao Sắc Độ Trắng Đen & Film 35mm Luôn Chạm Cảm Xúc?",
-      },
-      {
-        slug: "saigon-proposal-35mm-film-guide",
-        en: "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon",
-        vi: "Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn & Ảnh Film 35mm Tại Sài Gòn",
-      },
-    ],
-  };
-  const list = guidesByCat[cat] || guidesByCat.wedding;
-  const prefix = isVi ? "/vi/blog/" : "/blog/";
-  return list
-    .map((g) => `<li><a href="${prefix}${g.slug}/">${escHtml(isVi ? g.vi : g.en)}</a></li>`)
-    .join("");
-}
-
 async function handleStorySeo(request, env, url, slug, isVi) {
   const [assetRes, live] = await Promise.all([
     fetchHtmlShell(request, env, "/portfolio/story/"),
@@ -3913,48 +3855,29 @@ async function handleStorySeo(request, env, url, slug, isVi) {
 
   const storySets = Array.isArray(seo.sets) ? seo.sets.filter((st) => st && (st.en || st.vi)) : [];
   const setsHtml = storySets.length
-    ? `<h2>${isVi ? "Các phần trong bộ ảnh" : "Gallery Chapters"}</h2><ul>` +
+    ? `<ul>` +
       storySets
-        .map((st) => {
-          const label = isVi ? st.vi || st.en : st.en || st.vi;
-          const cnt = Number(st.count || 0);
-          return `<li>${escHtml(label)}${cnt > 0 ? ` (${cnt} ${isVi ? "ảnh" : "photos"})` : ""}</li>`;
-        })
+        .map((st) => `<li>${escHtml(isVi ? st.vi || st.en : st.en || st.vi)}</li>`)
         .join("") +
       `</ul>`
     : "";
-
-  const storyCat = seo.cat || "wedding";
-  const relatedStoriesHtml = Object.entries(storiesMap)
-    .filter(([k]) => k !== slug)
-    .sort(([, a], [, b]) => Number((b.cat || "") === storyCat) - Number((a.cat || "") === storyCat))
-    .slice(0, 4)
-    .map(([k, item]) => {
-      const label = (isVi ? item.titleVi || item.title : item.title).replace(/ (?:—|\|) SINX PHOTO$/, "");
-      const href = `${isVi ? "/vi" : ""}/portfolio/${encodeURIComponent(k)}/`;
-      return `<li><a href="${href}">${escHtml(label)}</a></li>`;
-    })
-    .join("");
-  const guidesHtml = getRecommendedGuidesForStory(storyCat, isVi);
 
   const ssrGalleryHtml = storyImages
     .map((im, idx) => {
       const fullUrl = toFullMediaUrl(im.u || im.url);
       if (!fullUrl) return "";
       const alt = (isVi ? im.vi || im.en : im.en || im.vi) || `${storyName} — SINX PHOTO`;
-      const capHtml = idx < 12 ? `<figcaption>${escHtml(alt)}</figcaption>` : "";
-      return `<figure><img src="${escHtml(fullUrl)}" alt="${escHtml(alt)}"${idx > 0 ? ' loading="lazy"' : ""} />${capHtml}</figure>`;
+      return `<figure><img src="${escHtml(fullUrl)}" alt="${escHtml(alt)}"${idx > 0 ? ' loading="lazy"' : ""} /></figure>`;
     })
     .filter(Boolean)
     .join("");
 
-  const photoCountNum = Number(seo.photoCount || storyImages.length || 0);
   const placeLabel = isVi ? seo.placeVi || seo.place || "Việt Nam" : seo.place || "Vietnam";
   const catLabelText = isVi ? seo.categoryVi || "Phóng sự cưới" : seo.category || "Documentary Story";
 
   const staticStoryMain = isVi
-    ? `<article class="section"><span class="eyebrow">${escHtml(catLabelText)} · ${escHtml(placeLabel)}</span><h1>${escHtml(storyNameVi)}</h1><p>${escHtml(seo.descViFull || seo.descVi || seo.desc)}</p><p>Bộ ảnh <strong>${escHtml(storyNameVi)}</strong> thuộc hạng mục ${escHtml(catLabelText)} do đội ngũ nhiếp ảnh gia <strong>SINX PHOTO</strong> (Sài Gòn) thực hiện tại ${escHtml(placeLabel)}${photoCountNum > 0 ? ` với tổng cộng ${photoCountNum} khung hình chọn lọc` : ""}. SINX PHOTO theo đuổi phong cách kể chuyện tự nhiên, tôn trọng nhịp cảm xúc thật kết hợp những bức chân dung gia đình trang trọng và sắc màu điện ảnh vượt thời gian.</p>${setsHtml}<h2>Khung hình chọn lọc</h2><div>${ssrGalleryHtml}</div>${relatedStoriesHtml ? `<h2>Các bộ ảnh tương tự tại Việt Nam</h2><ul>${relatedStoriesHtml}</ul>` : ""}${guidesHtml ? `<h2>Cẩm nang hữu ích từ SINX PHOTO</h2><ul>${guidesHtml}</ul>` : ""}<p><a href="/vi/portfolio/photography/">Xem tất cả album ảnh</a> · <a href="/vi/services/">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></article>`
-    : `<article class="section"><span class="eyebrow">${escHtml(catLabelText)} · ${escHtml(placeLabel)}</span><h1>${escHtml(storyNameEn)}</h1><p>${escHtml(seo.descFull || seo.desc)}</p><p><strong>${escHtml(storyNameEn)}</strong> is a ${escHtml(catLabelText.toLowerCase())} gallery captured by <strong>SINX PHOTO</strong> (Ho Chi Minh City, Vietnam) in ${escHtml(placeLabel)}${photoCountNum > 0 ? `, featuring ${photoCountNum} curated photographs` : ""}. Blending unscripted documentary observation with timeless family and couple portraits, our bilingual Saigon team preserves honest emotions and warm natural light across Vietnam and worldwide.</p>${setsHtml}<h2>Selected Photographs</h2><div>${ssrGalleryHtml}</div>${relatedStoriesHtml ? `<h2>More Photography Stories in Vietnam</h2><ul>${relatedStoriesHtml}</ul>` : ""}${guidesHtml ? `<h2>Helpful Planning Guides</h2><ul>${guidesHtml}</ul>` : ""}<p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/services/">View Services &amp; Pricing</a> · <a href="/contact/">Inquire with SINX PHOTO</a></p></article>`;
+    ? `<article class="section"><span class="eyebrow">${escHtml(catLabelText)} · ${escHtml(placeLabel)}</span><h1>${escHtml(storyNameVi)}</h1><p>${escHtml(seo.descViFull || seo.descVi || seo.desc)}</p>${setsHtml}<div>${ssrGalleryHtml}</div><p><a href="/vi/portfolio/photography/">← Quay lại Nhiếp ảnh</a></p></article>`
+    : `<article class="section"><span class="eyebrow">${escHtml(catLabelText)} · ${escHtml(placeLabel)}</span><h1>${escHtml(storyNameEn)}</h1><p>${escHtml(seo.descFull || seo.desc)}</p>${setsHtml}<div>${ssrGalleryHtml}</div><p><a href="/portfolio/photography/">← Back to Photography</a></p></article>`;
 
   const headExtra =
     buildHreflangHtml(enUrl, viUrl) +
