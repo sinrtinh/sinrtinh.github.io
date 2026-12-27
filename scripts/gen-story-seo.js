@@ -47,6 +47,89 @@ function trimMetaDesc(str, maxLen = 158) {
   return (lastSpace > 100 ? cut.slice(0, lastSpace) : cut).replace(/[.,;:\-–—]+$/, "") + "…";
 }
 
+function resolvePhotoJpgUrl(photoKey) {
+  const p = (C.photos && C.photos[photoKey]) || null;
+  if (!p || !p.base) return "";
+  const base = String(p.base).replace(/^\/assets\//, "/media/");
+  if (base.startsWith("http://") || base.startsWith("https://")) return `${base}-1600.jpg`;
+  return `https://sinxphoto.com${base.startsWith("/") ? base : "/" + base}-1600.jpg`;
+}
+
+function collectStorySeoImages(story, maxImages = 24) {
+  const out = [];
+  const seen = new Set();
+  const setsById = new Map((story.sets || []).filter(Boolean).map((st) => [st.id, st]));
+  const pushImg = (photoKey, setId, customEn, customVi) => {
+    const url = resolvePhotoJpgUrl(photoKey);
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    const setObj = setId ? setsById.get(setId) : null;
+    const setEn = setObj ? setObj.en || "" : "";
+    const setVi = setObj ? setObj.vi || setObj.en || "" : "";
+    const en =
+      customEn ||
+      [story.en || story.vi, setEn, "SINX PHOTO"].filter(Boolean).join(" — ");
+    const vi =
+      customVi ||
+      [story.vi || story.en, setVi, "SINX PHOTO"].filter(Boolean).join(" — ");
+    out.push({ u: url.replace(/^https:\/\/sinxphoto\.com/, ""), en, vi });
+  };
+  if (story.img) pushImg(story.img, "", "", "");
+  const list = Array.isArray(story.photos) ? story.photos : [];
+  if (list.length) {
+    const remaining = Math.max(0, maxImages - out.length);
+    const step = list.length > remaining && remaining > 0 ? list.length / remaining : 1;
+    for (let i = 0; out.length < maxImages && i < list.length; i += step) {
+      const ph = list[Math.floor(i)];
+      if (!ph || !ph.photo) continue;
+      pushImg(ph.photo, ph.set || "", ph.en || "", ph.vi || "");
+    }
+  }
+  return out;
+}
+
+function collectBlogSeoImages(b, coverUrl, titleEnBase, titleViBase) {
+  const out = [];
+  const seen = new Set();
+  const pushImg = (url, en, vi) => {
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    out.push({
+      u: url.replace(/^https:\/\/sinxphoto\.com/, ""),
+      en: en || `${titleEnBase} — SINX PHOTO`,
+      vi: vi || `${titleViBase} — SINX PHOTO`,
+    });
+  };
+  if (coverUrl) pushImg(coverUrl, `${titleEnBase} — SINX PHOTO`, `${titleViBase} — SINX PHOTO`);
+  const scanHtml = (arr, isVi) => {
+    if (!Array.isArray(arr)) return;
+    for (const block of arr) {
+      const s = String(block || "");
+      const matches = s.matchAll(/<img\b[^>]*>/gi);
+      for (const m of matches) {
+        const tag = m[0];
+        const srcM = tag.match(/\bsrc="([^"]+)"/i);
+        if (!srcM) continue;
+        const rawSrc = srcM[1].trim();
+        if (!/^(\/(media|assets)\/|https:\/\/sinxphoto\.com\/)/i.test(rawSrc)) continue;
+        const fullUrl = rawSrc.startsWith("http") ? rawSrc : `https://sinxphoto.com${rawSrc}`;
+        const altM = tag.match(/\balt="([^"]*)"/i);
+        const alt = altM ? altM[1].trim() : "";
+        const existing = out.find((x) => `https://sinxphoto.com${x.u}` === fullUrl);
+        if (existing) {
+          if (isVi && alt) existing.vi = alt;
+          if (!isVi && alt) existing.en = alt;
+        } else {
+          pushImg(fullUrl, isVi ? "" : alt, isVi ? alt : "");
+        }
+      }
+    }
+  };
+  scanHtml(b.bodyEn, false);
+  scanHtml(b.bodyVi, true);
+  return out;
+}
+
 const storyMap = {};
 for (const s of C.stories || []) {
   const p = (C.photos && C.photos[s.img]) || {};
@@ -74,6 +157,7 @@ for (const s of C.stories || []) {
     category: catNameEn[s.cat] || "Story",
     categoryVi: catNameVi[s.cat] || "Câu chuyện ảnh",
     photoCount: Array.isArray(s.photos) ? s.photos.length : 0,
+    images: collectStorySeoImages(s, 24),
   };
 }
 
@@ -104,15 +188,17 @@ for (const b of C.blogPosts || []) {
   );
   const bodyHtmlEn = renderBlogBlocksHtml(b.bodyEn);
   const bodyHtmlVi = renderBlogBlocksHtml(b.bodyVi);
+  const coverImage = base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg";
   blogMap[b.id] = {
     title,
     titleVi,
     desc,
     descVi,
-    image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
+    image: coverImage,
     date: b.date || "",
     bodyHtml: bodyHtmlEn,
     bodyHtmlVi,
+    images: collectBlogSeoImages(b, coverImage, b.en, b.vi || b.en),
   };
 }
 
@@ -625,10 +711,47 @@ const blogUrls = Object.keys(blogMap).map((k) => `https://sinxphoto.com/blog/${k
 const baseUrls = [...staticRoutes, ...storyUrls, ...blogUrls];
 
 function xmlEsc(u) {
-  return u.replace(/&/g, "&amp;");
+  return String(u || "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
 }
 
-function buildUrlEntry(loc, enUrl, viUrl) {
+const heroSitemapImages = (C.featuredPhotos || [])
+  .map((f) => {
+    const u = resolvePhotoJpgUrl(f && f.photo);
+    if (!u) return null;
+    return {
+      u: u.replace(/^https:\/\/sinxphoto\.com/, ""),
+      en: (f && f.en) || "Vietnam Documentary Wedding & Couple Photography — SINX PHOTO Saigon",
+      vi: (f && f.vi) || "Chụp ảnh phóng sự cưới & cặp đôi tại Sài Gòn, Việt Nam — SINX PHOTO",
+    };
+  })
+  .filter(Boolean);
+
+function imagesForSitemapUrl(enUrl) {
+  if (enUrl === "https://sinxphoto.com/") return heroSitemapImages;
+  const sm = enUrl.match(/^https:\/\/sinxphoto\.com\/portfolio\/([^/]+)\/$/);
+  if (sm && storyMap[sm[1]]) return storyMap[sm[1]].images || [];
+  const bm = enUrl.match(/^https:\/\/sinxphoto\.com\/blog\/([^/]+)\/$/);
+  if (bm && blogMap[bm[1]]) return blogMap[bm[1]].images || [];
+  return [];
+}
+
+function buildUrlEntry(loc, enUrl, viUrl, isVi) {
+  const imgs = imagesForSitemapUrl(enUrl);
+  const imgLines = imgs.map((im) => {
+    const fullUrl = im.u.startsWith("http") ? im.u : `https://sinxphoto.com${im.u}`;
+    const label = (isVi ? im.vi || im.en : im.en || im.vi) || "SINX PHOTO";
+    return [
+      "    <image:image>",
+      `      <image:loc>${xmlEsc(fullUrl)}</image:loc>`,
+      `      <image:title>${xmlEsc(label)}</image:title>`,
+      `      <image:caption>${xmlEsc(label)}</image:caption>`,
+      "    </image:image>",
+    ].join("\n");
+  });
   return [
     "  <url>",
     `    <loc>${xmlEsc(loc)}</loc>`,
@@ -636,6 +759,7 @@ function buildUrlEntry(loc, enUrl, viUrl) {
     `    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(enUrl)}" />`,
     `    <xhtml:link rel="alternate" hreflang="vi" href="${xmlEsc(viUrl)}" />`,
     `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(enUrl)}" />`,
+    ...imgLines,
     "  </url>",
   ].join("\n");
 }
@@ -643,14 +767,15 @@ function buildUrlEntry(loc, enUrl, viUrl) {
 const sitemapEntries = [];
 for (const enUrl of baseUrls) {
   const viUrl = enUrl.replace(/^https:\/\/sinxphoto\.com(\/|$)/, "https://sinxphoto.com/vi/");
-  sitemapEntries.push(buildUrlEntry(enUrl, enUrl, viUrl));
-  sitemapEntries.push(buildUrlEntry(viUrl, enUrl, viUrl));
+  sitemapEntries.push(buildUrlEntry(enUrl, enUrl, viUrl, false));
+  sitemapEntries.push(buildUrlEntry(viUrl, enUrl, viUrl, true));
 }
 
 const sitemapXml =
   `<?xml version="1.0" encoding="UTF-8"?>\n` +
   `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
-  `        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+  `        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n` +
+  `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
   sitemapEntries.join("\n") +
   `\n</urlset>\n`;
 fs.writeFileSync(path.join(root, "sitemap.xml"), sitemapXml);

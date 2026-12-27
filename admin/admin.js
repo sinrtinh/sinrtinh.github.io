@@ -745,7 +745,55 @@
     return json;
   }
 
-  async function uploadPhotoToR2(file, prefix = "img") {
+  function isGenericCameraFilename(name) {
+    const clean = String(name || "").trim();
+    if (!clean || clean.length < 4) return true;
+    return /^(img|dsc|dsf|pxl|r\d|a7|_?mg|photo|image|pic|copy|screenshot|sinx|z\d|file|untitled|raw|edit|export|web|fb_img|whatsapp)[\s_-]*\d*([\s_-]+\d+)*$/i.test(
+      clean,
+    ) || /^\d+([ _-]\d+)*$/.test(clean);
+  }
+
+  function buildSmartPhotoAlt(fileName, seoContext) {
+    const rawName = String(fileName || "")
+      .replace(/\.[^.]+$/, "")
+      .replace(/[_-]+/g, " ")
+      .replace(/\s+/g, " ")
+      .trim();
+    const meaningfulFile = !isGenericCameraFilename(rawName) ? rawName : "";
+    const ctx = seoContext && typeof seoContext === "object" ? seoContext : {};
+
+    if (ctx.altEn || ctx.altVi) {
+      const enParts = [ctx.altEn || ctx.altVi];
+      const viParts = [ctx.altVi || ctx.altEn];
+      if (ctx.setEn) enParts.push(ctx.setEn);
+      if (ctx.setVi) viParts.push(ctx.setVi);
+      if (meaningfulFile && !enParts.join(" ").toLowerCase().includes(meaningfulFile.toLowerCase())) {
+        enParts.push(meaningfulFile);
+        viParts.push(meaningfulFile);
+      }
+      const ensureBrand = (arr) => {
+        const joined = arr.filter(Boolean).join(" — ");
+        return /sinx\s*photo/i.test(joined) ? joined : `${joined} | SINX PHOTO`;
+      };
+      return {
+        altEn: ensureBrand(enParts),
+        altVi: ensureBrand(viParts),
+      };
+    }
+
+    if (meaningfulFile) {
+      return {
+        altEn: `${meaningfulFile} | SINX PHOTO`,
+        altVi: `${meaningfulFile} | SINX PHOTO`,
+      };
+    }
+    return {
+      altEn: "Documentary Wedding & Couple Photography in Vietnam | SINX PHOTO",
+      altVi: "Chụp ảnh phóng sự cưới & cặp đôi tại Sài Gòn, Việt Nam | SINX PHOTO",
+    };
+  }
+
+  async function uploadPhotoToR2(file, prefix = "img", seoContext = null) {
     const source = await decodeImageFile(file);
     const id = genId(prefix);
     try {
@@ -775,10 +823,7 @@
         }
       }
 
-      const cleanTitle = (file.name || "")
-        .replace(/\.[^.]+$/, "")
-        .replace(/[_-]+/g, " ")
-        .trim();
+      const smartAlt = buildSmartPhotoAlt(file.name, seoContext);
 
       state.photos[id] = {
         base: `${mediaOrigin}/photos/${id}`,
@@ -787,8 +832,8 @@
         h,
         pos: "50% 45%",
         posMobile: "50% 45%",
-        altEn: cleanTitle || "SINX PHOTO",
-        altVi: cleanTitle || "SINX PHOTO",
+        altEn: smartAlt.altEn,
+        altVi: smartAlt.altVi,
       };
       updateStoragePill();
       return id;
@@ -797,7 +842,7 @@
     }
   }
 
-  async function runBatchPhotoUpload(fileList, prefix, onEachPhotoId) {
+  async function runBatchPhotoUpload(fileList, prefix, onEachPhotoId, seoContext = null) {
     const files = Array.from(fileList || []).filter(isImageFile);
     if (!files.length) {
       if (fileList && fileList.length) {
@@ -815,7 +860,7 @@
       for (let i = 0; i < files.length; i++) {
         const pct = (i / files.length) * 100;
         setUploadBanner(true, `Đang nén & tải lên ${i + 1} / ${files.length} ảnh (${files[i].name})...`, pct);
-        const photoId = await uploadPhotoToR2(files[i], prefix);
+        const photoId = await uploadPhotoToR2(files[i], prefix, seoContext);
         uploadedIds.push(photoId);
         if (onEachPhotoId) onEachPhotoId(photoId, files[i]);
       }
@@ -1844,9 +1889,18 @@
     $("upload-story-cover").onchange = async (e) => {
       const files = e.target.files;
       if (!files || !files.length) return;
-      await runBatchPhotoUpload([files[0]], "cover", (photoId) => {
-        story.img = photoId;
-      });
+      const coverPrefix = slugify(`${story.slug || "album"}-cover`).slice(0, 32);
+      await runBatchPhotoUpload(
+        [files[0]],
+        coverPrefix,
+        (photoId) => {
+          story.img = photoId;
+        },
+        {
+          altEn: story.en || story.vi || "Vietnam Wedding Story",
+          altVi: story.vi || story.en || "Album ảnh cưới Việt Nam",
+        },
+      );
       e.target.value = "";
     };
 
@@ -1901,19 +1955,32 @@
 
     const handleBulkFiles = async (fileList) => {
       const targetSet = $("upload-target-set").value;
-      await runBatchPhotoUpload(fileList, slugify(story.slug).slice(0, 14), (photoId) => {
-        const entry = {
-          id: genId("ph"),
-          photo: photoId,
-          en: "",
-          vi: "",
-        };
-        if (targetSet) entry.set = targetSet;
-        story.photos.push(entry);
-        if (story.photos.length === 1) {
-          story.img = photoId;
-        }
-      });
+      const setObj =
+        targetSet && Array.isArray(story.sets) ? story.sets.find((s) => s && s.id === targetSet) : null;
+      const seoPrefix = slugify(`${story.slug || "wedding"}${targetSet ? "-" + targetSet : ""}`).slice(0, 32);
+      await runBatchPhotoUpload(
+        fileList,
+        seoPrefix,
+        (photoId) => {
+          const entry = {
+            id: genId("ph"),
+            photo: photoId,
+            en: "",
+            vi: "",
+          };
+          if (targetSet) entry.set = targetSet;
+          story.photos.push(entry);
+          if (story.photos.length === 1) {
+            story.img = photoId;
+          }
+        },
+        {
+          altEn: story.en || story.vi || "Vietnam Wedding Photography",
+          altVi: story.vi || story.en || "Chụp ảnh phóng sự cưới Việt Nam",
+          setEn: setObj ? setObj.en || "" : "",
+          setVi: setObj ? setObj.vi || setObj.en || "" : "",
+        },
+      );
     };
 
     $("album-bulk-input").onchange = async (e) => {
@@ -3065,14 +3132,22 @@
     });
 
     $("hero-upload-input").onchange = async (e) => {
-      await runBatchPhotoUpload(e.target.files, "hero", (photoId) => {
-        state.featuredPhotos.push({
-          photo: photoId,
-          en: "",
-          vi: "",
-        });
-        heroPreviewIdx = state.featuredPhotos.length - 1;
-      });
+      await runBatchPhotoUpload(
+        e.target.files,
+        "sinx-vietnam-wedding-hero",
+        (photoId) => {
+          state.featuredPhotos.push({
+            photo: photoId,
+            en: "",
+            vi: "",
+          });
+          heroPreviewIdx = state.featuredPhotos.length - 1;
+        },
+        {
+          altEn: "Vietnam Documentary Wedding & Couple Photography Saigon",
+          altVi: "Chụp ảnh phóng sự cưới & cặp đôi tại Sài Gòn, Việt Nam",
+        },
+      );
       e.target.value = "";
     };
 
@@ -4405,9 +4480,18 @@
     $("blog-upload-cover").onchange = async (e) => {
       const files = e.target.files;
       if (!files || !files.length) return;
-      await runBatchPhotoUpload([files[0]], "blog", (photoId) => {
-        post.img = photoId;
-      });
+      const blogPrefix = slugify(`${post.id || "journal"}-cover`).slice(0, 32);
+      await runBatchPhotoUpload(
+        [files[0]],
+        blogPrefix,
+        (photoId) => {
+          post.img = photoId;
+        },
+        {
+          altEn: post.en || post.vi || "Vietnam Wedding Photography Guide",
+          altVi: post.vi || post.en || "Cẩm nang chụp ảnh cưới Việt Nam",
+        },
+      );
       e.target.value = "";
     };
 

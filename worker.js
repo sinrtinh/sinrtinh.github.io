@@ -54,7 +54,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Couple Session",
     "categoryVi": "Chụp cặp đôi",
-    "photoCount": 40
+    "photoCount": 40,
+    "images": [
+      {
+        "u": "/media/photos/ben-lily-03-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-01-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-02-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-04-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-06-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-07-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-09-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-11-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-13-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-14-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-16-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-18-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-20-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-21-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-23-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-25-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-27-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-28-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-30-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-32-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-34-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-35-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — Highlights — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-37-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ben-lily-39-1600.jpg",
+        "en": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO"
+      }
+    ]
   },
   "bhuvan-chetna-saigon": {
     "title": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
@@ -67,7 +189,89 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Couple Session",
     "categoryVi": "Chụp cặp đôi",
-    "photoCount": 16
+    "photoCount": 16,
+    "images": [
+      {
+        "u": "/media/photos/bhuvan-chetna-03-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-01-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-02-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-04-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-05-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-06-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-07-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-08-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-09-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-10-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-11-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-12-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-13-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-14-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-15-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/bhuvan-chetna-16-1600.jpg",
+        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+      }
+    ]
   },
   "irfan-atikah-danang-hoian": {
     "title": "Da Nang & Hoi An Couple Session | Irfan & Atikah — SINX PHOTO",
@@ -80,7 +284,129 @@ const STORY_SEO = {
     "placeVi": "Đà Nẵng & Hội An, Việt Nam",
     "category": "Couple Session",
     "categoryVi": "Chụp cặp đôi",
-    "photoCount": 96
+    "photoCount": 96,
+    "images": [
+      {
+        "u": "/media/photos/irfan-atikah-90-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-01-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-05-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-09-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-13-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-17-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-21-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-26-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-30-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-34-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-38-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-42-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-46-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-51-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-55-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-59-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-63-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-67-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-71-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-76-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-80-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-84-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-88-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/irfan-atikah-92-1600.jpg",
+        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+      }
+    ]
   },
   "phong-thanh-saigon": {
     "title": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — SINX PHOTO",
@@ -93,7 +419,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 74
+    "photoCount": 74,
+    "images": [
+      {
+        "u": "/media/photos/phong-thanh-50-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-01-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-04-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-07-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-10-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-13-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-17-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-20-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-23-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-26-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-29-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-33-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-36-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-39-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-42-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-46-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-49-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-52-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-55-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-58-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-62-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-65-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-68-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/phong-thanh-71-1600.jpg",
+        "en": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — Tiệc tối — SINX PHOTO"
+      }
+    ]
   },
   "minh-uyen-saigon": {
     "title": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — SINX PHOTO",
@@ -106,7 +554,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 53
+    "photoCount": 53,
+    "images": [
+      {
+        "u": "/media/photos/minh-uyen-20-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-01-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-03-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-05-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-07-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Getting Ready — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-10-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-12-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-14-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-17-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-19-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-21-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-24-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-26-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-28-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-30-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-33-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-35-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-37-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-40-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-42-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-44-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Portraits — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-47-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-49-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Tiệc tối — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/minh-uyen-51-1600.jpg",
+        "en": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — Reception — SINX PHOTO",
+        "vi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — Tiệc tối — SINX PHOTO"
+      }
+    ]
   },
   "nhat-khanh-special-ceremony": {
     "title": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — SINX PHOTO",
@@ -119,7 +689,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 88
+    "photoCount": 88,
+    "images": [
+      {
+        "u": "/media/photos/nhat-khanh-75-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-01-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-04-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-08-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-12-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-16-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-20-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-23-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-27-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-31-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-35-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-39-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-43-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Portraits — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-46-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Portraits — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-50-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Portraits — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-54-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-58-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-62-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-66-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-69-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-73-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-77-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-81-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-85-1600.jpg",
+        "en": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — Nghi lễ — SINX PHOTO"
+      }
+    ]
   },
   "jack-jenna-danang": {
     "title": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — SINX PHOTO",
@@ -132,7 +824,129 @@ const STORY_SEO = {
     "placeVi": "Đà Nẵng, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 49
+    "photoCount": 49,
+    "images": [
+      {
+        "u": "/media/photos/jack-jenna-14-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-01-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-03-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-05-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-07-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-09-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chuẩn bị — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-11-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Portraits & Cocktail — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chân dung & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-13-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Portraits & Cocktail — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chân dung & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-15-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Portraits & Cocktail — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chân dung & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-18-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Portraits & Cocktail — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Chân dung & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-20-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-22-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-24-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-26-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-28-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-30-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-32-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-35-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-37-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-39-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-41-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Dinner & Lion Dance — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc biển & Múa lân — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-43-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Beach Party — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc đêm trên biển — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-45-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Beach Party — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc đêm trên biển — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/jack-jenna-47-1600.jpg",
+        "en": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — Beach Party — SINX PHOTO",
+        "vi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — Tiệc đêm trên biển — SINX PHOTO"
+      }
+    ]
   },
   "hoang-duyen-saigon": {
     "title": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — SINX PHOTO",
@@ -145,7 +959,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 131
+    "photoCount": 131,
+    "images": [
+      {
+        "u": "/media/photos/hoang-duyen-093-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-001-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-006-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-012-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-018-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-023-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-029-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-035-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Lễ gia tiên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-040-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Details & Portraits — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Chuẩn bị & Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-046-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Details & Portraits — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Chuẩn bị & Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-052-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Details & Portraits — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Chuẩn bị & Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-057-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Details & Portraits — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Chuẩn bị & Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-063-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Details & Portraits — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Chuẩn bị & Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-069-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Details & Portraits — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Chuẩn bị & Chân dung — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-075-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-080-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-086-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-092-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-097-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-103-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-109-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Ceremony — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-114-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Reception & Party — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Tiệc cưới — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-120-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Reception & Party — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Tiệc cưới — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/hoang-duyen-126-1600.jpg",
+        "en": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — Reception & Party — SINX PHOTO",
+        "vi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — Tiệc cưới — SINX PHOTO"
+      }
+    ]
   },
   "ngoc-nguyet-saigon": {
     "title": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — SINX PHOTO",
@@ -158,7 +1094,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 151
+    "photoCount": 151,
+    "images": [
+      {
+        "u": "/media/photos/ngoc-nguyet-085-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-001-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-007-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-014-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-020-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-027-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-033-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-040-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-046-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Getting Ready — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chuẩn bị & Rước dâu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-053-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-060-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-066-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-073-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-079-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-086-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-092-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-099-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-106-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Vietnamese Traditional Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Lễ Vu Quy & Tân Hôn — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-112-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Portraits & Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chân dung & Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-119-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Portraits & Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chân dung & Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-125-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Portraits & Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chân dung & Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-132-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Portraits & Ceremony — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Chân dung & Nghi lễ — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-138-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Reception & Details — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Tiệc cưới & Khoảnh khắc — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-145-1600.jpg",
+        "en": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — Reception & Details — SINX PHOTO",
+        "vi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — Tiệc cưới & Khoảnh khắc — SINX PHOTO"
+      }
+    ]
   },
   "quan-thuy-saigon": {
     "title": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — SINX PHOTO",
@@ -171,7 +1229,129 @@ const STORY_SEO = {
     "placeVi": "Sài Gòn, Việt Nam",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
-    "photoCount": 200
+    "photoCount": 200,
+    "images": [
+      {
+        "u": "/media/photos/quan-thuy-105-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-001-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Prep & Welcome — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Chuẩn bị & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-009-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Prep & Welcome — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Chuẩn bị & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-018-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Prep & Welcome — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Chuẩn bị & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-027-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Prep & Welcome — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Chuẩn bị & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-035-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Prep & Welcome — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Chuẩn bị & Đón khách — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-044-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-053-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-061-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-070-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-079-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-087-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-096-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Vows Ceremony — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Nghi lễ trao lời thề — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-114-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-122-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-131-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-140-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-148-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-157-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-166-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-174-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-183-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-192-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/quan-thuy-200-1600.jpg",
+        "en": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — Reception & Party — SINX PHOTO",
+        "vi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — Tiệc tối & Vui chơi — SINX PHOTO"
+      }
+    ]
   },
   "binh-ha-dalat": {
     "title": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
@@ -184,7 +1364,119 @@ const STORY_SEO = {
     "placeVi": "Đà Lạt, Việt Nam",
     "category": "Pre-Wedding",
     "categoryVi": "Pre-Wedding & Elopement",
-    "photoCount": 22
+    "photoCount": 22,
+    "images": [
+      {
+        "u": "/media/photos/binh-ha-06-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-01-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-02-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-03-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-04-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-05-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-07-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-08-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-09-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-10-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-11-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-12-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-13-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-14-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-15-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-16-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-17-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-18-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-19-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-20-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-21-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/binh-ha-22-1600.jpg",
+        "en": "Pre-Wedding in Dalat | Binh & Ha — Highlights — SINX PHOTO",
+        "vi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — Highlights — SINX PHOTO"
+      }
+    ]
   },
   "huy-diu-dak-nong": {
     "title": "Elopement in Dak Nong | Huy & Diu — SINX PHOTO",
@@ -197,7 +1489,129 @@ const STORY_SEO = {
     "placeVi": "Đắk Nông, Việt Nam",
     "category": "Pre-Wedding",
     "categoryVi": "Pre-Wedding & Elopement",
-    "photoCount": 74
+    "photoCount": 74,
+    "images": [
+      {
+        "u": "/media/photos/huy-diu-40-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-01-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-04-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-07-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-10-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-13-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-17-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-20-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-23-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-26-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-29-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-33-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-36-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-39-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Waterfall Vows — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Lời thề dưới thác — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-42-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-46-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-49-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-52-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-55-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-58-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-62-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-65-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Highland Meadow — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Đồi cỏ cao nguyên — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-68-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Sunset & Fireworks — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Hoàng hôn & Pháo hoa — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/huy-diu-71-1600.jpg",
+        "en": "Elopement in Dak Nong | Huy & Diu — Sunset & Fireworks — SINX PHOTO",
+        "vi": "Elopement Đắk Nông | Huy & Dịu — Hoàng hôn & Pháo hoa — SINX PHOTO"
+      }
+    ]
   },
   "monochrome-saigon": {
     "title": "35mm Analog Film Saigon | Things Words Cannot Say — SINX PHOTO",
@@ -210,7 +1624,29 @@ const STORY_SEO = {
     "placeVi": "Film 35mm & Medium Format · Sài Gòn",
     "category": "Analog Film",
     "categoryVi": "Ảnh Film 35mm",
-    "photoCount": 8
+    "photoCount": 8,
+    "images": [
+      {
+        "u": "/media/photos/saigon-balcony-1600.jpg",
+        "en": "35mm Analog Film Saigon | Things Words Cannot Say — SINX PHOTO",
+        "vi": "Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/saigon-apartment-1600.jpg",
+        "en": "Classic lines and candid gaze",
+        "vi": "Đường nét cổ điển và ánh nhìn tự nhiên"
+      },
+      {
+        "u": "/media/photos/saigon-riverside-1600.jpg",
+        "en": "Two silhouettes along the river",
+        "vi": "Hai bóng dáng nắm tay bên bờ sông"
+      },
+      {
+        "u": "/media/photos/saigon-blossoms-1600.jpg",
+        "en": "Timeless movement without distractions",
+        "vi": "Chuyển động vượt thời gian không chút phân tâm"
+      }
+    ]
   }
 };
 const BLOG_SEO = {
@@ -222,7 +1658,39 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/saigon-apartment-1600.jpg",
     "date": "2026 · Saigon",
     "bodyHtml": "<p>When planning a wedding, couples frequently hear terms like <strong>traditional photography</strong>, <strong>candid / documentary wedding photography</strong>, and <strong>editorial portraits</strong> — and it is easy to wonder which style you should pick. In truth, these are not mutually exclusive choices. Each wedding photography genre brings its own approach to composition, lighting, and the photographer’s role, serving distinct purposes within the very same wedding album.</p><p>Understanding the unique strengths of each style helps you envision the exact gallery you will receive — and plan how to blend them together harmoniously.</p><h3>1. Decoding the Main Wedding Photography Styles</h3><h4>Traditional Wedding Photography</h4><p>This genre focuses on polish, formality, and completeness. Working in a traditional approach, the photographer actively balances light, arranges tidy compositions, and offers gentle posing guidance so every beloved face appears crisp, poised, and well-framed.</p><ul><li><strong>Core value:</strong> Preserves dignified multi-generational family portraits featuring grandparents, parents, relatives, and friends standing proudly side by side — timeless keepsakes meant to be cherished across generations.</li><li><strong>Best suited for:</strong> Formal family portraits, group photographs with guests who traveled from afar, and clean front-facing records of key wedding rituals.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/nhat-khanh-40-1600.webp\" alt=\"Traditional Vietnamese multi-generational wedding family portrait by the ancestral altar in Saigon\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Traditional wedding photography preserves dignified, multi-generational family heirlooms with every loved one clearly seen — Nhat &amp; Khanh’s tea ceremony in Saigon.</figcaption></figure><h4>Candid / Documentary Wedding Photography</h4><p>Unlike posed photography, <strong>candid documentary wedding photography</strong> centers on quiet observation and real-time storytelling. The photographer keeps an unobtrusive distance and avoids interrupting or staging moments so everyone forgets the camera is even there. Once self-consciousness fades, fleeting moments emerge naturally: a mother gently smoothing an Ao Dai sleeve, a father blinking back tears beside the ancestral altar, a quiet smile right before walking down the aisle, or two hands clasping tightly beneath the dinner table.</p><ul><li><strong>Core value:</strong> Captures not just how everyone looked on your wedding day, but the genuine emotion and living atmosphere of an unrepeatable instant.</li><li><strong>Best suited for:</strong> Unscripted morning preparations, the unfolding flow of the ceremony, and honest human interactions in the spaces between rituals.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/quan-thuy-105-1600.webp\" alt=\"Candid documentary wedding moment of bride and groom walking joyfully down the garden aisle in Saigon\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Candid documentary photography captures unguarded laughter and spontaneous energy in real time — Quan &amp; Thuy’s riverside garden wedding at SOFÉ Coffee Saigon.</figcaption></figure><h4>Portrait &amp; Guided Candid Photography</h4><p>In real wedding photography, many of the most unforgettable frames live right at the intersection of thoughtful craft and spontaneous emotion. A classic example is the <strong>First Look</strong>: the photographer prepares the setting and light in advance so the frame looks clean and cinematic, while the raw reaction when you see each other unfolds 100% naturally.</p><figure class=\"blog-inline-figure\"><img src=\"/media/photos/minh-uyen-10-1600.webp\" alt=\"Guided candid First Look wedding portrait in warm candlelight at The Myst Dong Khoi Saigon\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Where gentle lighting meets honest emotion: a quiet First Look and vow moment at The Myst Dong Khoi Saigon — Minh &amp; Uyen.</figcaption></figure><h3>2. Why These Styles Complement Rather Than Compete With Each Other</h3><p>Calling candid photography “better” than traditional photography is an incomplete perspective. If an album contains only candid frames, you risk missing those poised, complete portraits with grandparents, parents, and loved ones who flew in from across the world. Conversely, if an album contains only formal posed frames, it can miss the laughter, tears, and tender gestures happening between rituals.</p><p>When you open your wedding album ten or twenty years later on a quiet afternoon, the photographs that warm your heart most almost always draw from both visual languages — combining the timeless dignity of family portraits with the living heartbeat of documentary storytelling.</p><h3>3. How to Blend These Styles If You Feel Camera-Shy</h3><p>In Saigon, most couples who meet <strong>SINX PHOTO</strong> tell us they feel shy in front of the camera. Thoughtfully combining photography genres is the easiest way to take that pressure away:</p><ul><li><strong>During rituals and moments with loved ones:</strong> Rely on quiet documentary observation. Our team works unobtrusively so you stay immersed in the moment without ever feeling forced to perform.</li><li><strong>During couple and family portraits:</strong> Lean on the gentle direction of traditional and guided portrait photography. Clear, relaxed cues on where to stand and look keep everyone comfortable, poised, and unmistakably themselves.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/ngoc-nguyet-056-1600.webp\" alt=\"Tender unposed gesture during Vietnamese tea ceremony in crimson Ao Dai in Ho Chi Minh City\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>When the camera stays quiet during sacred rituals, even camera-shy couples relax completely into genuine gestures — Ngoc &amp; Nguyet’s morning ceremony in Saigon.</figcaption></figure><h3>4. Building a Wedding Timeline That Supports Every Style</h3><p>Each style thrives under different timing and lighting conditions. A well-paced schedule gives your gallery every nuance without rushing you:</p><ul><li><strong>Protect 20–30 unhurried minutes in the morning (for candid documentary frames):</strong> A calm start before the procession gives room for real hugs, parents’ quiet advice, and honest anticipation.</li><li><strong>Set aside a dedicated 15–20 minute window for family portraits (for traditional photos):</strong> Grouping photos with elders and both sides of the family into one organized slot ensures crisp portraits without interrupting the emotional flow of the ceremony.</li><li><strong>Prioritize natural window light (elevating every style):</strong> Getting ready beside a bright window and keeping the space around the ancestral altar uncluttered gives both classic portraits and candid frames luminous depth.</li><li><strong>Pair Photography with a Documentary Wedding Film:</strong> Photography preserves expressions, glances, and family portraits as still heirlooms for decades; a <a href=\"/portfolio/videography/\">documentary wedding film</a> preserves motion alongside the real voices, blessings, and laughter of both families.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/phong-thanh-10-1600.webp\" alt=\"Calm groom getting ready beside natural window light before intimate Saigon wedding\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Soft natural window light and an unhurried morning start elevate both classic portraits and candid storytelling — Phong &amp; Thanh’s wedding in Saigon.</figcaption></figure><p>You can see how seamlessly these styles come together in our real Ho Chi Minh City galleries — from <a href=\"/portfolio/quan-thuy-saigon/\">Quan &amp; Thuy’s riverside garden wedding</a> to <a href=\"/portfolio/minh-uyen-saigon/\">Minh &amp; Uyen’s intimate celebration at The Myst Dong Khoi</a>. Whenever you are ready, <a href=\"/contact/\">share your wedding story with SINX PHOTO</a> so we can find the ideal balance of styles for your day.</p>",
-    "bodyHtmlVi": "<p>Khi lên kế hoạch cho ngày cưới, nhiều cặp đôi thường nghe nhắc đến <strong>ảnh truyền thống</strong>, <strong>ảnh phóng sự cưới (candid / documentary)</strong> hay <strong>ảnh chân dung</strong> — và dễ bối rối không biết nên chọn phong cách nào. Thực chất, đây không phải những lựa chọn loại trừ nhau. Mỗi thể loại chụp hình cưới là một cách tiếp cận riêng về bố cục, ánh sáng và vai trò của người cầm máy, phục vụ những mục đích lưu giữ khác nhau trong cùng một cuốn album.</p><p>Hiểu rõ đặc điểm của từng thể loại sẽ giúp hai bạn hình dung chính xác bộ ảnh mình nhận được và biết cách kết hợp chúng thật hài hòa.</p><h3>1. Giải mã các thể loại chụp hình cưới phổ biến</h3><h4>Chụp ảnh cưới truyền thống (Traditional Photography)</h4><p>Đây là thể loại tập trung vào tính chỉn chu, trang trọng và đầy đủ. Khi chụp theo phong cách này, nhiếp ảnh gia chủ động điều phối ánh sáng hài hòa, sắp xếp bố cục ngay ngắn và hướng dẫn tư thế nhẹ nhàng để từng gương mặt thân quen đều hiện lên rõ nét, cân đối.</p><ul><li><strong>Giá trị cốt lõi:</strong> Lưu giữ hình ảnh đại gia đình có đầy đủ ông bà, cha mẹ, họ hàng và bạn bè đứng bên nhau trang trọng — những tư liệu kỷ niệm có thể gìn giữ qua nhiều thế hệ.</li><li><strong>Phù hợp nhất khi:</strong> Chụp ảnh lưu niệm gia đình, chụp cùng khách mời đến từ xa hoặc ghi lại chính diện các nghi thức quan trọng.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/nhat-khanh-40-1600.webp\" alt=\"Ảnh cưới truyền thống đại gia đình nhiều thế hệ bên bàn thờ gia tiên tại Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Ảnh cưới truyền thống lưu giữ trọn vẹn khung hình đại gia đình có đủ mặt ông bà, cha mẹ và họ hàng hai bên — Lễ Gia Tiên của Nhật &amp; Khánh tại Sài Gòn.</figcaption></figure><h4>Chụp phóng sự cưới tự nhiên (Candid / Documentary Photography)</h4><p>Khác với lối chụp sắp đặt, <strong>phóng sự cưới</strong> là thể loại thiên về quan sát và kể chuyện theo diễn biến thực tế. Nhiếp ảnh gia giữ khoảng cách, hạn chế can thiệp hay yêu cầu tạo dáng để nhân vật quên đi sự hiện diện của ống kính. Khi lớp ngại ngùng biến mất, những khoảnh khắc thoáng qua mới lộ rõ: bàn tay mẹ khẽ vuốt lại tà áo dài, ánh mắt rưng rưng của ba bên bàn thờ gia tiên, nụ cười khẽ trước giờ bước vào lễ đường hay cái nắm tay thật chặt dưới bàn tiệc.</p><ul><li><strong>Giá trị cốt lõi:</strong> Không chỉ ghi lại ngày hôm đó mọi người trông như thế nào, mà còn gợi nhắc trọn vẹn cảm xúc và bầu không khí tại khoảnh khắc khó có thể lặp lại ấy.</li><li><strong>Phù hợp nhất khi:</strong> Ghi nhận cảm xúc hậu trường buổi sáng, diễn biến xuyên suốt buổi lễ và những tương tác chân thật giữa hai nhịp nghi thức.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/quan-thuy-105-1600.webp\" alt=\"Chụp phóng sự cưới tự nhiên khoảnh khắc cô dâu chú rể rạng rỡ giữa vòng tay người thân tại Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Ảnh phóng sự cưới tự nhiên giữ lại trọn vẹn bầu không khí vỡ òa và tiếng cười giữa vòng tay bạn bè, người thân — Đám cưới sân vườn của Quân &amp; Thủy tại SOFÉ Coffee Sài Gòn.</figcaption></figure><h4>Chụp chân dung kết hợp &amp; phong cách giao thoa (Portrait / Guided Candid)</h4><p>Thực tế trong nhiếp ảnh cưới, nhiều bức ảnh ấn tượng lại nằm ở điểm giao thoa giữa kỹ thuật sắp xếp và cảm xúc tự phát. Một ví dụ điển hình là khoảnh khắc <strong>First Look</strong>: nhiếp ảnh gia chuẩn bị trước vị trí đứng và ánh sáng hợp lý để đảm bảo chất lượng khung hình, nhưng biểu cảm vỡ òa khi hai bạn nhìn thấy nhau lại hoàn toàn diễn ra tự nhiên.</p><figure class=\"blog-inline-figure\"><img src=\"/media/photos/minh-uyen-10-1600.webp\" alt=\"Ảnh cưới chân dung kết hợp giao thoa khoảnh khắc First Look dưới ánh nến tại The Myst Đồng Khởi Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Điểm giao thoa giữa ánh sáng được chuẩn bị tinh tế và cảm xúc tự nhiên 100% trong khoảnh khắc First Look — Tiệc cưới thân mật của Minh &amp; Uyên tại The Myst Đồng Khởi.</figcaption></figure><h3>2. Vì sao các thể loại này bổ trợ thay vì đối lập nhau?</h3><p>Đánh giá ảnh tự nhiên “tốt hơn” ảnh truyền thống là một góc nhìn chưa đầy đủ. Nếu chỉ có ảnh phóng sự, bạn rất dễ thiếu đi những tấm ảnh đại gia đình ngay ngắn cùng ông bà, cha mẹ và những vị khách lặn lội từ xa tới. Ngược lại, nếu chỉ có ảnh truyền thống, cuốn album dễ thiếu mất tiếng cười và những cử chỉ yêu thương diễn ra giữa các nghi thức.</p><p>Khi mở lại album mười hay hai mươi năm sau vào một buổi chiều bình yên, những bức ảnh khiến lòng ấm lại thường đến từ cả hai ngôn ngữ thị giác này — vừa có sự trang nghiêm đầy đủ của ảnh gia đình, vừa có nhịp cảm xúc sống động của ảnh phóng sự.</p><h3>3. Cách vận dụng từng thể loại cho cặp đôi ngại ống kính</h3><p>Tại Sài Gòn, phần lớn các cặp đôi tìm đến <strong>SINX PHOTO</strong> đều chia sẻ rằng mình khá ngại máy ảnh. Việc kết hợp linh hoạt các thể loại chụp hình chính là giải pháp giúp giải quyết nỗi lo này:</p><ul><li><strong>Trong các nghi lễ và khoảnh khắc bên người thân:</strong> Áp dụng lối phóng sự quan sát. Ekip lặng lẽ làm việc để hai bạn thoải mái sống trọn với cảm xúc mà không phải gồng mình diễn xuất.</li><li><strong>Trong phần chụp chân dung cặp đôi và gia đình:</strong> Áp dụng sự hướng dẫn nhẹ nhàng của lối chụp truyền thống và chân dung. Nhờ có chỉ dẫn rõ ràng về cách đứng và ánh nhìn, không ai bị lúng túng mà vẫn lên hình trang nhã, tự nhiên và đúng với con người thật của mình.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/ngoc-nguyet-056-1600.webp\" alt=\"Khoảnh khắc tự nhiên dịu dàng của cặp đôi trong Lễ Gia Tiên khi ekip lặng lẽ quan sát tại TP.HCM\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Khi ekip lặng lẽ quan sát trong nghi lễ, ngay cả những cặp đôi ngại ống kính cũng hoàn toàn thoải mái bộc lộ cử chỉ yêu thương chân thật — Lễ Gia Tiên của Ngọc &amp; Nguyệt tại Sài Gòn.</figcaption></figure><h3>4. Sắp xếp lịch trình ngày cưới để tối ưu cho từng thể loại ảnh</h3><p>Mỗi thể loại chụp hình đòi hỏi điều kiện thời gian và ánh sáng khác nhau. Một lịch trình hợp lý sẽ giúp bộ ảnh có đầy đủ mọi sắc thái mà không gây áp lực cho cô dâu chú rể:</p><ul><li><strong>Chừa 20–30 phút thong thả buổi sáng (phục vụ ảnh phóng sự):</strong> Nhịp độ nhẹ nhàng trước giờ rước dâu tạo không gian cho những cái ôm, lời dặn dò của cha mẹ và cảm xúc tự nhiên được lắng đọng.</li><li><strong>Dành riêng 15–20 phút chụp chân dung gia đình (phục vụ ảnh truyền thống):</strong> Gom gọn việc chụp ảnh cùng ông bà và họ hàng hai bên vào một khung giờ riêng giúp mọi người lên hình chỉn chu, không làm đứt mạch cảm xúc của buổi lễ.</li><li><strong>Ưu tiên ánh sáng tự nhiên (hỗ trợ cả hai thể loại):</strong> Bố trí góc trang điểm gần cửa sổ và giữ không gian quanh bàn thờ gia tiên thoáng sáng giúp cả ảnh chân dung lẫn ảnh phóng sự đều trong trẻo, giàu chiều sâu.</li><li><strong>Kết hợp chụp ảnh và quay phim phóng sự cưới:</strong> Xét về hình thức lưu trữ, nhiếp ảnh (ảnh tĩnh) giữ lại ánh nhìn, biểu cảm và chân dung người thân qua nhiều năm; còn <a href=\"/vi/portfolio/videography/\">phim phóng sự cưới</a> (hình ảnh động kèm âm thanh) lại bảo toàn được giọng nói, lời chúc phúc và tiếng cười của cả hai gia đình.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/phong-thanh-10-1600.webp\" alt=\"Chú rể chuẩn bị buổi sáng bên khung cửa sổ đón ánh sáng tự nhiên tại đám cưới Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Ánh sáng tự nhiên bên khung cửa sổ cùng khoảng thời gian chuẩn bị thong thả buổi sáng giúp cả ảnh chân dung lẫn ảnh phóng sự đều giàu chiều sâu — Đám cưới của Phong &amp; Thanh tại Sài Gòn.</figcaption></figure><p>Bạn có thể quan sát trực quan cách các thể loại ảnh này hòa quyện với nhau trong những album cưới thực tế tại TP.HCM — từ <a href=\"/vi/portfolio/quan-thuy-saigon/\">đám cưới sân vườn ven sông của Quân &amp; Thủy</a> đến <a href=\"/vi/portfolio/minh-uyen-saigon/\">tiệc cưới thân mật của Minh &amp; Uyên tại The Myst Đồng Khởi</a>. Khi hai bạn sẵn sàng, <a href=\"/vi/contact/\">hãy kể cho SINX PHOTO nghe câu chuyện ngày cưới</a> để cùng chọn ra tỷ lệ kết hợp các phong cách phù hợp nhất với mình.</p>"
+    "bodyHtmlVi": "<p>Khi lên kế hoạch cho ngày cưới, nhiều cặp đôi thường nghe nhắc đến <strong>ảnh truyền thống</strong>, <strong>ảnh phóng sự cưới (candid / documentary)</strong> hay <strong>ảnh chân dung</strong> — và dễ bối rối không biết nên chọn phong cách nào. Thực chất, đây không phải những lựa chọn loại trừ nhau. Mỗi thể loại chụp hình cưới là một cách tiếp cận riêng về bố cục, ánh sáng và vai trò của người cầm máy, phục vụ những mục đích lưu giữ khác nhau trong cùng một cuốn album.</p><p>Hiểu rõ đặc điểm của từng thể loại sẽ giúp hai bạn hình dung chính xác bộ ảnh mình nhận được và biết cách kết hợp chúng thật hài hòa.</p><h3>1. Giải mã các thể loại chụp hình cưới phổ biến</h3><h4>Chụp ảnh cưới truyền thống (Traditional Photography)</h4><p>Đây là thể loại tập trung vào tính chỉn chu, trang trọng và đầy đủ. Khi chụp theo phong cách này, nhiếp ảnh gia chủ động điều phối ánh sáng hài hòa, sắp xếp bố cục ngay ngắn và hướng dẫn tư thế nhẹ nhàng để từng gương mặt thân quen đều hiện lên rõ nét, cân đối.</p><ul><li><strong>Giá trị cốt lõi:</strong> Lưu giữ hình ảnh đại gia đình có đầy đủ ông bà, cha mẹ, họ hàng và bạn bè đứng bên nhau trang trọng — những tư liệu kỷ niệm có thể gìn giữ qua nhiều thế hệ.</li><li><strong>Phù hợp nhất khi:</strong> Chụp ảnh lưu niệm gia đình, chụp cùng khách mời đến từ xa hoặc ghi lại chính diện các nghi thức quan trọng.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/nhat-khanh-40-1600.webp\" alt=\"Ảnh cưới truyền thống đại gia đình nhiều thế hệ bên bàn thờ gia tiên tại Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Ảnh cưới truyền thống lưu giữ trọn vẹn khung hình đại gia đình có đủ mặt ông bà, cha mẹ và họ hàng hai bên — Lễ Gia Tiên của Nhật &amp; Khánh tại Sài Gòn.</figcaption></figure><h4>Chụp phóng sự cưới tự nhiên (Candid / Documentary Photography)</h4><p>Khác với lối chụp sắp đặt, <strong>phóng sự cưới</strong> là thể loại thiên về quan sát và kể chuyện theo diễn biến thực tế. Nhiếp ảnh gia giữ khoảng cách, hạn chế can thiệp hay yêu cầu tạo dáng để nhân vật quên đi sự hiện diện của ống kính. Khi lớp ngại ngùng biến mất, những khoảnh khắc thoáng qua mới lộ rõ: bàn tay mẹ khẽ vuốt lại tà áo dài, ánh mắt rưng rưng của ba bên bàn thờ gia tiên, nụ cười khẽ trước giờ bước vào lễ đường hay cái nắm tay thật chặt dưới bàn tiệc.</p><ul><li><strong>Giá trị cốt lõi:</strong> Không chỉ ghi lại ngày hôm đó mọi người trông như thế nào, mà còn gợi nhắc trọn vẹn cảm xúc và bầu không khí tại khoảnh khắc khó có thể lặp lại ấy.</li><li><strong>Phù hợp nhất khi:</strong> Ghi nhận cảm xúc hậu trường buổi sáng, diễn biến xuyên suốt buổi lễ và những tương tác chân thật giữa hai nhịp nghi thức.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/quan-thuy-105-1600.webp\" alt=\"Chụp phóng sự cưới tự nhiên khoảnh khắc cô dâu chú rể rạng rỡ giữa vòng tay người thân tại Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Ảnh phóng sự cưới tự nhiên giữ lại trọn vẹn bầu không khí vỡ òa và tiếng cười giữa vòng tay bạn bè, người thân — Đám cưới sân vườn của Quân &amp; Thủy tại SOFÉ Coffee Sài Gòn.</figcaption></figure><h4>Chụp chân dung kết hợp &amp; phong cách giao thoa (Portrait / Guided Candid)</h4><p>Thực tế trong nhiếp ảnh cưới, nhiều bức ảnh ấn tượng lại nằm ở điểm giao thoa giữa kỹ thuật sắp xếp và cảm xúc tự phát. Một ví dụ điển hình là khoảnh khắc <strong>First Look</strong>: nhiếp ảnh gia chuẩn bị trước vị trí đứng và ánh sáng hợp lý để đảm bảo chất lượng khung hình, nhưng biểu cảm vỡ òa khi hai bạn nhìn thấy nhau lại hoàn toàn diễn ra tự nhiên.</p><figure class=\"blog-inline-figure\"><img src=\"/media/photos/minh-uyen-10-1600.webp\" alt=\"Ảnh cưới chân dung kết hợp giao thoa khoảnh khắc First Look dưới ánh nến tại The Myst Đồng Khởi Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Điểm giao thoa giữa ánh sáng được chuẩn bị tinh tế và cảm xúc tự nhiên 100% trong khoảnh khắc First Look — Tiệc cưới thân mật của Minh &amp; Uyên tại The Myst Đồng Khởi.</figcaption></figure><h3>2. Vì sao các thể loại này bổ trợ thay vì đối lập nhau?</h3><p>Đánh giá ảnh tự nhiên “tốt hơn” ảnh truyền thống là một góc nhìn chưa đầy đủ. Nếu chỉ có ảnh phóng sự, bạn rất dễ thiếu đi những tấm ảnh đại gia đình ngay ngắn cùng ông bà, cha mẹ và những vị khách lặn lội từ xa tới. Ngược lại, nếu chỉ có ảnh truyền thống, cuốn album dễ thiếu mất tiếng cười và những cử chỉ yêu thương diễn ra giữa các nghi thức.</p><p>Khi mở lại album mười hay hai mươi năm sau vào một buổi chiều bình yên, những bức ảnh khiến lòng ấm lại thường đến từ cả hai ngôn ngữ thị giác này — vừa có sự trang nghiêm đầy đủ của ảnh gia đình, vừa có nhịp cảm xúc sống động của ảnh phóng sự.</p><h3>3. Cách vận dụng từng thể loại cho cặp đôi ngại ống kính</h3><p>Tại Sài Gòn, phần lớn các cặp đôi tìm đến <strong>SINX PHOTO</strong> đều chia sẻ rằng mình khá ngại máy ảnh. Việc kết hợp linh hoạt các thể loại chụp hình chính là giải pháp giúp giải quyết nỗi lo này:</p><ul><li><strong>Trong các nghi lễ và khoảnh khắc bên người thân:</strong> Áp dụng lối phóng sự quan sát. Ekip lặng lẽ làm việc để hai bạn thoải mái sống trọn với cảm xúc mà không phải gồng mình diễn xuất.</li><li><strong>Trong phần chụp chân dung cặp đôi và gia đình:</strong> Áp dụng sự hướng dẫn nhẹ nhàng của lối chụp truyền thống và chân dung. Nhờ có chỉ dẫn rõ ràng về cách đứng và ánh nhìn, không ai bị lúng túng mà vẫn lên hình trang nhã, tự nhiên và đúng với con người thật của mình.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/ngoc-nguyet-056-1600.webp\" alt=\"Khoảnh khắc tự nhiên dịu dàng của cặp đôi trong Lễ Gia Tiên khi ekip lặng lẽ quan sát tại TP.HCM\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Khi ekip lặng lẽ quan sát trong nghi lễ, ngay cả những cặp đôi ngại ống kính cũng hoàn toàn thoải mái bộc lộ cử chỉ yêu thương chân thật — Lễ Gia Tiên của Ngọc &amp; Nguyệt tại Sài Gòn.</figcaption></figure><h3>4. Sắp xếp lịch trình ngày cưới để tối ưu cho từng thể loại ảnh</h3><p>Mỗi thể loại chụp hình đòi hỏi điều kiện thời gian và ánh sáng khác nhau. Một lịch trình hợp lý sẽ giúp bộ ảnh có đầy đủ mọi sắc thái mà không gây áp lực cho cô dâu chú rể:</p><ul><li><strong>Chừa 20–30 phút thong thả buổi sáng (phục vụ ảnh phóng sự):</strong> Nhịp độ nhẹ nhàng trước giờ rước dâu tạo không gian cho những cái ôm, lời dặn dò của cha mẹ và cảm xúc tự nhiên được lắng đọng.</li><li><strong>Dành riêng 15–20 phút chụp chân dung gia đình (phục vụ ảnh truyền thống):</strong> Gom gọn việc chụp ảnh cùng ông bà và họ hàng hai bên vào một khung giờ riêng giúp mọi người lên hình chỉn chu, không làm đứt mạch cảm xúc của buổi lễ.</li><li><strong>Ưu tiên ánh sáng tự nhiên (hỗ trợ cả hai thể loại):</strong> Bố trí góc trang điểm gần cửa sổ và giữ không gian quanh bàn thờ gia tiên thoáng sáng giúp cả ảnh chân dung lẫn ảnh phóng sự đều trong trẻo, giàu chiều sâu.</li><li><strong>Kết hợp chụp ảnh và quay phim phóng sự cưới:</strong> Xét về hình thức lưu trữ, nhiếp ảnh (ảnh tĩnh) giữ lại ánh nhìn, biểu cảm và chân dung người thân qua nhiều năm; còn <a href=\"/vi/portfolio/videography/\">phim phóng sự cưới</a> (hình ảnh động kèm âm thanh) lại bảo toàn được giọng nói, lời chúc phúc và tiếng cười của cả hai gia đình.</li></ul><figure class=\"blog-inline-figure\"><img src=\"/media/photos/phong-thanh-10-1600.webp\" alt=\"Chú rể chuẩn bị buổi sáng bên khung cửa sổ đón ánh sáng tự nhiên tại đám cưới Sài Gòn\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Ánh sáng tự nhiên bên khung cửa sổ cùng khoảng thời gian chuẩn bị thong thả buổi sáng giúp cả ảnh chân dung lẫn ảnh phóng sự đều giàu chiều sâu — Đám cưới của Phong &amp; Thanh tại Sài Gòn.</figcaption></figure><p>Bạn có thể quan sát trực quan cách các thể loại ảnh này hòa quyện với nhau trong những album cưới thực tế tại TP.HCM — từ <a href=\"/vi/portfolio/quan-thuy-saigon/\">đám cưới sân vườn ven sông của Quân &amp; Thủy</a> đến <a href=\"/vi/portfolio/minh-uyen-saigon/\">tiệc cưới thân mật của Minh &amp; Uyên tại The Myst Đồng Khởi</a>. Khi hai bạn sẵn sàng, <a href=\"/vi/contact/\">hãy kể cho SINX PHOTO nghe câu chuyện ngày cưới</a> để cùng chọn ra tỷ lệ kết hợp các phong cách phù hợp nhất với mình.</p>",
+    "images": [
+      {
+        "u": "/media/photos/saigon-apartment-1600.jpg",
+        "en": "Wedding Photography Styles Explained: Traditional, Candid Documentary & Guided Portraits — SINX PHOTO",
+        "vi": "Kinh Nghiệm Chụp Phóng Sự Cưới, Ảnh Truyền Thống & Chân Dung: Giải Mã Các Thể Loại Chụp Hình Cưới — SINX PHOTO"
+      },
+      {
+        "u": "/media/photos/nhat-khanh-40-1600.webp",
+        "en": "Traditional Vietnamese multi-generational wedding family portrait by the ancestral altar in Saigon",
+        "vi": "Ảnh cưới truyền thống đại gia đình nhiều thế hệ bên bàn thờ gia tiên tại Sài Gòn"
+      },
+      {
+        "u": "/media/photos/quan-thuy-105-1600.webp",
+        "en": "Candid documentary wedding moment of bride and groom walking joyfully down the garden aisle in Saigon",
+        "vi": "Chụp phóng sự cưới tự nhiên khoảnh khắc cô dâu chú rể rạng rỡ giữa vòng tay người thân tại Sài Gòn"
+      },
+      {
+        "u": "/media/photos/minh-uyen-10-1600.webp",
+        "en": "Guided candid First Look wedding portrait in warm candlelight at The Myst Dong Khoi Saigon",
+        "vi": "Ảnh cưới chân dung kết hợp giao thoa khoảnh khắc First Look dưới ánh nến tại The Myst Đồng Khởi Sài Gòn"
+      },
+      {
+        "u": "/media/photos/ngoc-nguyet-056-1600.webp",
+        "en": "Tender unposed gesture during Vietnamese tea ceremony in crimson Ao Dai in Ho Chi Minh City",
+        "vi": "Khoảnh khắc tự nhiên dịu dàng của cặp đôi trong Lễ Gia Tiên khi ekip lặng lẽ quan sát tại TP.HCM"
+      },
+      {
+        "u": "/media/photos/phong-thanh-10-1600.webp",
+        "en": "Calm groom getting ready beside natural window light before intimate Saigon wedding",
+        "vi": "Chú rể chuẩn bị buổi sáng bên khung cửa sổ đón ánh sáng tự nhiên tại đám cưới Sài Gòn"
+      }
+    ]
   },
   "ao-dai-saigon-guide": {
     "title": "Best Spots for an Ao Dai Photoshoot in Saigon (Ho Chi Minh City Couple Guide) | SINX PHOTO Journal",
@@ -232,7 +1700,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/saigon-blossoms-1600.jpg",
     "date": "2026 · Travel Guide",
     "bodyHtml": "<p>Few cities hold contrast as poetically as Ho Chi Minh City. Within ten minutes, you can walk beneath peeling yellow colonial balconies and quiet heritage apartment corridors in District 1, then watch silk Ao Dai catch the breeze beside the modern Saigon River skyline. For overseas couples, Viet Kieu visiting home, and newly engaged travelers, an <strong>Ao Dai photoshoot in Saigon</strong> is one of the most meaningful ways to carry a piece of Vietnam home with you.</p><h3>1. Best Time of Day for an Ao Dai Photoshoot in Ho Chi Minh City</h3><p>Saigon’s tropical sun climbs fast and street traffic builds quickly, so timing shapes the entire mood of your <strong>Ho Chi Minh City couple photoshoot</strong>:</p><ul><li><strong>Early Morning (6:15 – 8:30 AM):</strong> Our favorite window. The air is cooler, sidewalks are calm, locals are sipping iced coffee on low stools, and golden morning rays slant softly across old walls.</li><li><strong>Late Afternoon Golden Hour (3:30 – 5:30 PM):</strong> Warm, cinematic light along the Saigon River walkways, hidden alleys, and heritage façades as the city begins to glow into dusk.</li></ul><h3>2. Top Photo Spots in Saigon: Old Apartments, District 1 &amp; Cho Lon</h3><p>Instead of rushing through five crowded tourist stops, we recommend choosing <strong>1–2 thoughtfully paired photo spots in Saigon</strong> within a 2-hour walk so you can slow down and enjoy each other. Beloved backdrops include vintage District 1 apartment balconies, the yellow archways around the Central Post Office and Book Street, peaceful tree-lined colonial streets, traditional corners of District 5 (Cho Lon), and quiet riverfront paths. Take a look at <a href=\"/portfolio/ben-lily-saigon/\">Ben &amp; Lily’s Saigon Ao Dai session</a> and <a href=\"/portfolio/bhuvan-chetna-saigon/\">Bhuvan &amp; Chetna’s Ho Chi Minh City couple walk</a> for real inspiration.</p><h3>3. Ao Dai Rental in Ho Chi Minh City, Makeup &amp; Color Styling Tips</h3><ul><li><strong>Travel light with trusted Ao Dai rentals in Ho Chi Minh City:</strong> You don’t need to pack traditional attire from abroad. Once you book, SINX PHOTO connects you directly with reputable Saigon Ao Dai boutiques (covering modern silk, classic embroidered styles, and men’s tailored Ao Dai) and English-speaking makeup artists.</li><li><strong>Colors that photograph beautifully:</strong> Ivory, soft cream, muted crimson, sage, and pastel silk look timeless against Saigon’s warm ochre walls and tropical foliage.</li></ul><h3>4. Turning Your Saigon Couple Photoshoot Into an Unhurried Date (+ 35mm Film)</h3><p>More than a checklist of landmarks, a great Saigon Ao Dai session feels like a slow morning date together — pausing for iced coffee, talking quietly in shaded alleys, and letting genuine smiles appear naturally. You can also weave in a roll of genuine 35mm analog film for nostalgic grain that suits Saigon’s old streets effortlessly, with curated preview highlights delivered within 48–72 hours while you are still traveling. Explore our <a href=\"/international/\">guide for international couples</a> or <a href=\"/contact/\">message us to plan your Saigon Ao Dai walk</a>.</p>",
-    "bodyHtmlVi": "<p>Ít thành phố nào giữ được sự giao thoa đầy chất thơ như TP. Hồ Chí Minh. Chỉ trong vòng mười phút di chuyển, hai bạn có thể đi qua những hành lang chung cư cũ sơn vàng rêu phong giữa lòng Quận 1, rồi bất ngờ đứng đón gió chiều bên bờ sông Sài Gòn hiện đại. Với các cặp đôi trong nước, khách quốc tế hay Việt kiều về thăm quê, tìm đúng <strong>địa điểm chụp ảnh áo dài đẹp ở Sài Gòn</strong> sẽ giúp bộ ảnh không chỉ dừng ở vài tấm kỷ niệm — mà lưu giữ trọn vẹn hơi thở rất riêng của thành phố này.</p><h3>1. Chụp ảnh áo dài ở Sài Gòn giờ nào đẹp và ít đông nhất?</h3><p>Ánh nắng nhiệt đới và nhịp xe cộ TP.HCM lên khá nhanh, nên theo <strong>kinh nghiệm chụp ảnh áo dài Sài Gòn</strong>, chọn đúng khung giờ sẽ quyết định tới 70% chất thơ của bộ ảnh:</p><ul><li><strong>Sáng sớm (6:15 – 8:30):</strong> Khung giờ lý tưởng nhất. Không khí mát dịu, phố xá còn thưa người, hàng cà phê cóc vừa mở cửa và nắng sớm xiên nhẹ qua tán cây tạo ánh sáng trong trẻo cực kỳ nịnh da.</li><li><strong>Chiều nắng vàng (15:30 – 17:30):</strong> Ánh nắng ấm mang màu điện ảnh dọc bờ sông Sài Gòn, những con hẻm nhỏ nhiều mảng tường cũ và không gian phố cổ khi thành phố bắt đầu lên đèn.</li></ul><h3>2. Top địa điểm chụp ảnh áo dài đẹp ở TP.HCM: Chung cư cũ Quận 1, Bưu điện &amp; Chợ Lớn</h3><p>Thay vì chạy vội qua 4–5 điểm đông đúc khiến hai bạn mệt mỏi, SINX PHOTO luôn khuyên chỉ chọn <strong>1–2 bối cảnh kết nối gần nhau</strong> trong khoảng 2 giờ để thong thả dạo bước và trò chuyện. Những góc chụp ảnh áo dài TP.HCM giàu cảm xúc gồm: các dãy chung cư cũ Quận 1, khu vực Bưu điện Thành phố – Đường Sách, những con đường rợp bóng cây cổ thụ, nét kiến trúc xưa ở Quận 5 (Chợ Lớn) hay lối dạo ven sông. Bạn có thể xem qua bộ ảnh <a href=\"/vi/portfolio/ben-lily-saigon/\">Áo Dài Sài Gòn của Ben &amp; Lily</a> và <a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">bộ ảnh cặp đôi của Bhuvan &amp; Chetna</a>.</p><h3>3. Kinh nghiệm thuê áo dài Sài Gòn, trang điểm và chọn màu lên ảnh đẹp</h3><ul><li><strong>Không cần mang đồ cồng kềnh từ nước ngoài:</strong> Ngay khi chốt lịch, đội ngũ song ngữ của SINX PHOTO sẽ giới thiệu trực tiếp các tiệm thuê Áo Dài uy tín tại Sài Gòn (đủ phom Áo Dài lụa hiện đại, thêu truyền thống và Áo Dài nam) cùng chuyên viên trang điểm giao tiếp được tiếng Anh.</li><li><strong>Màu sắc lên ảnh hài hòa:</strong> Các tông trắng kem, đỏ trầm, xanh cốm, hồng phấn hoặc lụa trơn nổi bật rất dịu mắt trên nền tường vàng cũ và mảng xanh đặc trưng của Sài Gòn.</li></ul><h3>4. Gợi ý lịch trình chụp áo dài thong thả kết hợp ảnh film 35mm</h3><p>Hơn cả một danh sách điểm check-in, một buổi chụp Áo Dài đẹp nhất là khi hai bạn thực sự có một buổi hẹn hò chậm rãi giữa lòng Sài Gòn — dừng chân bên quán cà phê sáng, thong thả bước qua những con hẻm rợp bóng cây và để nụ cười tự nhiên dẫn lối. Hai bạn cũng có thể kết hợp thêm một cuộn film 35mm nguyên bản để mang lại sắc màu hoài niệm đặc trưng, kèm bộ ảnh preview chọn lọc gửi sớm trong 48–72 giờ ngay trong chuyến đi. Xem thêm <a href=\"/vi/international/\">cẩm nang dành cho khách quốc tế &amp; Việt kiều</a> hoặc <a href=\"/vi/contact/\">nhắn tin để cùng lên lịch trình chụp Áo Dài tại Sài Gòn</a>.</p>"
+    "bodyHtmlVi": "<p>Ít thành phố nào giữ được sự giao thoa đầy chất thơ như TP. Hồ Chí Minh. Chỉ trong vòng mười phút di chuyển, hai bạn có thể đi qua những hành lang chung cư cũ sơn vàng rêu phong giữa lòng Quận 1, rồi bất ngờ đứng đón gió chiều bên bờ sông Sài Gòn hiện đại. Với các cặp đôi trong nước, khách quốc tế hay Việt kiều về thăm quê, tìm đúng <strong>địa điểm chụp ảnh áo dài đẹp ở Sài Gòn</strong> sẽ giúp bộ ảnh không chỉ dừng ở vài tấm kỷ niệm — mà lưu giữ trọn vẹn hơi thở rất riêng của thành phố này.</p><h3>1. Chụp ảnh áo dài ở Sài Gòn giờ nào đẹp và ít đông nhất?</h3><p>Ánh nắng nhiệt đới và nhịp xe cộ TP.HCM lên khá nhanh, nên theo <strong>kinh nghiệm chụp ảnh áo dài Sài Gòn</strong>, chọn đúng khung giờ sẽ quyết định tới 70% chất thơ của bộ ảnh:</p><ul><li><strong>Sáng sớm (6:15 – 8:30):</strong> Khung giờ lý tưởng nhất. Không khí mát dịu, phố xá còn thưa người, hàng cà phê cóc vừa mở cửa và nắng sớm xiên nhẹ qua tán cây tạo ánh sáng trong trẻo cực kỳ nịnh da.</li><li><strong>Chiều nắng vàng (15:30 – 17:30):</strong> Ánh nắng ấm mang màu điện ảnh dọc bờ sông Sài Gòn, những con hẻm nhỏ nhiều mảng tường cũ và không gian phố cổ khi thành phố bắt đầu lên đèn.</li></ul><h3>2. Top địa điểm chụp ảnh áo dài đẹp ở TP.HCM: Chung cư cũ Quận 1, Bưu điện &amp; Chợ Lớn</h3><p>Thay vì chạy vội qua 4–5 điểm đông đúc khiến hai bạn mệt mỏi, SINX PHOTO luôn khuyên chỉ chọn <strong>1–2 bối cảnh kết nối gần nhau</strong> trong khoảng 2 giờ để thong thả dạo bước và trò chuyện. Những góc chụp ảnh áo dài TP.HCM giàu cảm xúc gồm: các dãy chung cư cũ Quận 1, khu vực Bưu điện Thành phố – Đường Sách, những con đường rợp bóng cây cổ thụ, nét kiến trúc xưa ở Quận 5 (Chợ Lớn) hay lối dạo ven sông. Bạn có thể xem qua bộ ảnh <a href=\"/vi/portfolio/ben-lily-saigon/\">Áo Dài Sài Gòn của Ben &amp; Lily</a> và <a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">bộ ảnh cặp đôi của Bhuvan &amp; Chetna</a>.</p><h3>3. Kinh nghiệm thuê áo dài Sài Gòn, trang điểm và chọn màu lên ảnh đẹp</h3><ul><li><strong>Không cần mang đồ cồng kềnh từ nước ngoài:</strong> Ngay khi chốt lịch, đội ngũ song ngữ của SINX PHOTO sẽ giới thiệu trực tiếp các tiệm thuê Áo Dài uy tín tại Sài Gòn (đủ phom Áo Dài lụa hiện đại, thêu truyền thống và Áo Dài nam) cùng chuyên viên trang điểm giao tiếp được tiếng Anh.</li><li><strong>Màu sắc lên ảnh hài hòa:</strong> Các tông trắng kem, đỏ trầm, xanh cốm, hồng phấn hoặc lụa trơn nổi bật rất dịu mắt trên nền tường vàng cũ và mảng xanh đặc trưng của Sài Gòn.</li></ul><h3>4. Gợi ý lịch trình chụp áo dài thong thả kết hợp ảnh film 35mm</h3><p>Hơn cả một danh sách điểm check-in, một buổi chụp Áo Dài đẹp nhất là khi hai bạn thực sự có một buổi hẹn hò chậm rãi giữa lòng Sài Gòn — dừng chân bên quán cà phê sáng, thong thả bước qua những con hẻm rợp bóng cây và để nụ cười tự nhiên dẫn lối. Hai bạn cũng có thể kết hợp thêm một cuộn film 35mm nguyên bản để mang lại sắc màu hoài niệm đặc trưng, kèm bộ ảnh preview chọn lọc gửi sớm trong 48–72 giờ ngay trong chuyến đi. Xem thêm <a href=\"/vi/international/\">cẩm nang dành cho khách quốc tế &amp; Việt kiều</a> hoặc <a href=\"/vi/contact/\">nhắn tin để cùng lên lịch trình chụp Áo Dài tại Sài Gòn</a>.</p>",
+    "images": [
+      {
+        "u": "/media/photos/saigon-blossoms-1600.jpg",
+        "en": "Best Spots for an Ao Dai Photoshoot in Saigon (Ho Chi Minh City Couple Guide) — SINX PHOTO",
+        "vi": "Địa Điểm Chụp Ảnh Áo Dài Đẹp Ở Sài Gòn (TP.HCM): Kinh Nghiệm & Lộ Trình Cho Cặp Đôi — SINX PHOTO"
+      }
+    ]
   },
   "black-and-white": {
     "title": "Black and White Wedding Photography: Why Timeless Monochrome & 35mm Film Feel So Emotional | SINX PHOTO Journal",
@@ -242,7 +1717,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/saigon-balcony-1600.jpg",
     "date": "2026 · Notes",
     "bodyHtml": "<p>There are certain seconds on a wedding day that feel timeless the instant they happen. A father gently squeezing his daughter’s hand behind a curtain. Incense smoke curling upward in a quiet ancestral room. A bride closing her eyes for two seconds of stillness amid a joyful crowd. When color steps aside in <strong>black and white wedding photography</strong>, nothing competes for your attention — your eye travels straight to the truth of the moment.</p><h3>1. Why Black and White Wedding Photos Never Go Out of Style</h3><p>Color grading trends shift every few seasons — moody oranges one year, cool greens the next. Yet <strong>timeless monochrome wedding photos</strong> from 1965 and frames captured in Saigon today speak the exact same visual language. Stripping away clashing venue LED lights, bright exit signs, or busy street colors reveals what actually matters: composition, gesture, light and shadow, and the unmistakable emotional bond between people.</p><h3>2. Which Wedding Moments Shine Most in Monochrome?</h3><p>At SINX PHOTO, we never convert images to monochrome randomly just to hide flaws; we choose black and white when it elevates the feeling of a frame:</p><ul><li><strong>Quiet morning anticipation:</strong> Soft window light tracing a wedding veil, an Ao Dai collar, or a calm reflection before the house fills with guests.</li><li><strong>Sacred family rituals &amp; tears:</strong> During a Vietnamese Tea Ceremony or vow exchange, monochrome deepens the tenderness of elders’ expressions and unguarded tears.</li><li><strong>Evening energy &amp; celebration:</strong> First dances, heartfelt speeches, clinking glasses, and wild dance-floor laughter feel instantly cinematic in high-contrast black and white.</li></ul><h3>3. The Timeless Soul of 35mm Black and White Film Wedding Photography</h3><p>Beyond digital monochrome, shooting real <strong>35mm black and white film wedding</strong> frames adds an organic silver-halide grain and tonal depth that software filters can only imitate. Each click of the shutter slows the rhythm down, inviting you to truly inhabit the moment. You can experience that quiet poetry in our Saigon film essay, <a href=\"/portfolio/monochrome-saigon/\">Things Words Cannot Say (35mm Analog Film)</a>, or browse our full <a href=\"/portfolio/photography/?category=film\">Analog Film gallery</a>.</p><h3>4. Balancing True-to-Life Color and Monochrome in Your Wedding Gallery</h3><p>Couples often ask: <em>“Will we miss having the photo in color?”</em> That is why every SINX PHOTO gallery blends warm, true-to-life color storytelling with carefully selected black-and-white frames — giving you the vibrancy of Vietnamese florals, red Ao Dai, and golden sunsets alongside the quiet permanence of monochrome. Explore our <a href=\"/portfolio/photography/\">full photography portfolio</a> or <a href=\"/contact/\">reach out to talk about your wedding vision</a>.</p>",
-    "bodyHtmlVi": "<p>Trong mỗi ngày cưới, luôn có những tích tắc mang cảm giác vượt thời gian ngay khoảnh khắc vừa diễn ra. Bàn tay ba khẽ siết nhẹ tay con gái sau tấm rèm cửa. Làn khói nhang bảng lảng trong phòng thờ gia tiên yên ắng. Một nhịp nhắm mắt thật khẽ của cô dâu giữa căn phòng rộn ràng tiếng cười. Khi màu sắc lùi lại phía sau trong những khung hình <strong>ảnh cưới đen trắng nghệ thuật</strong>, mọi chi tiết gây nhiễu biến mất — ánh nhìn của người xem đi thẳng vào phần chân thật nhất của cảm xúc.</p><h3>1. Vì sao ảnh cưới đen trắng nghệ thuật luôn đẹp vượt thời gian?</h3><p>Xu hướng chỉnh màu thay đổi theo từng năm — năm nay chuộng tông cam ấm, năm sau lại thích xanh lạnh. Nhưng một bộ <strong>ảnh cưới trắng đen đẹp</strong> chụp từ thập niên 60 và một khung hình chụp tại Sài Gòn hôm nay vẫn nói chung một ngôn ngữ thị giác đầy sâu lắng. Khi lược bỏ ánh đèn LED nhiều màu trong sảnh tiệc hay bảng hiệu rực rỡ ngoài phố, thứ còn lại trên ảnh chỉ là ánh sáng, bóng đổ, đường nét và sự kết nối thuần khiết giữa con người với nhau.</p><h3>2. Những khoảnh khắc ngày cưới đẹp nhất khi chụp ảnh trắng đen</h3><p>Tại <strong>SINX PHOTO</strong>, chúng tôi không bao giờ chuyển ảnh sang đen trắng một cách ngẫu nhiên; sắc độ đơn sắc chỉ được chọn khi nó thật sự nâng cảm xúc của khoảnh khắc lên một tầng sâu hơn:</p><ul><li><strong>Buổi sáng chuẩn bị tĩnh lặng:</strong> Vệt nắng xiên qua cửa sổ chạm lên khăn voan, tà áo dài hay khoảnh khắc trầm lắng trước giờ đón dâu.</li><li><strong>Nghi thức gia đình &amp; giọt nước mắt:</strong> Trong Lễ Gia Tiên hay giây phút trao lời thề nguyện, ảnh đen trắng khắc họa rõ nét từng nếp nhăn hiền hậu của ông bà và giọt nước mắt hạnh phúc của cha mẹ.</li><li><strong>Không khí vỡ òa của tiệc tối:</strong> Điệu nhảy đầu tiên, bài phát biểu xúc động, những cái ôm thật chặt và tiếng cười rạng rỡ cùng bạn bè trở nên đậm chất điện ảnh hơn bao giờ hết.</li></ul><h3>3. Chất thơ mộc mạc của chụp ảnh cưới film 35mm đen trắng</h3><p>Bên cạnh ảnh kỹ thuật số, trải nghiệm <strong>chụp ảnh cưới film 35mm</strong> đen trắng mang lại lớp hạt grain hữu cơ và dải chuyển sáng tối mềm mại mà bộ lọc kỹ thuật số khó lòng thay thế. Mỗi lần lên cò và bấm máy chậm rãi cũng là một lần cảm xúc lắng sâu hơn. Bạn có thể cảm nhận rõ nét điều này trong bộ ảnh <a href=\"/vi/portfolio/monochrome-saigon/\">Things Words Cannot Say (Film 35mm Sài Gòn)</a> hoặc xem thêm <a href=\"/vi/portfolio/photography/?category=film\">bộ sưu tập Ảnh Film 35mm</a>.</p><h3>4. Cách kết hợp hài hòa giữa ảnh màu tự nhiên và ảnh cưới trắng đen</h3><p>Nhiều cặp đôi hay băn khoăn liệu có tiếc nếu ảnh không có màu hay không. Vì vậy, mọi thư viện ảnh tại SINX PHOTO luôn kết hợp cân bằng giữa tông màu ấm chân thật — giữ trọn sắc hoa cưới, áo dài đỏ và nắng hoàng hôn — đan xen cùng những khung hình đen trắng chọn lọc giàu sức nặng cảm xúc. Hãy khám phá thêm tại <a href=\"/vi/portfolio/photography/\">bộ sưu tập Nhiếp ảnh</a> hoặc <a href=\"/vi/contact/\">nhắn tin cho chúng tôi</a> để chia sẻ phong cách hai bạn yêu thích.</p>"
+    "bodyHtmlVi": "<p>Trong mỗi ngày cưới, luôn có những tích tắc mang cảm giác vượt thời gian ngay khoảnh khắc vừa diễn ra. Bàn tay ba khẽ siết nhẹ tay con gái sau tấm rèm cửa. Làn khói nhang bảng lảng trong phòng thờ gia tiên yên ắng. Một nhịp nhắm mắt thật khẽ của cô dâu giữa căn phòng rộn ràng tiếng cười. Khi màu sắc lùi lại phía sau trong những khung hình <strong>ảnh cưới đen trắng nghệ thuật</strong>, mọi chi tiết gây nhiễu biến mất — ánh nhìn của người xem đi thẳng vào phần chân thật nhất của cảm xúc.</p><h3>1. Vì sao ảnh cưới đen trắng nghệ thuật luôn đẹp vượt thời gian?</h3><p>Xu hướng chỉnh màu thay đổi theo từng năm — năm nay chuộng tông cam ấm, năm sau lại thích xanh lạnh. Nhưng một bộ <strong>ảnh cưới trắng đen đẹp</strong> chụp từ thập niên 60 và một khung hình chụp tại Sài Gòn hôm nay vẫn nói chung một ngôn ngữ thị giác đầy sâu lắng. Khi lược bỏ ánh đèn LED nhiều màu trong sảnh tiệc hay bảng hiệu rực rỡ ngoài phố, thứ còn lại trên ảnh chỉ là ánh sáng, bóng đổ, đường nét và sự kết nối thuần khiết giữa con người với nhau.</p><h3>2. Những khoảnh khắc ngày cưới đẹp nhất khi chụp ảnh trắng đen</h3><p>Tại <strong>SINX PHOTO</strong>, chúng tôi không bao giờ chuyển ảnh sang đen trắng một cách ngẫu nhiên; sắc độ đơn sắc chỉ được chọn khi nó thật sự nâng cảm xúc của khoảnh khắc lên một tầng sâu hơn:</p><ul><li><strong>Buổi sáng chuẩn bị tĩnh lặng:</strong> Vệt nắng xiên qua cửa sổ chạm lên khăn voan, tà áo dài hay khoảnh khắc trầm lắng trước giờ đón dâu.</li><li><strong>Nghi thức gia đình &amp; giọt nước mắt:</strong> Trong Lễ Gia Tiên hay giây phút trao lời thề nguyện, ảnh đen trắng khắc họa rõ nét từng nếp nhăn hiền hậu của ông bà và giọt nước mắt hạnh phúc của cha mẹ.</li><li><strong>Không khí vỡ òa của tiệc tối:</strong> Điệu nhảy đầu tiên, bài phát biểu xúc động, những cái ôm thật chặt và tiếng cười rạng rỡ cùng bạn bè trở nên đậm chất điện ảnh hơn bao giờ hết.</li></ul><h3>3. Chất thơ mộc mạc của chụp ảnh cưới film 35mm đen trắng</h3><p>Bên cạnh ảnh kỹ thuật số, trải nghiệm <strong>chụp ảnh cưới film 35mm</strong> đen trắng mang lại lớp hạt grain hữu cơ và dải chuyển sáng tối mềm mại mà bộ lọc kỹ thuật số khó lòng thay thế. Mỗi lần lên cò và bấm máy chậm rãi cũng là một lần cảm xúc lắng sâu hơn. Bạn có thể cảm nhận rõ nét điều này trong bộ ảnh <a href=\"/vi/portfolio/monochrome-saigon/\">Things Words Cannot Say (Film 35mm Sài Gòn)</a> hoặc xem thêm <a href=\"/vi/portfolio/photography/?category=film\">bộ sưu tập Ảnh Film 35mm</a>.</p><h3>4. Cách kết hợp hài hòa giữa ảnh màu tự nhiên và ảnh cưới trắng đen</h3><p>Nhiều cặp đôi hay băn khoăn liệu có tiếc nếu ảnh không có màu hay không. Vì vậy, mọi thư viện ảnh tại SINX PHOTO luôn kết hợp cân bằng giữa tông màu ấm chân thật — giữ trọn sắc hoa cưới, áo dài đỏ và nắng hoàng hôn — đan xen cùng những khung hình đen trắng chọn lọc giàu sức nặng cảm xúc. Hãy khám phá thêm tại <a href=\"/vi/portfolio/photography/\">bộ sưu tập Nhiếp ảnh</a> hoặc <a href=\"/vi/contact/\">nhắn tin cho chúng tôi</a> để chia sẻ phong cách hai bạn yêu thích.</p>",
+    "images": [
+      {
+        "u": "/media/photos/saigon-balcony-1600.jpg",
+        "en": "Black and White Wedding Photography: Why Timeless Monochrome & 35mm Film Feel So Emotional — SINX PHOTO",
+        "vi": "Ảnh Cưới Đen Trắng Nghệ Thuật: Vì Sao Sắc Độ Trắng Đen & Film 35mm Luôn Chạm Cảm Xúc? — SINX PHOTO"
+      }
+    ]
   },
   "intimate-elopement": {
     "title": "How to Elope in Vietnam: Best Places & Intimate Wedding Guide (Da Lat, Da Nang & Phu Quoc) | SINX PHOTO Journal",
@@ -252,7 +1734,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/saigon-riverside-1600.jpg",
     "date": "2026 · Elopement",
     "bodyHtml": "<p>Wondering <strong>how to elope in Vietnam</strong> in a way that feels deeply personal? An elopement is never a “smaller” or “lesser” wedding. It is the decision to give your entire wedding day back to the two of you — whether that means standing barefoot beside the ocean at sunrise with just the sound of waves, trekking into the misty Central Highlands to read handwritten vows beneath a waterfall, or gathering twenty of your closest loved ones around one candlelit table under the stars.</p><h3>1. Best Places to Elope in Vietnam: Highlands, Beaches &amp; Hidden Gardens</h3><p>Few countries offer such cinematic variety within short domestic flights, giving couples unforgettable choices among the <strong>best places to elope in Vietnam</strong>:</p><ul><li><strong>Da Lat &amp; Dak Nong Highlands:</strong> Misty pine forests, serene mountain lakes, dramatic waterfalls, and cool highland air — see the raw freedom of <a href=\"/portfolio/huy-diu-dak-nong/\">Huy &amp; Diu’s elopement in Dak Nong</a> and <a href=\"/portfolio/binh-ha-dalat/\">Binh &amp; Ha’s misty Da Lat session</a>.</li><li><strong>Da Nang &amp; Hoi An Coastline:</strong> Private resort beaches paired with lantern-lit heritage alleys just thirty minutes apart, like <a href=\"/portfolio/jack-jenna-danang/\">Jack &amp; Jenna’s beach wedding at InterContinental Da Nang</a>.</li><li><strong>Phu Quoc &amp; Ha Long Bay:</strong> Barefoot sunset vows on quiet island sands or private wooden boats drifting past limestone cliffs.</li><li><strong>Intimate Saigon Gardens:</strong> For couples who want closeness without leaving the city, lush riverside spaces like <a href=\"/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Saigon</a> offer warmth and effortless elegance.</li></ul><h3>2. Legal Paperwork vs. Symbolic Elopement Vows in Vietnam</h3><p>Most overseas and Viet Kieu couples choose to handle civil registration quietly back home, then celebrate a deeply personal <strong>symbolic vow ceremony in Vietnam</strong>. Without paperwork constraints, you are free to exchange vows anywhere that moves you — on a cliffside, in a pine forest, or on a quiet beach — with zero stress and 100% focus on each other.</p><h3>3. How to Plan an Unhurried Vietnam Elopement Timeline</h3><p>Without a rigid 300-guest banquet schedule, your day can follow the sun instead of the clock. Start slow over morning coffee together, help each other get ready, travel unhurriedly to your ceremony spot for soft morning or golden-hour light, take twenty quiet minutes to read your private vows aloud, and end the evening with sparklers or an intimate dinner. Adding a sound-focused <a href=\"/portfolio/videography/\">elopement wedding film</a> lets you hear your vows and the wind in the trees forever.</p><h3>4. Best Weather Seasons &amp; Local Location Scouting Across Vietnam</h3><p>Planning a <strong>Vietnam elopement</strong> from afar feels effortless when you have a bilingual local team walking beside you from the first idea. SINX PHOTO helps you match the best weather windows to each region (November to April for Saigon, Da Lat &amp; Phu Quoc; February to August for Da Nang &amp; Hoi An), scout quiet hidden corners away from crowds, and shape a light-friendly timeline so all you have to do is be present with each other. <a href=\"/contact/\">Share your elopement story and dream setting with us</a>.</p>",
-    "bodyHtmlVi": "<p>Nhiều cặp đôi đang tìm hiểu <strong>Elopement Wedding là gì</strong> thường bất ngờ khi biết đây hoàn toàn không phải một đám cưới “thu nhỏ” hay “giản lược”. Elopement là lựa chọn tổ chức một <strong>đám cưới thân mật riêng tư</strong> trả trọn vẹn ngày trọng đại về đúng nghĩa cho hai bạn — có thể là hai bàn chân trần bên bờ biển lúc bình minh chỉ nghe tiếng sóng, là buổi trao lời thề nguyện viết tay giữa rừng thông mù sương và thác nước Tây Nguyên, hay một bàn tiệc dài dưới ánh nến ấm cúng bên cạnh mười đến hai mươi người thương yêu nhất cuộc đời.</p><h3>1. Những địa điểm tổ chức Elopement Wedding đẹp nhất tại Việt Nam</h3><p>Việt Nam sở hữu cảnh sắc đa dạng hiếm có chỉ cách nhau vài giờ bay hoặc chạy xe, mở ra vô vàn không gian đầy chất thơ cho những ai muốn <strong>tổ chức Elopement Wedding</strong> và <strong>chụp ảnh elopement tại Việt Nam</strong>:</p><ul><li><strong>Elopement Đà Lạt &amp; Cao nguyên Đắk Nông:</strong> Rừng thông sương sớm, mặt hồ phẳng lặng, thác nước hùng vĩ và tiết trời se lạnh lãng mạn — bạn có thể xem cảm xúc rất thật trong <a href=\"/vi/portfolio/huy-diu-dak-nong/\">bộ ảnh Elopement Đắk Nông của Huy &amp; Dịu</a> hay <a href=\"/vi/portfolio/binh-ha-dalat/\">chuyến đi Đà Lạt của Bình &amp; Hà</a>.</li><li><strong>Biển Đà Nẵng &amp; Phố cổ Hội An:</strong> Nơi bãi biển riêng tư tại resort hòa quyện cùng ánh đèn lồng phố cổ chỉ cách nhau nửa giờ di chuyển, như <a href=\"/vi/portfolio/jack-jenna-danang/\">đám cưới biển của Jack &amp; Jenna tại InterContinental Đà Nẵng</a>.</li><li><strong>Phú Quốc &amp; Vịnh Hạ Long:</strong> Hoàng hôn nhuộm vàng trên bãi cát hoang sơ hoặc khoảnh khắc trao nhẫn giữa mặt vịnh yên ả.</li><li><strong>Tiệc cưới sân vườn thân mật ngay tại Sài Gòn:</strong> Những không gian xanh ven sông như <a href=\"/vi/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Sài Gòn</a> mang lại cảm giác gần gũi, nhẹ nhàng mà vẫn vô cùng tinh tế.</li></ul><h3>2. Nghi thức trao lời thề nguyện (Symbolic Vows) nhẹ nhàng cho đám cưới riêng tư</h3><p>Đa phần các cặp đôi trẻ, Việt kiều và khách quốc tế chọn hoàn tất thủ tục đăng ký kết hôn gọn gàng trước đó, sau đó tổ chức một <strong>lễ trao lời thề nguyện biểu tượng</strong> ngay giữa thiên nhiên Việt Nam. Không áp lực nghi thức rườm rà, hai bạn được toàn quyền chọn nơi trái tim mình rung động nhất để đọc cho nhau nghe những lời hứa chân thành nhất.</p><h3>3. Kinh nghiệm lên lịch trình tổ chức Elopement Wedding theo ánh sáng đẹp</h3><p>Khi không còn phải chạy đua theo kịch bản tiệc hàng trăm bàn, ngày cưới của hai bạn sẽ đi theo nhịp của mặt trời. Bắt đầu bằng tách cà phê sáng cùng nhau, tự tay giúp nhau chỉnh trang phục, di chuyển thong thả đến điểm hẹn đón ánh nắng đẹp, dành trọn vẹn hai mươi phút tĩnh lặng đọc bức thư viết tay và khép lại bằng ánh pháo hoa que hay bữa tối ấm cúng dưới ánh đèn vàng. Kết hợp thêm <a href=\"/vi/portfolio/videography/\">quay phim elopement phóng sự</a> sẽ giúp giọng nói run run khi trao lời thề và tiếng gió rừng còn vang vọng mãi về sau.</p><h3>4. Chọn mùa thời tiết lý tưởng &amp; khảo sát địa điểm riêng tư khắp Việt Nam</h3><p>Dù hai bạn đang sống tại Việt Nam hay lên kế hoạch từ nước ngoài, đội ngũ song ngữ Anh – Việt của SINX PHOTO luôn đồng hành từ bước chọn mùa thời tiết đẹp theo từng vùng (tháng 11–4 cho Sài Gòn, Đà Lạt, Phú Quốc; tháng 2–8 cho Đà Nẵng, Hội An), khảo sát trước những góc thiên nhiên vắng người cho đến sắp xếp lịch trình đón sáng tự nhiên để hai bạn chỉ việc tận hưởng trọn vẹn ngày vui. <a href=\"/vi/contact/\">Hãy kể cho chúng tôi nghe về ước mơ elopement của hai bạn</a>.</p>"
+    "bodyHtmlVi": "<p>Nhiều cặp đôi đang tìm hiểu <strong>Elopement Wedding là gì</strong> thường bất ngờ khi biết đây hoàn toàn không phải một đám cưới “thu nhỏ” hay “giản lược”. Elopement là lựa chọn tổ chức một <strong>đám cưới thân mật riêng tư</strong> trả trọn vẹn ngày trọng đại về đúng nghĩa cho hai bạn — có thể là hai bàn chân trần bên bờ biển lúc bình minh chỉ nghe tiếng sóng, là buổi trao lời thề nguyện viết tay giữa rừng thông mù sương và thác nước Tây Nguyên, hay một bàn tiệc dài dưới ánh nến ấm cúng bên cạnh mười đến hai mươi người thương yêu nhất cuộc đời.</p><h3>1. Những địa điểm tổ chức Elopement Wedding đẹp nhất tại Việt Nam</h3><p>Việt Nam sở hữu cảnh sắc đa dạng hiếm có chỉ cách nhau vài giờ bay hoặc chạy xe, mở ra vô vàn không gian đầy chất thơ cho những ai muốn <strong>tổ chức Elopement Wedding</strong> và <strong>chụp ảnh elopement tại Việt Nam</strong>:</p><ul><li><strong>Elopement Đà Lạt &amp; Cao nguyên Đắk Nông:</strong> Rừng thông sương sớm, mặt hồ phẳng lặng, thác nước hùng vĩ và tiết trời se lạnh lãng mạn — bạn có thể xem cảm xúc rất thật trong <a href=\"/vi/portfolio/huy-diu-dak-nong/\">bộ ảnh Elopement Đắk Nông của Huy &amp; Dịu</a> hay <a href=\"/vi/portfolio/binh-ha-dalat/\">chuyến đi Đà Lạt của Bình &amp; Hà</a>.</li><li><strong>Biển Đà Nẵng &amp; Phố cổ Hội An:</strong> Nơi bãi biển riêng tư tại resort hòa quyện cùng ánh đèn lồng phố cổ chỉ cách nhau nửa giờ di chuyển, như <a href=\"/vi/portfolio/jack-jenna-danang/\">đám cưới biển của Jack &amp; Jenna tại InterContinental Đà Nẵng</a>.</li><li><strong>Phú Quốc &amp; Vịnh Hạ Long:</strong> Hoàng hôn nhuộm vàng trên bãi cát hoang sơ hoặc khoảnh khắc trao nhẫn giữa mặt vịnh yên ả.</li><li><strong>Tiệc cưới sân vườn thân mật ngay tại Sài Gòn:</strong> Những không gian xanh ven sông như <a href=\"/vi/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Sài Gòn</a> mang lại cảm giác gần gũi, nhẹ nhàng mà vẫn vô cùng tinh tế.</li></ul><h3>2. Nghi thức trao lời thề nguyện (Symbolic Vows) nhẹ nhàng cho đám cưới riêng tư</h3><p>Đa phần các cặp đôi trẻ, Việt kiều và khách quốc tế chọn hoàn tất thủ tục đăng ký kết hôn gọn gàng trước đó, sau đó tổ chức một <strong>lễ trao lời thề nguyện biểu tượng</strong> ngay giữa thiên nhiên Việt Nam. Không áp lực nghi thức rườm rà, hai bạn được toàn quyền chọn nơi trái tim mình rung động nhất để đọc cho nhau nghe những lời hứa chân thành nhất.</p><h3>3. Kinh nghiệm lên lịch trình tổ chức Elopement Wedding theo ánh sáng đẹp</h3><p>Khi không còn phải chạy đua theo kịch bản tiệc hàng trăm bàn, ngày cưới của hai bạn sẽ đi theo nhịp của mặt trời. Bắt đầu bằng tách cà phê sáng cùng nhau, tự tay giúp nhau chỉnh trang phục, di chuyển thong thả đến điểm hẹn đón ánh nắng đẹp, dành trọn vẹn hai mươi phút tĩnh lặng đọc bức thư viết tay và khép lại bằng ánh pháo hoa que hay bữa tối ấm cúng dưới ánh đèn vàng. Kết hợp thêm <a href=\"/vi/portfolio/videography/\">quay phim elopement phóng sự</a> sẽ giúp giọng nói run run khi trao lời thề và tiếng gió rừng còn vang vọng mãi về sau.</p><h3>4. Chọn mùa thời tiết lý tưởng &amp; khảo sát địa điểm riêng tư khắp Việt Nam</h3><p>Dù hai bạn đang sống tại Việt Nam hay lên kế hoạch từ nước ngoài, đội ngũ song ngữ Anh – Việt của SINX PHOTO luôn đồng hành từ bước chọn mùa thời tiết đẹp theo từng vùng (tháng 11–4 cho Sài Gòn, Đà Lạt, Phú Quốc; tháng 2–8 cho Đà Nẵng, Hội An), khảo sát trước những góc thiên nhiên vắng người cho đến sắp xếp lịch trình đón sáng tự nhiên để hai bạn chỉ việc tận hưởng trọn vẹn ngày vui. <a href=\"/vi/contact/\">Hãy kể cho chúng tôi nghe về ước mơ elopement của hai bạn</a>.</p>",
+    "images": [
+      {
+        "u": "/media/photos/saigon-riverside-1600.jpg",
+        "en": "How to Elope in Vietnam: Best Places & Intimate Wedding Guide (Da Lat, Da Nang & Phu Quoc) — SINX PHOTO",
+        "vi": "Elopement Wedding Là Gì? Kinh Nghiệm Tổ Chức Đám Cưới Riêng Tư Tại Đà Lạt, Đắk Nông & Biển Việt Nam — SINX PHOTO"
+      }
+    ]
   },
   "saigon-proposal-35mm-film-guide": {
     "title": "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon (Ho Chi Minh City) | SINX PHOTO Journal",
@@ -262,7 +1751,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/bhuvan-chetna-03-1600.jpg",
     "date": "2026 · Proposal & Film",
     "bodyHtml": "<p>Planning a surprise proposal or <strong>Ho Chi Minh City engagement photoshoot</strong> while traveling through Vietnam does not need to feel staged or stressful. With a discreet <strong>Saigon surprise proposal photographer</strong>, soft natural light, and a quiet plan over WhatsApp beforehand, your partner stays completely in the moment while every genuine reaction is documented naturally.</p><h3>1. How to Coordinate a Discreet Surprise Proposal in Saigon</h3><ul><li><strong>Pre-scouted pin &amp; backup angle:</strong> Before the day, we send you an exact Google Maps pin, photo references of where to stand for clean golden light, and a simple cue so you know where I am without looking toward the camera.</li><li><strong>Blending into the street:</strong> Using compact documentary lenses (and a quiet 35mm film camera if you choose analog), I arrive 20 minutes early so nothing feels unusual.</li><li><strong>Seamless engagement walk:</strong> Once the big “yes” happens and you take a breath together, we spend the next 60–90 minutes wandering nearby alleys, riverbanks, or cafés for relaxed engagement portraits.</li></ul><h3>2. Best Quiet Proposal &amp; Engagement Spots in Ho Chi Minh City</h3><p>Saigon moves fast, so timing matters more than anything. Aim for <strong>6:15–8:30 AM</strong> for calm heritage streets and gentle morning sun, or <strong>4:00–6:00 PM</strong> for warm riverfront sunset and glowing blue-hour city lights. Favorite settings include heritage apartment corridors in District 1 &amp; District 5, quiet Saigon River walkways, hidden flower lanes, and private rooftop terraces overlooking the skyline.</p><h3>3. Why Couples Love 35mm Film Photography in Saigon</h3><p>Many international and local couples look specifically for <strong>35mm film photography in Saigon</strong> because true film grain, soft highlights, and nostalgic color palettes match Ho Chi Minh City’s textures effortlessly. At SINX PHOTO, we can shoot a curated roll of 35mm color or black-and-white film alongside full digital coverage so you get both timeless film frames and reliable high-resolution files. Explore our <a href=\"/portfolio/photography/?category=film\">35mm Analog Film gallery</a> to see the look.</p><h3>4. Reliving the Moment With Fast 48–72 Hour Previews</h3><p>We know you will want to share the joyful news with family and close friends right away while still on your trip. Every Saigon proposal and engagement walk includes a curated set of preview highlights delivered within 48–72 hours so you can relive that big “yes” immediately. <a href=\"/contact/\">Reach out to plan your secret proposal or 35mm couple walk in Saigon</a>.</p>",
-    "bodyHtmlVi": "<p>Lên kế hoạch <strong>chụp ảnh cầu hôn bất ngờ Sài Gòn</strong> hay một bộ ảnh đính hôn giữa lòng thành phố không cần quá cầu kỳ hay gượng gạo. Chỉ cần chọn đúng góc sáng yên tĩnh và thống nhất kịch bản gọn gàng qua Zalo hoặc WhatsApp trước đó, nửa kia sẽ hoàn toàn bất ngờ trong khi từng ánh mắt và nụ cười vỡ òa đều được ghi lại chân thật.</p><h3>1. Cách phối hợp chụp ảnh cầu hôn bí mật tại Sài Gòn tự nhiên nhất</h3><ul><li><strong>Chốt điểm đứng &amp; hướng nắng trước:</strong> Trước ngày chụp, SINX PHOTO sẽ gửi tọa độ chính xác, ảnh góc đứng đón sáng đẹp nhất và một ám hiệu nhỏ tự nhiên để bạn hoàn toàn chủ động mà không cần nhìn về phía máy ảnh.</li><li><strong>Hòa mình vào không gian:</strong> Với thiết bị gọn nhẹ theo phong cách phóng sự (và máy film 35mm nếu bạn chọn chụp film), tôi luôn có mặt sớm 20 phút để buổi <strong>chụp ảnh cầu hôn bí mật TP.HCM</strong> diễn ra tự nhiên tuyệt đối.</li><li><strong>Dạo phố chụp ảnh đính hôn ngay sau đó:</strong> Sau giây phút trao nhẫn và ôm nhau đầy cảm xúc, hai bạn có thêm 60–90 phút thong thả dạo quanh những góc phố cũ, bờ sông hoặc quán cà phê đẹp gần đó để lưu lại bộ ảnh đính hôn tự nhiên.</li></ul><h3>2. Gợi ý địa điểm cầu hôn &amp; chụp ảnh đính hôn ít đông, đẹp ánh sáng ở TP.HCM</h3><p>Nhịp sống TP.HCM khá sôi động nên khung giờ chụp là yếu tố quyết định. Lý tưởng nhất là <strong>6:15–8:30 sáng</strong> để đón ánh nắng dịu và đường phố vắng người, hoặc <strong>16:00–18:00 chiều</strong> cho hoàng hôn ven sông và khoảnh khắc thành phố lên đèn. Các bối cảnh được yêu thích nhất gồm chung cư cũ Quận 1 &amp; Quận 5, lối đi ven sông Sài Gòn, những con hẻm nhỏ nhiều cây xanh và sân thượng ngắm skyline về chiều.</p><h3>3. Vì sao nhiều cặp đôi chọn chụp ảnh cặp đôi film 35mm tại Sài Gòn?</h3><p>Rất nhiều cặp đôi trong nước và khách quốc tế tìm đến <strong>chụp ảnh cặp đôi film 35mm Sài Gòn</strong> vì hạt grain mộc mạc và sắc màu hoài niệm cực kỳ hợp với kiến trúc phố thị. SINX PHOTO có thể chụp song song cuộn film 35mm màu hoặc đen trắng cùng máy số để hai bạn vừa có chất ảnh film nguyên bản, vừa yên tâm về độ sắc nét. Bạn có thể xem thêm tại <a href=\"/vi/portfolio/photography/?category=film\">bộ sưu tập Ảnh Film 35mm</a>.</p><h3>4. Chia sẻ niềm vui ngay trong chuyến đi với bộ ảnh preview 48–72 giờ</h3><p>Để hai bạn kịp chia sẻ tin vui với gia đình và bạn bè ngay khi vẫn còn đang trong chuyến đi, mỗi buổi chụp cầu hôn và cặp đôi đều được gửi sớm bộ ảnh preview chọn lọc trong vòng 48–72 giờ. <a href=\"/vi/contact/\">Nhắn tin cho SINX PHOTO</a> để cùng âm thầm chuẩn bị một khoảnh khắc bất ngờ thật trọn vẹn.</p>"
+    "bodyHtmlVi": "<p>Lên kế hoạch <strong>chụp ảnh cầu hôn bất ngờ Sài Gòn</strong> hay một bộ ảnh đính hôn giữa lòng thành phố không cần quá cầu kỳ hay gượng gạo. Chỉ cần chọn đúng góc sáng yên tĩnh và thống nhất kịch bản gọn gàng qua Zalo hoặc WhatsApp trước đó, nửa kia sẽ hoàn toàn bất ngờ trong khi từng ánh mắt và nụ cười vỡ òa đều được ghi lại chân thật.</p><h3>1. Cách phối hợp chụp ảnh cầu hôn bí mật tại Sài Gòn tự nhiên nhất</h3><ul><li><strong>Chốt điểm đứng &amp; hướng nắng trước:</strong> Trước ngày chụp, SINX PHOTO sẽ gửi tọa độ chính xác, ảnh góc đứng đón sáng đẹp nhất và một ám hiệu nhỏ tự nhiên để bạn hoàn toàn chủ động mà không cần nhìn về phía máy ảnh.</li><li><strong>Hòa mình vào không gian:</strong> Với thiết bị gọn nhẹ theo phong cách phóng sự (và máy film 35mm nếu bạn chọn chụp film), tôi luôn có mặt sớm 20 phút để buổi <strong>chụp ảnh cầu hôn bí mật TP.HCM</strong> diễn ra tự nhiên tuyệt đối.</li><li><strong>Dạo phố chụp ảnh đính hôn ngay sau đó:</strong> Sau giây phút trao nhẫn và ôm nhau đầy cảm xúc, hai bạn có thêm 60–90 phút thong thả dạo quanh những góc phố cũ, bờ sông hoặc quán cà phê đẹp gần đó để lưu lại bộ ảnh đính hôn tự nhiên.</li></ul><h3>2. Gợi ý địa điểm cầu hôn &amp; chụp ảnh đính hôn ít đông, đẹp ánh sáng ở TP.HCM</h3><p>Nhịp sống TP.HCM khá sôi động nên khung giờ chụp là yếu tố quyết định. Lý tưởng nhất là <strong>6:15–8:30 sáng</strong> để đón ánh nắng dịu và đường phố vắng người, hoặc <strong>16:00–18:00 chiều</strong> cho hoàng hôn ven sông và khoảnh khắc thành phố lên đèn. Các bối cảnh được yêu thích nhất gồm chung cư cũ Quận 1 &amp; Quận 5, lối đi ven sông Sài Gòn, những con hẻm nhỏ nhiều cây xanh và sân thượng ngắm skyline về chiều.</p><h3>3. Vì sao nhiều cặp đôi chọn chụp ảnh cặp đôi film 35mm tại Sài Gòn?</h3><p>Rất nhiều cặp đôi trong nước và khách quốc tế tìm đến <strong>chụp ảnh cặp đôi film 35mm Sài Gòn</strong> vì hạt grain mộc mạc và sắc màu hoài niệm cực kỳ hợp với kiến trúc phố thị. SINX PHOTO có thể chụp song song cuộn film 35mm màu hoặc đen trắng cùng máy số để hai bạn vừa có chất ảnh film nguyên bản, vừa yên tâm về độ sắc nét. Bạn có thể xem thêm tại <a href=\"/vi/portfolio/photography/?category=film\">bộ sưu tập Ảnh Film 35mm</a>.</p><h3>4. Chia sẻ niềm vui ngay trong chuyến đi với bộ ảnh preview 48–72 giờ</h3><p>Để hai bạn kịp chia sẻ tin vui với gia đình và bạn bè ngay khi vẫn còn đang trong chuyến đi, mỗi buổi chụp cầu hôn và cặp đôi đều được gửi sớm bộ ảnh preview chọn lọc trong vòng 48–72 giờ. <a href=\"/vi/contact/\">Nhắn tin cho SINX PHOTO</a> để cùng âm thầm chuẩn bị một khoảnh khắc bất ngờ thật trọn vẹn.</p>",
+    "images": [
+      {
+        "u": "/media/photos/bhuvan-chetna-03-1600.jpg",
+        "en": "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon (Ho Chi Minh City) — SINX PHOTO",
+        "vi": "Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn & Ảnh Film 35mm Tại Sài Gòn (TP.HCM) — SINX PHOTO"
+      }
+    ]
   },
   "vietnamese-tea-ceremony-guide": {
     "title": "Vietnamese Tea Ceremony (Lễ Gia Tiên) Step-by-Step Guide & Timeline for Overseas Couples | SINX PHOTO Journal",
@@ -272,7 +1768,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/ngoc-nguyet-085-1600.jpg",
     "date": "2026 · Wedding Guide",
     "bodyHtml": "<p>For many overseas Vietnamese (Việt Kiều) and mixed-culture couples marrying in Ho Chi Minh City, Da Nang, or across Vietnam, the morning <strong>Lễ Gia Tiên (Vietnamese Tea Ceremony)</strong> is the most emotional chapter of the entire wedding. This <strong>Vietnamese Tea Ceremony guide</strong> walks through the traditions step by step so both families feel welcomed, relaxed, and deeply connected across languages.</p><h3>1. Vietnamese Tea Ceremony Traditions Step by Step (Đám Hỏi &amp; Rước Dâu)</h3><ul><li><strong>Arrival &amp; Mâm Quả Procession:</strong> The groom’s family arrives carrying traditional lacquered gift trays (tráp lễ), greeted warmly at the doorway by the bride’s family before exchanging gifts and formal introductions.</li><li><strong>Lighting Incense at the Ancestral Altar (Lễ Gia Tiên):</strong> Together, the couple bows and offers incense to honor grandparents and ancestors — one of the quietest, most moving moments to document unobtrusively.</li><li><strong>Pouring Tea &amp; Family Blessings (Dâng Trà &amp; Trao Quà):</strong> The bride and groom serve tea to parents and elders, receiving spoken blessings, advice, and traditional gold jewelry or red envelopes (lì xì).</li><li><strong>Family Portraits &amp; Procession Send-Off (Rước Dâu):</strong> Warm multi-generational portraits with both sides before escorting the bride to the groom’s home or heading to the evening reception venue.</li></ul><h3>2. Regional Touches &amp; Combining Bride’s and Groom’s Home Rituals</h3><p><strong>Vietnamese wedding traditions</strong> carry charming regional nuances: Northern families often separate the engagement (Lễ Ăn Hỏi) and wedding procession (Lễ Rước Dâu) across different days, Southern weddings frequently combine both ceremonies seamlessly in one morning with the lighting of Dragon–Phoenix candles (đèn long phụng), and Central Vietnamese ceremonies emphasize quiet, formal family honor. For overseas couples with limited travel days, combining Đám Hỏi and Lễ Gia Tiên on one relaxed morning works beautifully.</p><h3>3. A Realistic Vietnamese Tea Ceremony Timeline for Soft Natural Light</h3><p>A comfortable home or boutique-hotel <strong>Lễ Gia Tiên timeline</strong> takes about <strong>2 to 2.5 hours</strong> (for example, 7:30–10:00 AM). Leaving a calm 20-minute window before the procession arrives lets us document your Ao Dai or royal Nhat Binh details, quiet moments with parents, and nervous smiles before the house fills with energy. If your reception follows that evening at venues like <a href=\"/portfolio/ngoc-nguyet-saigon/\">Rex Hotel Saigon</a>, <a href=\"/portfolio/phong-thanh-saigon/\">GEM Center</a>, or <a href=\"/portfolio/minh-uyen-saigon/\">The Myst Dong Khoi</a>, a midday rest keeps everyone fresh for vows and dinner.</p><h3>4. Practical Photo &amp; Film Tips for Overseas and Mixed-Culture Couples</h3><ul><li><strong>Open the windows &amp; keep clutter clear:</strong> Natural daylight beside the ancestral altar creates soft, editorial skin tones and avoids harsh ceiling-light shadows.</li><li><strong>Brief an informal translator or MC:</strong> Having a bilingual cousin or MC summarize elders’ blessings in English helps overseas guests feel deeply connected — and creates genuine laughter and tears on camera.</li><li><strong>Record the real voices:</strong> Pairing documentary photography with a sound-focused <a href=\"/portfolio/videography/\">wedding film</a> preserves your parents’ exact words and laughter for decades.</li></ul><p>At SINX PHOTO, our bilingual English–Vietnamese team guides both families gently when needed while staying quiet during sacred rituals. <a href=\"/contact/\">Share your wedding plans with us</a> for a custom tea-ceremony and reception timeline.</p>",
-    "bodyHtmlVi": "<p>Dù tổ chức tại Sài Gòn, Đà Nẵng hay bất cứ tỉnh thành nào, buổi sáng <strong>Lễ Gia Tiên</strong> luôn là phần thiêng liêng và đong đầy cảm xúc nhất của ngày cưới Việt Nam. Hiểu rõ <strong>trình tự lễ gia tiên đám cưới</strong> không chỉ giúp các cặp đôi trẻ, Việt kiều và gia đình đa văn hóa bớt bỡ ngỡ, mà còn giữ cho không khí đón dâu diễn ra ấm cúng, trôi chảy và trọn vẹn từng khoảnh khắc.</p><h3>1. Trình tự nghi thức Lễ Gia Tiên đám cưới truyền thống chi tiết từng bước</h3><ul><li><strong>Đoàn nhà trai đến &amp; trao mâm quả (Tráp lễ):</strong> Nhà trai mang sính lễ đến nhà gái đúng giờ lành, hai gia đình chào hỏi thân mật trước cổng, đại diện hai họ phát biểu xin dâu và thực hiện nghi thức trao – nhận mâm quả.</li><li><strong>Ra mắt họ hàng &amp; dâng hương bàn thờ gia tiên:</strong> Cô dâu được đón ra chào hai họ, sau đó cô dâu chú rể cùng thắp nén hương trình diện tổ tiên — khoảnh khắc lắng đọng, trang nghiêm cần sự quan sát tinh tế và tuyệt đối không làm gián đoạn.</li><li><strong>Nghi thức dâng trà, trao nhẫn &amp; tặng quà hồi môn:</strong> Hai bạn mời trà ông bà, cha mẹ và bậc trưởng bối, lắng nghe lời dặn dò đầy yêu thương cùng nghi thức trao trang sức cưới, bao lì xì chúc phúc.</li><li><strong>Chụp ảnh đại gia đình &amp; nghi thức rước dâu:</strong> Lưu lại trọn vẹn ảnh kỷ niệm nhiều thế hệ của hai bên trước khi nhà trai đón dâu về làm lễ gia tiên nhà trai hoặc di chuyển tới khách sạn chuẩn bị tiệc tối.</li></ul><h3>2. Lễ Gia Tiên nhà gái, nhà trai &amp; nét khác biệt nhẹ giữa 3 miền</h3><p>Khi tìm hiểu <strong>kinh nghiệm tổ chức lễ gia tiên</strong>, hai bạn sẽ thấy mỗi vùng miền có một nét đẹp riêng: miền Bắc thường tách <em>Lễ Ăn Hỏi</em> và <em>Lễ Rước Dâu</em> thành hai ngày khác nhau; miền Nam phổ biến kiểu gộp gọn Lễ Đính Hôn và Lễ Tân Hôn trong cùng một buổi sáng kèm nghi thức lên cặp đèn long phụng ấm cúng; còn miền Trung giữ nét gia phong trang trọng, chỉn chu. Với các cặp đôi Việt kiều hoặc đám cưới đa văn hóa quỹ thời gian ngắn, cách gộp nghi thức gọn gàng trong một buổi sáng giúp hai gia đình đều thoải mái mà vẫn giữ trọn ý nghĩa truyền thống.</p><h3>3. Lịch trình buổi sáng Lễ Gia Tiên hợp lý để đón ánh sáng đẹp</h3><p>Một buổi lễ gia tiên thong thả tại tư gia hoặc khách sạn thường kéo dài khoảng <strong>2–2,5 tiếng</strong> (ví dụ từ 7:30 đến 10:00 sáng). Dành riêng 20 phút đầu giờ trước khi đoàn nhà trai tới giúp ekip lưu giữ chi tiết Áo Dài hoặc cổ phục Nhật Bình và những khoảnh khắc lắng đọng bên ba mẹ. Nếu tối cùng ngày hai bạn đãi tiệc tại <a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Rex Hotel Sài Gòn</a>, <a href=\"/vi/portfolio/phong-thanh-saigon/\">GEM Center</a> hay <a href=\"/vi/portfolio/minh-uyen-saigon/\">The Myst Đồng Khởi</a>, khoảng nghỉ giữa trưa sẽ giúp cả hai giữ trọn năng lượng cho giờ trao lời thề và tiệc tối.</p><h3>4. Kinh nghiệm chụp ảnh &amp; quay phim Lễ Gia Tiên trọn vẹn cảm xúc</h3><ul><li><strong>Tận dụng ánh sáng tự nhiên:</strong> Mở rèm cửa sổ gần khu vực làm lễ và giữ không gian quanh bàn thờ gọn gàng giúp màu da, hoa tươi và tà Áo Dài lên hình trong trẻo nhất.</li><li><strong>Có người phiên dịch nhỏ gọn cho nhà trai/khách ngoại:</strong> Một người thân hoặc MC song ngữ tóm tắt lời dặn dò của ba mẹ sang tiếng Anh giúp khách quốc tế hòa vào cảm xúc chung và tạo nên những tràng cười, giọt nước mắt rất thật.</li><li><strong>Thu trọn âm thanh lời chúc:</strong> Kết hợp chụp phóng sự với <a href=\"/vi/portfolio/videography/\">quay phim phóng sự cưới</a> thu âm trực tiếp giúp lưu giữ nguyên vẹn giọng nói của ông bà, cha mẹ nhiều năm về sau.</li></ul><p>Đội ngũ song ngữ Anh – Việt của SINX PHOTO luôn đồng hành tinh tế, hỗ trợ điều phối nhẹ nhàng khi cần và lặng lẽ ghi lại mọi nghi thức thiêng liêng. <a href=\"/vi/contact/\">Liên hệ với chúng tôi</a> để nhận gợi ý timeline lễ gia tiên &amp; tiệc tối phù hợp nhất cho hai bạn.</p>"
+    "bodyHtmlVi": "<p>Dù tổ chức tại Sài Gòn, Đà Nẵng hay bất cứ tỉnh thành nào, buổi sáng <strong>Lễ Gia Tiên</strong> luôn là phần thiêng liêng và đong đầy cảm xúc nhất của ngày cưới Việt Nam. Hiểu rõ <strong>trình tự lễ gia tiên đám cưới</strong> không chỉ giúp các cặp đôi trẻ, Việt kiều và gia đình đa văn hóa bớt bỡ ngỡ, mà còn giữ cho không khí đón dâu diễn ra ấm cúng, trôi chảy và trọn vẹn từng khoảnh khắc.</p><h3>1. Trình tự nghi thức Lễ Gia Tiên đám cưới truyền thống chi tiết từng bước</h3><ul><li><strong>Đoàn nhà trai đến &amp; trao mâm quả (Tráp lễ):</strong> Nhà trai mang sính lễ đến nhà gái đúng giờ lành, hai gia đình chào hỏi thân mật trước cổng, đại diện hai họ phát biểu xin dâu và thực hiện nghi thức trao – nhận mâm quả.</li><li><strong>Ra mắt họ hàng &amp; dâng hương bàn thờ gia tiên:</strong> Cô dâu được đón ra chào hai họ, sau đó cô dâu chú rể cùng thắp nén hương trình diện tổ tiên — khoảnh khắc lắng đọng, trang nghiêm cần sự quan sát tinh tế và tuyệt đối không làm gián đoạn.</li><li><strong>Nghi thức dâng trà, trao nhẫn &amp; tặng quà hồi môn:</strong> Hai bạn mời trà ông bà, cha mẹ và bậc trưởng bối, lắng nghe lời dặn dò đầy yêu thương cùng nghi thức trao trang sức cưới, bao lì xì chúc phúc.</li><li><strong>Chụp ảnh đại gia đình &amp; nghi thức rước dâu:</strong> Lưu lại trọn vẹn ảnh kỷ niệm nhiều thế hệ của hai bên trước khi nhà trai đón dâu về làm lễ gia tiên nhà trai hoặc di chuyển tới khách sạn chuẩn bị tiệc tối.</li></ul><h3>2. Lễ Gia Tiên nhà gái, nhà trai &amp; nét khác biệt nhẹ giữa 3 miền</h3><p>Khi tìm hiểu <strong>kinh nghiệm tổ chức lễ gia tiên</strong>, hai bạn sẽ thấy mỗi vùng miền có một nét đẹp riêng: miền Bắc thường tách <em>Lễ Ăn Hỏi</em> và <em>Lễ Rước Dâu</em> thành hai ngày khác nhau; miền Nam phổ biến kiểu gộp gọn Lễ Đính Hôn và Lễ Tân Hôn trong cùng một buổi sáng kèm nghi thức lên cặp đèn long phụng ấm cúng; còn miền Trung giữ nét gia phong trang trọng, chỉn chu. Với các cặp đôi Việt kiều hoặc đám cưới đa văn hóa quỹ thời gian ngắn, cách gộp nghi thức gọn gàng trong một buổi sáng giúp hai gia đình đều thoải mái mà vẫn giữ trọn ý nghĩa truyền thống.</p><h3>3. Lịch trình buổi sáng Lễ Gia Tiên hợp lý để đón ánh sáng đẹp</h3><p>Một buổi lễ gia tiên thong thả tại tư gia hoặc khách sạn thường kéo dài khoảng <strong>2–2,5 tiếng</strong> (ví dụ từ 7:30 đến 10:00 sáng). Dành riêng 20 phút đầu giờ trước khi đoàn nhà trai tới giúp ekip lưu giữ chi tiết Áo Dài hoặc cổ phục Nhật Bình và những khoảnh khắc lắng đọng bên ba mẹ. Nếu tối cùng ngày hai bạn đãi tiệc tại <a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Rex Hotel Sài Gòn</a>, <a href=\"/vi/portfolio/phong-thanh-saigon/\">GEM Center</a> hay <a href=\"/vi/portfolio/minh-uyen-saigon/\">The Myst Đồng Khởi</a>, khoảng nghỉ giữa trưa sẽ giúp cả hai giữ trọn năng lượng cho giờ trao lời thề và tiệc tối.</p><h3>4. Kinh nghiệm chụp ảnh &amp; quay phim Lễ Gia Tiên trọn vẹn cảm xúc</h3><ul><li><strong>Tận dụng ánh sáng tự nhiên:</strong> Mở rèm cửa sổ gần khu vực làm lễ và giữ không gian quanh bàn thờ gọn gàng giúp màu da, hoa tươi và tà Áo Dài lên hình trong trẻo nhất.</li><li><strong>Có người phiên dịch nhỏ gọn cho nhà trai/khách ngoại:</strong> Một người thân hoặc MC song ngữ tóm tắt lời dặn dò của ba mẹ sang tiếng Anh giúp khách quốc tế hòa vào cảm xúc chung và tạo nên những tràng cười, giọt nước mắt rất thật.</li><li><strong>Thu trọn âm thanh lời chúc:</strong> Kết hợp chụp phóng sự với <a href=\"/vi/portfolio/videography/\">quay phim phóng sự cưới</a> thu âm trực tiếp giúp lưu giữ nguyên vẹn giọng nói của ông bà, cha mẹ nhiều năm về sau.</li></ul><p>Đội ngũ song ngữ Anh – Việt của SINX PHOTO luôn đồng hành tinh tế, hỗ trợ điều phối nhẹ nhàng khi cần và lặng lẽ ghi lại mọi nghi thức thiêng liêng. <a href=\"/vi/contact/\">Liên hệ với chúng tôi</a> để nhận gợi ý timeline lễ gia tiên &amp; tiệc tối phù hợp nhất cho hai bạn.</p>",
+    "images": [
+      {
+        "u": "/media/photos/ngoc-nguyet-085-1600.jpg",
+        "en": "Vietnamese Tea Ceremony (Lễ Gia Tiên) Step-by-Step Guide & Timeline for Overseas Couples — SINX PHOTO",
+        "vi": "Trình Tự Nghi Thức Lễ Gia Tiên Đám Cưới Việt Nam: Kinh Nghiệm Cho Cặp Đôi & Việt Kiều — SINX PHOTO"
+      }
+    ]
   },
   "da-nang-beach-wedding-experience": {
     "title": "Da Nang Beach Wedding Guide: Sunset Story & Tips From InterContinental Da Nang (Jack & Jenna) | SINX PHOTO Journal",
@@ -282,7 +1785,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/jack-jenna-14-1600.jpg",
     "date": "2026 · Couple Story",
     "bodyHtml": "<p>When Jack and Jenna chose the hillside cove of <strong>InterContinental Da Nang Sun Peninsula Resort</strong> for their <strong>destination wedding in Da Nang Vietnam</strong>, their only wish was simple: they wanted their families and closest friends who flew across oceans to feel like they were sharing a long, sun-warmed holiday together rather than rushing through a rigid timetable.</p><h3>1. Why Da Nang Is One of Vietnam’s Best Beach Wedding Destinations</h3><p>Unlike busier tropical islands, the coastline around Son Tra Peninsula in Da Nang feels remarkably private — lush rainforest hills rising right behind a curved bay of calm water. From <strong>February through August</strong>, Central Vietnam enjoys dry skies, gentle sea breezes, and soft golden sunsets that turn the water pale copper right when vows begin.</p><h3>2. Best Time of Day for a Da Nang Beach Wedding Ceremony</h3><p>One of the most valuable lessons in our <strong>Da Nang beach wedding guide</strong> is respecting the midday coastal sun. Jack and Jenna spent a slow, laughter-filled morning inside their ocean-view villas, pausing for quiet first-look portraits under shaded colonnades before stepping down to the sand around <strong>4:30 PM</strong>. By the time they read their handwritten vows, the glare had softened into warm amber light and nobody was squinting into the sun.</p><h3>3. Resort Planning Tips From InterContinental Da Nang</h3><ul><li><strong>Build a 20-minute sunset walk just for the two of you:</strong> Right after the ceremony hugs, slipping away along the shoreline while guests enjoy cocktail hour gives you room to breathe — and creates the most honest, wind-swept portraits of the day.</li><li><strong>Keep resort transfers simple:</strong> Choosing one resort for preparations, beach ceremony, and evening reception removes travel stress so elders and kids stay comfortable all night.</li><li><strong>Capture the ocean breeze and voices:</strong> Pairing documentary photography with natural sound recording preserves the laughter of toasts and the waves rolling behind your vows.</li></ul><h3>4. Reliving Jack &amp; Jenna’s InterContinental Da Nang Beach Wedding</h3><p>By nightfall, string lights glowed above long banquet tables, shoes came off on the sand, and two families from opposite sides of the world danced together as one. Step inside their full gallery at <a href=\"/portfolio/jack-jenna-danang/\">Beach Wedding at InterContinental Da Nang | Jack &amp; Jenna</a>, or <a href=\"/contact/\">share your own Vietnam destination wedding story with SINX PHOTO</a>.</p>",
-    "bodyHtmlVi": "<p>Khi Jack và Jenna chọn vịnh biển riêng tư tại <strong>InterContinental Đà Nẵng Sun Peninsula Resort</strong> cho đám cưới điểm đến tại Việt Nam, mong muốn lớn nhất của hai bạn thật giản dị: để gia đình và những người bạn thân đã bay nửa vòng trái đất sang chung vui cảm thấy như đang tận hưởng một kỳ nghỉ ấm áp, thong thả bên nhau chứ không phải chạy theo một lịch trình dày đặc.</p><h3>1. Vì sao Đà Nẵng là điểm đến lý tưởng cho tiệc cưới bãi biển tại Việt Nam?</h3><p>Khác với những bãi biển đông đúc, bán đảo Sơn Trà ở Đà Nẵng giữ được sự tĩnh lặng hiếm có — một bên là sườn núi rừng xanh mát, một bên là vịnh nước êm dịu mở ra chân trời. Nhờ lợi thế sân bay quốc tế thuận tiện và hệ thống resort ven biển riêng tư, <strong>tiệc cưới bãi biển Đà Nẵng</strong> luôn là lựa chọn hàng đầu của các cặp đôi trong nước lẫn khách quốc tế.</p><h3>2. Chọn mùa đẹp và khung giờ vàng cho lễ cưới ngoài trời trên bãi biển</h3><p>Theo <strong>kinh nghiệm tổ chức đám cưới biển Đà Nẵng</strong> thực tế, hai yếu tố quan trọng nhất là mùa thời tiết và nắng chiều. Từ <strong>tháng 2 đến tháng 8</strong>, miền Trung bước vào mùa nắng đẹp, ít mưa, gió biển dịu nhẹ. Để tránh nắng gắt giữa trưa, Jack và Jenna dành trọn buổi sáng thư thả trong villa nhìn ra biển, gặp nhau trong khoảnh khắc First Look lặng lẽ dưới mái hiên rợp bóng, rồi mới cùng bước xuống bãi cát vào khoảng <strong>16:30 chiều</strong>. Khi hai bạn đọc những lời thề nguyện viết tay, nắng đã dịu xuống thành tông vàng ấm ôm lấy khuôn mặt mà không khiến khách mời bị chói mắt.</p><h3>3. Kinh nghiệm thực tế từ đám cưới tại InterContinental Đà Nẵng</h3><ul><li><strong>Chừa 20 phút dạo biển riêng của hai bạn:</strong> Ngay sau nghi thức lễ, trong lúc khách mời thưởng thức tiệc cocktail, hai bạn có thể đi bộ chậm rãi dọc bờ cát — đó là lúc cảm xúc lắng lại chân thật nhất và cho ra những khung hình tự nhiên đẹp nhất ngày cưới.</li><li><strong>Tổ chức trọn vẹn trong cùng một khu resort:</strong> Gộp chung nơi chuẩn bị, bãi biển làm lễ và không gian tiệc tối giúp ông bà, cha mẹ và khách bay xa không bị mệt vì di chuyển nhiều chặng.</li><li><strong>Ghi lại tiếng sóng và giọng nói thật:</strong> Kết hợp chụp ảnh phóng sự cùng thu âm tự nhiên giúp lưu giữ trọn vẹn tiếng sóng vỗ hòa cùng tiếng cười và lời chúc phúc trong đêm tiệc.</li></ul><h3>4. Nhìn lại câu chuyện hoàng hôn của Jack &amp; Jenna tại Đà Nẵng</h3><p>Khi đêm buông xuống dưới ánh đèn vàng bên bờ biển, ai cũng tháo giày đi chân trần trên cát và hai gia đình đến từ hai phương trời đã hòa làm một trong những điệu nhảy cuối đêm. Bạn có thể xem trọn bộ ảnh tại <a href=\"/vi/portfolio/jack-jenna-danang/\">Đám cưới biển InterContinental Đà Nẵng | Jack &amp; Jenna</a>, hoặc <a href=\"/vi/contact/\">kể cho SINX PHOTO nghe câu chuyện ngày cưới sắp tới của hai bạn</a>.</p>"
+    "bodyHtmlVi": "<p>Khi Jack và Jenna chọn vịnh biển riêng tư tại <strong>InterContinental Đà Nẵng Sun Peninsula Resort</strong> cho đám cưới điểm đến tại Việt Nam, mong muốn lớn nhất của hai bạn thật giản dị: để gia đình và những người bạn thân đã bay nửa vòng trái đất sang chung vui cảm thấy như đang tận hưởng một kỳ nghỉ ấm áp, thong thả bên nhau chứ không phải chạy theo một lịch trình dày đặc.</p><h3>1. Vì sao Đà Nẵng là điểm đến lý tưởng cho tiệc cưới bãi biển tại Việt Nam?</h3><p>Khác với những bãi biển đông đúc, bán đảo Sơn Trà ở Đà Nẵng giữ được sự tĩnh lặng hiếm có — một bên là sườn núi rừng xanh mát, một bên là vịnh nước êm dịu mở ra chân trời. Nhờ lợi thế sân bay quốc tế thuận tiện và hệ thống resort ven biển riêng tư, <strong>tiệc cưới bãi biển Đà Nẵng</strong> luôn là lựa chọn hàng đầu của các cặp đôi trong nước lẫn khách quốc tế.</p><h3>2. Chọn mùa đẹp và khung giờ vàng cho lễ cưới ngoài trời trên bãi biển</h3><p>Theo <strong>kinh nghiệm tổ chức đám cưới biển Đà Nẵng</strong> thực tế, hai yếu tố quan trọng nhất là mùa thời tiết và nắng chiều. Từ <strong>tháng 2 đến tháng 8</strong>, miền Trung bước vào mùa nắng đẹp, ít mưa, gió biển dịu nhẹ. Để tránh nắng gắt giữa trưa, Jack và Jenna dành trọn buổi sáng thư thả trong villa nhìn ra biển, gặp nhau trong khoảnh khắc First Look lặng lẽ dưới mái hiên rợp bóng, rồi mới cùng bước xuống bãi cát vào khoảng <strong>16:30 chiều</strong>. Khi hai bạn đọc những lời thề nguyện viết tay, nắng đã dịu xuống thành tông vàng ấm ôm lấy khuôn mặt mà không khiến khách mời bị chói mắt.</p><h3>3. Kinh nghiệm thực tế từ đám cưới tại InterContinental Đà Nẵng</h3><ul><li><strong>Chừa 20 phút dạo biển riêng của hai bạn:</strong> Ngay sau nghi thức lễ, trong lúc khách mời thưởng thức tiệc cocktail, hai bạn có thể đi bộ chậm rãi dọc bờ cát — đó là lúc cảm xúc lắng lại chân thật nhất và cho ra những khung hình tự nhiên đẹp nhất ngày cưới.</li><li><strong>Tổ chức trọn vẹn trong cùng một khu resort:</strong> Gộp chung nơi chuẩn bị, bãi biển làm lễ và không gian tiệc tối giúp ông bà, cha mẹ và khách bay xa không bị mệt vì di chuyển nhiều chặng.</li><li><strong>Ghi lại tiếng sóng và giọng nói thật:</strong> Kết hợp chụp ảnh phóng sự cùng thu âm tự nhiên giúp lưu giữ trọn vẹn tiếng sóng vỗ hòa cùng tiếng cười và lời chúc phúc trong đêm tiệc.</li></ul><h3>4. Nhìn lại câu chuyện hoàng hôn của Jack &amp; Jenna tại Đà Nẵng</h3><p>Khi đêm buông xuống dưới ánh đèn vàng bên bờ biển, ai cũng tháo giày đi chân trần trên cát và hai gia đình đến từ hai phương trời đã hòa làm một trong những điệu nhảy cuối đêm. Bạn có thể xem trọn bộ ảnh tại <a href=\"/vi/portfolio/jack-jenna-danang/\">Đám cưới biển InterContinental Đà Nẵng | Jack &amp; Jenna</a>, hoặc <a href=\"/vi/contact/\">kể cho SINX PHOTO nghe câu chuyện ngày cưới sắp tới của hai bạn</a>.</p>",
+    "images": [
+      {
+        "u": "/media/photos/jack-jenna-14-1600.jpg",
+        "en": "Da Nang Beach Wedding Guide: Sunset Story & Tips From InterContinental Da Nang (Jack & Jenna) — SINX PHOTO",
+        "vi": "Kinh Nghiệm Tổ Chức Đám Cưới Biển Đà Nẵng Đẹp Nhất — Câu Chuyện Hoàng Hôn Của Jack & Jenna — SINX PHOTO"
+      }
+    ]
   },
   "phong-su-cuoi-vs-truyen-thong": {
     "title": "What Is Documentary Wedding Photography? Documentary vs Traditional Wedding Coverage in Vietnam | SINX PHOTO Journal",
@@ -292,7 +1802,14 @@ const BLOG_SEO = {
     "image": "https://sinxphoto.com/media/photos/quan-thuy-105-1600.jpg",
     "date": "2026 · Documentary Notes",
     "bodyHtml": "<p>When planning a wedding in Ho Chi Minh City or anywhere in Vietnam, two of the very first questions couples search are: <strong>what is documentary wedding photography (phóng sự cưới)</strong>, and how does <strong>documentary vs traditional wedding photography</strong> compare — and do you need both?</p><h3>1. What Is Documentary Wedding Photography vs. Traditional Photography?</h3><ul><li><strong>Traditional wedding photography (Chụp truyền thống):</strong> Focuses on structured, eye-level group portraits at every ritual and dining table so every relative is accounted for clearly looking into the lens — preserving dignified, timeless records that parents and elders deeply treasure.</li><li><strong>Documentary wedding photography / wedding photojournalism (Chụp phóng sự cưới):</strong> Follows the real flow of your day — your parents’ quiet glances during the tea ceremony, laughter with bridesmaids while getting ready, cinematic light during private vows, and the energy of the evening party. You do not need to pause the ceremony to pose.</li></ul><h3>2. Documentary Wedding Film (Including SDE) vs. Traditional Wedding Video</h3><ul><li><strong>Traditional wedding video:</strong> Records ceremonies and table greetings continuously in chronological order (often 45–90 minutes long) so no speech or ritual is missed.</li><li><strong>Documentary wedding film (Quay phim phóng sự cưới):</strong> Crafts an emotional 5–8 minute narrative woven from real vows, parents’ blessings, natural ambient audio, and thoughtful color grading. Many Saigon couples also add a <strong>Same Day Edit (SDE)</strong> edited live on location to screen during the evening reception.</li></ul><h3>3. Should You Choose Documentary, Traditional, or Both Styles?</h3><p>For classic Vietnamese weddings with 150+ guests at venues like <a href=\"/portfolio/hoang-duyen-saigon/\">Asiana Plaza</a>, <a href=\"/portfolio/ngoc-nguyet-saigon/\">Rex Hotel</a>, or <a href=\"/portfolio/phong-thanh-saigon/\">GEM Center</a>, booking at least <strong>2 photographers</strong> alongside your film crew lets us cover traditional family and guest portraits cleanly while keeping documentary storytelling rich and diverse from both homes. For smaller intimate garden weddings like <a href=\"/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Saigon</a> or beach weddings in Da Nang, a dedicated documentary team easily covers both heartfelt moments and relaxed family portraits.</p><h3>4. Four Practical Checks Before Choosing Your Wedding Team in Saigon</h3><ul><li>Ask to view <strong>2–3 complete wedding galleries</strong> from morning prep to late-night party, not just 10 highlight images.</li><li>Check how the team handles <strong>low-light banquet halls and candlelit receptions</strong> without flat, harsh flash.</li><li>Confirm whether your photographer and videographer work together as <strong>one coordinated team</strong> so they never block each other’s angles.</li><li>Explore <a href=\"/portfolio/videography/\">real documentary wedding films</a> and <a href=\"/contact/\">talk with SINX PHOTO</a> about your wedding timeline, guest count, and preferred blend of candid and traditional coverage.</li></ul>",
-    "bodyHtmlVi": "<p>Khi bắt đầu chuẩn bị đám cưới tại Sài Gòn hay các tỉnh thành Việt Nam, những câu hỏi được tìm kiếm nhiều nhất luôn là: <strong>phóng sự cưới là gì</strong>, cách <strong>phân biệt chụp phóng sự cưới và chụp truyền thống</strong> ra sao, và <strong>nên chụp phóng sự cưới hay truyền thống</strong> để cả hai gia đình đều hài lòng?</p><h3>1. Phóng sự cưới là gì? Phân biệt chụp ảnh phóng sự cưới và chụp truyền thống</h3><ul><li><strong>Chụp ảnh cưới truyền thống:</strong> Tập trung chụp ngay ngắn, đủ mặt tất cả quan khách theo từng nghi thức và từng bàn tiệc, mọi người nhìn thẳng ống kính — mang lại những bức ảnh đại gia đình trang trọng, rõ nét mà ông bà, cha mẹ luôn nâng niu qua nhiều thế hệ.</li><li><strong>Chụp ảnh phóng sự cưới (Documentary / Photojournalism):</strong> Kể lại câu chuyện ngày cưới bằng ngôn ngữ tự nhiên theo sát mạch cảm xúc thật suốt cả ngày — từ giây phút chuẩn bị buổi sáng, giọt nước mắt của ba mẹ trong lễ gia tiên, ánh mắt hai bạn khi đọc lời thề đến không khí bùng nổ của tiệc tối mà không phải liên tục dừng lại tạo dáng.</li></ul><h3>2. Quay phim phóng sự cưới &amp; clip SDE khác gì quay phim truyền thống?</h3><ul><li><strong>Quay phim truyền thống:</strong> Ghi lại trọn vẹn diễn biến lễ cưới và tiệc theo trình tự thời gian (thường dài 45–90 phút) để lưu trữ đầy đủ từng nghi thức.</li><li><strong>Quay phim phóng sự cưới:</strong> Dựng thành một bộ phim giàu cảm xúc dài 5–8 phút kết hợp <strong>âm thanh thật của lời thề nguyện, lời dặn dò của gia đình</strong> cùng màu phim điện ảnh. Nhiều cặp đôi tại TP.HCM còn chọn thêm <strong>SDE (Same Day Edit)</strong> — dựng nóng ngay trong ngày để phát chiếu trực tiếp vào tối tiệc.</li></ul><h3>3. Nên chụp phóng sự cưới hay truyền thống — hay kết hợp cả hai?</h3><p>Với các đám cưới đầy đủ lễ và tiệc tại trung tâm hội nghị hay khách sạn như <a href=\"/vi/portfolio/hoang-duyen-saigon/\">Asiana Plaza</a>, <a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Rex Hotel</a>, <a href=\"/vi/portfolio/phong-thanh-saigon/\">GEM Center</a>, lựa chọn trọn vẹn nhất là bố trí <strong>ít nhất 2 máy chụp</strong> (và đồng bộ ekip quay nếu có quay phim): vừa cover chỉn chu phần chụp truyền thống gia đình &amp; quan khách, vừa ghi hình song song hai nhà cho góc nhìn đa dạng và đầy đủ nội dung cảm xúc. Riêng với các buổi Lễ Gia Tiên nhỏ gọn hoặc tiệc sân vườn như <a href=\"/vi/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Sài Gòn</a>, ekip phóng sự hoàn toàn có thể linh hoạt tối ưu nhân sự gọn nhẹ nhất.</p><h3>4. 4 kinh nghiệm chọn ekip quay chụp phóng sự cưới uy tín tại TP.HCM</h3><ul><li>Xin xem <strong>2–3 bộ ảnh đầy đủ từ sáng đến tối</strong> của các đám cưới thật, thay vì chỉ xem vài tấm đẹp nhất trên mạng xã hội.</li><li>Kiểm tra chất lượng ảnh trong <strong>không gian tiệc tối, ánh nến hoặc sảnh đèn phức tạp</strong>.</li><li>Ưu tiên <strong>ekip Chụp + Quay làm việc chung thường xuyên</strong> để không che góc máy của nhau và giữ đồng nhất màu sắc.</li><li>Xem trước <a href=\"/vi/portfolio/videography/\">các phim phóng sự cưới mẫu</a> và <a href=\"/vi/contact/\">nhắn tin cho SINX PHOTO</a> để cùng trao đổi số lượng máy chụp, phong cách và lịch trình ngày cưới phù hợp nhất cho hai bạn.</li></ul>"
+    "bodyHtmlVi": "<p>Khi bắt đầu chuẩn bị đám cưới tại Sài Gòn hay các tỉnh thành Việt Nam, những câu hỏi được tìm kiếm nhiều nhất luôn là: <strong>phóng sự cưới là gì</strong>, cách <strong>phân biệt chụp phóng sự cưới và chụp truyền thống</strong> ra sao, và <strong>nên chụp phóng sự cưới hay truyền thống</strong> để cả hai gia đình đều hài lòng?</p><h3>1. Phóng sự cưới là gì? Phân biệt chụp ảnh phóng sự cưới và chụp truyền thống</h3><ul><li><strong>Chụp ảnh cưới truyền thống:</strong> Tập trung chụp ngay ngắn, đủ mặt tất cả quan khách theo từng nghi thức và từng bàn tiệc, mọi người nhìn thẳng ống kính — mang lại những bức ảnh đại gia đình trang trọng, rõ nét mà ông bà, cha mẹ luôn nâng niu qua nhiều thế hệ.</li><li><strong>Chụp ảnh phóng sự cưới (Documentary / Photojournalism):</strong> Kể lại câu chuyện ngày cưới bằng ngôn ngữ tự nhiên theo sát mạch cảm xúc thật suốt cả ngày — từ giây phút chuẩn bị buổi sáng, giọt nước mắt của ba mẹ trong lễ gia tiên, ánh mắt hai bạn khi đọc lời thề đến không khí bùng nổ của tiệc tối mà không phải liên tục dừng lại tạo dáng.</li></ul><h3>2. Quay phim phóng sự cưới &amp; clip SDE khác gì quay phim truyền thống?</h3><ul><li><strong>Quay phim truyền thống:</strong> Ghi lại trọn vẹn diễn biến lễ cưới và tiệc theo trình tự thời gian (thường dài 45–90 phút) để lưu trữ đầy đủ từng nghi thức.</li><li><strong>Quay phim phóng sự cưới:</strong> Dựng thành một bộ phim giàu cảm xúc dài 5–8 phút kết hợp <strong>âm thanh thật của lời thề nguyện, lời dặn dò của gia đình</strong> cùng màu phim điện ảnh. Nhiều cặp đôi tại TP.HCM còn chọn thêm <strong>SDE (Same Day Edit)</strong> — dựng nóng ngay trong ngày để phát chiếu trực tiếp vào tối tiệc.</li></ul><h3>3. Nên chụp phóng sự cưới hay truyền thống — hay kết hợp cả hai?</h3><p>Với các đám cưới đầy đủ lễ và tiệc tại trung tâm hội nghị hay khách sạn như <a href=\"/vi/portfolio/hoang-duyen-saigon/\">Asiana Plaza</a>, <a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Rex Hotel</a>, <a href=\"/vi/portfolio/phong-thanh-saigon/\">GEM Center</a>, lựa chọn trọn vẹn nhất là bố trí <strong>ít nhất 2 máy chụp</strong> (và đồng bộ ekip quay nếu có quay phim): vừa cover chỉn chu phần chụp truyền thống gia đình &amp; quan khách, vừa ghi hình song song hai nhà cho góc nhìn đa dạng và đầy đủ nội dung cảm xúc. Riêng với các buổi Lễ Gia Tiên nhỏ gọn hoặc tiệc sân vườn như <a href=\"/vi/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Sài Gòn</a>, ekip phóng sự hoàn toàn có thể linh hoạt tối ưu nhân sự gọn nhẹ nhất.</p><h3>4. 4 kinh nghiệm chọn ekip quay chụp phóng sự cưới uy tín tại TP.HCM</h3><ul><li>Xin xem <strong>2–3 bộ ảnh đầy đủ từ sáng đến tối</strong> của các đám cưới thật, thay vì chỉ xem vài tấm đẹp nhất trên mạng xã hội.</li><li>Kiểm tra chất lượng ảnh trong <strong>không gian tiệc tối, ánh nến hoặc sảnh đèn phức tạp</strong>.</li><li>Ưu tiên <strong>ekip Chụp + Quay làm việc chung thường xuyên</strong> để không che góc máy của nhau và giữ đồng nhất màu sắc.</li><li>Xem trước <a href=\"/vi/portfolio/videography/\">các phim phóng sự cưới mẫu</a> và <a href=\"/vi/contact/\">nhắn tin cho SINX PHOTO</a> để cùng trao đổi số lượng máy chụp, phong cách và lịch trình ngày cưới phù hợp nhất cho hai bạn.</li></ul>",
+    "images": [
+      {
+        "u": "/media/photos/quan-thuy-105-1600.jpg",
+        "en": "What Is Documentary Wedding Photography? Documentary vs Traditional Wedding Coverage in Vietnam — SINX PHOTO",
+        "vi": "Phóng Sự Cưới Là Gì? Phân Biệt Chụp & Quay Phóng Sự Cưới Với Truyền Thống Chi Tiết Nhất — SINX PHOTO"
+      }
+    ]
   }
 };
 const ROUTE_SEO_VI = {
@@ -1342,6 +2859,96 @@ function resolveSeoImage(photos, imgKey, fallbackImg) {
   return fallbackImg || "https://sinxphoto.com/assets/og-cover.jpg";
 }
 
+function toFullMediaUrl(u) {
+  const s = String(u || "").trim();
+  if (!s) return "";
+  if (/^https?:\/\//i.test(s)) return s;
+  return `https://sinxphoto.com${s.startsWith("/") ? s : "/" + s}`;
+}
+
+function collectLiveStoryImages(s, photos, titleEnBase, titleViBase, fallbackImages, maxImages = 28) {
+  const out = [];
+  const seen = new Set();
+  const setsById = new Map((Array.isArray(s.sets) ? s.sets : []).filter(Boolean).map((st) => [st.id, st]));
+  const isGeneric = (t) => !t || /^((img|dsc|dsf|pxl|_?mg|photo|image|sinx)[\s_-]*\d+|sinx photo)$/i.test(t);
+  const pushKey = (photoKey, setId, customEn, customVi) => {
+    const p = photos && photoKey && photos[photoKey];
+    if (!p || !p.base) return;
+    const url = resolveSeoImage(photos, photoKey, "");
+    if (!url || seen.has(url)) return;
+    seen.add(url);
+    const setObj = setId ? setsById.get(setId) : null;
+    const setEn = setObj ? stripHtmlTags(setObj.en || "") : "";
+    const setVi = setObj ? stripHtmlTags(setObj.vi || setObj.en || "") : "";
+    const metaEn = stripHtmlTags(p.altEn || "");
+    const metaVi = stripHtmlTags(p.altVi || "");
+    const en =
+      stripHtmlTags(customEn || "") ||
+      (!isGeneric(metaEn) && metaEn.length > 24 ? metaEn : [titleEnBase, setEn, "SINX PHOTO"].filter(Boolean).join(" — "));
+    const vi =
+      stripHtmlTags(customVi || "") ||
+      (!isGeneric(metaVi) && metaVi.length > 24 ? metaVi : [titleViBase, setVi, "SINX PHOTO"].filter(Boolean).join(" — "));
+    out.push({ u: url.replace(/^https:\/\/sinxphoto\.com/, ""), en, vi });
+  };
+  if (s.img) pushKey(s.img, "", "", "");
+  const list = Array.isArray(s.photos) ? s.photos : [];
+  if (list.length) {
+    const remaining = Math.max(0, maxImages - out.length);
+    const step = list.length > remaining && remaining > 0 ? list.length / remaining : 1;
+    for (let i = 0; out.length < maxImages && i < list.length; i += step) {
+      const ph = list[Math.floor(i)];
+      if (!ph || !ph.photo) continue;
+      pushKey(ph.photo, ph.set || "", ph.en || "", ph.vi || "");
+    }
+  }
+  if (!out.length && Array.isArray(fallbackImages)) return fallbackImages;
+  return out;
+}
+
+function collectLiveBlogImages(b, coverUrl, titleEnBase, titleViBase, fallbackImages) {
+  const out = [];
+  const seen = new Set();
+  const pushImg = (url, en, vi) => {
+    const full = toFullMediaUrl(url);
+    if (!full || seen.has(full)) return;
+    seen.add(full);
+    out.push({
+      u: full.replace(/^https:\/\/sinxphoto\.com/, ""),
+      en: en || `${titleEnBase} — SINX PHOTO`,
+      vi: vi || `${titleViBase} — SINX PHOTO`,
+    });
+  };
+  if (coverUrl) pushImg(coverUrl, `${titleEnBase} — SINX PHOTO`, `${titleViBase} — SINX PHOTO`);
+  const scanBlocks = (blocks, isVi) => {
+    const arr = Array.isArray(blocks) ? blocks : blocks ? [blocks] : [];
+    for (const raw of arr) {
+      const s = String(raw || "");
+      const matches = s.matchAll(/<img\b[^>]*>/gi);
+      for (const m of matches) {
+        const tag = m[0];
+        const srcM = tag.match(/\bsrc="([^"]+)"/i);
+        if (!srcM) continue;
+        const rawSrc = srcM[1].trim();
+        if (!/^(\/(media|assets)\/|https:\/\/sinxphoto\.com\/)/i.test(rawSrc)) continue;
+        const full = toFullMediaUrl(rawSrc);
+        const altM = tag.match(/\balt="([^"]*)"/i);
+        const alt = altM ? stripHtmlTags(altM[1]) : "";
+        const existing = out.find((x) => toFullMediaUrl(x.u) === full);
+        if (existing) {
+          if (isVi && alt) existing.vi = alt;
+          if (!isVi && alt) existing.en = alt;
+        } else {
+          pushImg(full, isVi ? "" : alt, isVi ? alt : "");
+        }
+      }
+    }
+  };
+  scanBlocks(b.bodyEn, false);
+  scanBlocks(b.bodyVi, true);
+  if (!out.length && Array.isArray(fallbackImages)) return fallbackImages;
+  return out;
+}
+
 function storyRecordToSeo(s, photos, fallbackSeo) {
   const slug = String(s.slug || "").trim().toLowerCase();
   const titleEnBase = stripHtmlTags(s.en || s.vi || slug);
@@ -1368,6 +2975,14 @@ function storyRecordToSeo(s, photos, fallbackSeo) {
     category: catEn,
     categoryVi: catVi,
     photoCount: Array.isArray(s.photos) ? s.photos.length : (fallbackSeo && fallbackSeo.photoCount) || 0,
+    images: collectLiveStoryImages(
+      s,
+      photos,
+      titleEnBase,
+      titleViBase,
+      fallbackSeo && fallbackSeo.images,
+      28,
+    ),
   };
 }
 
@@ -1383,15 +2998,17 @@ function blogRecordToSeo(b, photos, fallbackSeo) {
     b.dv || `${titleViBase} — cẩm nang chụp ảnh cưới và câu chuyện thực tế từ SINX PHOTO Sài Gòn.`,
     158,
   );
+  const coverImage = resolveSeoImage(photos, b.img, fallbackSeo && fallbackSeo.image);
   return {
     title: `${titleEnBase} | SINX PHOTO Journal`,
     titleVi: `${titleViBase} | Cẩm nang SINX PHOTO`,
     desc: descEn,
     descVi,
-    image: resolveSeoImage(photos, b.img, fallbackSeo && fallbackSeo.image),
+    image: coverImage,
     date: stripHtmlTags(b.date || ""),
     bodyHtml: renderLiveBlogBlocks(b.bodyEn),
     bodyHtmlVi: renderLiveBlogBlocks(b.bodyVi),
+    images: collectLiveBlogImages(b, coverImage, titleEnBase, titleViBase, fallbackSeo && fallbackSeo.images),
   };
 }
 
@@ -1487,6 +3104,58 @@ function enUrlToViUrl(enUrl) {
   return String(enUrl || "").replace(/^https:\/\/sinxphoto\.com(\/|$)/, "https://sinxphoto.com/vi/");
 }
 
+function collectHeroSitemapImages(liveData) {
+  const photos = (liveData && liveData.photos) || null;
+  const featured =
+    liveData && Array.isArray(liveData.featuredPhotos) && liveData.featuredPhotos.length
+      ? liveData.featuredPhotos
+      : null;
+  const out = [];
+  const seen = new Set();
+  if (featured && photos) {
+    for (const f of featured) {
+      const u = resolveSeoImage(photos, f && f.photo, "");
+      if (!u || seen.has(u)) continue;
+      seen.add(u);
+      out.push({
+        u: u.replace(/^https:\/\/sinxphoto\.com/, ""),
+        en: stripHtmlTags((f && f.en) || "") || "Vietnam Documentary Wedding & Couple Photography — SINX PHOTO Saigon",
+        vi: stripHtmlTags((f && f.vi) || "") || "Chụp ảnh phóng sự cưới & cặp đôi tại Sài Gòn, Việt Nam — SINX PHOTO",
+      });
+    }
+  }
+  if (!out.length) {
+    for (let i = 1; i <= 8; i++) {
+      const n = String(i).padStart(2, "0");
+      out.push({
+        u: `/media/photos/hero-cover-${n}-1600.jpg`,
+        en: "Vietnam Documentary Wedding & Couple Photography — SINX PHOTO Saigon",
+        vi: "Chụp ảnh phóng sự cưới & cặp đôi tại Sài Gòn, Việt Nam — SINX PHOTO",
+      });
+    }
+  }
+  return out;
+}
+
+function buildSitemapImageXml(images, isVi) {
+  if (!Array.isArray(images) || !images.length) return "";
+  return images
+    .map((im) => {
+      const fullUrl = toFullMediaUrl(im.u || im.url);
+      if (!fullUrl) return "";
+      const label = (isVi ? im.vi || im.en : im.en || im.vi) || "SINX PHOTO";
+      return (
+        `\n    <image:image>` +
+        `\n      <image:loc>${xmlEsc(fullUrl)}</image:loc>` +
+        `\n      <image:title>${xmlEsc(label)}</image:title>` +
+        `\n      <image:caption>${xmlEsc(label)}</image:caption>` +
+        `\n    </image:image>`
+      );
+    })
+    .filter(Boolean)
+    .join("");
+}
+
 async function handleDynamicSitemap(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") {
     return new Response("Method Not Allowed", { status: 405, headers: { Allow: "GET, HEAD" } });
@@ -1494,27 +3163,50 @@ async function handleDynamicSitemap(request, env) {
   const live = await getLiveSiteData(env);
   const storiesMap = getMergedStoriesSeo(live.data);
   const blogsMap = getMergedBlogsSeo(live.data);
+  const heroImages = collectHeroSitemapImages(live.data);
   const lastmod = (live.updatedAt || new Date().toISOString()).slice(0, 10);
 
-  const storyUrls = Object.keys(storiesMap).map(
-    (k) => `https://sinxphoto.com/portfolio/${encodeURIComponent(k)}/`,
-  );
-  const blogUrls = Object.keys(blogsMap).map(
-    (k) => `https://sinxphoto.com/blog/${encodeURIComponent(k)}/`,
-  );
-  const baseUrls = [...STATIC_SITEMAP_ROUTES, ...storyUrls, ...blogUrls];
+  const storyEntries = Object.entries(storiesMap).map(([k, seo]) => ({
+    enUrl: `https://sinxphoto.com/portfolio/${encodeURIComponent(k)}/`,
+    images:
+      Array.isArray(seo.images) && seo.images.length
+        ? seo.images
+        : seo.image
+          ? [{ u: seo.image, en: seo.title, vi: seo.titleVi || seo.title }]
+          : [],
+  }));
+  const blogEntries = Object.entries(blogsMap).map(([k, seo]) => ({
+    enUrl: `https://sinxphoto.com/blog/${encodeURIComponent(k)}/`,
+    images:
+      Array.isArray(seo.images) && seo.images.length
+        ? seo.images
+        : seo.image
+          ? [{ u: seo.image, en: seo.title, vi: seo.titleVi || seo.title }]
+          : [],
+  }));
+  const staticEntries = STATIC_SITEMAP_ROUTES.map((enUrl) => ({
+    enUrl,
+    images: enUrl === "https://sinxphoto.com/" ? heroImages : [],
+  }));
+  const allRoutes = [...staticEntries, ...storyEntries, ...blogEntries];
 
   const entries = [];
-  for (const enUrl of baseUrls) {
+  for (const item of allRoutes) {
+    const enUrl = item.enUrl;
     const viUrl = enUrlToViUrl(enUrl);
-    for (const loc of [enUrl, viUrl]) {
+    for (const [loc, isVi] of [
+      [enUrl, false],
+      [viUrl, true],
+    ]) {
+      const imgXml = buildSitemapImageXml(item.images, isVi);
       entries.push(
         `  <url>\n` +
           `    <loc>${xmlEsc(loc)}</loc>\n` +
           `    <lastmod>${lastmod}</lastmod>\n` +
           `    <xhtml:link rel="alternate" hreflang="en" href="${xmlEsc(enUrl)}" />\n` +
           `    <xhtml:link rel="alternate" hreflang="vi" href="${xmlEsc(viUrl)}" />\n` +
-          `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(enUrl)}" />\n` +
+          `    <xhtml:link rel="alternate" hreflang="x-default" href="${xmlEsc(enUrl)}" />` +
+          `${imgXml}\n` +
           `  </url>`,
       );
     }
@@ -1523,7 +3215,8 @@ async function handleDynamicSitemap(request, env) {
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n` +
-    `        xmlns:xhtml="http://www.w3.org/1999/xhtml">\n` +
+    `        xmlns:xhtml="http://www.w3.org/1999/xhtml"\n` +
+    `        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">\n` +
     entries.join("\n") +
     `\n</urlset>\n`;
 
@@ -1746,6 +3439,27 @@ function buildCleanRedirect(pathname, searchParams, stripKeys = []) {
   return `https://sinxphoto.com${pathname}${qs ? `?${qs}` : ""}`;
 }
 
+function buildImageObjectSchema(url, caption, pageUrl, isVi) {
+  return {
+    "@type": "ImageObject",
+    contentUrl: toFullMediaUrl(url),
+    url: pageUrl,
+    name: caption,
+    caption,
+    creator: {
+      "@type": "Organization",
+      name: "SINX PHOTO",
+      url: "https://sinxphoto.com/",
+    },
+    creditText: "SINX PHOTO",
+    copyrightNotice: isVi
+      ? "© SINX PHOTO — Chụp ảnh & Quay phim phóng sự cưới tại Sài Gòn, Việt Nam"
+      : "© SINX PHOTO — Documentary Wedding & Couple Photography, Saigon, Vietnam",
+    license: "https://sinxphoto.com/privacy/",
+    acquireLicensePage: isVi ? "https://sinxphoto.com/vi/contact/" : "https://sinxphoto.com/contact/",
+  };
+}
+
 async function handleStorySeo(request, env, url, slug, isVi) {
   const [assetRes, live] = await Promise.all([
     fetchHtmlShell(request, env, "/portfolio/story/"),
@@ -1767,6 +3481,15 @@ async function handleStorySeo(request, env, url, slug, isVi) {
   const storyNameVi = (seo.titleVi || seo.title).replace(/ (?:—|\|) SINX PHOTO$/, "");
   const storyName = isVi ? storyNameVi : storyNameEn;
 
+  const storyImages =
+    Array.isArray(seo.images) && seo.images.length
+      ? seo.images
+      : [{ u: seo.image, en: `${storyNameEn} — SINX PHOTO`, vi: `${storyNameVi} — SINX PHOTO` }];
+  const imageObjects = storyImages.slice(0, 16).map((im) => {
+    const cap = (isVi ? im.vi || im.en : im.en || im.vi) || `${storyName} — SINX PHOTO`;
+    return buildImageObjectSchema(im.u || im.url, cap, pageUrl, isVi);
+  });
+
   const setContent = (value) => ({ element(el) { el.setAttribute("content", value); } });
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -1776,16 +3499,27 @@ async function handleStorySeo(request, env, url, slug, isVi) {
     alternateName: isVi ? storyNameEn : storyNameVi || undefined,
     description: pageDesc,
     url: pageUrl,
-    image: seo.image,
+    image: imageObjects[0] || buildImageObjectSchema(seo.image, `${storyName} — SINX PHOTO`, pageUrl, isVi),
+    associatedMedia: imageObjects.length > 1 ? imageObjects : undefined,
     contentLocation: (isVi ? seo.placeVi || seo.place : seo.place)
       ? { "@type": "Place", name: isVi ? seo.placeVi || seo.place : seo.place }
       : undefined,
     author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");
 
+  const ssrGalleryHtml = storyImages
+    .map((im, idx) => {
+      const fullUrl = toFullMediaUrl(im.u || im.url);
+      if (!fullUrl) return "";
+      const alt = (isVi ? im.vi || im.en : im.en || im.vi) || `${storyName} — SINX PHOTO`;
+      return `<figure><img src="${escHtml(fullUrl)}" alt="${escHtml(alt)}"${idx > 0 ? ' loading="lazy"' : ""} /></figure>`;
+    })
+    .filter(Boolean)
+    .join("");
+
   const staticStoryMain = isVi
-    ? `<section class="section"><span class="eyebrow">${escHtml(seo.categoryVi || "Câu chuyện ảnh")} · ${escHtml(seo.placeVi || seo.place || "Việt Nam")}</span><h1>${escHtml(storyNameVi)}</h1><p>${escHtml(seo.descViFull || seo.descVi || seo.desc)}</p><p><img src="${escHtml(seo.image)}" alt="${escHtml(storyNameVi)} — SINX PHOTO" /></p><p><a href="/vi/portfolio/photography/">Xem tất cả album ảnh</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></section>`
-    : `<section class="section"><span class="eyebrow">${escHtml(seo.category || "Story")} · ${escHtml(seo.place || "Vietnam")}</span><h1>${escHtml(storyNameEn)}</h1>${storyNameVi && storyNameVi !== storyNameEn ? `<h2>${escHtml(storyNameVi)}</h2>` : ""}<p>${escHtml(seo.desc)}</p>${seo.descViFull ? `<p>${escHtml(seo.descViFull)}</p>` : ""}<p><img src="${escHtml(seo.image)}" alt="${escHtml(storyNameEn)} — SINX PHOTO" /></p><p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/contact/">Book a session with SINX PHOTO</a></p></section>`;
+    ? `<section class="section"><span class="eyebrow">${escHtml(seo.categoryVi || "Câu chuyện ảnh")} · ${escHtml(seo.placeVi || seo.place || "Việt Nam")}</span><h1>${escHtml(storyNameVi)}</h1><p>${escHtml(seo.descViFull || seo.descVi || seo.desc)}</p><div>${ssrGalleryHtml}</div><p><a href="/vi/portfolio/photography/">Xem tất cả album ảnh</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></section>`
+    : `<section class="section"><span class="eyebrow">${escHtml(seo.category || "Story")} · ${escHtml(seo.place || "Vietnam")}</span><h1>${escHtml(storyNameEn)}</h1>${storyNameVi && storyNameVi !== storyNameEn ? `<h2>${escHtml(storyNameVi)}</h2>` : ""}<p>${escHtml(seo.desc)}</p>${seo.descViFull ? `<p>${escHtml(seo.descViFull)}</p>` : ""}<div>${ssrGalleryHtml}</div><p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/contact/">Book a session with SINX PHOTO</a></p></section>`;
 
   const headExtra =
     buildHreflangHtml(enUrl, viUrl) +
@@ -1835,6 +3569,15 @@ async function handleBlogSeo(request, env, url, slug, isVi) {
     ? (seo.titleVi || seo.title).replace(/ \| (?:Cẩm nang SINX PHOTO|SINX PHOTO Journal)$/, "")
     : seo.title.replace(/ \| SINX PHOTO Journal$/, "");
 
+  const blogImages =
+    Array.isArray(seo.images) && seo.images.length
+      ? seo.images
+      : [{ u: seo.image, en: `${headline} — SINX PHOTO`, vi: `${headline} — SINX PHOTO` }];
+  const blogImageObjects = blogImages.map((im) => {
+    const cap = (isVi ? im.vi || im.en : im.en || im.vi) || `${headline} — SINX PHOTO`;
+    return buildImageObjectSchema(im.u || im.url, cap, pageUrl, isVi);
+  });
+
   const setContent = (value) => ({ element(el) { el.setAttribute("content", value); } });
   const jsonLd = JSON.stringify({
     "@context": "https://schema.org",
@@ -1843,7 +3586,7 @@ async function handleBlogSeo(request, env, url, slug, isVi) {
     headline,
     description: pageDesc,
     url: pageUrl,
-    image: seo.image,
+    image: blogImageObjects.length === 1 ? blogImageObjects[0] : blogImageObjects,
     author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
     publisher: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");

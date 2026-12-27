@@ -3485,7 +3485,19 @@ function renderStoryGallery(story) {
     const imgClass = `px-tile-img${photo.aspect ? " has-aspect" : ""}${photo.mono || story.mono ? " photo-mono" : ""}`;
     const sizes = numCols === 3 ? "(max-width:1023px) 50vw, 33vw" : "50vw";
     const loadingAttr = idx < 4 ? "eager" : "lazy";
-    const altText = escHtml(photo[lang] || story[lang]);
+    const setObj = photo.set && Array.isArray(story.sets) ? story.sets.find((s) => s && s.id === photo.set) : null;
+    const setLabel = setObj ? (lang === "vi" ? setObj.vi || setObj.en : setObj.en || setObj.vi) : "";
+    const metaAlt = lang === "vi" ? meta.altVi : meta.altEn;
+    const isGenericAlt =
+      !metaAlt ||
+      /^((img|dsc|dsf|pxl|_?mg|photo|image|sinx)[\s_-]*\d+|sinx photo)$/i.test(metaAlt.trim()) ||
+      metaAlt.trim().toLowerCase() === String(story[lang] || "").trim().toLowerCase();
+    const computedAlt =
+      photo[lang] ||
+      (!isGenericAlt && metaAlt && metaAlt.length > 24
+        ? metaAlt
+        : [story[lang] || story.en, setLabel, "SINX PHOTO"].filter(Boolean).join(" — "));
+    const altText = escHtml(computedAlt);
     const pictureHtml = meta.url
       ? `<img class="${imgClass}" src="${escHtml(meta.url)}" alt="${altText}" style="${aspectStyle}${posStyle}" loading="${loadingAttr}" decoding="async" />`
       : meta.format === "jpg"
