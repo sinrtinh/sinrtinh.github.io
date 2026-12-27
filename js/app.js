@@ -246,9 +246,9 @@ function sanitizeRichHtml(input) {
           cleanEl.setAttribute("rel", "noopener noreferrer");
         }
       }
-    } else if (tag === "FIGURE") {
+    } else if (tag === "FIGURE" || tag === "P" || tag === "DIV") {
       const cls = (node.getAttribute("class") || "").trim();
-      if (/^[a-z0-9\s_-]+$/i.test(cls)) cleanEl.setAttribute("class", cls);
+      if (/^blog-[a-z0-9\s_-]+$/i.test(cls)) cleanEl.setAttribute("class", cls);
     } else if (tag === "IMG") {
       const src = (node.getAttribute("src") || "").trim();
       if (!/^(\/(media|assets)\/|https:\/\/(www\.)?sinxphoto\.com\/)/i.test(src)) {
@@ -660,7 +660,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.blogPosts)) {
     const blogRev = Number(remote.blogRevision || 0);
-    if (blogRev < 9) {
+    if (blogRev < 10) {
       const defMap = new Map((DEFAULT_CFG_SNAPSHOT.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
