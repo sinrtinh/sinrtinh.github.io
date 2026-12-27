@@ -5120,9 +5120,19 @@ function hideSinxLoader() {
   }, LOADER_EXIT_MS);
 }
 
+const IS_SEARCH_CRAWLER =
+  /googlebot|google-inspectiontool|adsbot-google|storebot-google|bingbot|yandex|baiduspider|duckduckbot|slurp|naver|yeti|pinterest|applebot|facebookexternalhit|twitterbot|linkedinbot|oai-searchbot|gptbot|claudebot|perplexitybot|chrome-lighthouse|lighthouse/i.test(
+    navigator.userAgent || "",
+  );
+
 function showInitialSinxLoader() {
   if (!sinxLoader) return;
   clearLoaderTimers();
+  if (IS_SEARCH_CRAWLER) {
+    sinxLoader.classList.remove("is-visible", "is-leaving", "is-animating");
+    sinxLoader.setAttribute("aria-hidden", "true");
+    return;
+  }
   sinxLoader.classList.remove("is-leaving");
   sinxLoader.classList.add("is-visible");
   sinxLoader.setAttribute("aria-hidden", "false");

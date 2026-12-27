@@ -47,14 +47,23 @@ const STORY_SEO = {
     "title": "Saigon Ao Dai Couple Session | Ben & Lily — SINX PHOTO",
     "titleVi": "Chụp Cặp Đôi Áo Dài Sài Gòn | Ben & Lily — SINX PHOTO",
     "desc": "An afternoon wandering from blossom-lined riverside paths to vintage Saigon apartments, bustling old markets, and temple courtyards.",
+    "descFull": "An afternoon wandering from blossom-lined riverside paths to vintage Saigon apartments, bustling old markets, and temple courtyards.",
     "descVi": "Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.",
     "descViFull": "Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.",
     "image": "https://sinxphoto.com/media/photos/ben-lily-03-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "couple",
     "category": "Couple Session",
     "categoryVi": "Chụp cặp đôi",
     "photoCount": 40,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 14
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/ben-lily-03-1600.jpg",
@@ -182,14 +191,23 @@ const STORY_SEO = {
     "title": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
     "titleVi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO",
     "desc": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
+    "descFull": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
     "descVi": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
     "descViFull": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
     "image": "https://sinxphoto.com/media/photos/bhuvan-chetna-03-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "couple",
     "category": "Couple Session",
     "categoryVi": "Chụp cặp đôi",
     "photoCount": 16,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 7
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/bhuvan-chetna-03-1600.jpg",
@@ -277,14 +295,28 @@ const STORY_SEO = {
     "title": "Da Nang & Hoi An Couple Session | Irfan & Atikah — SINX PHOTO",
     "titleVi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — SINX PHOTO",
     "desc": "From breezy white-linen moments along Da Nang’s ocean shore to moody black outfits amidst lush hillsides and glowing Hoi An lantern streets at dusk.",
+    "descFull": "From breezy white-linen moments along Da Nang’s ocean shore to moody black outfits amidst lush hillsides and glowing Hoi An lantern streets at dusk.",
     "descVi": "Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
     "descViFull": "Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
     "image": "https://sinxphoto.com/media/photos/irfan-atikah-90-1600.jpg",
     "place": "Da Nang & Hoi An, Vietnam",
     "placeVi": "Đà Nẵng & Hội An, Việt Nam",
+    "cat": "couple",
     "category": "Couple Session",
     "categoryVi": "Chụp cặp đôi",
     "photoCount": 96,
+    "sets": [
+      {
+        "en": "Danang",
+        "vi": "Danang",
+        "count": 57
+      },
+      {
+        "en": "Hoian",
+        "vi": "Hoian",
+        "count": 39
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/irfan-atikah-90-1600.jpg",
@@ -412,14 +444,43 @@ const STORY_SEO = {
     "title": "Intimate Wedding at GEM Center Saigon | Phong & Thanh — SINX PHOTO",
     "titleVi": "Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong & Thanh — SINX PHOTO",
     "desc": "An intimate wedding at GEM Center Saigon — from quiet afternoon preparations and candlelight portraits to heartfelt vows beneath ‘Happily ever after’…",
+    "descFull": "An intimate wedding at GEM Center Saigon — from quiet afternoon preparations and candlelight portraits to heartfelt vows beneath ‘Happily ever after’, origami cranes, and a warm night celebration.",
     "descVi": "Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc…",
     "descViFull": "Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.",
     "image": "https://sinxphoto.com/media/photos/phong-thanh-50-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 74,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Getting Ready",
+        "vi": "Chuẩn bị",
+        "count": 18
+      },
+      {
+        "en": "Portraits",
+        "vi": "Chân dung",
+        "count": 18
+      },
+      {
+        "en": "Ceremony",
+        "vi": "Nghi lễ",
+        "count": 18
+      },
+      {
+        "en": "Reception",
+        "vi": "Tiệc tối",
+        "count": 20
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/phong-thanh-50-1600.jpg",
@@ -547,14 +608,43 @@ const STORY_SEO = {
     "title": "Intimate Wedding at The Myst Dong Khoi Saigon | Minh & Uyen — SINX PHOTO",
     "titleVi": "Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh & Uyên — SINX PHOTO",
     "desc": "A candlelit intimate wedding at The Myst Dong Khoi Saigon — from quiet anticipation and emotional private vows to dramatic spotlight portraits under…",
+    "descFull": "A candlelit intimate wedding at The Myst Dong Khoi Saigon — from quiet anticipation and emotional private vows to dramatic spotlight portraits under ‘Everything, In time’ and a joyful evening celebration.",
     "descVi": "Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân…",
     "descViFull": "Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.",
     "image": "https://sinxphoto.com/media/photos/minh-uyen-20-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 53,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Getting Ready",
+        "vi": "Chuẩn bị",
+        "count": 7
+      },
+      {
+        "en": "Ceremony",
+        "vi": "Nghi lễ",
+        "count": 8
+      },
+      {
+        "en": "Portraits",
+        "vi": "Chân dung",
+        "count": 30
+      },
+      {
+        "en": "Reception",
+        "vi": "Tiệc tối",
+        "count": 8
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/minh-uyen-20-1600.jpg",
@@ -682,14 +772,43 @@ const STORY_SEO = {
     "title": "Garden & Tea Ceremony Wedding Saigon | Nhat & Khanh — SINX PHOTO",
     "titleVi": "Lễ Gia Tiên & Tiệc Cưới Sân Vườn Sài Gòn | Nhật & Khanh — SINX PHOTO",
     "desc": "A radiant Vietnamese traditional tea ceremony and sunlit tropical garden vows — filled with bold crimson florals, heartfelt family blessings, a surprise cat…",
+    "descFull": "A radiant Vietnamese traditional tea ceremony and sunlit tropical garden vows — filled with bold crimson florals, heartfelt family blessings, a surprise cat cutout witness, and an unforgettable shower of flower petals.",
     "descVi": "Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú…",
     "descViFull": "Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.",
     "image": "https://sinxphoto.com/media/photos/nhat-khanh-75-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 88,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Getting Ready",
+        "vi": "Chuẩn bị",
+        "count": 19
+      },
+      {
+        "en": "Vietnamese Traditional Ceremony",
+        "vi": "Lễ gia tiên",
+        "count": 21
+      },
+      {
+        "en": "Portraits",
+        "vi": "Chân dung",
+        "count": 12
+      },
+      {
+        "en": "Ceremony",
+        "vi": "Nghi lễ",
+        "count": 36
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/nhat-khanh-75-1600.jpg",
@@ -817,14 +936,43 @@ const STORY_SEO = {
     "title": "Beach Wedding at InterContinental Da Nang | Jack & Jenna — SINX PHOTO",
     "titleVi": "Đám Cưới Biển tại InterContinental Đà Nẵng | Jack & Jenna — SINX PHOTO",
     "desc": "A joyful destination beach wedding at InterContinental Da Nang — from champagne toasts in conical hats overlooking the bay to heartfelt garden portraits, a…",
+    "descFull": "A joyful destination beach wedding at InterContinental Da Nang — from champagne toasts in conical hats overlooking the bay to heartfelt garden portraits, a fairy-lit beachfront dinner, an electric Vietnamese lion dance, and barefoot dancing on the sand.",
     "descVi": "Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn…",
     "descViFull": "Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.",
     "image": "https://sinxphoto.com/media/photos/jack-jenna-14-1600.jpg",
     "place": "Da Nang, Vietnam",
     "placeVi": "Đà Nẵng, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 49,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Getting Ready",
+        "vi": "Chuẩn bị",
+        "count": 9
+      },
+      {
+        "en": "Portraits & Cocktail",
+        "vi": "Chân dung & Đón khách",
+        "count": 9
+      },
+      {
+        "en": "Dinner & Lion Dance",
+        "vi": "Tiệc biển & Múa lân",
+        "count": 24
+      },
+      {
+        "en": "Beach Party",
+        "vi": "Tiệc đêm trên biển",
+        "count": 7
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/jack-jenna-14-1600.jpg",
@@ -952,14 +1100,43 @@ const STORY_SEO = {
     "title": "Documentary Wedding at Asiana Plaza Saigon | Hoang & Duyen — SINX PHOTO",
     "titleVi": "Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng & Duyên — SINX PHOTO",
     "desc": "Documentary wedding photography at Asiana Plaza Saigon weaving heritage and cinema — from a vintage Beetle procession and lotus-lined Vietnamese tea…",
+    "descFull": "Documentary wedding photography at Asiana Plaza Saigon weaving heritage and cinema — from a vintage Beetle procession and lotus-lined Vietnamese tea ceremony in the morning to a starlit ballroom ring exchange and a joyful night celebration.",
     "descVi": "Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi…",
     "descViFull": "Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.",
     "image": "https://sinxphoto.com/media/photos/hoang-duyen-093-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 131,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Vietnamese Traditional Ceremony",
+        "vi": "Lễ gia tiên",
+        "count": 35
+      },
+      {
+        "en": "Details & Portraits",
+        "vi": "Chuẩn bị & Chân dung",
+        "count": 39
+      },
+      {
+        "en": "Ceremony",
+        "vi": "Nghi lễ",
+        "count": 36
+      },
+      {
+        "en": "Reception & Party",
+        "vi": "Tiệc cưới",
+        "count": 21
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/hoang-duyen-093-1600.jpg",
@@ -1087,14 +1264,43 @@ const STORY_SEO = {
     "title": "Tea Ceremony & Rex Hotel Wedding Ho Chi Minh | Ngoc & Nguyet — SINX PHOTO",
     "titleVi": "Lễ Gia Tiên & Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc & Nguyệt — SINX PHOTO",
     "desc": "A Vietnamese tea ceremony at home and evening wedding reception at Rex Hotel Ho Chi Minh — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh…",
+    "descFull": "A Vietnamese tea ceremony at home and evening wedding reception at Rex Hotel Ho Chi Minh — from a dawn procession in crimson Ao Dai and royal teal Nhat Binh beneath falling confetti to luminous bridal portraits and a warm ‘Daily Dose of Us’ celebration.",
     "descVi": "Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình…",
     "descViFull": "Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.",
     "image": "https://sinxphoto.com/media/photos/ngoc-nguyet-085-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 151,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Getting Ready",
+        "vi": "Chuẩn bị & Rước dâu",
+        "count": 46
+      },
+      {
+        "en": "Vietnamese Traditional Ceremony",
+        "vi": "Lễ Vu Quy & Tân Hôn",
+        "count": 60
+      },
+      {
+        "en": "Portraits & Ceremony",
+        "vi": "Chân dung & Nghi lễ",
+        "count": 29
+      },
+      {
+        "en": "Reception & Details",
+        "vi": "Tiệc cưới & Khoảnh khắc",
+        "count": 16
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/ngoc-nguyet-085-1600.jpg",
@@ -1222,14 +1428,38 @@ const STORY_SEO = {
     "title": "Riverside Garden Wedding at SOFÉ Coffee Saigon | Quan & Thuy — SINX PHOTO",
     "titleVi": "Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân & Thủy — SINX PHOTO",
     "desc": "A sunlit riverside documentary wedding at SOFÉ Coffee garden in Saigon — from vintage lace bridal portraits and blush-pink floral aisles to golden-hour…",
+    "descFull": "A sunlit riverside documentary wedding at SOFÉ Coffee garden in Saigon — from vintage lace bridal portraits and blush-pink floral aisles to golden-hour vows, emotional hugs with best friends, and a fairy-lit night celebration full of laughter.",
     "descVi": "Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề…",
     "descViFull": "Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.",
     "image": "https://sinxphoto.com/media/photos/quan-thuy-105-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
+    "cat": "wedding",
     "category": "Wedding Day",
     "categoryVi": "Phóng sự cưới",
     "photoCount": 200,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Prep & Welcome",
+        "vi": "Chuẩn bị & Đón khách",
+        "count": 42
+      },
+      {
+        "en": "Vows Ceremony",
+        "vi": "Nghi lễ trao lời thề",
+        "count": 71
+      },
+      {
+        "en": "Reception & Party",
+        "vi": "Tiệc tối & Vui chơi",
+        "count": 87
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/quan-thuy-105-1600.jpg",
@@ -1357,14 +1587,23 @@ const STORY_SEO = {
     "title": "Pre-Wedding in Dalat | Binh & Ha — SINX PHOTO",
     "titleVi": "Chụp Pre-Wedding Đà Lạt | Bình & Hà — SINX PHOTO",
     "desc": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening…",
+    "descFull": "A playful, retro-hearted afternoon across misty Dalat — riding a pastel-blue Vespa through city crosswalks, vintage corner stores, and glowing evening streets.",
     "descVi": "Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.",
     "descViFull": "Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.",
     "image": "https://sinxphoto.com/media/photos/binh-ha-06-1600.jpg",
     "place": "Dalat, Vietnam",
     "placeVi": "Đà Lạt, Việt Nam",
+    "cat": "pre",
     "category": "Pre-Wedding",
     "categoryVi": "Pre-Wedding & Elopement",
     "photoCount": 22,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 9
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/binh-ha-06-1600.jpg",
@@ -1482,14 +1721,38 @@ const STORY_SEO = {
     "title": "Elopement in Dak Nong | Huy & Diu — SINX PHOTO",
     "titleVi": "Elopement Đắk Nông | Huy & Dịu — SINX PHOTO",
     "desc": "An intimate two-day elopement across the wild highlands of Dak Nong — from handwritten vows beneath a towering waterfall framed in crimson florals to golden…",
+    "descFull": "An intimate two-day elopement across the wild highlands of Dak Nong — from handwritten vows beneath a towering waterfall framed in crimson florals to golden reed hills, glowing sunset silhouettes, and sparkler fountains under the night sky.",
     "descVi": "Hành trình elopement hai ngày giữa thiên nhiên hùng vĩ Đắk Nông — từ những lời thề nguyện viết tay dưới chân thác nước rực sắc hoa đỏ, đến đồi cỏ lau nắng…",
     "descViFull": "Hành trình elopement hai ngày giữa thiên nhiên hùng vĩ Đắk Nông — từ những lời thề nguyện viết tay dưới chân thác nước rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.",
     "image": "https://sinxphoto.com/media/photos/huy-diu-40-1600.jpg",
     "place": "Dak Nong, Vietnam",
     "placeVi": "Đắk Nông, Việt Nam",
+    "cat": "pre",
     "category": "Pre-Wedding",
     "categoryVi": "Pre-Wedding & Elopement",
     "photoCount": 74,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 20
+      },
+      {
+        "en": "Waterfall Vows",
+        "vi": "Lời thề dưới thác",
+        "count": 41
+      },
+      {
+        "en": "Highland Meadow",
+        "vi": "Đồi cỏ cao nguyên",
+        "count": 24
+      },
+      {
+        "en": "Sunset & Fireworks",
+        "vi": "Hoàng hôn & Pháo hoa",
+        "count": 9
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/huy-diu-40-1600.jpg",
@@ -1617,14 +1880,23 @@ const STORY_SEO = {
     "title": "35mm Analog Film Saigon | Things Words Cannot Say — SINX PHOTO",
     "titleVi": "Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời — SINX PHOTO",
     "desc": "When color steps aside, gesture, texture, and quiet expression carry the entire story.",
+    "descFull": "When color steps aside, gesture, texture, and quiet expression carry the entire story.",
     "descVi": "Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.",
     "descViFull": "Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.",
     "image": "https://sinxphoto.com/media/photos/saigon-balcony-1600.jpg",
     "place": "35mm & Medium Format · Saigon",
     "placeVi": "Film 35mm & Medium Format · Sài Gòn",
+    "cat": "film",
     "category": "Analog Film",
     "categoryVi": "Ảnh Film 35mm",
     "photoCount": 8,
+    "sets": [
+      {
+        "en": "Highlights",
+        "vi": "Highlights",
+        "count": 4
+      }
+    ],
     "images": [
       {
         "u": "/media/photos/saigon-balcony-1600.jpg",
@@ -2993,18 +3265,37 @@ function storyRecordToSeo(s, photos, fallbackSeo) {
   const descViFull =
     stripHtmlTags(s.dv || "") ||
     `${titleViBase} — ${catVi} thực hiện bởi SINX PHOTO tại ${placeVi || placeEn || "Việt Nam"}.`;
+  const photosArr = Array.isArray(s.photos) ? s.photos : [];
+  const setCounts = {};
+  for (const ph of photosArr) {
+    if (ph && ph.set) setCounts[ph.set] = (setCounts[ph.set] || 0) + 1;
+  }
+  const setsSummary =
+    Array.isArray(s.sets) && s.sets.length
+      ? s.sets
+          .filter((st) => st && st.id)
+          .map((st) => ({
+            en: stripHtmlTags(st.en || st.id),
+            vi: stripHtmlTags(st.vi || st.en || st.id),
+            count: st.id === "highlights" ? Math.min(photosArr.length, setCounts[st.id] || 20) : setCounts[st.id] || 0,
+          }))
+          .filter((st) => st.count > 0 || st.en)
+      : (fallbackSeo && fallbackSeo.sets) || [];
   return {
     title: `${titleEnBase} — SINX PHOTO`,
     titleVi: `${titleViBase} — SINX PHOTO`,
     desc: trimSeoDesc(descEnFull, 158),
+    descFull: descEnFull.slice(0, 420),
     descVi: trimSeoDesc(descViFull, 158),
-    descViFull: descViFull.slice(0, 320),
+    descViFull: descViFull.slice(0, 420),
     image: resolveSeoImage(photos, s.img, fallbackSeo && fallbackSeo.image),
     place: placeEn,
     placeVi,
+    cat: s.cat || (fallbackSeo && fallbackSeo.cat) || "wedding",
     category: catEn,
     categoryVi: catVi,
-    photoCount: Array.isArray(s.photos) ? s.photos.length : (fallbackSeo && fallbackSeo.photoCount) || 0,
+    photoCount: photosArr.length || (fallbackSeo && fallbackSeo.photoCount) || 0,
+    sets: setsSummary,
     images: collectLiveStoryImages(
       s,
       photos,
@@ -3447,9 +3738,34 @@ const KNOWN_STATIC_ROUTES = new Set([
 
 const RESERVED_PORTFOLIO_SUBS = new Set(["photography", "videography", "story"]);
 
+const SEARCH_CRAWLER_UA_RE =
+  /googlebot|google-inspectiontool|adsbot-google|storebot-google|bingbot|yandex|baiduspider|duckduckbot|slurp|naver|yeti|pinterest|applebot|facebookexternalhit|twitterbot|linkedinbot|oai-searchbot|gptbot|claudebot|perplexitybot|chrome-lighthouse|lighthouse/i;
+
+function isSearchCrawler(request) {
+  const ua = (request && request.headers && request.headers.get("User-Agent")) || "";
+  return SEARCH_CRAWLER_UA_RE.test(ua);
+}
+
 async function fetchHtmlShell(request, env, assetPath) {
   const shellUrl = new URL(assetPath, request.url);
-  return env.ASSETS.fetch(new Request(shellUrl.toString(), { method: request.method === "HEAD" ? "HEAD" : "GET" }));
+  const res = await env.ASSETS.fetch(
+    new Request(shellUrl.toString(), { method: request.method === "HEAD" ? "HEAD" : "GET" }),
+  );
+  const type = res.headers.get("Content-Type") || "";
+  if (res.ok && type.includes("text/html") && request.method !== "HEAD" && isSearchCrawler(request)) {
+    const stripped = new HTMLRewriter()
+      .on("#sinx-loader", {
+        element(el) {
+          el.setAttribute("class", "sinx-loader");
+          el.setAttribute("aria-hidden", "true");
+        },
+      })
+      .transform(res);
+    const headers = new Headers(stripped.headers);
+    headers.append("Vary", "User-Agent");
+    return new Response(stripped.body, { status: stripped.status, headers });
+  }
+  return res;
 }
 
 async function handleNotFound(request, env) {
@@ -3488,6 +3804,64 @@ function buildImageObjectSchema(url, caption, pageUrl, isVi) {
     license: "https://sinxphoto.com/privacy/",
     acquireLicensePage: isVi ? "https://sinxphoto.com/vi/contact/" : "https://sinxphoto.com/contact/",
   };
+}
+
+function getRecommendedGuidesForStory(cat, isVi) {
+  const guidesByCat = {
+    wedding: [
+      {
+        slug: "saigon-morning",
+        en: "Wedding Photography Styles Explained: Traditional, Candid Documentary & Guided Portraits",
+        vi: "Kinh Nghiệm Chụp Phóng Sự Cưới, Ảnh Truyền Thống & Chân Dung: Giải Mã Các Thể Loại Chụp Hình Cưới",
+      },
+      {
+        slug: "vietnamese-tea-ceremony-guide",
+        en: "Vietnamese Tea Ceremony (Lễ Gia Tiên) Step-by-Step Guide & Timeline",
+        vi: "Trình Tự Nghi Thức Lễ Gia Tiên Đám Cưới Việt Nam: Kinh Nghiệm Cho Cặp Đôi & Việt Kiều",
+      },
+    ],
+    couple: [
+      {
+        slug: "ao-dai-saigon-guide",
+        en: "Top 10 Best Photo Spots in Saigon (Ho Chi Minh City): Couple, Ao Dai & Pre-Wedding Guide",
+        vi: "Top 10 Địa Điểm Chụp Ảnh Đẹp Ở Sài Gòn (TP.HCM): Ảnh Cưới, Áo Dài & Cặp Đôi Kèm Lộ Trình",
+      },
+      {
+        slug: "saigon-proposal-35mm-film-guide",
+        en: "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon",
+        vi: "Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn & Ảnh Film 35mm Tại Sài Gòn",
+      },
+    ],
+    pre: [
+      {
+        slug: "intimate-elopement",
+        en: "How to Elope in Vietnam: Best Places & Intimate Wedding Guide",
+        vi: "Elopement Wedding Là Gì? Kinh Nghiệm Tổ Chức Đám Cưới Riêng Tư Tại Đà Lạt, Đắk Nông & Biển Việt Nam",
+      },
+      {
+        slug: "ao-dai-saigon-guide",
+        en: "Top 10 Best Photo Spots in Saigon (Ho Chi Minh City): Couple, Ao Dai & Pre-Wedding Guide",
+        vi: "Top 10 Địa Điểm Chụp Ảnh Đẹp Ở Sài Gòn (TP.HCM): Ảnh Cưới, Áo Dài & Cặp Đôi Kèm Lộ Trình",
+      },
+    ],
+    film: [
+      {
+        slug: "black-and-white",
+        en: "Black and White Wedding Photography: Why Timeless Monochrome & 35mm Film Feel So Emotional",
+        vi: "Ảnh Cưới Đen Trắng Nghệ Thuật: Vì Sao Sắc Độ Trắng Đen & Film 35mm Luôn Chạm Cảm Xúc?",
+      },
+      {
+        slug: "saigon-proposal-35mm-film-guide",
+        en: "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon",
+        vi: "Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn & Ảnh Film 35mm Tại Sài Gòn",
+      },
+    ],
+  };
+  const list = guidesByCat[cat] || guidesByCat.wedding;
+  const prefix = isVi ? "/vi/blog/" : "/blog/";
+  return list
+    .map((g) => `<li><a href="${prefix}${g.slug}/">${escHtml(isVi ? g.vi : g.en)}</a></li>`)
+    .join("");
 }
 
 async function handleStorySeo(request, env, url, slug, isVi) {
@@ -3537,19 +3911,50 @@ async function handleStorySeo(request, env, url, slug, isVi) {
     author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
   }).replace(/</g, "\\u003c");
 
+  const storySets = Array.isArray(seo.sets) ? seo.sets.filter((st) => st && (st.en || st.vi)) : [];
+  const setsHtml = storySets.length
+    ? `<h2>${isVi ? "Các phần trong bộ ảnh" : "Gallery Chapters"}</h2><ul>` +
+      storySets
+        .map((st) => {
+          const label = isVi ? st.vi || st.en : st.en || st.vi;
+          const cnt = Number(st.count || 0);
+          return `<li>${escHtml(label)}${cnt > 0 ? ` (${cnt} ${isVi ? "ảnh" : "photos"})` : ""}</li>`;
+        })
+        .join("") +
+      `</ul>`
+    : "";
+
+  const storyCat = seo.cat || "wedding";
+  const relatedStoriesHtml = Object.entries(storiesMap)
+    .filter(([k]) => k !== slug)
+    .sort(([, a], [, b]) => Number((b.cat || "") === storyCat) - Number((a.cat || "") === storyCat))
+    .slice(0, 4)
+    .map(([k, item]) => {
+      const label = (isVi ? item.titleVi || item.title : item.title).replace(/ (?:—|\|) SINX PHOTO$/, "");
+      const href = `${isVi ? "/vi" : ""}/portfolio/${encodeURIComponent(k)}/`;
+      return `<li><a href="${href}">${escHtml(label)}</a></li>`;
+    })
+    .join("");
+  const guidesHtml = getRecommendedGuidesForStory(storyCat, isVi);
+
   const ssrGalleryHtml = storyImages
     .map((im, idx) => {
       const fullUrl = toFullMediaUrl(im.u || im.url);
       if (!fullUrl) return "";
       const alt = (isVi ? im.vi || im.en : im.en || im.vi) || `${storyName} — SINX PHOTO`;
-      return `<figure><img src="${escHtml(fullUrl)}" alt="${escHtml(alt)}"${idx > 0 ? ' loading="lazy"' : ""} /></figure>`;
+      const capHtml = idx < 12 ? `<figcaption>${escHtml(alt)}</figcaption>` : "";
+      return `<figure><img src="${escHtml(fullUrl)}" alt="${escHtml(alt)}"${idx > 0 ? ' loading="lazy"' : ""} />${capHtml}</figure>`;
     })
     .filter(Boolean)
     .join("");
 
+  const photoCountNum = Number(seo.photoCount || storyImages.length || 0);
+  const placeLabel = isVi ? seo.placeVi || seo.place || "Việt Nam" : seo.place || "Vietnam";
+  const catLabelText = isVi ? seo.categoryVi || "Phóng sự cưới" : seo.category || "Documentary Story";
+
   const staticStoryMain = isVi
-    ? `<section class="section"><span class="eyebrow">${escHtml(seo.categoryVi || "Câu chuyện ảnh")} · ${escHtml(seo.placeVi || seo.place || "Việt Nam")}</span><h1>${escHtml(storyNameVi)}</h1><p>${escHtml(seo.descViFull || seo.descVi || seo.desc)}</p><div>${ssrGalleryHtml}</div><p><a href="/vi/portfolio/photography/">Xem tất cả album ảnh</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></section>`
-    : `<section class="section"><span class="eyebrow">${escHtml(seo.category || "Story")} · ${escHtml(seo.place || "Vietnam")}</span><h1>${escHtml(storyNameEn)}</h1>${storyNameVi && storyNameVi !== storyNameEn ? `<h2>${escHtml(storyNameVi)}</h2>` : ""}<p>${escHtml(seo.desc)}</p>${seo.descViFull ? `<p>${escHtml(seo.descViFull)}</p>` : ""}<div>${ssrGalleryHtml}</div><p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/contact/">Book a session with SINX PHOTO</a></p></section>`;
+    ? `<article class="section"><span class="eyebrow">${escHtml(catLabelText)} · ${escHtml(placeLabel)}</span><h1>${escHtml(storyNameVi)}</h1><p>${escHtml(seo.descViFull || seo.descVi || seo.desc)}</p><p>Bộ ảnh <strong>${escHtml(storyNameVi)}</strong> thuộc hạng mục ${escHtml(catLabelText)} do đội ngũ nhiếp ảnh gia <strong>SINX PHOTO</strong> (Sài Gòn) thực hiện tại ${escHtml(placeLabel)}${photoCountNum > 0 ? ` với tổng cộng ${photoCountNum} khung hình chọn lọc` : ""}. SINX PHOTO theo đuổi phong cách kể chuyện tự nhiên, tôn trọng nhịp cảm xúc thật kết hợp những bức chân dung gia đình trang trọng và sắc màu điện ảnh vượt thời gian.</p>${setsHtml}<h2>Khung hình chọn lọc</h2><div>${ssrGalleryHtml}</div>${relatedStoriesHtml ? `<h2>Các bộ ảnh tương tự tại Việt Nam</h2><ul>${relatedStoriesHtml}</ul>` : ""}${guidesHtml ? `<h2>Cẩm nang hữu ích từ SINX PHOTO</h2><ul>${guidesHtml}</ul>` : ""}<p><a href="/vi/portfolio/photography/">Xem tất cả album ảnh</a> · <a href="/vi/services/">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></article>`
+    : `<article class="section"><span class="eyebrow">${escHtml(catLabelText)} · ${escHtml(placeLabel)}</span><h1>${escHtml(storyNameEn)}</h1><p>${escHtml(seo.descFull || seo.desc)}</p><p><strong>${escHtml(storyNameEn)}</strong> is a ${escHtml(catLabelText.toLowerCase())} gallery captured by <strong>SINX PHOTO</strong> (Ho Chi Minh City, Vietnam) in ${escHtml(placeLabel)}${photoCountNum > 0 ? `, featuring ${photoCountNum} curated photographs` : ""}. Blending unscripted documentary observation with timeless family and couple portraits, our bilingual Saigon team preserves honest emotions and warm natural light across Vietnam and worldwide.</p>${setsHtml}<h2>Selected Photographs</h2><div>${ssrGalleryHtml}</div>${relatedStoriesHtml ? `<h2>More Photography Stories in Vietnam</h2><ul>${relatedStoriesHtml}</ul>` : ""}${guidesHtml ? `<h2>Helpful Planning Guides</h2><ul>${guidesHtml}</ul>` : ""}<p><a href="/portfolio/photography/">Explore all photography galleries</a> · <a href="/services/">View Services &amp; Pricing</a> · <a href="/contact/">Inquire with SINX PHOTO</a></p></article>`;
 
   const headExtra =
     buildHreflangHtml(enUrl, viUrl) +

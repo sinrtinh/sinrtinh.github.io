@@ -136,27 +136,42 @@ for (const s of C.stories || []) {
   const base = String(p.base || "").replace(/^\/assets\//, "/media/");
   const title = `${s.en} — SINX PHOTO`;
   const titleVi = `${s.vi || s.en} — SINX PHOTO`;
-  const desc = trimMetaDesc(
-    s.de ||
-      `${s.en} — ${catNameEn[s.cat] || "photo story"} by SINX PHOTO, documentary wedding photographer in ${s.dateEn || "Vietnam"}.`,
-    158
-  );
+  const descEnFull =
+    String(s.de || "").trim() ||
+    `${s.en} — ${catNameEn[s.cat] || "photo story"} by SINX PHOTO, documentary wedding photographer in ${s.dateEn || "Vietnam"}.`;
+  const desc = trimMetaDesc(descEnFull, 158);
   const descViFull =
     String(s.dv || "").trim() ||
     `${s.vi || s.en} — ${catNameVi[s.cat] || "bộ ảnh"} thực hiện bởi SINX PHOTO tại ${s.dateVi || s.dateEn || "Việt Nam"}.`;
   const descVi = trimMetaDesc(descViFull, 158);
+  const photosArr = Array.isArray(s.photos) ? s.photos : [];
+  const setCounts = {};
+  for (const ph of photosArr) {
+    if (ph && ph.set) setCounts[ph.set] = (setCounts[ph.set] || 0) + 1;
+  }
+  const setsSummary = (Array.isArray(s.sets) ? s.sets : [])
+    .filter((st) => st && st.id)
+    .map((st) => ({
+      en: st.en || st.id,
+      vi: st.vi || st.en || st.id,
+      count: st.id === "highlights" ? Math.min(photosArr.length, setCounts[st.id] || 20) : setCounts[st.id] || 0,
+    }))
+    .filter((st) => st.count > 0 || st.en);
   storyMap[s.slug] = {
     title,
     titleVi,
     desc,
+    descFull: descEnFull.slice(0, 420),
     descVi,
-    descViFull: descViFull.slice(0, 320),
+    descViFull: descViFull.slice(0, 420),
     image: base ? `https://sinxphoto.com${base}-1600.jpg` : "https://sinxphoto.com/assets/og-cover.jpg",
     place: s.dateEn || "",
     placeVi: s.dateVi || s.dateEn || "",
+    cat: s.cat || "wedding",
     category: catNameEn[s.cat] || "Story",
     categoryVi: catNameVi[s.cat] || "Câu chuyện ảnh",
-    photoCount: Array.isArray(s.photos) ? s.photos.length : 0,
+    photoCount: photosArr.length,
+    sets: setsSummary,
     images: collectStorySeoImages(s, 24),
   };
 }
