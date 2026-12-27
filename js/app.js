@@ -174,7 +174,26 @@ function sanitizeRichHtml(input) {
   const raw = String(input == null ? "" : input);
   if (!raw) return "";
   if (!/[<&]/.test(raw)) return escHtml(raw).replace(/\n/g, "<br>");
-  const ALLOWED_TAGS = new Set(["STRONG", "B", "EM", "I", "U", "BR", "P", "DIV", "SPAN", "UL", "OL", "LI", "H3", "H4", "A"]);
+  const ALLOWED_TAGS = new Set([
+    "STRONG",
+    "B",
+    "EM",
+    "I",
+    "U",
+    "BR",
+    "P",
+    "DIV",
+    "SPAN",
+    "UL",
+    "OL",
+    "LI",
+    "H3",
+    "H4",
+    "A",
+    "FIGURE",
+    "FIGCAPTION",
+    "IMG",
+  ]);
   const tpl = document.createElement("template");
   tpl.innerHTML = raw;
 
@@ -227,6 +246,23 @@ function sanitizeRichHtml(input) {
           cleanEl.setAttribute("rel", "noopener noreferrer");
         }
       }
+    } else if (tag === "FIGURE") {
+      const cls = (node.getAttribute("class") || "").trim();
+      if (/^[a-z0-9\s_-]+$/i.test(cls)) cleanEl.setAttribute("class", cls);
+    } else if (tag === "IMG") {
+      const src = (node.getAttribute("src") || "").trim();
+      if (!/^(\/(media|assets)\/|https:\/\/(www\.)?sinxphoto\.com\/)/i.test(src)) {
+        return document.createDocumentFragment();
+      }
+      cleanEl.setAttribute("src", src);
+      const alt = node.getAttribute("alt");
+      cleanEl.setAttribute("alt", alt != null ? alt : "");
+      cleanEl.setAttribute("loading", node.getAttribute("loading") === "eager" ? "eager" : "lazy");
+      cleanEl.setAttribute("decoding", "async");
+      const w = node.getAttribute("width");
+      const h = node.getAttribute("height");
+      if (w && /^\d{1,4}$/.test(w)) cleanEl.setAttribute("width", w);
+      if (h && /^\d{1,4}$/.test(h)) cleanEl.setAttribute("height", h);
     }
     for (const ch of Array.from(node.childNodes)) cleanEl.appendChild(walk(ch));
     return cleanEl;
@@ -624,7 +660,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.blogPosts)) {
     const blogRev = Number(remote.blogRevision || 0);
-    if (blogRev < 8) {
+    if (blogRev < 9) {
       const defMap = new Map((DEFAULT_CFG_SNAPSHOT.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
@@ -4191,7 +4227,7 @@ function renderBlogPage() {
     document.title = `${post[lang] || post.en} | ${lang === "vi" ? "Cẩm nang SINX PHOTO" : "SINX PHOTO Journal"}`;
     const rawBody = lang === "vi" ? post.bodyVi : post.bodyEn;
     const bodyHtml = Array.isArray(rawBody)
-      ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
+      ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4|figure)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
       : `<div class="rich-copy">${sanitizeRichHtml(rawBody || "")}</div>`;
     $("main").innerHTML = `
       <section class="section">

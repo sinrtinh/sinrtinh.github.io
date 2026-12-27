@@ -2552,7 +2552,14 @@ details[open] summary::after {
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink);
-  margin: 34px 0 14px;
+  margin: 36px 0 14px;
+}
+
+.blog-article .rich-copy h4 {
+  font: 600 clamp(16px, 1.45vw, 19px) / 1.45 var(--heading);
+  letter-spacing: 0.01em;
+  color: var(--ink);
+  margin: 26px 0 10px;
 }
 
 .blog-article .rich-copy ul,
@@ -2571,6 +2578,31 @@ details[open] summary::after {
   color: var(--olive);
   text-decoration: underline;
   text-underline-offset: 4px;
+}
+
+.blog-article .blog-inline-figure {
+  margin: 28px 0 32px;
+  padding: 0;
+}
+
+.blog-article .blog-inline-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  margin: 0;
+  border-radius: 3px;
+  background: var(--paper-alt);
+}
+
+.blog-article .blog-inline-figure figcaption {
+  margin-top: 10px;
+  font-size: 13.5px;
+  line-height: 1.55;
+  color: var(--muted);
+  text-align: center;
+  font-style: italic;
 }
 
 /* ==========================================================================

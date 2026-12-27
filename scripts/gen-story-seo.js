@@ -83,7 +83,7 @@ function renderBlogBlocksHtml(blocks) {
     .map((raw) => {
       const s = String(raw || "").trim();
       if (!s) return "";
-      if (/^<(p|h3|h4|ul|ol|div)\b/i.test(s)) return s;
+      if (/^<(p|h3|h4|ul|ol|div|figure)\b/i.test(s)) return s;
       return `<p>${esc(s)}</p>`;
     })
     .filter(Boolean)
