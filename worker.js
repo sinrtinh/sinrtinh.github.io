@@ -3946,7 +3946,17 @@ async function handleBlogSeo(request, env, url, slug, isVi) {
     url: pageUrl,
     image: blogImageObjects.length === 1 ? blogImageObjects[0] : blogImageObjects,
     author: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
-    publisher: { "@type": "Organization", name: "SINX PHOTO", url: "https://sinxphoto.com/" },
+    publisher: {
+      "@type": "Organization",
+      name: "SINX PHOTO",
+      url: "https://sinxphoto.com/",
+      logo: {
+        "@type": "ImageObject",
+        url: "https://sinxphoto.com/sinx-icon-512.png",
+        width: 512,
+        height: 512,
+      },
+    },
   }).replace(/</g, "\\u003c");
 
   const bodyHtml =
