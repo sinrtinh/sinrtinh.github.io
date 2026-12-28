@@ -829,7 +829,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Documentary Vid
 
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
-- [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All 13 curated wedding, couple, pre-wedding, elopement & 35mm film galleries.
+- [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All ${(C.stories || []).length} curated wedding, couple, pre-wedding, elopement & 35mm film galleries.
 - [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/vi/portfolio/videography/): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and full ceremony/speeches archival edits across Saigon, Da Nang, Da Lat & Phu Quoc.
 - [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/vi/services/): Transparent starting packages in USD and VND with zero hidden fees.
 - [For International Couples](https://sinxphoto.com/international/) · [Cho Việt Kiều & Quốc Tế (VI)](https://sinxphoto.com/vi/international/): Remote planning, Ao Dai rental & makeup tips, surprise proposals, and destination wedding guidance in Vietnam.

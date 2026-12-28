@@ -439,7 +439,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 18);
+  const targetRev = Number(CFG.storiesRevision || 19);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -624,6 +624,16 @@ function mergeStoriesWithRevision(remoteStories, remote) {
           sets,
         };
       });
+    }
+  }
+  if (rev < 19) {
+    const henryKathy = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "henry-kathy-saigon");
+    if (henryKathy && !next.some((s) => s && s.slug === "henry-kathy-saigon")) {
+      const qtIdx = next.findIndex((s) => s && s.slug === "quan-thuy-saigon");
+      const nnIdx = next.findIndex((s) => s && s.slug === "ngoc-nguyet-saigon");
+      const anchorIdx = qtIdx >= 0 ? qtIdx : nnIdx;
+      if (anchorIdx >= 0) next.splice(anchorIdx + 1, 0, henryKathy);
+      else next.unshift(henryKathy);
     }
   }
   return next;
