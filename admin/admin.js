@@ -177,7 +177,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 18),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 10),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
@@ -486,6 +486,35 @@
         );
       }
     }
+    if (savedStoriesRev < 18) {
+      const defHd = (base.stories || []).find((d) => d.slug === "huy-diu-dak-nong");
+      if (defHd) {
+        mergedStories = mergedStories.map((s) => {
+          if (!s || s.slug !== "huy-diu-dak-nong") return s;
+          const sets = Array.isArray(s.sets)
+            ? s.sets.map((t) =>
+                t && t.id === "waterfall"
+                  ? { ...t, en: "Lieng Nung Waterfall Vows", vi: "Lời thề dưới thác Liêng Nung" }
+                  : t,
+              )
+            : defHd.sets;
+          return {
+            ...s,
+            dateEn: defHd.dateEn,
+            dateVi: defHd.dateVi,
+            labelEn: defHd.labelEn,
+            labelVi: defHd.labelVi,
+            metaEn: defHd.metaEn,
+            metaVi: defHd.metaVi,
+            en: defHd.en,
+            vi: defHd.vi,
+            de: defHd.de,
+            dv: defHd.dv,
+            sets,
+          };
+        });
+      }
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -560,7 +589,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 17),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 18),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 10),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),

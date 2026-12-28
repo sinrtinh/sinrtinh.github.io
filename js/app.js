@@ -439,7 +439,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 17);
+  const targetRev = Number(CFG.storiesRevision || 18);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -597,6 +597,35 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       next = next.map((s) => (s && s.slug === "ngoc-nguyet-saigon" ? { ...s, en: defNn.en, de: defNn.de } : s));
     }
   }
+  if (rev < 18) {
+    const defHd = (DEFAULT_CFG_SNAPSHOT.stories || []).find((d) => d.slug === "huy-diu-dak-nong");
+    if (defHd) {
+      next = next.map((s) => {
+        if (!s || s.slug !== "huy-diu-dak-nong") return s;
+        const sets = Array.isArray(s.sets)
+          ? s.sets.map((t) =>
+              t && t.id === "waterfall"
+                ? { ...t, en: "Lieng Nung Waterfall Vows", vi: "Lời thề dưới thác Liêng Nung" }
+                : t,
+            )
+          : defHd.sets;
+        return {
+          ...s,
+          dateEn: defHd.dateEn,
+          dateVi: defHd.dateVi,
+          labelEn: defHd.labelEn,
+          labelVi: defHd.labelVi,
+          metaEn: defHd.metaEn,
+          metaVi: defHd.metaVi,
+          en: defHd.en,
+          vi: defHd.vi,
+          de: defHd.de,
+          dv: defHd.dv,
+          sets,
+        };
+      });
+    }
+  }
   return next;
 }
 
@@ -604,6 +633,13 @@ function applySiteData(remote) {
   if (!remote || typeof remote !== "object") return false;
   if (remote.photos && typeof remote.photos === "object") {
     CFG.photos = { ...DEFAULT_CFG_SNAPSHOT.photos, ...remote.photos };
+    if (Number(remote.storiesRevision || 0) < 18) {
+      for (const [k, defPhoto] of Object.entries(DEFAULT_CFG_SNAPSHOT.photos || {})) {
+        if (k.startsWith("huy-diu-") && CFG.photos[k] && defPhoto) {
+          CFG.photos[k] = { ...CFG.photos[k], altEn: defPhoto.altEn, altVi: defPhoto.altVi };
+        }
+      }
+    }
   }
   if (Array.isArray(remote.featuredPhotos) && remote.featuredPhotos.length && !isUntouchedLegacyHeroList(remote.featuredPhotos, remote)) {
     CFG.featuredPhotos = remote.featuredPhotos;
