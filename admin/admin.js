@@ -177,7 +177,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 21),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 22),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 12),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
@@ -561,6 +561,24 @@
         else mergedStories.push(tnStory);
       }
     }
+    if (savedStoriesRev < 22) {
+      const bnStory = (base.stories || []).find((s) => s.slug === "bruno-nhung-saigon");
+      if (bnStory && !mergedStories.some((s) => s && s.slug === "bruno-nhung-saigon")) {
+        const heIdx = mergedStories.findIndex((s) => s && s.slug === "harmuqri-erza-saigon");
+        const iaIdx = mergedStories.findIndex((s) => s && s.slug === "irfan-atikah-danang-hoian");
+        const anchor = heIdx >= 0 ? heIdx : iaIdx;
+        if (anchor >= 0) mergedStories.splice(anchor + 1, 0, bnStory);
+        else mergedStories.unshift(bnStory);
+      }
+      const atStory = (base.stories || []).find((s) => s.slug === "anh-tran-lieng-chi-nha");
+      if (atStory && !mergedStories.some((s) => s && s.slug === "anh-tran-lieng-chi-nha")) {
+        const tnIdx = mergedStories.findIndex((s) => s && s.slug === "thanh-nhi-saigon");
+        const hdIdx = mergedStories.findIndex((s) => s && s.slug === "huy-diu-dak-nong");
+        const anchor = tnIdx >= 0 ? tnIdx : hdIdx;
+        if (anchor >= 0) mergedStories.splice(anchor + 1, 0, atStory);
+        else mergedStories.push(atStory);
+      }
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -635,7 +653,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 21),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 22),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 12),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
