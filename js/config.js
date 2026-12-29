@@ -12150,12 +12150,12 @@ window.SINX_CONFIG = {
     ],
   },
 
-  blogRevision: 11,
+  blogRevision: 12,
 
   blogPosts: [
     {
       id: "saigon-morning",
-      img: "saigon-apartment",
+      img: "henry-kathy-chloe-gallery-049",
       date: "2026 · Saigon",
       en: "Wedding Photography Styles Explained: Traditional, Candid Documentary & Guided Portraits",
       vi: "Kinh Nghiệm Chụp Phóng Sự Cưới, Ảnh Truyền Thống & Chân Dung: Giải Mã Các Thể Loại Chụp Hình Cưới",
@@ -12353,7 +12353,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "black-and-white",
-      img: "saigon-balcony",
+      img: "phong-thanh-10",
       mono: true,
       date: "2026 · Notes",
       en: "Black and White Wedding Photography: Why Timeless Monochrome & 35mm Film Feel So Emotional",
