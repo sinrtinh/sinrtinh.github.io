@@ -439,7 +439,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 19);
+  const targetRev = Number(CFG.storiesRevision || 20);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -636,6 +636,24 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       else next.unshift(henryKathy);
     }
   }
+  if (rev < 20) {
+    const coupleSlugs = new Set(["bhuvan-chetna-saigon", "irfan-atikah-danang-hoian"]);
+    const defBySlug = new Map((DEFAULT_CFG_SNAPSHOT.stories || []).map((d) => [d.slug, d]));
+    next = next.map((s) => {
+      const def = s && coupleSlugs.has(s.slug) ? defBySlug.get(s.slug) : null;
+      return def
+        ? {
+            ...s,
+            metaEn: def.metaEn,
+            metaVi: def.metaVi,
+            en: def.en,
+            vi: def.vi,
+            de: def.de,
+            dv: def.dv,
+          }
+        : s;
+    });
+  }
   return next;
 }
 
@@ -643,9 +661,14 @@ function applySiteData(remote) {
   if (!remote || typeof remote !== "object") return false;
   if (remote.photos && typeof remote.photos === "object") {
     CFG.photos = { ...DEFAULT_CFG_SNAPSHOT.photos, ...remote.photos };
-    if (Number(remote.storiesRevision || 0) < 18) {
+    const sRev = Number(remote.storiesRevision || 0);
+    if (sRev < 20) {
       for (const [k, defPhoto] of Object.entries(DEFAULT_CFG_SNAPSHOT.photos || {})) {
-        if (k.startsWith("huy-diu-") && CFG.photos[k] && defPhoto) {
+        const refreshAlt =
+          (sRev < 18 && k.startsWith("huy-diu-")) ||
+          k.startsWith("bhuvan-chetna-") ||
+          k.startsWith("irfan-atikah-");
+        if (refreshAlt && CFG.photos[k] && defPhoto) {
           CFG.photos[k] = { ...CFG.photos[k], altEn: defPhoto.altEn, altVi: defPhoto.altVi };
         }
       }

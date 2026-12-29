@@ -177,7 +177,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 19),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 20),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 10),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
@@ -525,6 +525,24 @@
         else mergedStories.unshift(henryKathy);
       }
     }
+    if (savedStoriesRev < 20) {
+      const coupleSlugs = new Set(["bhuvan-chetna-saigon", "irfan-atikah-danang-hoian"]);
+      const defBySlug = new Map((base.stories || []).map((d) => [d.slug, d]));
+      mergedStories = mergedStories.map((s) => {
+        const def = s && coupleSlugs.has(s.slug) ? defBySlug.get(s.slug) : null;
+        return def
+          ? {
+              ...s,
+              metaEn: def.metaEn,
+              metaVi: def.metaVi,
+              en: def.en,
+              vi: def.vi,
+              de: def.de,
+              dv: def.dv,
+            }
+          : s;
+      });
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -599,7 +617,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 19),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 20),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 10),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),

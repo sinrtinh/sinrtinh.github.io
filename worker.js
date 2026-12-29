@@ -188,12 +188,12 @@ const STORY_SEO = {
     ]
   },
   "bhuvan-chetna-saigon": {
-    "title": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-    "titleVi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO",
-    "desc": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
-    "descFull": "From golden-hour riverside silhouettes and Saigon’s flower streets to dazzling city lights along the river — an intimate couple story across Ho Chi Minh City.",
-    "descVi": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
-    "descViFull": "Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.",
+    "title": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+    "titleVi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO",
+    "desc": "An Indian couple’s sunset-to-night photoshoot in Ho Chi Minh City (Saigon) — from golden-hour riverside silhouettes and vibrant flower streets to dazzling…",
+    "descFull": "An Indian couple’s sunset-to-night photoshoot in Ho Chi Minh City (Saigon) — from golden-hour riverside silhouettes and vibrant flower streets to dazzling city lights along the Saigon River.",
+    "descVi": "Bộ ảnh cặp đôi đến từ Ấn Độ tại TP.HCM (Sài Gòn) — từ bóng chiều hoàng hôn bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ…",
+    "descViFull": "Bộ ảnh cặp đôi đến từ Ấn Độ tại TP.HCM (Sài Gòn) — từ bóng chiều hoàng hôn bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ bên bờ sông.",
     "image": "https://sinxphoto.com/media/photos/bhuvan-chetna-03-1600.jpg",
     "place": "Saigon, Vietnam",
     "placeVi": "Sài Gòn, Việt Nam",
@@ -211,93 +211,93 @@ const STORY_SEO = {
     "images": [
       {
         "u": "/media/photos/bhuvan-chetna-03-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-01-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-02-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-04-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-05-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-06-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-07-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-08-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-09-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-10-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-11-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-12-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-13-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-14-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-15-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — Highlights — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — Highlights — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — Highlights — SINX PHOTO"
       },
       {
         "u": "/media/photos/bhuvan-chetna-16-1600.jpg",
-        "en": "Ho Chi Minh City Couple Photoshoot | Bhuvan & Chetna — SINX PHOTO",
-        "vi": "Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan & Chetna — SINX PHOTO"
+        "en": "Indian Couple Photoshoot in Ho Chi Minh City | Bhuvan & Chetna — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan & Chetna — SINX PHOTO"
       }
     ]
   },
   "irfan-atikah-danang-hoian": {
-    "title": "Da Nang & Hoi An Couple Session | Irfan & Atikah — SINX PHOTO",
-    "titleVi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — SINX PHOTO",
-    "desc": "From breezy white-linen moments along Da Nang’s ocean shore to moody black outfits amidst lush hillsides and glowing Hoi An lantern streets at dusk.",
-    "descFull": "From breezy white-linen moments along Da Nang’s ocean shore to moody black outfits amidst lush hillsides and glowing Hoi An lantern streets at dusk.",
-    "descVi": "Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
-    "descViFull": "Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
+    "title": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — SINX PHOTO",
+    "titleVi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — SINX PHOTO",
+    "desc": "A Singaporean couple’s overseas pre-wedding and couple photoshoot across Da Nang and Hoi An — from breezy white-linen moments along the beach to moody…",
+    "descFull": "A Singaporean couple’s overseas pre-wedding and couple photoshoot across Da Nang and Hoi An — from breezy white-linen moments along the beach to moody hillside portraits and glowing lantern streets at dusk.",
+    "descVi": "Chuyến chụp ảnh cặp đôi và pre-wedding tại Đà Nẵng & Hội An của cặp đôi đến từ Singapore — từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển đến sắc…",
+    "descViFull": "Chuyến chụp ảnh cặp đôi và pre-wedding tại Đà Nẵng & Hội An của cặp đôi đến từ Singapore — từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.",
     "image": "https://sinxphoto.com/media/photos/irfan-atikah-90-1600.jpg",
     "place": "Da Nang & Hoi An, Vietnam",
     "placeVi": "Đà Nẵng & Hội An, Việt Nam",
@@ -320,123 +320,123 @@ const STORY_SEO = {
     "images": [
       {
         "u": "/media/photos/irfan-atikah-90-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-01-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-05-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-09-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-13-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-17-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-21-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-26-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-30-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-34-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-38-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-42-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-46-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-51-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-55-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Danang — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Danang — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Danang — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-59-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-63-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-67-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-71-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-76-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-80-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-84-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-88-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       },
       {
         "u": "/media/photos/irfan-atikah-92-1600.jpg",
-        "en": "Da Nang & Hoi An Couple Session | Irfan & Atikah — Hoian — SINX PHOTO",
-        "vi": "Chụp Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
+        "en": "Da Nang & Hoi An Couple Photoshoot | Irfan & Atikah — Hoian — SINX PHOTO",
+        "vi": "Chụp Ảnh Cặp Đôi Đà Nẵng & Hội An | Irfan & Atikah — Hoian — SINX PHOTO"
       }
     ]
   },
@@ -2277,17 +2277,17 @@ const ROUTE_SEO_VI = {
   "/": {
     "title": "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới & Cặp Đôi Sài Gòn",
     "desc": "SINX PHOTO — Nhiếp ảnh gia phóng sự cưới, chụp cặp đôi Áo Dài, pre-wedding, elopement và ảnh film 35mm tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Hội An.",
-    "mainHtml": "<section class=\"section\"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul><li><a href=\"/vi/portfolio/ben-lily-saigon/\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.</li><li><a href=\"/vi/portfolio/irfan-atikah-danang-hoian/\">Chụp Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/vi/portfolio/phong-thanh-saigon/\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/vi/portfolio/minh-uyen-saigon/\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/vi/portfolio/nhat-khanh-special-ceremony/\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/vi/portfolio/jack-jenna-danang/\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/vi/portfolio/hoang-duyen-saigon/\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/vi/portfolio/quan-thuy-saigon/\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/vi/portfolio/henry-kathy-saigon/\">Tiệc Cưới Sân Vườn tại Chloe Gallery Sài Gòn | Henry &amp; Kathy</a> (Phóng sự cưới · Chloe Gallery, Sài Gòn) — Phóng sự cưới mang sắc đỏ nhung ấn tượng tại Chloe Gallery Sài Gòn — từ nghi lễ trao lời thề giữa khu vườn đầy nắng cùng cổng hoa điêu khắc, làn khói mây bồng bềnh và pháo khói cầu vồng đến đêm tiệc ánh nến dưới dải lụa đỏ, điệu nhảy đầu tiên trong màn sương và after-party cuồng nhiệt.</li><li><a href=\"/vi/portfolio/binh-ha-dalat/\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/vi/portfolio/huy-diu-dak-nong/\">Elopement Thác Liêng Nung Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Thác Liêng Nung, Đắk Nông) — Hành trình elopement hai ngày tại Thác Liêng Nung (Gia Nghĩa, Đắk Nông) — từ những lời thề nguyện viết tay dưới chân dòng thác cao gần 30m ôm trọn vách đá bazan rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/vi/portfolio/monochrome-saigon/\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul><li><a href=\"/vi/blog/saigon-morning/\">Kinh Nghiệm Chụp Phóng Sự Cưới, Ảnh Truyền Thống &amp; Chân Dung: Giải Mã Các Thể Loại Chụp Hình Cưới</a> — Giải mã đặc điểm của chụp ảnh cưới truyền thống, chụp phóng sự cưới tự nhiên (candid) và chụp chân dung kết hợp — cùng kinh nghiệm sắp xếp lịch trình ngày cưới để bộ ảnh trọn vẹn cảm xúc.</li><li><a href=\"/vi/blog/ao-dai-saigon-guide/\">Top 10 Địa Điểm Chụp Ảnh Đẹp Ở Sài Gòn (TP.HCM): Ảnh Cưới, Áo Dài &amp; Cặp Đôi Kèm Lộ Trình</a> — Top 10 địa điểm chụp ảnh đẹp ở Sài Gòn (TP.HCM) cho cặp đôi, chụp ảnh Áo Dài và ảnh cưới Pre-Wedding: Bảo tàng TP.HCM, Bảo tàng Mỹ thuật, Nhà hát Thành phố, Chợ Phùng Hưng, Thảo Điền, Bờ sông Thủ Thiêm kèm giờ nắng đẹp &amp; lộ trình 2 tiếng.</li><li><a href=\"/vi/blog/black-and-white/\">Ảnh Cưới Đen Trắng Nghệ Thuật: Vì Sao Sắc Độ Trắng Đen &amp; Film 35mm Luôn Chạm Cảm Xúc?</a> — Khám phá sức hút của ảnh cưới đen trắng nghệ thuật và ảnh cưới film 35mm: vì sao những khung hình trắng đen vượt thời gian luôn giữ trọn ánh nhìn, giọt nước mắt và chiều sâu cảm xúc ngày cưới.</li><li><a href=\"/vi/blog/intimate-elopement/\">Elopement Wedding Là Gì? Kinh Nghiệm Tổ Chức Đám Cưới Riêng Tư Tại Đà Lạt, Đắk Nông &amp; Biển Việt Nam</a> — Giải đáp Elopement Wedding là gì và kinh nghiệm tổ chức đám cưới riêng tư, thân mật tại Việt Nam: gợi ý địa điểm đẹp ở Đà Lạt, Đắk Nông, Đà Nẵng, Hội An, Phú Quốc, chọn mùa đẹp và lịch trình đón sáng.</li><li><a href=\"/vi/blog/saigon-proposal-35mm-film-guide/\">Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn &amp; Ảnh Film 35mm Tại Sài Gòn (TP.HCM)</a> — Kinh nghiệm chụp ảnh cầu hôn bất ngờ, cầu hôn bí mật, ảnh đính hôn và chụp ảnh cặp đôi film 35mm tại Sài Gòn (TP.HCM): cách phối hợp kín đáo, chọn góc phố vắng và giờ nắng đẹp.</li><li><a href=\"/vi/blog/vietnamese-tea-ceremony-guide/\">Trình Tự Nghi Thức Lễ Gia Tiên Đám Cưới Việt Nam: Kinh Nghiệm Cho Cặp Đôi &amp; Việt Kiều</a> — Trình tự nghi thức lễ gia tiên đám cưới truyền thống Việt Nam chi tiết từ lễ ăn hỏi, rước dâu, dâng hương đến dâng trà, kèm nét riêng 3 miền và kinh nghiệm tổ chức lễ gia tiên cho cặp đôi &amp; Việt kiều.</li><li><a href=\"/vi/blog/da-nang-beach-wedding-experience/\">Kinh Nghiệm Tổ Chức Đám Cưới Biển Đà Nẵng Đẹp Nhất — Câu Chuyện Hoàng Hôn Của Jack &amp; Jenna</a> — Kinh nghiệm tổ chức đám cưới biển Đà Nẵng thực tế từ tiệc cưới bãi biển của Jack &amp; Jenna tại InterContinental Đà Nẵng: chọn mùa nắng đẹp, giờ làm lễ đón hoàng hôn và cách giữ không khí tiệc thật ấm áp.</li><li><a href=\"/vi/blog/phong-su-cuoi-vs-truyen-thong/\">Phóng Sự Cưới Là Gì? Phân Biệt Chụp &amp; Quay Phóng Sự Cưới Với Truyền Thống Chi Tiết Nhất</a> — Giải đáp chi tiết phóng sự cưới là gì, phân biệt chụp ảnh và quay phim phóng sự cưới với chụp truyền thống, giải đáp nên chọn chụp phóng sự hay truyền thống và kinh nghiệm chọn ekip tại TP.HCM.</li></ul><p><a href=\"/vi/about-us/\">Về chúng tôi</a> · <a href=\"/vi/services/\">Dịch vụ &amp; Bảng giá</a> · <a href=\"/vi/contact/\">Liên hệ đặt lịch</a></p></section>"
+    "mainHtml": "<section class=\"section\"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>Tôi là Tịnh, người sáng lập Sinx Photo — nhiếp ảnh gia cưới hoạt động tại TP. Hồ Chí Minh và sẵn sàng đồng hành khắp Việt Nam cũng như quốc tế. Bên cạnh tôi là một đội ngũ chuyên nghiệp luôn phối hợp nhịp nhàng để đảm bảo chất lượng hình ảnh trọn vẹn nhất.</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul><li><a href=\"/vi/portfolio/ben-lily-saigon/\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Bộ ảnh cặp đôi đến từ Ấn Độ tại TP.HCM (Sài Gòn) — từ bóng chiều hoàng hôn bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ bên bờ sông.</li><li><a href=\"/vi/portfolio/irfan-atikah-danang-hoian/\">Chụp Ảnh Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Chuyến chụp ảnh cặp đôi và pre-wedding tại Đà Nẵng &amp; Hội An của cặp đôi đến từ Singapore — từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/vi/portfolio/phong-thanh-saigon/\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/vi/portfolio/minh-uyen-saigon/\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/vi/portfolio/nhat-khanh-special-ceremony/\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/vi/portfolio/jack-jenna-danang/\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/vi/portfolio/hoang-duyen-saigon/\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/vi/portfolio/quan-thuy-saigon/\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/vi/portfolio/henry-kathy-saigon/\">Tiệc Cưới Sân Vườn tại Chloe Gallery Sài Gòn | Henry &amp; Kathy</a> (Phóng sự cưới · Chloe Gallery, Sài Gòn) — Phóng sự cưới mang sắc đỏ nhung ấn tượng tại Chloe Gallery Sài Gòn — từ nghi lễ trao lời thề giữa khu vườn đầy nắng cùng cổng hoa điêu khắc, làn khói mây bồng bềnh và pháo khói cầu vồng đến đêm tiệc ánh nến dưới dải lụa đỏ, điệu nhảy đầu tiên trong màn sương và after-party cuồng nhiệt.</li><li><a href=\"/vi/portfolio/binh-ha-dalat/\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/vi/portfolio/huy-diu-dak-nong/\">Elopement Thác Liêng Nung Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Thác Liêng Nung, Đắk Nông) — Hành trình elopement hai ngày tại Thác Liêng Nung (Gia Nghĩa, Đắk Nông) — từ những lời thề nguyện viết tay dưới chân dòng thác cao gần 30m ôm trọn vách đá bazan rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/vi/portfolio/monochrome-saigon/\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul><li><a href=\"/vi/blog/saigon-morning/\">Kinh Nghiệm Chụp Phóng Sự Cưới, Ảnh Truyền Thống &amp; Chân Dung: Giải Mã Các Thể Loại Chụp Hình Cưới</a> — Giải mã đặc điểm của chụp ảnh cưới truyền thống, chụp phóng sự cưới tự nhiên (candid) và chụp chân dung kết hợp — cùng kinh nghiệm sắp xếp lịch trình ngày cưới để bộ ảnh trọn vẹn cảm xúc.</li><li><a href=\"/vi/blog/ao-dai-saigon-guide/\">Top 10 Địa Điểm Chụp Ảnh Đẹp Ở Sài Gòn (TP.HCM): Ảnh Cưới, Áo Dài &amp; Cặp Đôi Kèm Lộ Trình</a> — Top 10 địa điểm chụp ảnh đẹp ở Sài Gòn (TP.HCM) cho cặp đôi, chụp ảnh Áo Dài và ảnh cưới Pre-Wedding: Bảo tàng TP.HCM, Bảo tàng Mỹ thuật, Nhà hát Thành phố, Chợ Phùng Hưng, Thảo Điền, Bờ sông Thủ Thiêm kèm giờ nắng đẹp &amp; lộ trình 2 tiếng.</li><li><a href=\"/vi/blog/black-and-white/\">Ảnh Cưới Đen Trắng Nghệ Thuật: Vì Sao Sắc Độ Trắng Đen &amp; Film 35mm Luôn Chạm Cảm Xúc?</a> — Khám phá sức hút của ảnh cưới đen trắng nghệ thuật và ảnh cưới film 35mm: vì sao những khung hình trắng đen vượt thời gian luôn giữ trọn ánh nhìn, giọt nước mắt và chiều sâu cảm xúc ngày cưới.</li><li><a href=\"/vi/blog/intimate-elopement/\">Elopement Wedding Là Gì? Kinh Nghiệm Tổ Chức Đám Cưới Riêng Tư Tại Đà Lạt, Đắk Nông &amp; Biển Việt Nam</a> — Giải đáp Elopement Wedding là gì và kinh nghiệm tổ chức đám cưới riêng tư, thân mật tại Việt Nam: gợi ý địa điểm đẹp ở Đà Lạt, Đắk Nông, Đà Nẵng, Hội An, Phú Quốc, chọn mùa đẹp và lịch trình đón sáng.</li><li><a href=\"/vi/blog/saigon-proposal-35mm-film-guide/\">Kinh Nghiệm Chụp Ảnh Cầu Hôn Bất Ngờ, Đính Hôn &amp; Ảnh Film 35mm Tại Sài Gòn (TP.HCM)</a> — Kinh nghiệm chụp ảnh cầu hôn bất ngờ, cầu hôn bí mật, ảnh đính hôn và chụp ảnh cặp đôi film 35mm tại Sài Gòn (TP.HCM): cách phối hợp kín đáo, chọn góc phố vắng và giờ nắng đẹp.</li><li><a href=\"/vi/blog/vietnamese-tea-ceremony-guide/\">Trình Tự Nghi Thức Lễ Gia Tiên Đám Cưới Việt Nam: Kinh Nghiệm Cho Cặp Đôi &amp; Việt Kiều</a> — Trình tự nghi thức lễ gia tiên đám cưới truyền thống Việt Nam chi tiết từ lễ ăn hỏi, rước dâu, dâng hương đến dâng trà, kèm nét riêng 3 miền và kinh nghiệm tổ chức lễ gia tiên cho cặp đôi &amp; Việt kiều.</li><li><a href=\"/vi/blog/da-nang-beach-wedding-experience/\">Kinh Nghiệm Tổ Chức Đám Cưới Biển Đà Nẵng Đẹp Nhất — Câu Chuyện Hoàng Hôn Của Jack &amp; Jenna</a> — Kinh nghiệm tổ chức đám cưới biển Đà Nẵng thực tế từ tiệc cưới bãi biển của Jack &amp; Jenna tại InterContinental Đà Nẵng: chọn mùa nắng đẹp, giờ làm lễ đón hoàng hôn và cách giữ không khí tiệc thật ấm áp.</li><li><a href=\"/vi/blog/phong-su-cuoi-vs-truyen-thong/\">Phóng Sự Cưới Là Gì? Phân Biệt Chụp &amp; Quay Phóng Sự Cưới Với Truyền Thống Chi Tiết Nhất</a> — Giải đáp chi tiết phóng sự cưới là gì, phân biệt chụp ảnh và quay phim phóng sự cưới với chụp truyền thống, giải đáp nên chọn chụp phóng sự hay truyền thống và kinh nghiệm chọn ekip tại TP.HCM.</li></ul><p><a href=\"/vi/about-us/\">Về chúng tôi</a> · <a href=\"/vi/services/\">Dịch vụ &amp; Bảng giá</a> · <a href=\"/vi/contact/\">Liên hệ đặt lịch</a></p></section>"
   },
   "/portfolio/": {
     "title": "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
     "desc": "Khám phá bộ sưu tập ảnh phóng sự cưới tại Sài Gòn, đám cưới biển Đà Nẵng, pre-wedding Đà Lạt, elopement Đắk Nông, ảnh film 35mm và phim cưới của SINX PHOTO.",
-    "mainHtml": "<section class=\"section\"><h1>Bộ Sưu Tập Ảnh &amp; Phim Cưới Phóng Sự — SINX PHOTO Sài Gòn</h1><p>Tuyển tập các bộ ảnh phóng sự ngày cưới, tiệc cưới thân mật tại GEM Center, The Myst Đồng Khởi, Asiana Plaza, Rex Hotel, SOFÉ Coffee, đám cưới biển InterContinental Đà Nẵng và chụp cặp đôi Áo Dài.</p><ul><li><a href=\"/vi/portfolio/ben-lily-saigon/\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.</li><li><a href=\"/vi/portfolio/irfan-atikah-danang-hoian/\">Chụp Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/vi/portfolio/phong-thanh-saigon/\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/vi/portfolio/minh-uyen-saigon/\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/vi/portfolio/nhat-khanh-special-ceremony/\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/vi/portfolio/jack-jenna-danang/\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/vi/portfolio/hoang-duyen-saigon/\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/vi/portfolio/quan-thuy-saigon/\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/vi/portfolio/henry-kathy-saigon/\">Tiệc Cưới Sân Vườn tại Chloe Gallery Sài Gòn | Henry &amp; Kathy</a> (Phóng sự cưới · Chloe Gallery, Sài Gòn) — Phóng sự cưới mang sắc đỏ nhung ấn tượng tại Chloe Gallery Sài Gòn — từ nghi lễ trao lời thề giữa khu vườn đầy nắng cùng cổng hoa điêu khắc, làn khói mây bồng bềnh và pháo khói cầu vồng đến đêm tiệc ánh nến dưới dải lụa đỏ, điệu nhảy đầu tiên trong màn sương và after-party cuồng nhiệt.</li><li><a href=\"/vi/portfolio/binh-ha-dalat/\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/vi/portfolio/huy-diu-dak-nong/\">Elopement Thác Liêng Nung Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Thác Liêng Nung, Đắk Nông) — Hành trình elopement hai ngày tại Thác Liêng Nung (Gia Nghĩa, Đắk Nông) — từ những lời thề nguyện viết tay dưới chân dòng thác cao gần 30m ôm trọn vách đá bazan rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/vi/portfolio/monochrome-saigon/\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><p><a href=\"/vi/portfolio/photography/\">Xem tất cả album ảnh</a> · <a href=\"/vi/portfolio/videography/\">Xem phim cưới</a></p></section>"
+    "mainHtml": "<section class=\"section\"><h1>Bộ Sưu Tập Ảnh &amp; Phim Cưới Phóng Sự — SINX PHOTO Sài Gòn</h1><p>Tuyển tập các bộ ảnh phóng sự ngày cưới, tiệc cưới thân mật tại GEM Center, The Myst Đồng Khởi, Asiana Plaza, Rex Hotel, SOFÉ Coffee, đám cưới biển InterContinental Đà Nẵng và chụp cặp đôi Áo Dài.</p><ul><li><a href=\"/vi/portfolio/ben-lily-saigon/\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Bộ ảnh cặp đôi đến từ Ấn Độ tại TP.HCM (Sài Gòn) — từ bóng chiều hoàng hôn bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ bên bờ sông.</li><li><a href=\"/vi/portfolio/irfan-atikah-danang-hoian/\">Chụp Ảnh Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Chuyến chụp ảnh cặp đôi và pre-wedding tại Đà Nẵng &amp; Hội An của cặp đôi đến từ Singapore — từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/vi/portfolio/phong-thanh-saigon/\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/vi/portfolio/minh-uyen-saigon/\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/vi/portfolio/nhat-khanh-special-ceremony/\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/vi/portfolio/jack-jenna-danang/\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/vi/portfolio/hoang-duyen-saigon/\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/vi/portfolio/quan-thuy-saigon/\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/vi/portfolio/henry-kathy-saigon/\">Tiệc Cưới Sân Vườn tại Chloe Gallery Sài Gòn | Henry &amp; Kathy</a> (Phóng sự cưới · Chloe Gallery, Sài Gòn) — Phóng sự cưới mang sắc đỏ nhung ấn tượng tại Chloe Gallery Sài Gòn — từ nghi lễ trao lời thề giữa khu vườn đầy nắng cùng cổng hoa điêu khắc, làn khói mây bồng bềnh và pháo khói cầu vồng đến đêm tiệc ánh nến dưới dải lụa đỏ, điệu nhảy đầu tiên trong màn sương và after-party cuồng nhiệt.</li><li><a href=\"/vi/portfolio/binh-ha-dalat/\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/vi/portfolio/huy-diu-dak-nong/\">Elopement Thác Liêng Nung Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Thác Liêng Nung, Đắk Nông) — Hành trình elopement hai ngày tại Thác Liêng Nung (Gia Nghĩa, Đắk Nông) — từ những lời thề nguyện viết tay dưới chân dòng thác cao gần 30m ôm trọn vách đá bazan rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/vi/portfolio/monochrome-saigon/\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><p><a href=\"/vi/portfolio/photography/\">Xem tất cả album ảnh</a> · <a href=\"/vi/portfolio/videography/\">Xem phim cưới</a></p></section>"
   },
   "/portfolio/photography/": {
     "title": "Album Phóng Sự Cưới, Cặp Đôi & Elopement | SINX PHOTO",
     "desc": "Xem trọn bộ 13 album phóng sự cưới Sài Gòn, đám cưới biển Đà Nẵng, chụp cặp đôi Áo Dài, pre-wedding Đà Lạt, elopement và ảnh film 35mm từ SINX PHOTO.",
-    "mainHtml": "<section class=\"section\"><h1>Album Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Elopement — SINX PHOTO</h1><p>Trọn bộ các câu chuyện ngày cưới, tiệc cưới sân vườn, lễ gia tiên truyền thống, chụp cặp đôi Áo Dài Sài Gòn, Đà Nẵng – Hội An, pre-wedding Đà Lạt và ảnh film 35mm.</p><ul><li><a href=\"/vi/portfolio/ben-lily-saigon/\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">Chụp Ảnh Cặp Đôi TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Từ bóng chiều bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ — câu chuyện tình đầy cảm xúc giữa lòng thành phố.</li><li><a href=\"/vi/portfolio/irfan-atikah-danang-hoian/\">Chụp Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển Đà Nẵng đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/vi/portfolio/phong-thanh-saigon/\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/vi/portfolio/minh-uyen-saigon/\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/vi/portfolio/nhat-khanh-special-ceremony/\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/vi/portfolio/jack-jenna-danang/\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/vi/portfolio/hoang-duyen-saigon/\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/vi/portfolio/quan-thuy-saigon/\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/vi/portfolio/henry-kathy-saigon/\">Tiệc Cưới Sân Vườn tại Chloe Gallery Sài Gòn | Henry &amp; Kathy</a> (Phóng sự cưới · Chloe Gallery, Sài Gòn) — Phóng sự cưới mang sắc đỏ nhung ấn tượng tại Chloe Gallery Sài Gòn — từ nghi lễ trao lời thề giữa khu vườn đầy nắng cùng cổng hoa điêu khắc, làn khói mây bồng bềnh và pháo khói cầu vồng đến đêm tiệc ánh nến dưới dải lụa đỏ, điệu nhảy đầu tiên trong màn sương và after-party cuồng nhiệt.</li><li><a href=\"/vi/portfolio/binh-ha-dalat/\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/vi/portfolio/huy-diu-dak-nong/\">Elopement Thác Liêng Nung Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Thác Liêng Nung, Đắk Nông) — Hành trình elopement hai ngày tại Thác Liêng Nung (Gia Nghĩa, Đắk Nông) — từ những lời thề nguyện viết tay dưới chân dòng thác cao gần 30m ôm trọn vách đá bazan rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/vi/portfolio/monochrome-saigon/\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><p><a href=\"/vi/services/\">Xem bảng giá dịch vụ</a> · <a href=\"/vi/contact/\">Đặt lịch chụp cùng SINX PHOTO</a></p></section>"
+    "mainHtml": "<section class=\"section\"><h1>Album Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Elopement — SINX PHOTO</h1><p>Trọn bộ các câu chuyện ngày cưới, tiệc cưới sân vườn, lễ gia tiên truyền thống, chụp cặp đôi Áo Dài Sài Gòn, Đà Nẵng – Hội An, pre-wedding Đà Lạt và ảnh film 35mm.</p><ul><li><a href=\"/vi/portfolio/ben-lily-saigon/\">Chụp Cặp Đôi Áo Dài Sài Gòn | Ben &amp; Lily</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Một buổi chiều thong thả từ lối hoa bên sông đến chung cư cũ Sài Gòn, khu phố chợ rộn ràng và sân chùa xưa.</li><li><a href=\"/vi/portfolio/bhuvan-chetna-saigon/\">Chụp Ảnh Cặp Đôi Ấn Độ tại TP.HCM | Bhuvan &amp; Chetna</a> (Chụp cặp đôi · Sài Gòn, Việt Nam) — Bộ ảnh cặp đôi đến từ Ấn Độ tại TP.HCM (Sài Gòn) — từ bóng chiều hoàng hôn bên sông Sài Gòn, góc phố nhà thờ Đức Bà, sắc hoa chợ phố đến ánh đèn đêm rực rỡ bên bờ sông.</li><li><a href=\"/vi/portfolio/irfan-atikah-danang-hoian/\">Chụp Ảnh Cặp Đôi Đà Nẵng &amp; Hội An | Irfan &amp; Atikah</a> (Chụp cặp đôi · Đà Nẵng &amp; Hội An, Việt Nam) — Chuyến chụp ảnh cặp đôi và pre-wedding tại Đà Nẵng &amp; Hội An của cặp đôi đến từ Singapore — từ những khoảnh khắc áo trắng rộn tiếng cười bên bờ biển đến sắc đen lãng mạn giữa đồi xanh và phố cổ đèn lồng Hội An khi đêm về.</li><li><a href=\"/vi/portfolio/phong-thanh-saigon/\">Tiệc Cưới Thân Mật tại GEM Center Sài Gòn | Phong &amp; Thanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật tại GEM Center Sài Gòn — từ buổi chiều chuẩn bị lắng đọng, ánh nến dịu dàng đến khoảnh khắc trao lời thề nguyện dưới ánh đèn, cơn mưa hạc giấy và bữa tiệc tối ấm cúng.</li><li><a href=\"/vi/portfolio/minh-uyen-saigon/\">Tiệc Cưới Thân Mật tại The Myst Đồng Khởi Sài Gòn | Minh &amp; Uyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới thân mật lung linh ánh nến tại The Myst Đồng Khởi Sài Gòn — từ khoảnh khắc chờ đợi lắng đọng, lời thề nguyện riêng tư đến những khung hình chân dung đậm chất điện ảnh và đêm tiệc đầy cảm xúc.</li><li><a href=\"/vi/portfolio/nhat-khanh-special-ceremony/\">Lễ Gia Tiên &amp; Tiệc Cưới Sân Vườn Sài Gòn | Nhật &amp; Khanh</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên rực rỡ sắc đỏ hoa nhiệt đới cùng nghi lễ trao lời thề giữa khu vườn đầy nắng — ngập tràn tiếng cười gia đình, khoảnh khắc tinh nghịch bên chú mèo nhỏ và cơn mưa cánh hoa rực rỡ.</li><li><a href=\"/vi/portfolio/jack-jenna-danang/\">Đám Cưới Biển tại InterContinental Đà Nẵng | Jack &amp; Jenna</a> (Phóng sự cưới · Đà Nẵng, Việt Nam) — Đám cưới biển điểm đến đầy rực rỡ tại InterContinental Đà Nẵng — từ khoảnh khắc nâng ly sâm-panh cùng nón lá nhìn ra vịnh biển, chân dung giữa khu vườn nhiệt đới, bàn tiệc lung linh dưới hàng dừa, màn múa lân phát sáng đến đêm nhảy chân trần trên cát.</li><li><a href=\"/vi/portfolio/hoang-duyen-saigon/\">Phóng Sự Cưới tại Asiana Plaza Sài Gòn | Hoàng &amp; Duyên</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Phóng sự cưới tại Asiana Plaza Sài Gòn giao hòa giữa truyền thống và điện ảnh — từ đoàn rước dâu cùng chiếc Beetle cổ và lễ gia tiên ấm áp hương sen buổi sáng, đến khoảnh khắc trao nhẫn dưới ánh sáng lung linh giữa khán phòng và đêm tiệc rộn ràng niềm vui.</li><li><a href=\"/vi/portfolio/ngoc-nguyet-saigon/\">Lễ Gia Tiên &amp; Tiệc Cưới tại Rex Hotel Sài Gòn | Ngọc &amp; Nguyệt</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Lễ gia tiên và tiệc cưới tại Rex Hotel Sài Gòn trọn vẹn sắc màu truyền thống lẫn hiện đại — từ lễ rước dâu sớm mai trong tà Áo Dài đỏ và cổ phục Nhật Bình giữa cơn mưa cánh hoa, đến chân dung cô dâu bên khung cửa sáng và bữa tiệc ‘Daily Dose of Us’ thật ấm áp.</li><li><a href=\"/vi/portfolio/quan-thuy-saigon/\">Tiệc Cưới Sân Vườn Bên Sông tại SOFÉ Coffee Sài Gòn | Quân &amp; Thủy</a> (Phóng sự cưới · Sài Gòn, Việt Nam) — Tiệc cưới phóng sự sân vườn bên sông tại SOFÉ Coffee Sài Gòn — từ khung hình cô dâu cổ điển cùng khăn voan ren, lối đi ngập sắc hoa hồng phấn, lời thề nguyện trong nắng chiều vàng ươm đến khoảnh khắc ôm chầm bạn bè và đêm tiệc ánh đèn lung linh.</li><li><a href=\"/vi/portfolio/henry-kathy-saigon/\">Tiệc Cưới Sân Vườn tại Chloe Gallery Sài Gòn | Henry &amp; Kathy</a> (Phóng sự cưới · Chloe Gallery, Sài Gòn) — Phóng sự cưới mang sắc đỏ nhung ấn tượng tại Chloe Gallery Sài Gòn — từ nghi lễ trao lời thề giữa khu vườn đầy nắng cùng cổng hoa điêu khắc, làn khói mây bồng bềnh và pháo khói cầu vồng đến đêm tiệc ánh nến dưới dải lụa đỏ, điệu nhảy đầu tiên trong màn sương và after-party cuồng nhiệt.</li><li><a href=\"/vi/portfolio/binh-ha-dalat/\">Chụp Pre-Wedding Đà Lạt | Bình &amp; Hà</a> (Pre-Wedding &amp; Elopement · Đà Lạt, Việt Nam) — Một buổi chiều đầy ngẫu hứng giữa lòng Đà Lạt sương mờ — cùng chiếc Vespa cổ dạo qua ngã tư phố, tiệm tạp hóa xưa và góc phố lên đèn.</li><li><a href=\"/vi/portfolio/huy-diu-dak-nong/\">Elopement Thác Liêng Nung Đắk Nông | Huy &amp; Dịu</a> (Pre-Wedding &amp; Elopement · Thác Liêng Nung, Đắk Nông) — Hành trình elopement hai ngày tại Thác Liêng Nung (Gia Nghĩa, Đắk Nông) — từ những lời thề nguyện viết tay dưới chân dòng thác cao gần 30m ôm trọn vách đá bazan rực sắc hoa đỏ, đến đồi cỏ lau nắng chiều, khoảnh khắc hoàng hôn rực rỡ và pháo hoa bừng sáng giữa trời đêm.</li><li><a href=\"/vi/portfolio/monochrome-saigon/\">Ảnh Film 35mm Sài Gòn | Những Điều Không Cần Lời</a> (Ảnh Film 35mm · Film 35mm &amp; Medium Format · Sài Gòn) — Khi màu sắc lùi lại, ánh nhìn, cử chỉ và kết cấu ánh sáng kể trọn vẹn câu chuyện.</li></ul><p><a href=\"/vi/services/\">Xem bảng giá dịch vụ</a> · <a href=\"/vi/contact/\">Đặt lịch chụp cùng SINX PHOTO</a></p></section>"
   },
   "/portfolio/videography/": {
     "title": "Quay Phim Phóng Sự Cưới Sài Gòn & Việt Nam | SINX PHOTO",
@@ -3498,12 +3498,29 @@ function getMergedStoriesSeo(liveData) {
     const rev = Number(liveData.storiesRevision || 0);
     if (rev >= 17) {
       const map = {};
+      const coupleSeoSlugs = new Set(["bhuvan-chetna-saigon", "irfan-atikah-danang-hoian"]);
       for (const s of liveData.stories) {
         if (!s || !s.slug) continue;
         const slug = String(s.slug).trim().toLowerCase();
         if (!slug) continue;
         const fb = Object.prototype.hasOwnProperty.call(STORY_SEO, slug) ? STORY_SEO[slug] : null;
-        map[slug] = rev < 18 && slug === "huy-diu-dak-nong" && fb ? fb : storyRecordToSeo(s, photos, fb);
+        if (rev < 18 && slug === "huy-diu-dak-nong" && fb) {
+          map[slug] = fb;
+        } else if (rev < 20 && coupleSeoSlugs.has(slug) && fb) {
+          const liveSeo = storyRecordToSeo(s, photos, fb);
+          map[slug] = {
+            ...liveSeo,
+            title: fb.title,
+            titleVi: fb.titleVi,
+            desc: fb.desc,
+            descFull: fb.descFull,
+            descVi: fb.descVi,
+            descViFull: fb.descViFull,
+            images: fb.images || liveSeo.images,
+          };
+        } else {
+          map[slug] = storyRecordToSeo(s, photos, fb);
+        }
       }
       if (rev < 19 && Object.prototype.hasOwnProperty.call(STORY_SEO, "henry-kathy-saigon") && !map["henry-kathy-saigon"]) {
         map["henry-kathy-saigon"] = STORY_SEO["henry-kathy-saigon"];
