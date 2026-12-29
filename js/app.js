@@ -729,7 +729,7 @@ function applySiteData(remote) {
   }
   if (Array.isArray(remote.blogPosts)) {
     const blogRev = Number(remote.blogRevision || 0);
-    if (blogRev < 10) {
+    if (blogRev < 11) {
       const defMap = new Map((DEFAULT_CFG_SNAPSHOT.blogPosts || []).map((p) => [p.id, p]));
       const syncSlugs = new Set([
         "saigon-morning",
