@@ -439,7 +439,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 22);
+  const targetRev = Number(CFG.storiesRevision || 23);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
@@ -688,6 +688,16 @@ function mergeStoriesWithRevision(remoteStories, remote) {
       const anchor = tnIdx >= 0 ? tnIdx : hdIdx;
       if (anchor >= 0) next.splice(anchor + 1, 0, atStory);
       else next.push(atStory);
+    }
+  }
+  if (rev < 23) {
+    const bhwStory = (DEFAULT_CFG_SNAPSHOT.stories || []).find((s) => s.slug === "binh-ha-saigon");
+    if (bhwStory && !next.some((s) => s && s.slug === "binh-ha-saigon")) {
+      const hkIdx = next.findIndex((s) => s && s.slug === "henry-kathy-saigon");
+      const qtIdx = next.findIndex((s) => s && s.slug === "quan-thuy-saigon");
+      const anchor = hkIdx >= 0 ? hkIdx : qtIdx;
+      if (anchor >= 0) next.splice(anchor + 1, 0, bhwStory);
+      else next.push(bhwStory);
     }
   }
   return next;

@@ -177,7 +177,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 22),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 23),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 12),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
@@ -579,6 +579,16 @@
         else mergedStories.push(atStory);
       }
     }
+    if (savedStoriesRev < 23) {
+      const bhwStory = (base.stories || []).find((s) => s.slug === "binh-ha-saigon");
+      if (bhwStory && !mergedStories.some((s) => s && s.slug === "binh-ha-saigon")) {
+        const hkIdx = mergedStories.findIndex((s) => s && s.slug === "henry-kathy-saigon");
+        const qtIdx = mergedStories.findIndex((s) => s && s.slug === "quan-thuy-saigon");
+        const anchor = hkIdx >= 0 ? hkIdx : qtIdx;
+        if (anchor >= 0) mergedStories.splice(anchor + 1, 0, bhwStory);
+        else mergedStories.push(bhwStory);
+      }
+    }
 
     const savedAbout = saved.about && typeof saved.about === "object" ? saved.about : {};
     const defaultPillars = Array.isArray(base.about && base.about.pillars) ? clone(base.about.pillars) : [];
@@ -653,7 +663,7 @@
       heroCoverRevision: Number(DEFAULT_CFG.heroCoverRevision || 2),
       videoRevision: Number(DEFAULT_CFG.videoRevision || 2),
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
-      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 22),
+      storiesRevision: Number(DEFAULT_CFG.storiesRevision || 23),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
       blogRevision: Number(DEFAULT_CFG.blogRevision || 12),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
