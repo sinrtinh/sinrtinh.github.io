@@ -4987,11 +4987,32 @@ r-spacing: 1.2px;
 .film-thumb picture,
 .blog-card picture,
 .blog-article picture,
+.client-delivery-cover,
+.client-delivery-cover picture,
 .story-media,
 .story-media picture,
 .card-media,
 .card-media picture {
   overflow: hidden;
+}
+
+.blog-article > picture {
+  display: block;
+  margin: 26px 0 30px;
+}
+
+.blog-article > picture img {
+  display: block;
+  width: 100%;
+  margin: 0;
+}
+
+.film-thumb img,
+.blog-card img,
+.blog-article > picture img,
+.client-delivery-cover img {
+  object-fit: cover;
+  object-position: var(--pos, 50% 45%);
 }
 
 img.has-zoom {
@@ -5007,7 +5028,8 @@ img.has-zoom {
   .home-video-poster img,
   .film-thumb img,
   .blog-card img,
-  .blog-article img,
+  .blog-article > picture img,
+  .client-delivery-cover img,
   .story-media img,
   .card-media img {
     object-position: var(--pos-mobile, var(--pos, 50% 45%));
