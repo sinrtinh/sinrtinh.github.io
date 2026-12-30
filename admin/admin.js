@@ -200,8 +200,8 @@
       ),
       homeCopy: clone(
         DEFAULT_CFG.homeCopy || {
-          heroEyebrowEn: "DOCUMENTARY WEDDING PHOTOGRAPHY · SAIGON, VIETNAM",
-          heroEyebrowVi: "NHIẾP ẢNH PHÓNG SỰ CƯỚI · SÀI GÒN, VIỆT NAM",
+          heroEyebrowEn: "VIETNAM WEDDING PHOTOGRAPHY & VIDEOGRAPHY",
+          heroEyebrowVi: "NHIẾP ẢNH & PHIM PHÓNG SỰ CƯỚI VIỆT NAM",
           heroTitleEn: "For all that remains.",
           heroTitleVi: "Những điều còn mãi.",
           heroDescEn: "",
