@@ -1095,13 +1095,13 @@ function pictureMarkup(key, alt, options = {}) {
 
   if (meta.format === "jpg") {
     return `<picture>
-    <img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w, ${meta.base}-2400.jpg 2400w" sizes="${sizes}" src="${meta.base}-1600.jpg" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" />
+    <img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w, ${meta.base}-2400.jpg 2400w" sizes="${sizes}" src="${meta.base}-1600.jpg" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${meta.base}-1600.jpg'" />
   </picture>`;
   }
 
   return `<picture>
     <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w, ${meta.base}-2400.webp 2400w" sizes="${sizes}" />
-    <img src="${meta.base}-1600.webp" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.src='${meta.base}-1600.jpg'" />
+    <img src="${meta.base}-1600.webp" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;var p=this.parentElement;if(p)p.querySelectorAll('source').forEach(function(s){s.remove()});this.removeAttribute('srcset');this.src='${meta.base}-1600.jpg'" />
   </picture>`;
 }
 
