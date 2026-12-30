@@ -439,7 +439,7 @@ function isUntouchedLegacyFeaturedVideo(fv, remote) {
 function mergeStoriesWithRevision(remoteStories, remote) {
   if (!Array.isArray(remoteStories) || !remoteStories.length) return DEFAULT_CFG_SNAPSHOT.stories;
   const rev = Number((remote && remote.storiesRevision) || 0);
-  const targetRev = Number(CFG.storiesRevision || 24);
+  const targetRev = Number(CFG.storiesRevision || 25);
   if (rev >= targetRev) return remoteStories;
 
   let next = remoteStories.slice();
