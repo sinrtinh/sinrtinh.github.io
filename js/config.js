@@ -16941,7 +16941,7 @@ window.SINX_CONFIG = {
       date: "2026 · Documentary Notes",
       en: "What Is Documentary Wedding Photography? Documentary vs Traditional Wedding Coverage in Vietnam",
       vi: "Phóng Sự Cưới Là Gì? Phân Biệt Chụp & Quay Phóng Sự Cưới Với Truyền Thống Chi Tiết Nhất",
-      de: "What is documentary wedding photography (phóng sự cưới), how does it differ from traditional wedding coverage, and how should couples in Saigon & Vietnam combine both styles seamlessly?",
+      de: "What is documentary wedding photography, how does it differ from traditional wedding coverage, and how should couples in Saigon & Vietnam combine both styles seamlessly?",
       dv: "Giải đáp chi tiết phóng sự cưới là gì, phân biệt chụp ảnh và quay phim phóng sự cưới với chụp truyền thống, giải đáp nên chọn chụp phóng sự hay truyền thống và kinh nghiệm chọn ekip tại TP.HCM.",
       bodyEn: [
         "<p>When planning a wedding in Ho Chi Minh City or anywhere in Vietnam, two of the very first questions couples search are: <strong>what is documentary wedding photography</strong>, and how does <strong>documentary vs traditional wedding photography</strong> compare — and do you need both?</p>",

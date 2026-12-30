@@ -3322,7 +3322,7 @@ const BLOG_SEO = {
   "phong-su-cuoi-vs-truyen-thong": {
     "title": "What Is Documentary Wedding Photography? Documentary vs Traditional Wedding Coverage in Vietnam | SINX PHOTO Journal",
     "titleVi": "Phóng Sự Cưới Là Gì? Phân Biệt Chụp & Quay Phóng Sự Cưới Với Truyền Thống Chi Tiết Nhất | Cẩm nang SINX PHOTO",
-    "desc": "What is documentary wedding photography (phóng sự cưới), how does it differ from traditional wedding coverage, and how should couples in Saigon & Vietnam…",
+    "desc": "What is documentary wedding photography, how does it differ from traditional wedding coverage, and how should couples in Saigon & Vietnam combine both…",
     "descVi": "Giải đáp chi tiết phóng sự cưới là gì, phân biệt chụp ảnh và quay phim phóng sự cưới với chụp truyền thống, giải đáp nên chọn chụp phóng sự hay truyền thống…",
     "image": "https://sinxphoto.com/media/photos/quan-thuy-105-1600.jpg",
     "date": "2026 · Documentary Notes",
