@@ -1224,23 +1224,39 @@ header.past-hero .search-hint {
   display: flex;
   align-items: center;
   justify-content: flex-end;
-  flex-wrap: wrap;
-  gap: 7px;
+  flex-wrap: nowrap;
+  flex: 1 1 auto;
+  min-width: 0;
+  gap: 6px;
 }
 
 .story-dot {
-  width: 22px;
+  flex: 0 1 22px;
+  min-width: 3px;
   height: 2px;
   padding: 0;
   border: 0;
   background: var(--line);
   cursor: pointer;
-  transition: background-color 0.25s, width 0.25s;
+  transition: background-color 0.25s, flex-basis 0.25s;
 }
 
 .story-dot.active {
-  width: 34px;
+  flex: 0 0 32px;
   background: var(--ink);
+}
+
+@media (max-width: 767px) {
+  .story-dots {
+    gap: 3px;
+  }
+  .story-dot {
+    flex: 0 1 18px;
+    min-width: 2px;
+  }
+  .story-dot.active {
+    flex: 0 0 24px;
+  }
 }
 
 .story {
