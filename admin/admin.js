@@ -5189,6 +5189,65 @@
 
   /* --- 10. PRIVATE CLIENT GALLERIES --- */
 
+  function getClientGalleryLinks(g) {
+    let zipUrl = String((g && g.downloadZipUrl) || "").trim();
+    let folderUrl = String((g && g.folderUrl) || "").trim();
+    const legacy = String((g && g.downloadAllUrl) || "").trim();
+    if (!zipUrl && !folderUrl && legacy) {
+      if (/\/file\/d\/|[?&]id=|\.zip(\?|$)/i.test(legacy) && !/\/folders\//i.test(legacy)) {
+        zipUrl = legacy;
+      } else {
+        folderUrl = legacy;
+      }
+    }
+    return { zipUrl, folderUrl };
+  }
+
+  function describeClientLinkHint(url, mode) {
+    const val = String(url || "").trim();
+    if (!val) {
+      return mode === "zip"
+        ? { cls: "hint", text: "Dán link file .zip trên Google Drive (dạng /file/d/...). Web tự chuyển sang chế độ bấm là tải thẳng." }
+        : { cls: "hint", text: "Dán link thư mục Google Drive (dạng /drive/folders/...) để khách xem & lưu từng ảnh trên điện thoại." };
+    }
+    const isDriveFolder = /drive\.google\.com\/drive\/.*folders\//i.test(val);
+    const isDriveFile = /drive\.google\.com\/(file\/d\/|open\?id=|uc\?)|drive\.usercontent\.google\.com\/download/i.test(val);
+    if (mode === "zip") {
+      if (isDriveFolder) {
+        return {
+          cls: "hint warn",
+          text: "⚠ Đây là link thư mục (/folders/). Hãy dán link này sang ô Link thư mục bên phải, còn ô này dành cho link file .zip (/file/d/...).",
+        };
+      }
+      if (isDriveFile) {
+        return {
+          cls: "hint ok",
+          text: "✓ Đã nhận link file Google Drive — web tự chuyển sang chế độ bấm là tải thẳng về máy.",
+        };
+      }
+      return {
+        cls: "hint ok",
+        text: "✓ Đã gắn link tải trực tiếp.",
+      };
+    }
+    if (isDriveFile) {
+      return {
+        cls: "hint warn",
+        text: "⚠ Đây là link 1 file lẻ (/file/d/). Nếu đây là file .zip, hãy dán vào ô Link file .zip bên trái.",
+      };
+    }
+    if (isDriveFolder) {
+      return {
+        cls: "hint ok",
+        text: "✓ Đã nhận link thư mục Google Drive — khách mở trên điện thoại xem & tải từng tấm rất tiện.",
+      };
+    }
+    return {
+      cls: "hint ok",
+      text: "✓ Đã gắn link xem ảnh trực tuyến.",
+    };
+  }
+
   function renderClientsTab(root) {
     const list = state.clientGalleries || [];
     state.clientGalleries = list;
@@ -5196,17 +5255,24 @@
     if (editingClientIdx !== null && list[editingClientIdx]) {
       const g = list[editingClientIdx];
       g.photos = g.photos || [];
+      const links = getClientGalleryLinks(g);
+      if (g.downloadZipUrl === undefined && links.zipUrl) g.downloadZipUrl = links.zipUrl;
+      if (g.folderUrl === undefined && links.folderUrl) g.folderUrl = links.folderUrl;
+      const zipHint = describeClientLinkHint(g.downloadZipUrl, "zip");
+      const folderHint = describeClientLinkHint(g.folderUrl, "folder");
       const coverKey = g.cover || (g.photos[0] && g.photos[0].photo) || "saigon-blossoms";
-      const shareUrl = `https://sinxphoto.com/clients/?code=${encodeURIComponent(g.code || "")}`;
+      const makeShareUrl = (code) => `https://sinxphoto.com/clients/?code=${encodeURIComponent(code || "")}`;
+      const shareUrl = makeShareUrl(g.code);
       root.innerHTML = `
         <div class="panel-head">
           <div>
             <button type="button" id="back-clients-btn" class="btn subtle small" style="margin-bottom:8px;padding-left:0">← Danh sách Album khách</button>
-            <h1>${esc(g.couple || "Album khách riêng")}</h1>
-            <p>Link gửi khách: <strong>${esc(shareUrl)}</strong></p>
+            <h1 id="cg-head-title">${esc(g.couple || "Album khách riêng")}</h1>
+            <p>Link gửi khách: <strong id="cg-share-url">${esc(shareUrl)}</strong></p>
           </div>
           <div class="panel-actions">
             <button type="button" id="copy-client-link" class="btn small">Sao chép link gửi khách</button>
+            <a id="open-client-preview" href="/clients/?code=${encodeURIComponent(g.code || "")}" target="_blank" rel="noopener" class="btn ghost small">Mở xem ↗</a>
             <button type="button" id="del-client-btn" class="btn danger small">Xóa album khách</button>
           </div>
         </div>
@@ -5254,10 +5320,18 @@
                 </label>
               </div>
 
-              <label class="field">
-                <span>Link tải toàn bộ ảnh gốc (Google Drive / Pixieset — tùy chọn)</span>
-                <input type="url" id="cg-download-url" value="${esc(g.downloadAllUrl || "")}" placeholder="https://drive.google.com/drive/folders/..." />
-              </label>
+              <div class="grid-2">
+                <label class="field">
+                  <span>Link file .zip tải toàn bộ (Bấm là tải về máy luôn)</span>
+                  <input type="url" id="cg-zip-url" value="${esc(g.downloadZipUrl || "")}" placeholder="https://drive.google.com/file/d/.../view" />
+                  <small id="cg-zip-hint" class="${esc(zipHint.cls)}" style="margin-top:4px;display:block;line-height:1.45">${esc(zipHint.text)}</small>
+                </label>
+                <label class="field">
+                  <span>Link thư mục Google Drive (Xem &amp; tải từng ảnh trên điện thoại)</span>
+                  <input type="url" id="cg-folder-url" value="${esc(g.folderUrl || "")}" placeholder="https://drive.google.com/drive/folders/..." />
+                  <small id="cg-folder-hint" class="${esc(folderHint.cls)}" style="margin-top:4px;display:block;line-height:1.45">${esc(folderHint.text)}</small>
+                </label>
+              </div>
 
               <div class="grid-2">
                 <label class="field">
@@ -5274,9 +5348,12 @@
         </div>
 
         <div class="card">
-          <h2 class="card-title">Ảnh giao cho khách (${g.photos.length} tấm)</h2>
+          <h2 class="card-title">Ảnh xem trước trên web — Tùy chọn (${g.photos.length} tấm)</h2>
+          <p class="hint" style="margin:-6px 0 14px">
+            <strong>Không bắt buộc:</strong> Nếu để trống (0 tấm), khi khách nhập mã, trang sẽ hiển thị dạng <strong>thiệp bàn giao tối giản</strong> chỉ gồm ảnh bìa, thông tin, lời nhắn và các nút tải ảnh (không tốn dung lượng R2).
+          </p>
           <div class="dropzone">
-            <strong>Tải ảnh lên để khách vào xem, thả tim chọn ảnh và bấm gửi lại cho bạn qua email</strong>
+            <strong>Chỉ cần tải lên khi bạn muốn khách xem ảnh trực tiếp &amp; thả tim chọn ảnh in ngay trên web</strong>
             <div class="dropzone-controls">
               <label class="btn primary file-btn">
                 + Chọn nhiều ảnh từ máy
@@ -5310,11 +5387,12 @@
         render();
       };
       $("copy-client-link").onclick = async () => {
+        const currentUrl = makeShareUrl(g.code);
         try {
-          await navigator.clipboard.writeText(shareUrl);
+          await navigator.clipboard.writeText(currentUrl);
           showToast("Đã sao chép link gửi khách!", "ok");
         } catch {
-          showToast(shareUrl);
+          showToast(currentUrl);
         }
       };
       $("del-client-btn").onclick = () => {
@@ -5344,11 +5422,17 @@
       };
       $("cg-couple").oninput = (e) => {
         g.couple = e.target.value;
+        const headTitle = $("cg-head-title");
+        if (headTitle) headTitle.textContent = g.couple || "Album khách riêng";
         markDirty(true);
       };
       $("cg-code").oninput = (e) => {
         g.code = e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g, "");
         e.target.value = g.code;
+        const urlEl = $("cg-share-url");
+        if (urlEl) urlEl.textContent = makeShareUrl(g.code);
+        const prevEl = $("open-client-preview");
+        if (prevEl) prevEl.href = `/clients/?code=${encodeURIComponent(g.code || "")}`;
         markDirty(true);
       };
       $("cg-date").oninput = (e) => {
@@ -5364,8 +5448,23 @@
         g.titleVi = e.target.value;
         markDirty(true);
       };
-      $("cg-download-url").oninput = (e) => {
-        g.downloadAllUrl = e.target.value.trim();
+      const syncLinkHint = (id, val, mode) => {
+        const el = $(id);
+        if (!el) return;
+        const h = describeClientLinkHint(val, mode);
+        el.className = h.cls;
+        el.textContent = h.text;
+      };
+      $("cg-zip-url").oninput = (e) => {
+        g.downloadZipUrl = e.target.value.trim();
+        g.downloadAllUrl = g.downloadZipUrl || g.folderUrl || "";
+        syncLinkHint("cg-zip-hint", g.downloadZipUrl, "zip");
+        markDirty(true);
+      };
+      $("cg-folder-url").oninput = (e) => {
+        g.folderUrl = e.target.value.trim();
+        g.downloadAllUrl = g.downloadZipUrl || g.folderUrl || "";
+        syncLinkHint("cg-folder-hint", g.folderUrl, "folder");
         markDirty(true);
       };
       $("cg-note-en").oninput = (e) => {
@@ -5403,7 +5502,7 @@
       <div class="panel-head">
         <div>
           <h1>Album riêng cho khách (Client Galleries)</h1>
-          <p>Tạo mã truy cập riêng để khách vào xem, tải ảnh và thả tim chọn ảnh in / chỉnh sửa.</p>
+          <p>Tạo mã truy cập riêng kèm link file .zip tải nhanh và link thư mục Google Drive để bàn giao cho khách.</p>
         </div>
         <div class="panel-actions">
           <button type="button" id="new-client-btn" class="btn primary">+ Tạo album khách mới</button>
@@ -5412,24 +5511,36 @@
 
       <div class="albums-grid">
         ${list
-          .map(
-            (g, i) => `
+          .map((g, i) => {
+            const links = getClientGalleryLinks(g);
+            const photoCount = (g.photos || []).length;
+            const badge =
+              photoCount > 0
+                ? `${photoCount} ảnh`
+                : links.zipUrl && links.folderUrl
+                  ? "ZIP + Folder"
+                  : links.zipUrl
+                    ? "File .zip"
+                    : links.folderUrl
+                      ? "Drive Folder"
+                      : "Chưa gắn link";
+            return `
           <article class="album-card">
             <div class="album-card-cover" data-open-cg="${i}">
               <img src="${esc(thumbUrl(g.cover || (g.photos && g.photos[0] && g.photos[0].photo) || "saigon-blossoms"))}" alt="" loading="lazy" />
               <span class="album-card-cat">MÃ: ${esc(g.code)}</span>
-              <span class="album-card-count">${(g.photos || []).length} ảnh</span>
+              <span class="album-card-count">${esc(badge)}</span>
             </div>
             <div class="album-card-body">
               <h2 class="album-card-title">${esc(g.couple)}</h2>
               <p class="album-card-sub">${esc(g.dateVi || g.dateEn || "")}</p>
               <div class="album-card-foot">
-                <button type="button" class="btn primary small" data-open-cg="${i}">Quản lý ảnh</button>
+                <button type="button" class="btn primary small" data-open-cg="${i}">Chỉnh sửa</button>
                 <a href="/clients/?code=${encodeURIComponent(g.code)}" target="_blank" rel="noopener" class="btn ghost small">Mở xem ↗</a>
               </div>
             </div>
-          </article>`,
-          )
+          </article>`;
+          })
           .join("")}
       </div>`;
 
@@ -5440,11 +5551,13 @@
         couple: "Cặp đôi mới",
         dateEn: "2026 · Saigon",
         dateVi: "2026 · Sài Gòn",
-        titleEn: "Private Gallery · Saigon",
-        titleVi: "Thư viện ảnh riêng · Sài Gòn",
+        titleEn: "Wedding Gallery · Saigon",
+        titleVi: "Album Ảnh Cưới · Sài Gòn",
+        downloadZipUrl: "",
+        folderUrl: "",
         downloadAllUrl: "",
-        noteEn: "Tap the heart icon on your favorite frames, then click Send Selection.",
-        noteVi: "Hãy bấm biểu tượng tim vào những tấm ảnh hai bạn thích nhất rồi gửi lại cho Sinx nhé.",
+        noteEn: "Thank you for trusting SINX PHOTO to preserve your story. Your full high-resolution gallery is ready below.",
+        noteVi: "Cảm ơn hai bạn đã tin tưởng SINX PHOTO lưu giữ những khoảnh khắc trọn vẹn nhất. Trọn bộ ảnh gốc độ phân giải cao đã sẵn sàng bên dưới.",
         cover: Object.keys(state.photos || {})[0] || "saigon-blossoms",
         photos: [],
       });

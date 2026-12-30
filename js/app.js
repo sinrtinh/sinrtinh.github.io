@@ -3949,6 +3949,51 @@ function findClientGallery(code) {
   return (CFG.clientGalleries || []).find((g) => g.code.toUpperCase() === clean) || null;
 }
 
+function safeHttpUrl(raw) {
+  const s = String(raw || "").trim();
+  if (!s) return "";
+  try {
+    const u = new URL(s);
+    if (u.protocol === "https:" || u.protocol === "http:") return u.href;
+  } catch {}
+  return "";
+}
+
+function toDirectDriveDownloadUrl(raw) {
+  const clean = safeHttpUrl(raw);
+  if (!clean) return "";
+  if (/drive\.google\.com\/drive\/.*folders\//i.test(clean)) return clean;
+  const mFile = clean.match(/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/i);
+  let fileId = (mFile && mFile[1]) || "";
+  if (!fileId && /drive\.google\.com\/(?:open|uc)\b/i.test(clean)) {
+    try {
+      const idParam = new URL(clean).searchParams.get("id") || "";
+      if (/^[a-zA-Z0-9_-]+$/.test(idParam)) fileId = idParam;
+    } catch {}
+  }
+  if (fileId) {
+    return `https://drive.usercontent.google.com/download?id=${encodeURIComponent(fileId)}&export=download&confirm=t`;
+  }
+  return clean;
+}
+
+function resolveClientDriveLinks(gallery) {
+  let zipRaw = String((gallery && gallery.downloadZipUrl) || "").trim();
+  let folderRaw = String((gallery && gallery.folderUrl) || "").trim();
+  const legacy = String((gallery && gallery.downloadAllUrl) || "").trim();
+  if (!zipRaw && !folderRaw && legacy) {
+    if (/\/file\/d\/|[?&]id=|\.zip(\?|$)/i.test(legacy) && !/\/folders\//i.test(legacy)) {
+      zipRaw = legacy;
+    } else {
+      folderRaw = legacy;
+    }
+  }
+  return {
+    zipUrl: toDirectDriveDownloadUrl(zipRaw),
+    folderUrl: safeHttpUrl(folderRaw),
+  };
+}
+
 function renderClientPage() {
   const urlCode = currentRoute.searchParams.get("code");
   if (urlCode) activeClientCode = urlCode.trim().toUpperCase();
@@ -3959,11 +4004,11 @@ function renderClientPage() {
       <section class="section">
         <div class="client-gate">
           <span class="eyebrow">${lang === "vi" ? "THƯ VIỆN ẢNH RIÊNG TƯ" : "PRIVATE CLIENT ACCESS"}</span>
-          <h2>${lang === "vi" ? "Xem & Chọn ảnh của bạn" : "Client Gallery"}</h2>
+          <h2>${lang === "vi" ? "Nhận & Tải Ảnh Của Bạn" : "Client Gallery"}</h2>
           <p class="muted">${
             lang === "vi"
-              ? "Nhập mã album do Sinx Photographer cung cấp để xem trọn bộ ảnh, thả tim chọn ảnh in/chỉnh sửa thêm và tải file gốc."
-              : "Enter the private access code provided by Sinx Photographer to view your full story, select favorites, and download high-res files."
+              ? "Nhập mã album do SINX PHOTO cung cấp để mở thiệp bàn giao và tải trọn bộ ảnh gốc độ phân giải cao."
+              : "Enter the private access code provided by SINX PHOTO to open your delivery card and download your high-resolution gallery."
           }</p>
           <form id="client-code-form" class="client-code-form">
             <input id="client-code-input" type="text" autocomplete="off" required placeholder="${
@@ -4009,30 +4054,139 @@ function renderClientPage() {
     return;
   }
 
+  const links = resolveClientDriveLinks(gallery);
+  const photos = Array.isArray(gallery.photos) ? gallery.photos : [];
+  const noteText = escHtml(lang === "vi" ? gallery.noteVi || gallery.noteEn || "" : gallery.noteEn || gallery.noteVi || "").replace(/\r?\n/g, "<br>");
+  const titleText = lang === "vi" ? gallery.titleVi || gallery.titleEn || "" : gallery.titleEn || gallery.titleVi || "";
+  const dateText = lang === "vi" ? gallery.dateVi || gallery.dateEn || "" : gallery.dateEn || gallery.dateVi || "";
+  const dlIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>`;
+  const folderIcon = `<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="1.5"/><path d="M21 16l-5-5-4 4-2-2-7 7"/></svg>`;
+
+  // Minimalist Delivery Card mode when no preview grid photos are uploaded
+  if (!photos.length) {
+    const coverKey = gallery.cover || "saigon-blossoms";
+    const zipBtnHtml = links.zipUrl
+      ? `<a class="btn client-dl-btn" href="${escHtml(links.zipUrl)}" target="_blank" rel="noopener noreferrer">${dlIcon}<span>${
+          lang === "vi" ? "Tải trọn bộ ảnh (.zip)" : "Download Full Album (.zip)"
+        }</span></a>`
+      : "";
+    const folderBtnHtml = links.folderUrl
+      ? `<a class="btn ${links.zipUrl ? "light" : ""} client-dl-btn" href="${escHtml(links.folderUrl)}" target="_blank" rel="noopener noreferrer">${folderIcon}<span>${
+          lang === "vi" ? "Xem & tải ảnh trên điện thoại" : "View & Save Photos (Mobile)"
+        }</span></a>`
+      : "";
+    const hasAnyLink = Boolean(links.zipUrl || links.folderUrl);
+    const dualHintHtml =
+      links.zipUrl && links.folderUrl
+        ? `<p class="client-delivery-tip">${
+            lang === "vi"
+              ? "Tải file .zip để lưu trọn bộ nhanh trên máy tính · Mở thư mục ảnh nếu xem & lưu từng tấm trên điện thoại."
+              : "Download .zip for full high-res on desktop · Open photo folder to view & save individual frames on mobile."
+          }</p>`
+        : links.zipUrl
+          ? `<p class="client-delivery-tip">${
+              lang === "vi"
+                ? "File .zip chứa trọn bộ ảnh gốc độ phân giải cao — khuyên dùng tải trên máy tính hoặc Wi-Fi ổn định."
+                : "Contains all full-resolution files — recommended on desktop or stable Wi-Fi."
+            }</p>`
+          : "";
+
+    $("main").innerHTML = `
+      <section class="section">
+        <article class="client-delivery">
+          <div class="client-delivery-cover">
+            ${pictureMarkup(coverKey, gallery.couple || "SINX PHOTO Client Gallery", {
+              sizes: "(max-width:768px) 100vw, 780px",
+              eager: true,
+            })}
+          </div>
+          <div class="client-delivery-body">
+            ${dateText ? `<span class="eyebrow">${escHtml(dateText)}</span>` : ""}
+            <h1 class="client-delivery-couple">${escHtml(gallery.couple || "")}</h1>
+            ${titleText ? `<p class="client-delivery-title">${escHtml(titleText)}</p>` : ""}
+            ${noteText ? `<p class="client-delivery-note">${noteText}</p>` : ""}
+            <div class="client-delivery-actions">
+              ${
+                hasAnyLink
+                  ? `${zipBtnHtml}${folderBtnHtml}`
+                  : `<p class="muted">${
+                      lang === "vi"
+                        ? "Link tải trọn bộ ảnh đang được SINX PHOTO hoàn tất và cập nhật."
+                        : "Your full high-resolution download link is being finalized by SINX PHOTO."
+                    }</p>`
+              }
+            </div>
+            ${dualHintHtml}
+            <div class="client-delivery-foot">
+              <button type="button" class="client-switch-link" id="client-lock">
+                ← ${lang === "vi" ? "Nhập mã album khác" : "Switch gallery code"}
+              </button>
+            </div>
+          </div>
+        </article>
+      </section>`;
+
+    const resetClientCode = () => {
+      activeClientCode = null;
+      clientShowOnlyFavs = false;
+      currentRoute.searchParams.delete("code");
+      if (isHttp && history && typeof history.replaceState === "function") {
+        const cleanPath = `${lang === "vi" ? "/vi" : ""}/clients/`;
+        try {
+          history.replaceState(null, "", cleanPath);
+        } catch {}
+      }
+      try {
+        sessionStorage.removeItem("sinx-client-code");
+      } catch {}
+      renderClientPage();
+    };
+
+    $("client-lock").onclick = resetClientCode;
+    return;
+  }
+
   const favs = getClientFavorites(gallery.code);
+  const toolbarDownloadHtml =
+    links.zipUrl || links.folderUrl
+      ? `${
+          links.zipUrl
+            ? `<a class="btn btn-sm" href="${escHtml(links.zipUrl)}" target="_blank" rel="noopener noreferrer">${
+                lang === "vi" ? "Tải trọn bộ (.zip)" : "Download All (.zip)"
+              }</a>`
+            : ""
+        }${
+          links.folderUrl
+            ? `<a class="btn light btn-sm" href="${escHtml(links.folderUrl)}" target="_blank" rel="noopener noreferrer">${
+                lang === "vi" ? "Xem thư mục ảnh" : "Open Photo Folder"
+              }</a>`
+            : ""
+        }`
+      : `<button type="button" class="btn light btn-sm" id="client-download-all">${
+          lang === "vi" ? "Tải toàn bộ (.zip / Drive)" : "Download All High-Res"
+        }</button>`;
+
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead" style="margin-bottom:24px">
-        <span class="eyebrow">${escHtml(lang === "vi" ? gallery.dateVi : gallery.dateEn)}${
+        <span class="eyebrow">${escHtml(dateText)}${
           gallery.isSample ? (lang === "vi" ? " · ALBUM MẪU" : " · SAMPLE GALLERY") : ""
         }</span>
-        <h2>${escHtml(gallery.couple)} — ${escHtml(lang === "vi" ? gallery.titleVi : gallery.titleEn)}</h2>
-        <p class="muted">${escHtml(lang === "vi" ? gallery.noteVi : gallery.noteEn)}</p>
+        <h2>${escHtml(gallery.couple)}${titleText ? ` — ${escHtml(titleText)}` : ""}</h2>
+        ${noteText ? `<p class="muted">${noteText}</p>` : ""}
       </div>
 
       <div class="client-toolbar">
         <div class="client-toolbar-group">
           <button type="button" class="filter ${!clientShowOnlyFavs ? "active" : ""}" id="client-filter-all">
-            ${lang === "vi" ? "Tất cả" : "All"} (${gallery.photos.length})
+            ${lang === "vi" ? "Tất cả" : "All"} (${photos.length})
           </button>
           <button type="button" class="filter ${clientShowOnlyFavs ? "active" : ""}" id="client-filter-favs">
             ♥ ${lang === "vi" ? "Đã chọn" : "Favorites"} (<span id="client-fav-count">${favs.length}</span>)
           </button>
         </div>
         <div class="client-toolbar-group">
-          <button type="button" class="btn light btn-sm" id="client-download-all">
-            ${lang === "vi" ? "Tải toàn bộ (.zip / Drive)" : "Download All High-Res"}
-          </button>
+          ${toolbarDownloadHtml}
           <button type="button" class="btn light btn-sm" id="client-lock">
             ${lang === "vi" ? "Đổi mã album" : "Switch gallery"}
           </button>
@@ -4068,22 +4222,27 @@ function renderClientPage() {
   $("client-lock").onclick = () => {
     activeClientCode = null;
     clientShowOnlyFavs = false;
+    currentRoute.searchParams.delete("code");
+    if (isHttp && history && typeof history.replaceState === "function") {
+      const cleanPath = `${lang === "vi" ? "/vi" : ""}/clients/`;
+      try {
+        history.replaceState(null, "", cleanPath);
+      } catch {}
+    }
     try {
       sessionStorage.removeItem("sinx-client-code");
     } catch {}
     renderClientPage();
   };
-  $("client-download-all").onclick = () => {
-    if (gallery.downloadAllUrl) {
-      window.open(gallery.downloadAllUrl, "_blank", "noopener,noreferrer");
-    } else {
+  if ($("client-download-all")) {
+    $("client-download-all").onclick = () => {
       showToast(
         lang === "vi"
-          ? "Album mẫu: bạn có thể tải từng ảnh hoặc gắn link Google Drive gốc trong file config."
-          : "Sample gallery: download individual photos below, or attach your full Google Drive folder link in config.",
+          ? "Album mẫu: bạn có thể tải từng ảnh bên dưới hoặc gắn link Google Drive trong Admin."
+          : "Sample gallery: download individual photos below, or attach your Google Drive links in Admin.",
       );
-    }
-  };
+    };
+  }
   $("client-copy-favs").onclick = async () => {
     const selected = getClientFavorites(gallery.code);
     if (!selected.length) {
