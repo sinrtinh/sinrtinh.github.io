@@ -4964,11 +4964,13 @@ function renderStoryGrid() {
   if (!grid) return;
   const list = CFG.stories || [];
   const visible = filter === "all" ? list : list.filter((s) => s.cat === filter);
-  const useMobileCarousel = currentRoute.pathname === "/" && mobileMedia.matches;
-  lastStoriesCarouselMode = useMobileCarousel;
-  grid.classList.toggle("is-carousel", useMobileCarousel);
+  const useCarousel = currentRoute.pathname === "/";
+  const perPage = mobileMedia.matches ? 1 : 2;
+  lastStoriesCarouselMode = mobileMedia.matches;
+  grid.classList.toggle("is-carousel", useCarousel);
+  grid.classList.toggle("is-two-up-carousel", useCarousel && perPage === 2);
 
-  if (!useMobileCarousel) {
+  if (!useCarousel) {
     grid.replaceChildren(
       ...visible.map((s) => {
         const b = document.createElement("button");
@@ -4987,23 +4989,40 @@ function renderStoryGrid() {
     return;
   }
 
-  const hasMultiple = visible.length > 1;
+  const pages = [];
+  for (let i = 0; i < visible.length; i += perPage) {
+    pages.push(visible.slice(i, i + perPage));
+  }
+
+  const hasMultiple = pages.length > 1;
   let slideIndex = hasMultiple ? 1 : 0;
   let autoTimer = null;
   let lastSwipeAt = 0;
+  let hovered = false;
 
-  const slides = hasMultiple ? [visible[visible.length - 1], ...visible, visible[0]] : [...visible];
+  const slides = hasMultiple ? [pages[pages.length - 1], ...pages, pages[0]] : [...pages];
+  const pad = (n) => String(n).padStart(2, "0");
+  const initialCountText =
+    perPage === 2 && pages[0].length > 1
+      ? `${pad(1)}–${pad(pages[0].length)} / ${pad(visible.length)}`
+      : `${pad(1)} / ${pad(visible.length)}`;
+
   const wrap = document.createElement("div");
-  wrap.className = "story-carousel";
+  wrap.className = "story-carousel" + (perPage === 2 ? " is-two-up" : "");
   wrap.innerHTML = `
     <div class="story-viewport" id="story-viewport">
       <div class="story-track" id="story-track">
         ${slides
           .map(
-            (s) =>
-              `<div class="story-slide"><article class="story" data-slug="${escHtml(s.slug)}" role="button" tabindex="0">${storyCardInnerHtml(
-                s,
-              )}</article></div>`,
+            (page) =>
+              `<div class="story-slide"><div class="story-slide-grid${perPage === 2 ? " is-two-up" : ""}">${page
+                .map(
+                  (s) =>
+                    `<article class="story" data-slug="${escHtml(s.slug)}" role="button" tabindex="0">${storyCardInnerHtml(
+                      s,
+                    )}</article>`,
+                )
+                .join("")}</div></div>`,
           )
           .join("")}
       </div>
@@ -5020,8 +5039,8 @@ function renderStoryGrid() {
         </button>
       </div>
     </div>
-    <div class="story-carousel-bar">
-      <span class="story-carousel-count" id="story-carousel-count">01 / ${String(visible.length).padStart(2, "0")}</span>
+    <div class="story-carousel-bar"${hasMultiple ? "" : " hidden"}>
+      <span class="story-carousel-count" id="story-carousel-count">${initialCountText}</span>
       <div class="story-dots" id="story-dots" role="tablist" aria-label="Album slide navigation"></div>
     </div>`;
   grid.replaceChildren(wrap);
@@ -5033,14 +5052,12 @@ function renderStoryGrid() {
   const prevBtn = wrap.querySelector("#story-prev");
   const nextBtn = wrap.querySelector("#story-next");
 
-  const pad = (n) => String(n).padStart(2, "0");
-
   dotsEl.replaceChildren(
-    ...visible.map((_, i) => {
+    ...pages.map((_, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "story-dot" + (i === 0 ? " active" : "");
-      dot.setAttribute("aria-label", "Album " + (i + 1));
+      dot.setAttribute("aria-label", (perPage === 2 ? "Page " : "Album ") + (i + 1));
       dot.onclick = () => {
         slideIndex = hasMultiple ? i + 1 : 0;
         applyTransform(true, 0.55);
@@ -5051,8 +5068,17 @@ function renderStoryGrid() {
   );
 
   function updateMeta() {
-    const realIdx = hasMultiple ? (slideIndex - 1 + visible.length) % visible.length : 0;
-    if (countEl) countEl.textContent = `${pad(realIdx + 1)} / ${pad(visible.length)}`;
+    const realIdx = hasMultiple ? (slideIndex - 1 + pages.length) % pages.length : 0;
+    if (countEl) {
+      if (perPage === 2) {
+        const startNum = realIdx * 2 + 1;
+        const endNum = Math.min(visible.length, startNum + pages[realIdx].length - 1);
+        countEl.textContent =
+          startNum === endNum ? `${pad(startNum)} / ${pad(visible.length)}` : `${pad(startNum)}–${pad(endNum)} / ${pad(visible.length)}`;
+      } else {
+        countEl.textContent = `${pad(realIdx + 1)} / ${pad(visible.length)}`;
+      }
+    }
     dotsEl.querySelectorAll(".story-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
   }
 
@@ -5064,22 +5090,22 @@ function renderStoryGrid() {
 
   function normalizeEdge() {
     if (!hasMultiple) return;
-    if (slideIndex >= visible.length + 1) {
+    if (slideIndex >= pages.length + 1) {
       slideIndex = 1;
       applyTransform(false);
     } else if (slideIndex <= 0) {
-      slideIndex = visible.length;
+      slideIndex = pages.length;
       applyTransform(false);
     }
   }
 
   function stepNext() {
     if (!hasMultiple) return;
-    if (slideIndex >= visible.length) {
+    if (slideIndex >= pages.length) {
       normalizeEdge();
       requestAnimationFrame(() =>
         requestAnimationFrame(() => {
-          slideIndex = Math.min(slideIndex + 1, visible.length + 1);
+          slideIndex = Math.min(slideIndex + 1, pages.length + 1);
           applyTransform(true, 0.55);
         }),
       );
@@ -5114,7 +5140,7 @@ function renderStoryGrid() {
 
   function startAuto() {
     stopAuto();
-    if (hasMultiple) autoTimer = setInterval(stepNext, 5200);
+    if (hasMultiple && !hovered) autoTimer = setInterval(stepNext, perPage === 2 ? 6500 : 5200);
   }
 
   track.ontransitionend = (e) => {
@@ -5151,6 +5177,15 @@ function renderStoryGrid() {
       startAuto();
     };
   }
+
+  const onMouseEnter = () => {
+    hovered = true;
+    stopAuto();
+  };
+  const onMouseLeave = () => {
+    hovered = false;
+    startAuto();
+  };
 
   let dragging = false;
   let lockAxis = null;
@@ -5220,6 +5255,8 @@ function renderStoryGrid() {
     viewport.addEventListener("touchmove", onTouchMove, { passive: false });
     viewport.addEventListener("touchend", onTouchEnd, { passive: true });
     viewport.addEventListener("touchcancel", onTouchEnd, { passive: true });
+    wrap.addEventListener("mouseenter", onMouseEnter);
+    wrap.addEventListener("mouseleave", onMouseLeave);
   }
 
   applyTransform(false);
@@ -5232,6 +5269,8 @@ function renderStoryGrid() {
       viewport.removeEventListener("touchmove", onTouchMove);
       viewport.removeEventListener("touchend", onTouchEnd);
       viewport.removeEventListener("touchcancel", onTouchEnd);
+      wrap.removeEventListener("mouseenter", onMouseEnter);
+      wrap.removeEventListener("mouseleave", onMouseLeave);
     }
   };
 }
