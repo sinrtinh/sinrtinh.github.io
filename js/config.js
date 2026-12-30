@@ -16476,7 +16476,7 @@ window.SINX_CONFIG = {
     ],
   },
 
-  blogRevision: 14,
+  blogRevision: 15,
 
   blogPosts: [
     {
@@ -16944,11 +16944,11 @@ window.SINX_CONFIG = {
       de: "What is documentary wedding photography (phóng sự cưới), how does it differ from traditional wedding coverage, and how should couples in Saigon & Vietnam combine both styles seamlessly?",
       dv: "Giải đáp chi tiết phóng sự cưới là gì, phân biệt chụp ảnh và quay phim phóng sự cưới với chụp truyền thống, giải đáp nên chọn chụp phóng sự hay truyền thống và kinh nghiệm chọn ekip tại TP.HCM.",
       bodyEn: [
-        "<p>When planning a wedding in Ho Chi Minh City or anywhere in Vietnam, two of the very first questions couples search are: <strong>what is documentary wedding photography (phóng sự cưới)</strong>, and how does <strong>documentary vs traditional wedding photography</strong> compare — and do you need both?</p>",
+        "<p>When planning a wedding in Ho Chi Minh City or anywhere in Vietnam, two of the very first questions couples search are: <strong>what is documentary wedding photography</strong>, and how does <strong>documentary vs traditional wedding photography</strong> compare — and do you need both?</p>",
         "<h3>1. What Is Documentary Wedding Photography vs. Traditional Photography?</h3>",
-        "<ul><li><strong>Traditional wedding photography (Chụp truyền thống):</strong> Focuses on structured, eye-level group portraits at every ritual and dining table so every relative is accounted for clearly looking into the lens — preserving dignified, timeless records that parents and elders deeply treasure.</li><li><strong>Documentary wedding photography / wedding photojournalism (Chụp phóng sự cưới):</strong> Follows the real flow of your day — your parents’ quiet glances during the tea ceremony, laughter with bridesmaids while getting ready, cinematic light during private vows, and the energy of the evening party. You do not need to pause the ceremony to pose.</li></ul>",
+        "<ul><li><strong>Traditional wedding photography:</strong> Focuses on structured, eye-level group portraits at every ritual and dining table so every relative is accounted for clearly looking into the lens — preserving dignified, timeless records that parents and elders deeply treasure.</li><li><strong>Documentary wedding photography / wedding photojournalism:</strong> Follows the real flow of your day — your parents’ quiet glances during the tea ceremony, laughter with bridesmaids while getting ready, cinematic light during private vows, and the energy of the evening party. You do not need to pause the ceremony to pose.</li></ul>",
         "<h3>2. Documentary Wedding Film (Including SDE) vs. Traditional Wedding Video</h3>",
-        "<ul><li><strong>Traditional wedding video:</strong> Records ceremonies and table greetings continuously in chronological order (often 45–90 minutes long) so no speech or ritual is missed.</li><li><strong>Documentary wedding film (Quay phim phóng sự cưới):</strong> Crafts an emotional 5–8 minute narrative woven from real vows, parents’ blessings, natural ambient audio, and thoughtful color grading. Many Saigon couples also add a <strong>Same Day Edit (SDE)</strong> edited live on location to screen during the evening reception.</li></ul>",
+        "<ul><li><strong>Traditional wedding video:</strong> Records ceremonies and table greetings continuously in chronological order (often 45–90 minutes long) so no speech or ritual is missed.</li><li><strong>Documentary wedding film:</strong> Crafts an emotional 5–8 minute narrative woven from real vows, parents’ blessings, natural ambient audio, and thoughtful color grading. Many Saigon couples also add a <strong>Same Day Edit (SDE)</strong> edited live on location to screen during the evening reception.</li></ul>",
         "<h3>3. Should You Choose Documentary, Traditional, or Both Styles?</h3>",
         "<p>For classic Vietnamese weddings with 150+ guests at venues like <a href=\"/portfolio/hoang-duyen-saigon/\">Asiana Plaza</a>, <a href=\"/portfolio/ngoc-nguyet-saigon/\">Rex Hotel</a>, or <a href=\"/portfolio/phong-thanh-saigon/\">GEM Center</a>, booking at least <strong>2 photographers</strong> alongside your film crew lets us cover traditional family and guest portraits cleanly while keeping documentary storytelling rich and diverse from both homes. For smaller intimate garden weddings like <a href=\"/portfolio/quan-thuy-saigon/\">SOFÉ Coffee Saigon</a> or beach weddings in Da Nang, a dedicated documentary team easily covers both heartfelt moments and relaxed family portraits.</p>",
         "<h3>4. Four Practical Checks Before Choosing Your Wedding Team in Saigon</h3>",
