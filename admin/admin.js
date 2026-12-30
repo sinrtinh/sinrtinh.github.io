@@ -4253,7 +4253,12 @@
       </div>`;
 
     $("vid-poster-focal").onclick = () => {
-      openFocalEditor(fv.posterPhoto || "saigon-blossoms", "Chỉnh vùng hiển thị & Zoom ảnh bìa Video trang chủ");
+      openFocalEditor(fv.posterPhoto || "saigon-blossoms", "Chỉnh vùng hiển thị & Zoom ảnh bìa Video trang chủ", null, {
+        pcRatio: "16 / 9",
+        mobileRatio: "16 / 9",
+        pcLabel: "PC (Ngang 16:9)",
+        mobileLabel: "Mobile (Ngang 16:9)",
+      });
     };
 
     $("vid-poster-upload").onchange = async (e) => {
@@ -4349,7 +4354,12 @@
     root.querySelectorAll("[data-film-focal]").forEach((btn) => {
       btn.onclick = () => {
         const idx = Number(btn.dataset.filmFocal);
-        openFocalEditor(films[idx].photo || "saigon-blossoms", `Chỉnh vùng hiển thị & Zoom ảnh bìa phim #${idx + 1}`);
+        openFocalEditor(films[idx].photo || "saigon-blossoms", `Chỉnh vùng hiển thị & Zoom ảnh bìa phim #${idx + 1}`, null, {
+          pcRatio: "16 / 9",
+          mobileRatio: "16 / 9",
+          pcLabel: "PC (Ngang 16:9)",
+          mobileLabel: "Mobile (Ngang 16:9)",
+        });
       };
     });
 
@@ -4581,7 +4591,12 @@
     };
 
     $("blog-focal-cover").onclick = () => {
-      openFocalEditor(post.img || "saigon-apartment", `Chỉnh vùng hiển thị & Zoom ảnh bìa bài viết "${post.vi || post.en}"`);
+      openFocalEditor(post.img || "saigon-apartment", `Chỉnh vùng hiển thị & Zoom ảnh bìa bài viết "${post.vi || post.en}"`, null, {
+        pcRatio: "16 / 10",
+        mobileRatio: "16 / 10",
+        pcLabel: "PC (Ngang 16:10)",
+        mobileLabel: "Mobile (Ngang 16:10)",
+      });
     };
 
     $("blog-pick-cover").onclick = () => {
@@ -5415,7 +5430,12 @@
         render();
       };
       $("cg-focal-cover").onclick = () => {
-        openFocalEditor(coverKey, `Chỉnh vùng hiển thị & Zoom ảnh bìa khách "${g.couple}"`);
+        openFocalEditor(coverKey, `Chỉnh vùng hiển thị & Zoom ảnh bìa khách "${g.couple}"`, null, {
+          pcRatio: "16 / 10",
+          mobileRatio: "4 / 3",
+          pcLabel: "PC (Ngang 16:10)",
+          mobileLabel: "Mobile (Ngang 4:3)",
+        });
       };
       $("cg-pick-cover").onclick = () => {
         openPhotoPicker((photoKey) => {
