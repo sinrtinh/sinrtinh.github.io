@@ -71,6 +71,7 @@ window.SINX_CONFIG = {
     ctaPageSecondaryEn: "View Photography",
     ctaPageSecondaryVi: "Xem Nhiếp ảnh",
     showOnHome: true,
+    homeShowBody1: true,
     homeShowBody2: true,
     homeShowQuotes: false,
     homePhotoSide: "left",

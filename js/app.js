@@ -3152,6 +3152,7 @@ function renderHome() {
       const cta2En = aboutCfg.ctaHomeSecondaryEn !== undefined ? aboutCfg.ctaHomeSecondaryEn : defAbout.ctaHomeSecondaryEn || "Our approach";
       const cta2Vi = aboutCfg.ctaHomeSecondaryVi !== undefined ? aboutCfg.ctaHomeSecondaryVi : defAbout.ctaHomeSecondaryVi || "Tìm hiểu thêm";
 
+      const showBody1 = aboutCfg.homeShowBody1 !== false && Boolean(b1En || b1Vi);
       const showBody2 = aboutCfg.homeShowBody2 !== false && Boolean(b2En || b2Vi);
       const showQuotes = aboutCfg.homeShowQuotes === true && Boolean(q1En || q1Vi || q2En || q2Vi);
       const hasEb = Boolean(ebEn || ebVi);
@@ -3162,7 +3163,7 @@ function renderHome() {
         ${hasEb ? `<span class="eyebrow" data-en="${escHtml(ebEn)}" data-vi="${escHtml(ebVi)}">${escHtml(lang === "vi" ? ebVi : ebEn)}</span>` : ""}
         <h2 data-en="${escHtml(titleEn)}" data-vi="${escHtml(titleVi)}">${escHtml(lang === "vi" ? titleVi : titleEn)}</h2>
         ${
-          b1En || b1Vi
+          showBody1
             ? `<div class="rich-copy" style="margin:0 0 16px" data-rich="1" data-en="${escHtml(b1En)}" data-vi="${escHtml(b1Vi)}">${sanitizeRichHtml(lang === "vi" ? b1Vi : b1En)}</div>`
             : ""
         }

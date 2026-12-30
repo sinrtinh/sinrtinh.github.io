@@ -3362,6 +3362,7 @@
     const titleScale = Number(a.titleScale) || 100;
     const bodyScale = Number(a.bodyScale) || 100;
     const showOnHome = a.showOnHome !== false;
+    const homeShowBody1 = a.homeShowBody1 !== false;
     const homeShowBody2 = a.homeShowBody2 !== false;
     const homeShowQuotes = a.homeShowQuotes === true;
     const showPillars = a.showPillars !== false;
@@ -3440,6 +3441,10 @@
               <label class="check-field">
                 <input type="checkbox" id="ab-show-home"${showOnHome ? " checked" : ""} />
                 <span>Hiện mục About Us trên Trang chủ</span>
+              </label>
+              <label class="check-field">
+                <input type="checkbox" id="ab-home-b1"${homeShowBody1 ? " checked" : ""} />
+                <span>Hiện đoạn giới thiệu 1 trên Trang chủ</span>
               </label>
               <label class="check-field">
                 <input type="checkbox" id="ab-home-b2"${homeShowBody2 ? " checked" : ""} />
@@ -3715,8 +3720,9 @@
 
       const b1El = $("ab-stage-b1");
       const b1Html = isVi ? a.body1Vi || "" : a.body1En || "";
+      const showB1 = (!isHomeCtx || a.homeShowBody1 !== false) && Boolean(b1Html);
       b1El.innerHTML = sanitizeAdminHtml(b1Html);
-      b1El.hidden = !b1Html;
+      b1El.hidden = !showB1;
       b1El.style.fontSize = `${(11.5 * bScale).toFixed(1)}px`;
       b1El.style.fontWeight = bWeight;
       b1El.style.fontStyle = bStyle;
@@ -3831,6 +3837,11 @@
       markDirty(true);
       syncAboutPreview();
     };
+    $("ab-home-b1").onchange = (e) => {
+      a.homeShowBody1 = e.target.checked;
+      markDirty(true);
+      syncAboutPreview();
+    };
     $("ab-home-b2").onchange = (e) => {
       a.homeShowBody2 = e.target.checked;
       markDirty(true);
@@ -3911,6 +3922,7 @@
     $("ab-reset-style").onclick = () => {
       Object.assign(a, {
         showOnHome: true,
+        homeShowBody1: true,
         homeShowBody2: true,
         homeShowQuotes: false,
         homePhotoSide: "left",
