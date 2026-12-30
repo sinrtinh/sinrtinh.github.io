@@ -5171,7 +5171,11 @@ function renderLanguageContent() {
     if (el.dataset.rich === "1") {
       el.innerHTML = sanitizeRichHtml(el.dataset[lang]);
     } else if (el.dataset.multiline === "1") {
-      el.innerHTML = escHtml(el.dataset[lang] || "").replace(/\r?\n/g, "<br>");
+      let html = escHtml(el.dataset[lang] || "").replace(/\r?\n/g, "<br>");
+      if (el.classList.contains("eyebrow")) {
+        html = html.replace(/(\S+)\s+&amp;\s+(\S+)/g, '<span class="eb-keep">$1 &amp; $2</span>');
+      }
+      el.innerHTML = html;
     } else {
       el.textContent = el.dataset[lang];
     }

@@ -4970,9 +4970,19 @@ img.has-zoom {
   width: max-content;
 }
 
+.eb-keep {
+  white-space: nowrap;
+}
+
 @media (max-width: 768px) {
   .hero.has-custom-style .hero-content {
     max-width: min(92vw, 540px);
+  }
+  .hero.has-custom-style .hero-content .eyebrow {
+    font-size: clamp(10.5px, 3.1vw, calc(11.5px * var(--hero-eb-scale, 1)));
+    letter-spacing: min(var(--hero-eb-tracking, 0.22em), 0.14em);
+    line-height: 1.55;
+    text-wrap: balance;
   }
   .hero.has-custom-style .hero-content h1 {
     font-size: calc(36px * var(--hero-title-scale, 1));
