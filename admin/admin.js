@@ -179,7 +179,7 @@
       featuredVideoRevision: Number(DEFAULT_CFG.featuredVideoRevision || 2),
       storiesRevision: Number(DEFAULT_CFG.storiesRevision || 26),
       aboutRevision: Number(DEFAULT_CFG.aboutRevision || 3),
-      blogRevision: Number(DEFAULT_CFG.blogRevision || 15),
+      blogRevision: Number(DEFAULT_CFG.blogRevision || 16),
       packagesRevision: Number(DEFAULT_CFG.packagesRevision || 3),
       faqRevision: Number(DEFAULT_CFG.faqRevision || 6),
       photos: clone(DEFAULT_CFG.photos || {}),
