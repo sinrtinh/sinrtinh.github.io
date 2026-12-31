@@ -14217,7 +14217,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-002": {
@@ -14226,7 +14226,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-003": {
@@ -14235,7 +14235,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-004": {
@@ -14244,7 +14244,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-005": {
@@ -14253,7 +14253,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-006": {
@@ -14262,7 +14262,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-007": {
@@ -14271,7 +14271,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-008": {
@@ -14280,7 +14280,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-009": {
@@ -14289,7 +14289,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-010": {
@@ -14298,7 +14298,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-011": {
@@ -14307,7 +14307,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-012": {
@@ -14316,7 +14316,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-013": {
@@ -14325,7 +14325,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-014": {
@@ -14334,7 +14334,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-015": {
@@ -14343,7 +14343,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-016": {
@@ -14352,7 +14352,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-017": {
@@ -14361,7 +14361,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-018": {
@@ -14370,7 +14370,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-019": {
@@ -14379,7 +14379,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-020": {
@@ -14388,7 +14388,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-021": {
@@ -14397,7 +14397,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-022": {
@@ -14406,7 +14406,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-023": {
@@ -14415,7 +14415,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-024": {
@@ -14424,7 +14424,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-025": {
@@ -14433,7 +14433,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-026": {
@@ -14442,7 +14442,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-027": {
@@ -14451,7 +14451,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-028": {
@@ -14460,7 +14460,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Getting Ready — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Getting Ready — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chuẩn bị — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-029": {
@@ -14469,7 +14469,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-030": {
@@ -14478,7 +14478,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-031": {
@@ -14487,7 +14487,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-032": {
@@ -14496,7 +14496,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-033": {
@@ -14505,7 +14505,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-034": {
@@ -14514,7 +14514,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-035": {
@@ -14523,7 +14523,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-036": {
@@ -14532,7 +14532,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-037": {
@@ -14541,7 +14541,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-038": {
@@ -14550,7 +14550,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-039": {
@@ -14559,7 +14559,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-040": {
@@ -14568,7 +14568,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Bridal & Bridesmaids — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Bridal & Bridesmaids — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Cô dâu & Phù dâu — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-041": {
@@ -14577,7 +14577,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-042": {
@@ -14586,7 +14586,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-043": {
@@ -14595,7 +14595,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-044": {
@@ -14604,7 +14604,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-045": {
@@ -14613,7 +14613,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-046": {
@@ -14622,7 +14622,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-047": {
@@ -14631,7 +14631,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-048": {
@@ -14640,7 +14640,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-049": {
@@ -14649,7 +14649,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-050": {
@@ -14658,7 +14658,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-051": {
@@ -14667,7 +14667,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-052": {
@@ -14676,7 +14676,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-053": {
@@ -14685,7 +14685,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-054": {
@@ -14694,7 +14694,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-055": {
@@ -14703,7 +14703,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-056": {
@@ -14712,7 +14712,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-057": {
@@ -14721,7 +14721,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-058": {
@@ -14730,7 +14730,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-059": {
@@ -14739,7 +14739,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-060": {
@@ -14748,7 +14748,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-061": {
@@ -14757,7 +14757,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-062": {
@@ -14766,7 +14766,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-063": {
@@ -14775,7 +14775,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-064": {
@@ -14784,7 +14784,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-065": {
@@ -14793,7 +14793,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-066": {
@@ -14802,7 +14802,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-067": {
@@ -14811,7 +14811,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-068": {
@@ -14820,7 +14820,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-069": {
@@ -14829,7 +14829,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-070": {
@@ -14838,7 +14838,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-071": {
@@ -14847,7 +14847,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 25%",
       posMobile: "50% 28%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-072": {
@@ -14856,7 +14856,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-073": {
@@ -14865,7 +14865,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Beach Ceremony — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Beach Ceremony — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Nghi lễ bãi biển — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-074": {
@@ -14874,7 +14874,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Sunset Portraits — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Sunset Portraits — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chân dung hoàng hôn — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-075": {
@@ -14883,7 +14883,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Sunset Portraits — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Sunset Portraits — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chân dung hoàng hôn — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-076": {
@@ -14892,7 +14892,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Sunset Portraits — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Sunset Portraits — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chân dung hoàng hôn — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-077": {
@@ -14901,7 +14901,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Sunset Portraits — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Sunset Portraits — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chân dung hoàng hôn — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-078": {
@@ -14910,7 +14910,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Sunset Portraits — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Sunset Portraits — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chân dung hoàng hôn — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-079": {
@@ -14919,7 +14919,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Sunset Portraits — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Sunset Portraits — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Chân dung hoàng hôn — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-080": {
@@ -14928,7 +14928,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-081": {
@@ -14937,7 +14937,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-082": {
@@ -14946,7 +14946,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-083": {
@@ -14955,7 +14955,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-084": {
@@ -14964,7 +14964,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-085": {
@@ -14973,7 +14973,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-086": {
@@ -14982,7 +14982,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-087": {
@@ -14991,7 +14991,7 @@ window.SINX_CONFIG = {
       h: 3068,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-088": {
@@ -15000,7 +15000,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-089": {
@@ -15009,7 +15009,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-090": {
@@ -15018,7 +15018,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-091": {
@@ -15027,7 +15027,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-092": {
@@ -15036,7 +15036,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-093": {
@@ -15045,7 +15045,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-094": {
@@ -15054,7 +15054,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-095": {
@@ -15063,7 +15063,7 @@ window.SINX_CONFIG = {
       h: 3078,
       pos: "50% 30%",
       posMobile: "50% 30%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-096": {
@@ -15072,7 +15072,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-097": {
@@ -15081,7 +15081,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-098": {
@@ -15090,7 +15090,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-099": {
@@ -15099,7 +15099,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-100": {
@@ -15108,7 +15108,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
     "david-thao-melia-ho-tram-101": {
@@ -15117,7 +15117,7 @@ window.SINX_CONFIG = {
       h: 2048,
       pos: "50% 42%",
       posMobile: "50% 42%",
-      altEn: "David & Thao | Beach Wedding at Meliá Hồ Tràm — Dinner & Party — SINX PHOTO",
+      altEn: "David & Thao | Beach Wedding at Melia Ho Tram — Dinner & Party — SINX PHOTO",
       altVi: "David & Thảo | Đám Cưới Bãi Biển tại Meliá Hồ Tràm — Tiệc tối & Khiêu vũ — SINX PHOTO",
     },
   },
@@ -15140,22 +15140,22 @@ window.SINX_CONFIG = {
    * Mỗi bộ ảnh có trang Gallery riêng kiểu Pixieset: ảnh bìa full-screen + thanh chia phần (sets) + lưới ảnh Masonry tự nhiên.
    * Khi bạn thêm ảnh thật mới (không cần ghi `aspect`), website tự giữ đúng tỉ lệ ngang/dọc gốc của từng tấm ảnh.
    */
-  storiesRevision: 28,
+  storiesRevision: 29,
 
   stories: [
     {
       slug: "david-thao-ho-tram",
       img: "david-thao-melia-ho-tram-071",
       cat: "wedding",
-      dateEn: "Meliá Hồ Tràm · Vietnam",
+      dateEn: "Melia Ho Tram · Vietnam",
       dateVi: "Meliá Hồ Tràm · Bà Rịa - Vũng Tàu",
-      labelEn: "Wedding Day · Hồ Tràm",
+      labelEn: "Wedding Day · Ho Tram",
       labelVi: "Ngày cưới · Hồ Tràm",
-      metaEn: "Meliá Hồ Tràm Beach Resort · Destination Beach Wedding",
+      metaEn: "Melia Ho Tram Beach Resort · Destination Beach Wedding",
       metaVi: "Meliá Hồ Tràm Beach Resort · Đám Cưới Bãi Biển & Phóng Sự Cưới",
-      en: "Beach Wedding at Meliá Hồ Tràm | David & Thao",
+      en: "Beach Wedding at Melia Ho Tram | David & Thao",
       vi: "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo",
-      de: "An intimate destination beach wedding at Meliá Hồ Tràm Beach Resort — from handwritten His & Her vows, morning villa preparations, and parasol-shaded bridesmaid portraits on the tropical lawn to a beachfront ceremony with a white grand piano on the sand, tearful vows, rainbow daytime smoke fireworks, twilight shoreline dancing, and an open-air dinner under glowing string lights.",
+      de: "An intimate destination beach wedding at Melia Ho Tram Beach Resort — from handwritten His & Her vows, morning villa preparations, and parasol-shaded bridesmaid portraits on the tropical lawn to a beachfront ceremony with a white grand piano on the sand, tearful vows, rainbow daytime smoke fireworks, twilight shoreline dancing, and an open-air dinner under glowing string lights.",
       dv: "Phóng sự đám cưới bãi biển đầy cảm xúc tại Meliá Hồ Tràm Beach Resort — từ những cuốn sổ lời thề nguyện viết tay, buổi chuẩn bị rạng rỡ bên hội phù dâu cầm dù trắng giữa khu vườn nhiệt đới, lễ trao nhẫn bên bờ biển với chiếc đàn piano trắng trên cát và màn pháo khói cầu vồng rực rỡ, cho đến những bước nhảy lúc chạng vạng bên sóng biển và bữa tiệc tối ngoài trời ngập tràn ánh đèn dây ấm áp.",
       sets: [
         { id: "highlights", en: "Highlights", vi: "Highlights" },
