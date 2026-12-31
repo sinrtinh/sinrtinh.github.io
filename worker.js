@@ -66,26 +66,16 @@ const STORY_SEO = {
       {
         "en": "Getting Ready",
         "vi": "Chuẩn bị",
-        "count": 28
+        "count": 40
       },
       {
-        "en": "Bridal & Bridesmaids",
-        "vi": "Cô dâu & Phù dâu",
-        "count": 12
+        "en": "Ceremony",
+        "vi": "Nghi lễ",
+        "count": 39
       },
       {
-        "en": "Beach Ceremony",
-        "vi": "Nghi lễ bãi biển",
-        "count": 33
-      },
-      {
-        "en": "Sunset Portraits",
-        "vi": "Chân dung hoàng hôn",
-        "count": 6
-      },
-      {
-        "en": "Dinner & Party",
-        "vi": "Tiệc tối & Khiêu vũ",
+        "en": "Reception",
+        "vi": "Tiệc tối",
         "count": 22
       }
     ],
@@ -132,78 +122,78 @@ const STORY_SEO = {
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-031-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Bridal & Bridesmaids — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Cô dâu & Phù dâu — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Chuẩn bị — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-036-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Bridal & Bridesmaids — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Cô dâu & Phù dâu — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Chuẩn bị — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-040-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Bridal & Bridesmaids — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Cô dâu & Phù dâu — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Getting Ready — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Chuẩn bị — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-044-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Beach Ceremony — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ bãi biển — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-049-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Beach Ceremony — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ bãi biển — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-053-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Beach Ceremony — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ bãi biển — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-058-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Beach Ceremony — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ bãi biển — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-062-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Beach Ceremony — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ bãi biển — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-066-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Beach Ceremony — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ bãi biển — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-075-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Sunset Portraits — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Chân dung hoàng hôn — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Ceremony — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Nghi lễ — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-080-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Dinner & Party — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối & Khiêu vũ — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Reception — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-084-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Dinner & Party — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối & Khiêu vũ — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Reception — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-088-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Dinner & Party — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối & Khiêu vũ — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Reception — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-093-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Dinner & Party — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối & Khiêu vũ — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Reception — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối — SINX PHOTO"
       },
       {
         "u": "/media/photos/david-thao-melia-ho-tram-097-1600.jpg",
-        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Dinner & Party — SINX PHOTO",
-        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối & Khiêu vũ — SINX PHOTO"
+        "en": "Beach Wedding at Meliá Hồ Tràm | David & Thao — Reception — SINX PHOTO",
+        "vi": "Đám Cưới Bãi Biển tại Meliá Hồ Tràm | David & Thảo — Tiệc tối — SINX PHOTO"
       }
     ]
   },
