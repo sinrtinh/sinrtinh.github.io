@@ -3415,7 +3415,7 @@ function renderStoryPage() {
     <div class="px-bar" id="px-bar">
       <div class="px-bar-inner">
         <div class="px-bar-left">
-          <span class="px-bar-title">${escHtml(story[lang])}</span>
+          <span class="px-bar-title" title="${escHtml(story[lang])}">${escHtml(story[lang].includes(" | ") ? story[lang].split(" | ").pop().trim() : story[lang])}</span>
           <div class="${setsClass}" id="px-sets" role="tablist" aria-label="Gallery sets">${setTabsHtml}</div>
         </div>
         <div class="px-actions">

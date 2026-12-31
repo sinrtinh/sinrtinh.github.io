@@ -2992,6 +2992,10 @@ details[open] summary::after {
   text-transform: uppercase;
   color: var(--ink);
   white-space: nowrap;
+  max-width: 260px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  flex-shrink: 1;
   padding-right: 16px;
   border-right: 1px solid var(--line);
 }
