@@ -3280,7 +3280,7 @@ function renderPortfolioOverview() {
             <h3 data-en="Photography" data-vi="Nhiếp ảnh">Photography</h3>
             <p class="muted" data-en="Wedding Day, Pre-Wedding &amp; Elopement, Couple, Engagement &amp; Proposal, Ao Dai, and 35mm Analog Film stories." data-vi="Bộ ảnh Ngày cưới, Pre-Wedding &amp; Elopement, Cặp đôi, Đính hôn &amp; Cầu hôn, Áo dài và Analog Film.">Wedding Day, Pre-Wedding &amp; Elopement, Couple, Engagement &amp; Proposal, Ao Dai, and 35mm Analog Film stories.</p>
           </div>
-          ${pictureMarkup("saigon-blossoms", "Photography")}
+          ${pictureMarkup("david-thao-melia-ho-tram-071", "Photography")}
         </a>
         <a class="portfolio-choice" href="/portfolio/videography/">
           <div>
@@ -3288,7 +3288,7 @@ function renderPortfolioOverview() {
             <h3 data-en="Videography" data-vi="Phim cưới">Videography</h3>
             <p class="muted" data-en="Documentary wedding films focused on real voices, vows, and unscripted movement." data-vi="Phim cưới phóng sự tập trung vào giọng nói thật, lời hẹn ước và chuyển động tự nhiên.">Documentary wedding films focused on real voices, vows, and unscripted movement.</p>
           </div>
-          ${pictureMarkup("saigon-apartment", "Videography")}
+          ${pictureMarkup("anh-tran-elopement-lieng-chi-nha-21", "Videography")}
         </a>
       </div>
     </section>
