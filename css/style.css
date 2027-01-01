@@ -229,10 +229,6 @@ header:not(.inner-header):not(.past-hero) {
   color: #fff;
 }
 
-header:not(.inner-header):not(.past-hero)::before {
-  background: linear-gradient(180deg, rgba(16, 20, 16, 0.56) 0%, rgba(16, 20, 16, 0.24) 75%, rgba(16, 20, 16, 0) 100%);
-}
-
 header.inner-header::before {
   background: var(--paper);
 }
