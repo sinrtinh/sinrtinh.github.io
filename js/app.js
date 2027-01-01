@@ -109,8 +109,8 @@ const pageTitles = {
     vi: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
   },
   "/portfolio/photography/": {
-    en: "Photography | SINX PHOTO",
-    vi: "Album Phóng Sự Cưới, Cặp Đôi & Elopement | SINX PHOTO",
+    en: "Wedding, Couple, Proposal & Pre-Wedding Photography | SINX PHOTO",
+    vi: "Album Phóng Sự Cưới, Cặp Đôi & Cầu Hôn, Elopement | SINX PHOTO",
   },
   "/portfolio/story/": {
     en: "Wedding Story | SINX PHOTO",
@@ -2355,7 +2355,7 @@ function renderContactChannels(targetId) {
 
 function contactFormHtml(preselectedService = "", prefilledNote = "") {
   const serviceOptions = [
-    { value: "Couple", en: "Couple", vi: "Cặp đôi" },
+    { value: "Couple & Proposal", en: "Couple & Proposal", vi: "Cặp đôi & Cầu hôn" },
     { value: "Wedding Day", en: "Wedding Day", vi: "Ngày cưới" },
     { value: "Pre-Wedding & Elopement", en: "Pre-Wedding & Elopement", vi: "Pre-Wedding & Elopement" },
     { value: "Analog Film", en: "Analog Film", vi: "Analog Film" },
@@ -2421,8 +2421,13 @@ function bindContactForm() {
   if (!form) return;
   const rawSvc = (currentRoute.searchParams.get("service") || "").trim();
   const serviceAliasMap = {
-    "Couple / Ao Dai Session": "Couple",
-    couple: "Couple",
+    "Couple / Ao Dai Session": "Couple & Proposal",
+    Couple: "Couple & Proposal",
+    couple: "Couple & Proposal",
+    Proposal: "Couple & Proposal",
+    proposal: "Couple & Proposal",
+    Engagement: "Couple & Proposal",
+    engagement: "Couple & Proposal",
     "Wedding day": "Wedding Day",
     wedding: "Wedding Day",
     "Pre-wedding": "Pre-Wedding & Elopement",
@@ -3273,7 +3278,7 @@ function renderPortfolioOverview() {
           <div>
             <span class="eyebrow">01</span>
             <h3 data-en="Photography" data-vi="Nhiếp ảnh">Photography</h3>
-            <p class="muted" data-en="Ao Dai couple, Wedding Day, Pre-Wedding &amp; Elopement, and Analog Film stories." data-vi="Bộ ảnh Couple Áo dài, Ngày cưới, Pre-Wedding &amp; Elopement và Analog Film.">Ao Dai couple, Wedding Day, Pre-Wedding &amp; Elopement, and Analog Film stories.</p>
+            <p class="muted" data-en="Wedding Day, Pre-Wedding &amp; Elopement, Couple, Engagement &amp; Proposal, Ao Dai, and 35mm Analog Film stories." data-vi="Bộ ảnh Ngày cưới, Pre-Wedding &amp; Elopement, Cặp đôi, Đính hôn &amp; Cầu hôn, Áo dài và Analog Film.">Wedding Day, Pre-Wedding &amp; Elopement, Couple, Engagement &amp; Proposal, Ao Dai, and 35mm Analog Film stories.</p>
           </div>
           ${pictureMarkup("saigon-blossoms", "Photography")}
         </a>
@@ -3301,11 +3306,11 @@ function renderPhotographyPage() {
       <div class="page-lead">
         <span class="eyebrow" data-en="DOCUMENTARY PHOTOGRAPHY" data-vi="NHIẾP ẢNH PHÓNG SỰ">DOCUMENTARY PHOTOGRAPHY</span>
         <h2 data-en="Photography" data-vi="Nhiếp ảnh">Photography</h2>
-        <p class="muted" data-en="Curated wedding day, Ao Dai couple, pre-wedding &amp; elopement, and analog film galleries told with honesty." data-vi="Những bộ ảnh phóng sự ngày cưới, cặp đôi áo dài, pre-wedding &amp; elopement và analog film đầy cảm xúc.">Curated wedding day, Ao Dai couple, pre-wedding &amp; elopement, and analog film galleries told with honesty.</p>
+        <p class="muted" data-en="Curated wedding day, couple, engagement &amp; surprise proposal, Ao Dai, pre-wedding &amp; elopement, and 35mm analog film galleries told with honesty." data-vi="Những bộ ảnh phóng sự ngày cưới, cặp đôi, đính hôn &amp; cầu hôn, áo dài, pre-wedding &amp; elopement và analog film đầy cảm xúc.">Curated wedding day, couple, engagement &amp; surprise proposal, Ao Dai, pre-wedding &amp; elopement, and 35mm analog film galleries told with honesty.</p>
       </div>
       <div class="filters" id="filters" role="group" aria-label="Photography categories">
         <button type="button" class="filter" data-filter="all" aria-pressed="false" data-en="All" data-vi="Tất cả">All</button>
-        <button type="button" class="filter" data-filter="couple" aria-pressed="false" data-en="Couple" data-vi="Cặp đôi">Couple</button>
+        <button type="button" class="filter" data-filter="couple" aria-pressed="false" data-en="Couple &amp; Proposal" data-vi="Cặp đôi &amp; Cầu hôn">Couple &amp; Proposal</button>
         <button type="button" class="filter" data-filter="wedding" aria-pressed="false" data-en="Wedding Day" data-vi="Ngày cưới">Wedding Day</button>
         <button type="button" class="filter" data-filter="pre" aria-pressed="false" data-en="Pre-Wedding &amp; Elopement" data-vi="Pre-Wedding &amp; Elopement">Pre-Wedding &amp; Elopement</button>
         <button type="button" class="filter" data-filter="film" aria-pressed="false" data-en="Analog Film" data-vi="Analog Film">Analog Film</button>
@@ -5820,7 +5825,8 @@ const searchPages = [
   { en: "Client Gallery (Access Code)", vi: "Thư viện ảnh khách hàng (Nhập mã)", path: "/clients/", terms: "client gallery album download password access code ảnh khách hàng tải ảnh" },
   { en: "For International Couples", vi: "Dành cho Khách Quốc Tế", path: "/international/", terms: "international foreign overseas travel vietnam ao dai saigon hoi an da lat phu quoc khách quốc tế" },
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
-  { en: "Photography Portfolio", vi: "Bộ sưu tập Nhiếp ảnh", path: "/portfolio/photography/", terms: "photography photo wedding couple pre-wedding elopement analog film ảnh cưới" },
+  { en: "Photography Portfolio", vi: "Bộ sưu tập Nhiếp ảnh", path: "/portfolio/photography/", terms: "photography photo wedding couple proposal engagement ao dai pre-wedding elopement analog film ảnh cưới cầu hôn đính hôn" },
+  { en: "Couple & Proposal Photography", vi: "Chụp ảnh Cặp đôi & Cầu hôn", path: "/portfolio/photography/?category=couple", terms: "couple proposal surprise proposal engagement ao dai saigon hoi an cặp đôi cầu hôn đính hôn áo dài" },
   { en: "Analog Film Photography", vi: "Ảnh Analog Film", path: "/portfolio/photography/?category=film", terms: "analog film 35mm medium format monochrome đen trắng máy phim" },
   { en: "Videography (Documentary Wedding Films)", vi: "Quay phim phóng sự cưới", path: "/portfolio/videography/", terms: "video film movie trailer videographer sde same day edit combo couple pre-wedding elopement documentary wedding quay phim phong su cuoi" },
   { en: "Journal & Guides (Blog)", vi: "Nhật ký & Cẩm nang", path: "/blog/", terms: "blog guide tips ao dai light nhật ký hướng dẫn" },

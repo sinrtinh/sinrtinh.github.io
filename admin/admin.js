@@ -10,7 +10,7 @@
   const $ = (id) => document.getElementById(id);
 
   const CATEGORIES = [
-    { id: "couple", label: "Couple", labelVi: "Cặp đôi" },
+    { id: "couple", label: "Couple & Proposal", labelVi: "Cặp đôi & Cầu hôn" },
     { id: "wedding", label: "Wedding Day", labelVi: "Ngày cưới" },
     { id: "pre", label: "Pre-Wedding & Elopement", labelVi: "Pre-Wedding & Elopement" },
     { id: "film", label: "Analog Film", labelVi: "Analog Film" },

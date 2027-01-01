@@ -27,14 +27,14 @@ function esc(str) {
 
 const catNameEn = {
   wedding: "Wedding Day",
-  couple: "Couple Session",
+  couple: "Couple & Proposal",
   pre: "Pre-Wedding",
   film: "Analog Film",
 };
 
 const catNameVi = {
   wedding: "Phóng sự cưới",
-  couple: "Chụp cặp đôi",
+  couple: "Cặp đôi & Cầu hôn",
   pre: "Pre-Wedding & Elopement",
   film: "Ảnh Film 35mm",
 };
@@ -358,12 +358,12 @@ const routeSeoVi = {
     mainHtml: `<section class="section"><h1>Bộ Sưu Tập Ảnh &amp; Phim Cưới Phóng Sự — SINX PHOTO Sài Gòn</h1><p>Tuyển tập các bộ ảnh phóng sự ngày cưới, tiệc cưới thân mật tại GEM Center, The Myst Đồng Khởi, Asiana Plaza, Rex Hotel, SOFÉ Coffee, đám cưới biển InterContinental Đà Nẵng và chụp cặp đôi Áo Dài.</p><ul>${storiesListHtmlVi}</ul><p><a href="/vi/portfolio/photography/">Xem tất cả album ảnh</a> · <a href="/vi/portfolio/videography/">Xem phim cưới</a></p></section>`,
   },
   "/portfolio/photography/": {
-    title: "Album Phóng Sự Cưới, Cặp Đôi & Elopement | SINX PHOTO",
+    title: "Album Phóng Sự Cưới, Cặp Đôi & Cầu Hôn, Elopement | SINX PHOTO",
     desc: trimMetaDesc(
-      "Xem trọn bộ 13 album phóng sự cưới Sài Gòn, đám cưới biển Đà Nẵng, chụp cặp đôi Áo Dài, pre-wedding Đà Lạt, elopement và ảnh film 35mm từ SINX PHOTO.",
+      `Xem trọn bộ ${(C.stories || []).length} album phóng sự cưới Sài Gòn, đám cưới biển Đà Nẵng, chụp cặp đôi, cầu hôn, đính hôn, Áo Dài, pre-wedding Đà Lạt, elopement và ảnh film 35mm từ SINX PHOTO.`,
       158
     ),
-    mainHtml: `<section class="section"><h1>Album Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Elopement — SINX PHOTO</h1><p>Trọn bộ các câu chuyện ngày cưới, tiệc cưới sân vườn, lễ gia tiên truyền thống, chụp cặp đôi Áo Dài Sài Gòn, Đà Nẵng – Hội An, pre-wedding Đà Lạt và ảnh film 35mm.</p><ul>${storiesListHtmlVi}</ul><p><a href="/vi/services/">Xem bảng giá dịch vụ</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Album Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Cầu Hôn, Elopement — SINX PHOTO</h1><p>Trọn bộ các câu chuyện ngày cưới, tiệc cưới sân vườn, lễ gia tiên truyền thống, chụp cặp đôi, cầu hôn &amp; đính hôn, Áo Dài Sài Gòn, Đà Nẵng – Hội An, pre-wedding Đà Lạt và ảnh film 35mm.</p><ul>${storiesListHtmlVi}</ul><p><a href="/vi/services/">Xem bảng giá dịch vụ</a> · <a href="/vi/contact/">Đặt lịch chụp cùng SINX PHOTO</a></p></section>`,
   },
   "/portfolio/videography/": {
     title: "Quay Phim Phóng Sự Cưới Sài Gòn & Việt Nam | SINX PHOTO",
@@ -535,8 +535,8 @@ const routeStaticMain = {
 
   "portfolio/photography/index.html": `
       <section class="section">
-        <h1>Wedding &amp; Couple Photography Galleries — SINX PHOTO Vietnam</h1>
-        <p>Full documentary wedding day stories, Saigon Ao Dai couple sessions, Da Nang &amp; Hoi An coastal shoots, Da Lat pre-wedding stories, and 35mm analog film galleries.</p>
+        <h1>Wedding, Couple, Proposal &amp; Pre-Wedding Photography Galleries — SINX PHOTO Vietnam</h1>
+        <p>Full documentary wedding day stories, couple, engagement &amp; surprise proposal sessions, Saigon Ao Dai portraits, Da Nang &amp; Hoi An coastal shoots, Da Lat pre-wedding stories, and 35mm analog film galleries.</p>
         <ul>
           ${storiesListHtmlEn}
         </ul>
@@ -829,7 +829,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Documentary Vid
 
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
-- [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All ${(C.stories || []).length} curated wedding, couple, pre-wedding, elopement & 35mm film galleries.
+- [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All ${(C.stories || []).length} curated wedding, couple, proposal, engagement, Ao Dai, pre-wedding, elopement & 35mm film galleries.
 - [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/vi/portfolio/videography/): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and full ceremony/speeches archival edits across Saigon, Da Nang, Da Lat & Phu Quoc.
 - [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/vi/services/): Transparent starting packages in USD and VND with zero hidden fees.
 - [For International Couples](https://sinxphoto.com/international/) · [Cho Việt Kiều & Quốc Tế (VI)](https://sinxphoto.com/vi/international/): Remote planning, Ao Dai rental & makeup tips, surprise proposals, and destination wedding guidance in Vietnam.
