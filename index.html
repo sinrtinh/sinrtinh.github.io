@@ -3,28 +3,6 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-    <!-- Google Tag Manager -->
-    <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
-    new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
-    j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
-    'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
-    })(window,document,'script','dataLayer','GTM-K6Q9QM78');</script>
-    <!-- End Google Tag Manager -->
-    <!-- Meta Pixel Code -->
-    <script>
-      !function(f,b,e,v,n,t,s)
-      {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
-      n.callMethod.apply(n,arguments):n.queue.push(arguments)};
-      if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
-      n.queue=[];t=b.createElement(e);t.async=!0;
-      t.src=v;s=b.getElementsByTagName(e)[0];
-      s.parentNode.insertBefore(t,s)}(window, document,'script',
-      'https://connect.facebook.net/en_US/fbevents.js');
-      fbq('init', '306624141408357');
-      fbq('track', 'PageView');
-    </script>
-    <noscript><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=306624141408357&amp;ev=PageView&amp;noscript=1" /></noscript>
-    <!-- End Meta Pixel Code -->
     <meta name="google-site-verification" content="AoL7sb6QJQf-6M-Ko4dsmD1f-jtJX00jXN4bIvDn1YM" />
     <meta name="p:domain_verify" content="72d069c76176a40133988c4d12734623" />
     <meta name="naver-site-verification" content="f9fb0a70bc8a71bc188911d8afe5a016b971a7de" />
@@ -68,14 +46,29 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="SINX PHOTO | Vietnam Wedding Photographer" />
 
-    <!-- Fonts (exact match to original) -->
+    <!-- Fonts (exact match to original, non-render-blocking) -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
+      rel="preload"
+      as="style"
       href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
-      rel="stylesheet"
+      onload="this.onload=null;this.rel='stylesheet'"
     />
-    <link rel="preload" as="image" href="/assets/sinx-transition-logo.png?v=20270101g" />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
+    <link
+      rel="preload"
+      as="image"
+      type="image/webp"
+      imagesrcset="/media/photos/hero-cover-01-900.webp 900w, /media/photos/hero-cover-01-1600.webp 1600w, /media/photos/hero-cover-01-2400.webp 2400w"
+      imagesizes="100vw"
+      fetchpriority="high"
+    />
     <style>
       .sinx-loader {
         position: fixed;
@@ -100,7 +93,7 @@
         height: auto;
       }
     </style>
-    <link rel="stylesheet" href="/css/style.css?v=20270101g" />
+    <link rel="stylesheet" href="/css/style.css?v=20270101h" />
     <noscript><style>.sinx-loader { display: none !important; }</style></noscript>
 
     <!-- Structured Data for Google (Site Name + Local & International Discovery) -->
@@ -142,9 +135,9 @@
     </script>
   </head>
   <body>
-    <!-- Google Tag Manager (noscript) -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6Q9QM78" height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
-    <!-- End Google Tag Manager (noscript) -->
+    <!-- Google Tag Manager & Meta Pixel (noscript) -->
+    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-K6Q9QM78" height="0" width="0" style="display:none;visibility:hidden"></iframe><img height="1" width="1" style="display:none" alt="" src="https://www.facebook.com/tr?id=306624141408357&amp;ev=PageView&amp;noscript=1" /></noscript>
+    <!-- End Google Tag Manager & Meta Pixel (noscript) -->
     <div id="sinx-loader" class="sinx-loader is-visible is-animating" aria-hidden="true">
       <div class="sinx-loader-inner">
         <img
@@ -153,8 +146,7 @@
           alt="SINX PHOTO"
           width="420"
           height="508"
-          decoding="sync"
-          fetchpriority="high"
+          decoding="async"
         />
         <span class="sinx-loader-bar"><i></i></span>
       </div>
@@ -359,7 +351,7 @@
         </div>
       </nav>
 
-      <div id="site-search" class="site-search" role="region" aria-label="Search / Tìm kiếm" hidden>
+      <search id="site-search" class="site-search" aria-label="Search / Tìm kiếm" hidden>
         <div class="search-inner">
           <div class="search-row">
             <form id="site-search-form">
@@ -384,7 +376,7 @@
           <div id="search-status" class="search-status" aria-live="polite"></div>
           <div id="search-results" class="search-results" hidden></div>
         </div>
-      </div>
+      </search>
     </header>
 
     <a
@@ -587,7 +579,7 @@
             <path d="M9 6l6 6-6 6" />
           </svg>
         </button>
-        <div class="hero-dots" id="hero-dots" role="tablist" aria-label="Cover photo slides"></div>
+        <div class="hero-dots" id="hero-dots" role="group" aria-label="Cover photo slides"></div>
       </section>
 
       <section id="about" class="section about">
@@ -693,7 +685,7 @@
       </section>
     </template>
 
-    <dialog id="gallery" aria-label="Full-screen photo viewer">
+    <dialog id="gallery" closedby="any" aria-label="Full-screen photo viewer">
       <div class="lb-progress" id="lb-progress"><i></i></div>
       <div class="lb-top">
         <div class="lb-meta">
@@ -745,7 +737,55 @@
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
-    <script src="/js/config.js?v=20270101g"></script>
-    <script src="/js/app.js?v=20270101g"></script>
+    <script defer src="/js/config.js?v=20270101g"></script>
+    <script defer src="/js/app.js?v=20270101h"></script>
+    <script>
+      (function () {
+        var loaded = false;
+        function loadAnalytics() {
+          if (loaded) return;
+          loaded = true;
+          (function (w, d, s, l, i) {
+            w[l] = w[l] || [];
+            w[l].push({ "gtm.start": new Date().getTime(), event: "gtm.js" });
+            var f = d.getElementsByTagName(s)[0],
+              j = d.createElement(s),
+              dl = l != "dataLayer" ? "&l=" + l : "";
+            j.async = true;
+            j.src = "https://www.googletagmanager.com/gtm.js?id=" + i + dl;
+            f.parentNode.insertBefore(j, f);
+          })(window, document, "script", "dataLayer", "GTM-K6Q9QM78");
+          !(function (f, b, e, v, n, t, s) {
+            if (f.fbq) return;
+            n = f.fbq = function () {
+              n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments);
+            };
+            if (!f._fbq) f._fbq = n;
+            n.push = n;
+            n.loaded = !0;
+            n.version = "2.0";
+            n.queue = [];
+            t = b.createElement(e);
+            t.async = !0;
+            t.src = v;
+            s = b.getElementsByTagName(e)[0];
+            s.parentNode.insertBefore(t, s);
+          })(window, document, "script", "https://connect.facebook.net/en_US/fbevents.js");
+          window.fbq("init", "306624141408357");
+          window.fbq("track", "PageView");
+        }
+        ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) {
+          window.addEventListener(ev, loadAnalytics, { once: true, passive: true });
+        });
+        window.addEventListener(
+          "load",
+          function () {
+            if ("requestIdleCallback" in window) window.requestIdleCallback(loadAnalytics, { timeout: 2500 });
+            else setTimeout(loadAnalytics, 1800);
+          },
+          { once: true },
+        );
+      })();
+    </script>
   </body>
 </html>

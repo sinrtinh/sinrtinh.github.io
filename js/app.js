@@ -1074,7 +1074,12 @@ function photoFallbackUrl(meta, preferredSize = 1600) {
 function pictureMarkup(key, alt, options = {}) {
   const meta = getPhotoMeta(key);
   const sizes = options.sizes || "(max-width:900px) 100vw, 50vw";
-  const priority = options.priority ? ' fetchpriority="high"' : "";
+  const isHighPriority = options.priority === true || options.fetchpriority === "high";
+  const priority = isHighPriority
+    ? ' fetchpriority="high"'
+    : options.fetchpriority === "low"
+      ? ' fetchpriority="low"'
+      : "";
   const z = Number(meta.zoom);
   const zm = Number(meta.zoomMobile);
   const zoom = Number.isFinite(z) && z >= 1 && z <= 2 ? z : 1;
@@ -1085,23 +1090,36 @@ function pictureMarkup(key, alt, options = {}) {
     .join(" ");
   const style = `--pos:${meta.pos || "50% 45%"};--pos-mobile:${meta.posMobile || meta.pos || "50% 45%"};--zoom:${zoom};--zoom-mobile:${zoomMobile}`;
   const textAlt = escHtml(alt || (lang === "vi" ? meta.altVi : meta.altEn) || "");
-  const loading = options.loading || "eager";
+  const loading = options.loading || (options.eager || isHighPriority ? "eager" : "lazy");
+  const parsedRatio =
+    typeof meta.aspect === "string" && meta.aspect.includes("/")
+      ? meta.aspect.split("/").map((n) => Number(n.trim()))
+      : null;
+  const imgW =
+    Number(options.width) ||
+    Number(meta.w) ||
+    (parsedRatio && parsedRatio[0] > 0 && parsedRatio[1] > 0 ? Math.round(parsedRatio[0] * 400) : 1600);
+  const imgH =
+    Number(options.height) ||
+    Number(meta.h) ||
+    (parsedRatio && parsedRatio[0] > 0 && parsedRatio[1] > 0 ? Math.round(parsedRatio[1] * 400) : 1067);
+  const dimAttrs = ` width="${imgW}" height="${imgH}"`;
 
   if (meta.url) {
     return `<picture>
-    <img src="${escHtml(meta.url)}" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" />
+    <img src="${escHtml(meta.url)}" alt="${textAlt}"${dimAttrs} loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" />
   </picture>`;
   }
 
   if (meta.format === "jpg") {
     return `<picture>
-    <img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w, ${meta.base}-2400.jpg 2400w" sizes="${sizes}" src="${meta.base}-1600.jpg" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${meta.base}-1600.jpg'" />
+    <img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w, ${meta.base}-2400.jpg 2400w" sizes="${sizes}" src="${meta.base}-1600.jpg" alt="${textAlt}"${dimAttrs} loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;this.removeAttribute('srcset');this.src='${meta.base}-1600.jpg'" />
   </picture>`;
   }
 
   return `<picture>
     <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w, ${meta.base}-2400.webp 2400w" sizes="${sizes}" />
-    <img src="${meta.base}-1600.webp" alt="${textAlt}" loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;var p=this.parentElement;if(p)p.querySelectorAll('source').forEach(function(s){s.remove()});this.removeAttribute('srcset');this.src='${meta.base}-1600.jpg'" />
+    <img src="${meta.base}-1600.webp" alt="${textAlt}"${dimAttrs} loading="${loading}" decoding="async"${priority} class="${extraClass}" style="${style}" onerror="this.onerror=null;var p=this.parentElement;if(p)p.querySelectorAll('source').forEach(function(s){s.remove()});this.removeAttribute('srcset');this.src='${meta.base}-1600.jpg'" />
   </picture>`;
 }
 
@@ -1233,18 +1251,33 @@ function pageUrl(path, values = {}) {
    Header, Masthead & Gallery Lightbox
    ========================================================================== */
 
+let lastMastheadHeight = 0;
+let syncMastheadRaf = 0;
+
 function syncMasthead() {
+  syncMastheadRaf = 0;
   const h = masthead.offsetHeight;
-  document.documentElement.style.setProperty("--masthead-height", h + "px");
   const hero = $("home") || $("px-cover");
-  if (hero && !masthead.classList.contains("inner-header")) {
-    const pastHero = hero.getBoundingClientRect().bottom <= h + 8;
+  const isInner = masthead.classList.contains("inner-header");
+  const scrollY = window.scrollY;
+  const pastHero = hero && !isInner ? hero.getBoundingClientRect().bottom <= h + 8 : false;
+
+  if (h && h !== lastMastheadHeight) {
+    lastMastheadHeight = h;
+    document.documentElement.style.setProperty("--masthead-height", h + "px");
+  }
+  if (hero && !isInner) {
     masthead.classList.toggle("past-hero", pastHero);
-    masthead.classList.toggle("is-scrolled", window.scrollY > 8);
+    masthead.classList.toggle("is-scrolled", scrollY > 8);
   } else {
     masthead.classList.remove("past-hero");
-    masthead.classList.toggle("is-scrolled", window.scrollY > 8);
+    masthead.classList.toggle("is-scrolled", scrollY > 8);
   }
+}
+
+function scheduleSyncMasthead() {
+  if (syncMastheadRaf) return;
+  syncMastheadRaf = requestAnimationFrame(syncMasthead);
 }
 
 const LB_ICON_PLAY = '<polygon points="6 4 20 12 6 20 6 4" />';
@@ -2097,23 +2130,27 @@ function bindHeroSlider() {
   if (nextBtn) nextBtn.hidden = !hasMultiple;
 
   const slides = hasMultiple ? [list[list.length - 1], ...list, list[0]] : [...list];
+  const initialActiveIdx = hasMultiple ? 1 : 0;
   track.innerHTML = slides
-    .map(
-      (p, idx) =>
-        `<div class="hero-slide">${pictureMarkup(p.photo, p[lang], {
-          sizes: "100vw",
-          eager: true,
-          priority: idx === (hasMultiple ? 1 : 0),
-        })}</div>`,
-    )
+    .map((p, idx) => {
+      const isInitial = idx === initialActiveIdx;
+      return `<div class="hero-slide">${pictureMarkup(p.photo, p[lang], {
+        sizes: "100vw",
+        loading: isInitial ? "eager" : "lazy",
+        priority: isInitial,
+        fetchpriority: isInitial ? "high" : "low",
+      })}</div>`;
+    })
     .join("");
 
+  dots.setAttribute("role", "group");
   dots.replaceChildren(
     ...list.map((_, i) => {
       const dot = document.createElement("button");
       dot.type = "button";
       dot.className = "hero-dot" + (i === 0 ? " active" : "");
       dot.setAttribute("aria-label", "Cover photo " + (i + 1));
+      if (i === 0) dot.setAttribute("aria-current", "true");
       dot.onclick = () => {
         heroIndex = hasMultiple ? i + 1 : 0;
         applyTransform(true);
@@ -2156,7 +2193,12 @@ function bindHeroSlider() {
 
   function updateDots() {
     const realIdx = hasMultiple ? (heroIndex - 1 + list.length) % list.length : 0;
-    dots.querySelectorAll(".hero-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
+    dots.querySelectorAll(".hero-dot").forEach((d, i) => {
+      const isCurrent = i === realIdx;
+      d.classList.toggle("active", isCurrent);
+      if (isCurrent) d.setAttribute("aria-current", "true");
+      else d.removeAttribute("aria-current");
+    });
   }
 
   function applyTransform(animate, durationSec = 0.9) {
@@ -2407,13 +2449,7 @@ function contactFormHtml(preselectedService = "", prefilledNote = "") {
 }
 
 async function fetchWithTimeout(url, options = {}, timeoutMs = 10000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
-  }
+  return fetch(url, { ...options, signal: AbortSignal.timeout(timeoutMs) });
 }
 
 function bindContactForm() {
@@ -2720,23 +2756,23 @@ function instagramCardMarkup(post, profileUrl, idx = 0) {
   const openLabel = lang === "vi" ? "Xem trên Instagram ↗" : "View on Instagram ↗";
   const posStyle = post.pos ? `--ig-pos:${post.pos};` : "";
   const monoClass = post.mono ? "photo-mono" : "";
-  const loadingAttr = idx < 6 ? "eager" : "lazy";
+  const loadingAttr = "lazy";
 
   let mediaHtml = "";
   if (post.imageUrl) {
     const fbAttr = post.fallbackUrl
       ? ` onerror="this.onerror=null;this.src='${escHtml(post.fallbackUrl)}'"`
       : "";
-    mediaHtml = `<img src="${escHtml(post.imageUrl)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" referrerpolicy="no-referrer"${fbAttr} />`;
+    mediaHtml = `<img src="${escHtml(post.imageUrl)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" width="400" height="400" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" referrerpolicy="no-referrer"${fbAttr} />`;
   } else {
     const meta = getPhotoMeta(post.photo);
     mediaHtml = meta.url
-      ? `<img src="${escHtml(meta.url)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />`
+      ? `<img src="${escHtml(meta.url)}" alt="${escHtml(caption || "SINX PHOTO Instagram")}" width="400" height="400" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />`
       : meta.format === "jpg"
-        ? `<img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w" sizes="(max-width:767px) 48vw, 290px" src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />`
+        ? `<img srcset="${meta.base}-900.jpg 900w, ${meta.base}-1600.jpg 1600w" sizes="(max-width:767px) 48vw, 290px" src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" width="400" height="400" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />`
         : `<picture>
       <source type="image/webp" srcset="${meta.base}-900.webp 900w, ${meta.base}-1600.webp 1600w" sizes="(max-width:767px) 48vw, 290px" />
-      <img src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />
+      <img src="${meta.base}-1600.jpg" alt="${escHtml(caption || "SINX PHOTO Instagram")}" width="400" height="400" class="${monoClass}" style="${posStyle}" loading="${loadingAttr}" decoding="async" />
     </picture>`;
   }
 
@@ -3023,19 +3059,20 @@ function extractVimeoId(url) {
   return m ? m[1] : "";
 }
 
-function buildDirectEmbedMarkup(urlOrFilm, title) {
+function buildDirectEmbedMarkup(urlOrFilm, title, options = {}) {
   const ytId = typeof urlOrFilm === "string"
     ? extractYouTubeId(urlOrFilm)
     : extractYouTubeId(urlOrFilm && (urlOrFilm.youtubeUrl || urlOrFilm.videoUrl));
   const vmId = typeof urlOrFilm === "string"
     ? extractVimeoId(urlOrFilm)
     : extractVimeoId(urlOrFilm && (urlOrFilm.vimeoUrl || urlOrFilm.videoUrl));
+  const autoplayParam = options.autoplay ? "autoplay=1&" : "";
   if (ytId) {
     return {
       key: `yt:${ytId}`,
-      html: `<iframe class="home-video-media film-embed" src="https://www.youtube.com/embed/${encodeURIComponent(
+      html: `<iframe class="home-video-media film-embed" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(
         ytId,
-      )}?rel=0&modestbranding=1&playsinline=1" title="${escHtml(
+      )}?${autoplayParam}rel=0&modestbranding=1&playsinline=1" title="${escHtml(
         title,
       )}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`,
     };
@@ -3045,7 +3082,7 @@ function buildDirectEmbedMarkup(urlOrFilm, title) {
       key: `vm:${vmId}`,
       html: `<iframe class="home-video-media film-embed" src="https://player.vimeo.com/video/${encodeURIComponent(
         vmId,
-      )}?title=0&byline=0&portrait=0&playsinline=1" title="${escHtml(
+      )}?${autoplayParam}title=0&byline=0&portrait=0&playsinline=1" title="${escHtml(
         title,
       )}" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`,
     };
@@ -3066,27 +3103,17 @@ function renderHomeVideography() {
     $("home-video-caption").textContent = `${title}${desc ? " — " + desc : ""}`;
   }
 
-  // Direct 1-tap YouTube/Vimeo embed (prevents iOS/mobile 2-tap autoplay block)
-  const directEmbed = buildDirectEmbedMarkup(fv, title);
-  if (directEmbed) {
-    if (frame.dataset.embedKey === directEmbed.key) return;
-    frame.dataset.embedKey = directEmbed.key;
-    frame.dataset.playing = "true";
-    frame.innerHTML = directEmbed.html;
-    return;
-  }
-
   if (frame.dataset.playing === "true") return;
-  delete frame.dataset.embedKey;
 
+  const directEmbed = buildDirectEmbedMarkup(fv, title, { autoplay: true });
   const posterKey = fv.posterPhoto || "saigon-blossoms";
   const posterMeta = getPhotoMeta(posterKey);
 
+  frame.dataset.embedKey = directEmbed ? directEmbed.key : "mp4";
   frame.innerHTML = `
-    <button type="button" class="home-video-poster" id="home-video-play-btn" aria-label="${escHtml(
-      (lang === "vi" ? "Phát video: " : "Play film: ") + title,
-    )}">
-      ${pictureMarkup(posterKey, title, { sizes: "(max-width:900px) 100vw, 1280px", eager: true })}
+    <button type="button" class="home-video-poster" id="home-video-play-btn">
+      <span class="sr-only">${lang === "vi" ? "Phát video: " : "Play film: "}</span>
+      ${pictureMarkup(posterKey, title, { sizes: "(max-width:900px) 100vw, 1280px", loading: "lazy" })}
       <div class="home-video-scrim">
         <span class="home-video-badge">${escHtml(badgeText)}</span>
         <span class="home-video-play" aria-hidden="true">
@@ -3105,6 +3132,10 @@ function renderHomeVideography() {
   if (!playBtn) return;
   playBtn.onclick = () => {
     frame.dataset.playing = "true";
+    if (directEmbed) {
+      frame.innerHTML = directEmbed.html;
+      return;
+    }
     const mp4Src = fv.mp4Url || "/assets/videos/sinx-featured-film.mp4";
     frame.innerHTML = `<video id="home-video-el" class="home-video-media" controls playsinline preload="auto" poster="${escHtml(
       photoFallbackUrl(posterMeta, 1600),
@@ -3737,11 +3768,11 @@ function mountFilmPlayer(container, film) {
   const title = film[lang] || film.en || film.vi || "SINX PHOTO Film";
   if (ytId) {
     container.classList.add("is-playing");
-    container.innerHTML = `<iframe class="film-embed" src="https://www.youtube.com/embed/${encodeURIComponent(
+    container.innerHTML = `<iframe class="film-embed" src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(
       ytId,
     )}?autoplay=1&rel=0&modestbranding=1" title="${escHtml(
       title,
-    )}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
+    )}" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>`;
     return true;
   }
   if (vmId) {
@@ -3750,7 +3781,7 @@ function mountFilmPlayer(container, film) {
       vmId,
     )}?autoplay=1&title=0&byline=0&portrait=0" title="${escHtml(
       title,
-    )}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+    )}" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     return true;
   }
   if (mp4Src) {
@@ -3770,7 +3801,7 @@ function renderVideographyList() {
   const allFilms = CFG.weddingFilms || [];
   const films = allFilms.filter((f) => getFilmCategory(f) === activeVideoCat);
   if (!films.length) {
-    featuredWrap.innerHTML = "";
+    featuredWrap.replaceChildren();
     grid.hidden = false;
     grid.innerHTML = `<p class="muted" style="grid-column:1/-1;text-align:center;padding:36px 0">${
       lang === "vi"
@@ -4492,11 +4523,16 @@ function renderInternationalPage() {
         }</p>
       </div>
 
+      <h2 class="sr-only">${lang === "vi" ? "Các điểm đến chụp ảnh phổ biến tại Việt Nam" : "Popular Vietnam photo destinations"}</h2>
       <div class="dest-grid">
         ${intl.destinations
           .map(
-            (d) => `<article class="dest-card">
-              ${pictureMarkup(d.photo, lang === "vi" ? d.nameVi : d.nameEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+            (d, idx) => `<article class="dest-card">
+              ${pictureMarkup(d.photo, lang === "vi" ? d.nameVi : d.nameEn, {
+                sizes: "(max-width:900px) 100vw, 600px",
+                loading: idx === 0 ? "eager" : "lazy",
+                priority: idx === 0,
+              })}
               <div class="dest-card-body">
                 <h3>${escHtml(lang === "vi" ? d.nameVi : d.nameEn)}</h3>
                 <p class="muted" style="margin:0">${escHtml(lang === "vi" ? d.noteVi : d.noteEn)}</p>
@@ -5082,9 +5118,9 @@ function renderStoryGrid() {
               `<div class="story-slide"><div class="story-slide-grid${perPage === 2 ? " is-two-up" : ""}">${page
                 .map(
                   (s) =>
-                    `<article class="story" data-slug="${escHtml(s.slug)}" role="button" tabindex="0">${storyCardInnerHtml(
-                      s,
-                    )}</article>`,
+                    `<article class="story" data-slug="${escHtml(s.slug)}"><a class="story-link" href="${escHtml(
+                      pageUrl("/portfolio/story/", { id: s.slug }),
+                    )}">${storyCardInnerHtml(s)}</a></article>`,
                 )
                 .join("")}</div></div>`,
           )
@@ -5105,7 +5141,7 @@ function renderStoryGrid() {
     </div>
     <div class="story-carousel-bar"${hasMultiple ? "" : " hidden"}>
       <span class="story-carousel-count" id="story-carousel-count">${initialCountText}</span>
-      <div class="story-dots" id="story-dots" role="tablist" aria-label="Album slide navigation"></div>
+      <div class="story-dots" id="story-dots" role="group" aria-label="Album slide navigation"></div>
     </div>`;
   grid.replaceChildren(wrap);
 
@@ -5122,6 +5158,7 @@ function renderStoryGrid() {
       dot.type = "button";
       dot.className = "story-dot" + (i === 0 ? " active" : "");
       dot.setAttribute("aria-label", (perPage === 2 ? "Page " : "Album ") + (i + 1));
+      if (i === 0) dot.setAttribute("aria-current", "true");
       dot.onclick = () => {
         slideIndex = hasMultiple ? i + 1 : 0;
         applyTransform(true, 0.55);
@@ -5143,7 +5180,12 @@ function renderStoryGrid() {
         countEl.textContent = `${pad(realIdx + 1)} / ${pad(visible.length)}`;
       }
     }
-    dotsEl.querySelectorAll(".story-dot").forEach((d, i) => d.classList.toggle("active", i === realIdx));
+    dotsEl.querySelectorAll(".story-dot").forEach((d, i) => {
+      const isCurrent = i === realIdx;
+      d.classList.toggle("active", isCurrent);
+      if (isCurrent) d.setAttribute("aria-current", "true");
+      else d.removeAttribute("aria-current");
+    });
   }
 
   function applyTransform(animate, durationSec = 0.6) {
@@ -5213,16 +5255,16 @@ function renderStoryGrid() {
   };
 
   track.onclick = (e) => {
-    if (Date.now() - lastSwipeAt < 240) return;
-    const card = e.target.closest("[data-slug]");
-    if (card) navigateTo(pageUrl("/portfolio/story/", { id: card.dataset.slug }));
-  };
-
-  track.onkeydown = (e) => {
-    if (e.key !== "Enter" && e.key !== " ") return;
+    if (Date.now() - lastSwipeAt < 240) {
+      e.preventDefault();
+      e.stopPropagation();
+      return;
+    }
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button !== 0) return;
     const card = e.target.closest("[data-slug]");
     if (card) {
       e.preventDefault();
+      e.stopPropagation();
       navigateTo(pageUrl("/portfolio/story/", { id: card.dataset.slug }));
     }
   };
@@ -5473,8 +5515,8 @@ function renderLanguageContent() {
 }
 
 const sinxLoader = $("sinx-loader");
-const LOADER_DURATION_MS = 1000;
-const LOADER_EXIT_MS = 640;
+const LOADER_DURATION_MS = 700;
+const LOADER_EXIT_MS = 560;
 let loaderSwapTimer = null;
 let loaderHideTimer = null;
 let loaderCleanupTimer = null;
@@ -5488,8 +5530,11 @@ function clearLoaderTimers() {
 function restartLoaderBar() {
   if (!sinxLoader) return;
   sinxLoader.classList.remove("is-animating");
-  void sinxLoader.offsetWidth;
-  sinxLoader.classList.add("is-animating");
+  requestAnimationFrame(() => {
+    if (sinxLoader.classList.contains("is-visible")) {
+      sinxLoader.classList.add("is-animating");
+    }
+  });
 }
 
 function hideSinxLoader() {
@@ -6039,7 +6084,7 @@ function syncMobileHeroHeight(force = false) {
 }
 
 function handleViewportResize() {
-  syncMasthead();
+  scheduleSyncMasthead();
   positionSearchBox();
   syncMobileHeroHeight(false);
   if (currentRoute.pathname === "/" && mobileMedia.matches !== lastStoriesCarouselMode) {
@@ -6051,7 +6096,7 @@ function handleViewportResize() {
   }
 }
 
-window.addEventListener("scroll", syncMasthead, { passive: true });
+window.addEventListener("scroll", scheduleSyncMasthead, { passive: true });
 window.addEventListener("resize", handleViewportResize, { passive: true });
 window.addEventListener("orientationchange", () => {
   setTimeout(() => {
@@ -6059,7 +6104,7 @@ window.addEventListener("orientationchange", () => {
     positionSearchBox();
   }, 240);
 });
-if (typeof ResizeObserver !== "undefined") new ResizeObserver(syncMasthead).observe(masthead);
+if (typeof ResizeObserver !== "undefined") new ResizeObserver(scheduleSyncMasthead).observe(masthead);
 if ($("mobile-back-top")) {
   $("mobile-back-top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -6072,4 +6117,8 @@ applyCachedSiteData();
 syncGlobalChromeFromConfig();
 renderRoute(!currentRoute.hash);
 showInitialSinxLoader();
-loadLiveSiteData();
+if ("requestIdleCallback" in window) {
+  window.requestIdleCallback(() => loadLiveSiteData(), { timeout: 2500 });
+} else {
+  setTimeout(loadLiveSiteData, 1200);
+}
