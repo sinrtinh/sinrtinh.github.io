@@ -4196,24 +4196,6 @@ footer {
   100% {
     background-color: rgba(248, 246, 240, 0);
     opacity: 0;
-r-spacing: 1.2px;
-    gap: 8px;
-    padding-inline: 6px;
-  }
-  .logo {
-    font-size: 19px;
-    letter-spacing: 0.7px;
-  }
-  .tools {
-    gap: 6px;
-  }
-  .header-book {
-    padding: 10px 12px;
-    min-height: 42px;
-    font-size: 11px;
-  }
-  .steps-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 }
 

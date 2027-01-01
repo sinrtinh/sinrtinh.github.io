@@ -4,7 +4,18 @@
    International guide, VND/USD pricing, working inquiry channels, and search.
    ========================================================================== */
 
-const CFG = window.SINX_CONFIG || {};
+let INLINE_BOOT_PAYLOAD = null;
+try {
+  const bootEl = document.getElementById("sinx-boot");
+  if (bootEl && bootEl.textContent) {
+    const parsedBoot = JSON.parse(bootEl.textContent);
+    if (parsedBoot && parsedBoot.data && typeof parsedBoot.data === "object") {
+      INLINE_BOOT_PAYLOAD = parsedBoot;
+    }
+  }
+} catch {}
+const IS_INLINE_BOOT = Boolean(INLINE_BOOT_PAYLOAD && INLINE_BOOT_PAYLOAD.data);
+const CFG = IS_INLINE_BOOT ? INLINE_BOOT_PAYLOAD.data : window.SINX_CONFIG || {};
 const $ = (id) => document.getElementById(id);
 
 const masthead = document.querySelector("header");
@@ -997,6 +1008,10 @@ function applyAboutSectionStyle(sec, aboutCfg, options = {}) {
 }
 
 function applyCachedSiteData() {
+  if (IS_INLINE_BOOT) {
+    appliedCmsSignature = String((INLINE_BOOT_PAYLOAD && INLINE_BOOT_PAYLOAD.updatedAt) || "boot");
+    return;
+  }
   try {
     const raw = localStorage.getItem(CMS_CACHE_KEY);
     if (!raw) return;
@@ -1038,6 +1053,81 @@ async function loadLiveSiteData() {
   } catch {
     // Graceful offline / GitHub Pages fallback
   }
+}
+
+const pendingStoryLoads = new Map();
+const pendingBlogLoads = new Map();
+
+async function ensureStoryLoaded(slug) {
+  if (!isHttp || !slug) return null;
+  const list = CFG.stories || [];
+  const existing = list.find((s) => s && s.slug === slug);
+  if (existing && !existing._summary && Array.isArray(existing.photos) && existing.photos.length) {
+    return existing;
+  }
+  if (pendingStoryLoads.has(slug)) return pendingStoryLoads.get(slug);
+
+  const task = (async () => {
+    try {
+      const res = await fetch(`/api/site-data?scope=story&slug=${encodeURIComponent(slug)}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) return null;
+      const payload = await res.json();
+      if (!payload || !payload.story) return null;
+      if (payload.photos && typeof payload.photos === "object") {
+        CFG.photos = { ...(CFG.photos || {}), ...payload.photos };
+      }
+      const fullStory = { ...payload.story, _summary: false };
+      const idx = (CFG.stories || []).findIndex((s) => s && s.slug === fullStory.slug);
+      if (idx >= 0) CFG.stories[idx] = fullStory;
+      else (CFG.stories = CFG.stories || []).push(fullStory);
+      return fullStory;
+    } catch {
+      return null;
+    } finally {
+      pendingStoryLoads.delete(slug);
+    }
+  })();
+
+  pendingStoryLoads.set(slug, task);
+  return task;
+}
+
+async function ensureBlogLoaded(id) {
+  if (!isHttp || !id) return null;
+  const list = CFG.blogPosts || [];
+  const existing = list.find((p) => p && p.id === id);
+  if (existing && !existing._summary && (existing.bodyEn || existing.bodyVi)) {
+    return existing;
+  }
+  if (pendingBlogLoads.has(id)) return pendingBlogLoads.get(id);
+
+  const task = (async () => {
+    try {
+      const res = await fetch(`/api/site-data?scope=blog&id=${encodeURIComponent(id)}`, {
+        headers: { Accept: "application/json" },
+      });
+      if (!res.ok) return null;
+      const payload = await res.json();
+      if (!payload || !payload.post) return null;
+      if (payload.photos && typeof payload.photos === "object") {
+        CFG.photos = { ...(CFG.photos || {}), ...payload.photos };
+      }
+      const fullPost = { ...payload.post, _summary: false };
+      const idx = (CFG.blogPosts || []).findIndex((p) => p && p.id === fullPost.id);
+      if (idx >= 0) CFG.blogPosts[idx] = fullPost;
+      else (CFG.blogPosts = CFG.blogPosts || []).push(fullPost);
+      return fullPost;
+    } catch {
+      return null;
+    } finally {
+      pendingBlogLoads.delete(id);
+    }
+  })();
+
+  pendingBlogLoads.set(id, task);
+  return task;
 }
 
 function normalizeMediaUrl(u) {
@@ -3586,7 +3676,21 @@ function renderStoryPage() {
     $("px-back-top").onclick = () => window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
-  renderStoryGallery(story);
+  if (story._summary) {
+    const galEl = $("story-gallery");
+    if (galEl) {
+      galEl.innerHTML = `<p class="muted" style="text-align:center;padding:48px 0">${
+        lang === "vi" ? "Đang tải bộ ảnh..." : "Loading gallery..."
+      }</p>`;
+    }
+    ensureStoryLoaded(story.slug).then((loaded) => {
+      if (loaded && currentRoute.pathname === "/portfolio/story/" && activeStorySlug === loaded.slug) {
+        renderStoryPage();
+      }
+    });
+  } else {
+    renderStoryGallery(story);
+  }
   syncMasthead();
 }
 
@@ -4646,10 +4750,20 @@ function renderBlogPage() {
   if (activeBlogId) {
     const post = posts.find((p) => p.id === activeBlogId);
     document.title = `${post[lang] || post.en} | ${lang === "vi" ? "Cẩm nang SINX PHOTO" : "SINX PHOTO Journal"}`;
+    const isSummary = Boolean(post._summary && !post.bodyEn && !post.bodyVi);
     const rawBody = lang === "vi" ? post.bodyVi : post.bodyEn;
-    const bodyHtml = Array.isArray(rawBody)
-      ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4|figure)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
-      : `<div class="rich-copy">${sanitizeRichHtml(rawBody || "")}</div>`;
+    const bodyHtml = isSummary
+      ? `<p class="muted" style="padding:24px 0">${lang === "vi" ? "Đang tải bài viết..." : "Loading article..."}</p>`
+      : Array.isArray(rawBody)
+        ? rawBody.map((p) => (/<(p|div|ul|ol|h3|h4|figure)\b/i.test(p) ? sanitizeRichHtml(p) : `<p>${sanitizeRichHtml(p)}</p>`)).join("")
+        : `<div class="rich-copy">${sanitizeRichHtml(rawBody || "")}</div>`;
+    if (isSummary) {
+      ensureBlogLoaded(post.id).then((loaded) => {
+        if (loaded && currentRoute.pathname === "/blog/" && activeBlogId === loaded.id) {
+          renderBlogPage();
+        }
+      });
+    }
     $("main").innerHTML = `
       <section class="section">
         <article class="blog-article">
@@ -5077,7 +5191,7 @@ function setFilter(value, scrollChip = false) {
 }
 
 function storyCardInnerHtml(s) {
-  const count = (s.photos || []).length;
+  const count = Array.isArray(s.photos) && s.photos.length ? s.photos.length : Number(s.photoCount) || 0;
   const countLabel = lang === "vi" ? `${count} ảnh` : `${count} photos`;
   const openBadge = lang === "vi" ? "Xem bộ ảnh →" : "Open gallery →";
   return `<div class="story-media">${pictureMarkup(s.img, s[lang], {
@@ -6152,8 +6266,10 @@ applyCachedSiteData();
 syncGlobalChromeFromConfig();
 renderRoute(!currentRoute.hash);
 showInitialSinxLoader();
-if ("requestIdleCallback" in window) {
-  window.requestIdleCallback(() => loadLiveSiteData(), { timeout: 2500 });
-} else {
-  setTimeout(loadLiveSiteData, 1200);
+if (!IS_INLINE_BOOT) {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(() => loadLiveSiteData(), { timeout: 2500 });
+  } else {
+    setTimeout(loadLiveSiteData, 1200);
+  }
 }

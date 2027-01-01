@@ -4494,8 +4494,237 @@ function clearAdminCookie(request) {
 }
 
 /* ==========================================================================
-   Public Live CMS Endpoint (`/api/site-data`)
+   Public Live CMS Endpoint (`/api/site-data`) & Lightweight Boot Scopes
    ========================================================================== */
+
+const STATIC_BOOT_DEFAULTS = {
+  brand: {
+    name: "SINX PHOTO",
+    fullName: "SINX PHOTO | Vietnam Wedding Photographer",
+    city: "Saigon, Vietnam",
+    domain: "https://sinxphoto.com",
+    copyrightYear: "2026",
+  },
+  international: {
+    destinations: [
+      {
+        photo: "saigon-couple-michael-ivana-23",
+        nameEn: "Saigon (Ho Chi Minh City)",
+        nameVi: "Sài Gòn (TP. Hồ Chí Minh)",
+        noteEn:
+          "Home base — no travel fee. Ideal for Ho Chi Minh City couple, engagement, surprise proposal, honeymoon, and heritage Ao Dai photoshoots across Saigon Opera House, vintage alleys, and the riverfront.",
+        noteVi:
+          "Trụ sở chính — không phụ phí di chuyển. Lý tưởng cho chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài và phóng sự cưới tại Nhà hát Thành phố, chung cư xưa và bờ sông Sài Gòn.",
+      },
+      {
+        photo: "irfan-atikah-90",
+        nameEn: "Hoi An & Da Nang",
+        nameVi: "Hội An & Đà Nẵng",
+        noteEn:
+          "Lantern-lit Hoi An Ancient Town couple sessions, sunrise beach portraits, and luxury destination weddings along Da Nang's coastline.",
+        noteVi:
+          "Chụp cặp đôi tại phố cổ đèn lồng Hội An, bình minh ven biển và đám cưới điểm đến tại các khu nghỉ dưỡng Đà Nẵng.",
+      },
+      {
+        photo: "binh-ha-06",
+        nameEn: "Da Lat & Central Highlands",
+        nameVi: "Đà Lạt & Cao Nguyên",
+        noteEn:
+          "Misty pine forests, dramatic waterfalls, and European-inspired hillside villas — tailored for intimate Vietnam elopements and editorial pre-wedding stories.",
+        noteVi:
+          "Rừng thông sương sớm, thác nước hùng vĩ và biệt thự cổ — lựa chọn lý tưởng cho elopement riêng tư và pre-wedding lãng mạn.",
+      },
+      {
+        photo: "vung-tau-pre-wedding-thinh-nhi-03",
+        nameEn: "Phu Quoc, Ho Tram & Coastal Resorts",
+        nameVi: "Phú Quốc, Hồ Tràm & Biển Đảo",
+        noteEn:
+          "Barefoot sunset vows, surprise beach proposals, and multi-day destination weddings across Phu Quoc, Ho Tram, Vung Tau, Nha Trang, and Cam Ranh.",
+        noteVi:
+          "Lời hẹn ước hoàng hôn trên biển, cầu hôn bất ngờ và đám cưới resort nhiều ngày tại Phú Quốc, Hồ Tràm, Vũng Tàu, Nha Trang và Cam Ranh.",
+      },
+    ],
+    steps: [
+      {
+        num: "01",
+        titleEn: "Say Hello & Share Your Travel Dates",
+        titleVi: "Gửi lời chào & Ngày dự kiến",
+        descEn:
+          "Message via the form, WhatsApp, or Instagram. Our English-speaking team replies within 24 hours.",
+        descVi:
+          "Nhắn qua form, WhatsApp hoặc Instagram. Đội ngũ song ngữ phản hồi trong vòng 24 giờ bằng tiếng Anh hoặc Việt.",
+      },
+      {
+        num: "02",
+        titleEn: "Custom Route, Proposal & Ao Dai Support",
+        titleVi: "Lên lịch trình, Cầu hôn & Hỗ trợ Áo Dài",
+        descEn:
+          "We plan crowd-free golden-hour routes, secret proposal cues, and recommend trusted Ao Dai rentals and hair & makeup artists in Saigon.",
+        descVi:
+          "Tư vấn khung giờ ánh sáng vắng người, kịch bản cầu hôn bí mật, giới thiệu địa chỉ thuê/may Áo Dài và trang điểm uy tín tại Sài Gòn.",
+      },
+      {
+        num: "03",
+        titleEn: "Easy Remote Booking & Deposit",
+        titleVi: "Giữ lịch từ xa linh hoạt",
+        descEn:
+          "Reserve your date smoothly via Wise, PayPal, or international bank transfer with a clear bilingual agreement.",
+        descVi:
+          "Giữ lịch dễ dàng qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.",
+      },
+      {
+        num: "04",
+        titleEn: "Private Online Gallery Delivery",
+        titleVi: "Giao ảnh qua Thư viện riêng online",
+        descEn:
+          "Receive a private access code to view, favorite, share with family worldwide, and download full-resolution files.",
+        descVi:
+          "Nhận mã truy cập riêng để xem, thả tim chọn ảnh, chia sẻ cho người thân khắp nơi và tải file gốc độ phân giải cao.",
+      },
+    ],
+  },
+  essentialPhotoKeys: [
+    "saigon-riverside",
+    "saigon-balcony",
+    "saigon-apartment",
+    "saigon-blossoms",
+    "david-thao-melia-ho-tram-071",
+    "anh-tran-elopement-lieng-chi-nha-21",
+    "film-elopement-hearts",
+  ],
+};
+
+let bootDataCache = { updatedAt: null, payload: null, scriptTag: "" };
+
+function buildBootPayload(fullData, updatedAt) {
+  if (!fullData || typeof fullData !== "object") return null;
+  const cacheKey = String(updatedAt || Object.keys(fullData.photos || {}).length);
+  if (bootDataCache.payload && bootDataCache.updatedAt === cacheKey) {
+    return bootDataCache.payload;
+  }
+
+  const allPhotos = fullData.photos && typeof fullData.photos === "object" ? fullData.photos : {};
+  const neededKeys = new Set(STATIC_BOOT_DEFAULTS.essentialPhotoKeys);
+  const addKey = (k) => {
+    if (typeof k === "string" && k.trim()) neededKeys.add(k.trim());
+  };
+
+  const intl =
+    fullData.international && Array.isArray(fullData.international.destinations)
+      ? fullData.international
+      : STATIC_BOOT_DEFAULTS.international;
+
+  for (const item of Array.isArray(fullData.featuredPhotos) ? fullData.featuredPhotos : []) {
+    addKey(item && item.photo);
+  }
+  if (fullData.about) addKey(fullData.about.photo);
+  if (fullData.featuredVideo) addKey(fullData.featuredVideo.posterPhoto);
+  for (const film of Array.isArray(fullData.weddingFilms) ? fullData.weddingFilms : []) {
+    addKey(film && film.photo);
+  }
+  for (const dest of Array.isArray(intl.destinations) ? intl.destinations : []) {
+    addKey(dest && dest.photo);
+  }
+  if (fullData.instagramFeed && Array.isArray(fullData.instagramFeed.posts)) {
+    for (const p of fullData.instagramFeed.posts) addKey(p && p.photo);
+  }
+  for (const cg of Array.isArray(fullData.clientGalleries) ? fullData.clientGalleries : []) {
+    addKey(cg && cg.cover);
+    for (const item of Array.isArray(cg && cg.photos) ? cg.photos : []) {
+      addKey(typeof item === "string" ? item : item && item.photo);
+    }
+  }
+
+  const summaryStories = (Array.isArray(fullData.stories) ? fullData.stories : []).map((s) => {
+    if (!s || typeof s !== "object") return s;
+    addKey(s.img);
+    const { photos: storyPhotos, ...rest } = s;
+    return {
+      ...rest,
+      photoCount: Array.isArray(storyPhotos) ? storyPhotos.length : Number(s.photoCount) || 0,
+      photos: [],
+      _summary: true,
+    };
+  });
+
+  const summaryBlogs = (Array.isArray(fullData.blogPosts) ? fullData.blogPosts : []).map((p) => {
+    if (!p || typeof p !== "object") return p;
+    addKey(p.img);
+    const { bodyEn, bodyVi, ...rest } = p;
+    return { ...rest, _summary: true };
+  });
+
+  const bootPhotos = {};
+  for (const key of neededKeys) {
+    if (Object.prototype.hasOwnProperty.call(allPhotos, key)) {
+      bootPhotos[key] = allPhotos[key];
+    }
+  }
+
+  const bootData = {
+    ...fullData,
+    brand: { ...STATIC_BOOT_DEFAULTS.brand, ...(fullData.brand || {}) },
+    international: intl,
+    photos: bootPhotos,
+    stories: summaryStories,
+    blogPosts: summaryBlogs,
+  };
+
+  const payload = { version: 1, scope: "boot", updatedAt: updatedAt || null, data: bootData };
+  const safeJson = JSON.stringify(payload).replace(/</g, "\\u003c").replace(/\u2028/g, "\\u2028").replace(/\u2029/g, "\\u2029");
+  bootDataCache = {
+    updatedAt: cacheKey,
+    payload,
+    scriptTag: `<script id="sinx-boot" type="application/json">${safeJson}</script>`,
+  };
+  return payload;
+}
+
+function getBootScriptTag(live) {
+  if (!live || !live.data) return "";
+  buildBootPayload(live.data, live.updatedAt);
+  return bootDataCache.scriptTag || "";
+}
+
+function buildStoryScopePayload(fullData, updatedAt, rawSlug) {
+  if (!fullData || typeof fullData !== "object") return null;
+  const clean = String(rawSlug || "").trim().toLowerCase();
+  const canon =
+    typeof LEGACY_STORY_ALIASES !== "undefined" && Object.prototype.hasOwnProperty.call(LEGACY_STORY_ALIASES, clean)
+      ? LEGACY_STORY_ALIASES[clean]
+      : clean;
+  const stories = Array.isArray(fullData.stories) ? fullData.stories : [];
+  const story = stories.find((s) => s && String(s.slug || "").toLowerCase() === canon);
+  if (!story) return null;
+
+  const allPhotos = fullData.photos && typeof fullData.photos === "object" ? fullData.photos : {};
+  const storyPhotos = {};
+  const addPhoto = (k) => {
+    if (typeof k === "string" && Object.prototype.hasOwnProperty.call(allPhotos, k)) {
+      storyPhotos[k] = allPhotos[k];
+    }
+  };
+  addPhoto(story.img);
+  for (const item of Array.isArray(story.photos) ? story.photos : []) {
+    addPhoto(typeof item === "string" ? item : item && item.photo);
+  }
+  return { version: 1, scope: "story", updatedAt: updatedAt || null, slug: story.slug, story, photos: storyPhotos };
+}
+
+function buildBlogScopePayload(fullData, updatedAt, rawId) {
+  if (!fullData || typeof fullData !== "object") return null;
+  const clean = String(rawId || "").trim().toLowerCase();
+  const posts = Array.isArray(fullData.blogPosts) ? fullData.blogPosts : [];
+  const post = posts.find((p) => p && String(p.id || "").toLowerCase() === clean);
+  if (!post) return null;
+
+  const allPhotos = fullData.photos && typeof fullData.photos === "object" ? fullData.photos : {};
+  const postPhotos = {};
+  if (post.img && Object.prototype.hasOwnProperty.call(allPhotos, post.img)) {
+    postPhotos[post.img] = allPhotos[post.img];
+  }
+  return { version: 1, scope: "blog", updatedAt: updatedAt || null, id: post.id, post, photos: postPhotos };
+}
 
 async function handlePublicSiteData(request, env) {
   if (request.method !== "GET" && request.method !== "HEAD") {
@@ -4507,6 +4736,35 @@ async function handlePublicSiteData(request, env) {
       200,
       { "Cache-Control": "public, max-age=15, must-revalidate" },
     );
+  }
+  const reqUrl = new URL(request.url);
+  const scope = (reqUrl.searchParams.get("scope") || "").trim().toLowerCase();
+  if (scope === "boot" || scope === "story" || scope === "blog") {
+    try {
+      const live = await getLiveSiteData(env);
+      if (!live || !live.data) {
+        return jsonResponse({ data: null }, 200, { "Cache-Control": "public, max-age=15, must-revalidate" });
+      }
+      let scoped = null;
+      if (scope === "boot") {
+        scoped = buildBootPayload(live.data, live.updatedAt);
+      } else if (scope === "story") {
+        scoped = buildStoryScopePayload(live.data, live.updatedAt, reqUrl.searchParams.get("slug"));
+      } else if (scope === "blog") {
+        scoped = buildBlogScopePayload(live.data, live.updatedAt, reqUrl.searchParams.get("id"));
+      }
+      if (!scoped) {
+        return jsonResponse({ error: "Not Found" }, 404, { "Cache-Control": "public, max-age=15" });
+      }
+      const cacheHeader =
+        scope === "boot"
+          ? "public, max-age=15, stale-while-revalidate=60"
+          : "public, max-age=60, stale-while-revalidate=300";
+      return jsonResponse(scoped, 200, { "Cache-Control": cacheHeader });
+    } catch (err) {
+      console.error("Failed building scoped site-data:", err);
+      return jsonResponse({ data: null }, 200, { "Cache-Control": "no-store" });
+    }
   }
   try {
     const obj = await env.MEDIA.get(SITE_DATA_KEY);
@@ -4723,6 +4981,7 @@ async function handleAdmin(request, env, url, ctx) {
       },
     });
     liveSiteDataCache = { ts: Date.now(), updatedAt, data: dataObj };
+    bootDataCache = { updatedAt: null, payload: null, scriptTag: "" };
     if (ctx && typeof ctx.waitUntil === "function") {
       ctx.waitUntil(pingIndexNowOnSave(dataObj));
     }
@@ -6138,7 +6397,15 @@ async function handleStaticRouteSeo(request, env, url, routeKeyOverride, isViOve
   const type = assetRes.headers.get("Content-Type") || "";
   if (!assetRes.ok || !type.includes("text/html")) return assetRes;
 
-  // Refresh FAQ JSON-LD dynamically on EN /faq/ when updated in Admin Studio
+  const shouldInlineBoot = routeKey === "/" || routeKey === "/international/";
+  let bootTag = "";
+  let liveForBoot = null;
+  if (shouldInlineBoot) {
+    liveForBoot = await getLiveSiteData(env);
+    bootTag = getBootScriptTag(liveForBoot);
+  }
+
+  // Refresh FAQ JSON-LD dynamically on EN /faq/, or inject inline boot JSON on EN / and /international/
   if (!isVi) {
     if (routeKey === "/faq/") {
       const live = await getLiveSiteData(env);
@@ -6153,6 +6420,15 @@ async function handleStaticRouteSeo(request, env, url, routeKeyOverride, isViOve
         headers.set("Cache-Control", "public, max-age=0, must-revalidate");
         return new Response(res.body, { status: res.status, headers });
       }
+    }
+    if (bootTag) {
+      const res = new HTMLRewriter()
+        .on("script[data-sinx-fallback-config]", { element(el) { el.remove(); } })
+        .on("body", { element(el) { el.append(bootTag, { html: true }); } })
+        .transform(assetRes);
+      const headers = new Headers(res.headers);
+      headers.set("Cache-Control", "public, max-age=0, must-revalidate");
+      return new Response(res.body, { status: res.status, headers });
     }
     return assetRes;
   }
@@ -6169,13 +6445,18 @@ async function handleStaticRouteSeo(request, env, url, routeKeyOverride, isViOve
       buildHreflangHtml(enUrl, viUrl) +
       `<meta property="og:locale" content="vi_VN" />` +
       `<meta property="og:locale:alternate" content="en_US" />`;
-    const res = new HTMLRewriter()
+    let rw = new HTMLRewriter()
       .on("html", { element(el) { el.setAttribute("lang", "vi"); } })
       .on('meta[property="og:url"]', { element(el) { el.setAttribute("content", viUrl); } })
       .on('link[rel="canonical"]', { element(el) { el.setAttribute("href", viUrl); } })
       .on('link[rel="alternate"][hreflang]', { element(el) { el.remove(); } })
-      .on("head", { element(el) { el.append(headExtra, { html: true }); } })
-      .transform(assetRes);
+      .on("head", { element(el) { el.append(headExtra, { html: true }); } });
+    if (bootTag) {
+      rw = rw
+        .on("script[data-sinx-fallback-config]", { element(el) { el.remove(); } })
+        .on("body", { element(el) { el.append(bootTag, { html: true }); } });
+    }
+    const res = rw.transform(assetRes);
     const headers = new Headers(res.headers);
     headers.set("Cache-Control", "public, max-age=0, must-revalidate");
     return new Response(res.body, { status: res.status, headers });
@@ -6225,6 +6506,11 @@ async function handleStaticRouteSeo(request, env, url, routeKeyOverride, isViOve
 
   if (faqJsonLd) {
     rewriter = rewriter.on("script#faq-jsonld", { element(el) { el.remove(); } });
+  }
+  if (bootTag) {
+    rewriter = rewriter
+      .on("script[data-sinx-fallback-config]", { element(el) { el.remove(); } })
+      .on("body", { element(el) { el.append(bootTag, { html: true }); } });
   }
 
   const res = rewriter.transform(assetRes);
