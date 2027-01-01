@@ -3090,7 +3090,13 @@ function buildDirectEmbedMarkup(urlOrFilm, title, options = {}) {
   return null;
 }
 
+let homeVideoObserver = null;
+
 function renderHomeVideography() {
+  if (homeVideoObserver) {
+    homeVideoObserver.disconnect();
+    homeVideoObserver = null;
+  }
   const frame = $("home-video-player");
   if (!frame) return;
   const fv = CFG.featuredVideo || {};
@@ -3105,11 +3111,12 @@ function renderHomeVideography() {
 
   if (frame.dataset.playing === "true") return;
 
-  const directEmbed = buildDirectEmbedMarkup(fv, title, { autoplay: true });
+  const directEmbedAutoplay = buildDirectEmbedMarkup(fv, title, { autoplay: true });
+  const directEmbedReady = buildDirectEmbedMarkup(fv, title, { autoplay: false });
   const posterKey = fv.posterPhoto || "saigon-blossoms";
   const posterMeta = getPhotoMeta(posterKey);
 
-  frame.dataset.embedKey = directEmbed ? directEmbed.key : "mp4";
+  frame.dataset.embedKey = directEmbedAutoplay ? directEmbedAutoplay.key : "mp4";
   frame.innerHTML = `
     <button type="button" class="home-video-poster" id="home-video-play-btn">
       <span class="sr-only">${lang === "vi" ? "Phát video: " : "Play film: "}</span>
@@ -3128,12 +3135,40 @@ function renderHomeVideography() {
       </div>
     </button>`;
 
+  // On touch/mobile devices, auto-mount the privacy-enhanced iframe only when the user scrolls
+  // near the video section so mobile plays in 1 tap (avoiding iOS/mobile 2-tap autoplay blocks)
+  // while keeping initial page load free of YouTube JS.
+  const isTouchDevice =
+    Boolean(window.matchMedia && window.matchMedia("(pointer: coarse), (hover: none)").matches) ||
+    (navigator.maxTouchPoints > 0 && window.innerWidth <= 1024);
+
+  if (isTouchDevice && directEmbedReady && typeof IntersectionObserver !== "undefined") {
+    homeVideoObserver = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        if (homeVideoObserver) {
+          homeVideoObserver.disconnect();
+          homeVideoObserver = null;
+        }
+        if (!frame.isConnected || frame.dataset.playing === "true") return;
+        frame.dataset.playing = "true";
+        frame.innerHTML = directEmbedReady.html;
+      },
+      { rootMargin: "350px 0px" },
+    );
+    homeVideoObserver.observe(frame);
+  }
+
   const playBtn = $("home-video-play-btn");
   if (!playBtn) return;
   playBtn.onclick = () => {
+    if (homeVideoObserver) {
+      homeVideoObserver.disconnect();
+      homeVideoObserver = null;
+    }
     frame.dataset.playing = "true";
-    if (directEmbed) {
-      frame.innerHTML = directEmbed.html;
+    if (directEmbedAutoplay) {
+      frame.innerHTML = directEmbedAutoplay.html;
       return;
     }
     const mp4Src = fv.mp4Url || "/assets/videos/sinx-featured-film.mp4";
