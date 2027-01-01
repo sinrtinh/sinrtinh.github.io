@@ -125,8 +125,8 @@ const pageTitles = {
     vi: "Thư viện ảnh khách hàng | SINX PHOTO",
   },
   "/international/": {
-    en: "For International Couples | SINX PHOTO",
-    vi: "Chụp Ảnh Cưới & Áo Dài Tại Việt Nam Cho Việt Kiều | SINX PHOTO",
+    en: "Vietnam Couple, Proposal & Destination Wedding Photographer | SINX PHOTO",
+    vi: "Chụp Ảnh Cưới, Cặp Đôi & Cầu Hôn Tại Việt Nam Cho Khách Quốc Tế | SINX PHOTO",
   },
   "/blog/": {
     en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
@@ -4445,15 +4445,50 @@ function renderClientGalleryGrid() {
 
 function renderInternationalPage() {
   const intl = CFG.international || { destinations: [], steps: [] };
+  const intlGuides = [
+    {
+      num: "01",
+      href: "/blog/ho-chi-minh-city-couple-engagement-photoshoot/",
+      titleEn: "Ho Chi Minh City Couple & Honeymoon Spots",
+      titleVi: "8 Địa Điểm Chụp Cặp Đôi & Đính Hôn Sài Gòn",
+      descEn: "Best morning & golden-hour routes across Saigon Opera House, Fine Arts Museum, and the riverfront for visiting couples.",
+      descVi: "Lộ trình ánh sáng đẹp tại Nhà hát Thành phố, Bảo tàng Mỹ thuật và bờ sông Sài Gòn cho cặp đôi du lịch.",
+    },
+    {
+      num: "02",
+      href: "/blog/how-to-plan-a-surprise-proposal-in-vietnam/",
+      titleEn: "How to Plan a Surprise Proposal in Vietnam",
+      titleVi: "Kinh Nghiệm Cầu Hôn Bất Ngờ Tại Việt Nam",
+      descEn: "Secret coordination, discreet photographer cues, and private locations across Saigon, Da Nang, Hoi An, and coastal resorts.",
+      descVi: "Cách giữ bí mật, lên kịch bản tinh tế và chọn địa điểm riêng tư tại Sài Gòn, Đà Nẵng, Hội An và biển đảo.",
+    },
+    {
+      num: "03",
+      href: "/blog/vietnamese-tea-ceremony-guide/",
+      titleEn: "Vietnamese Tea Ceremony (Le Gia Tien) Guide",
+      titleVi: "Trình Tự Lễ Gia Tiên Cho Việt Kiều & Quốc Tế",
+      descEn: "Step-by-step timeline, cultural traditions, and bilingual photo + film tips for cross-cultural and overseas Vietnamese weddings.",
+      descVi: "Trình tự nghi thức, ý nghĩa truyền thống và kinh nghiệm chụp – quay song ngữ cho đám cưới giao thoa văn hóa.",
+    },
+    {
+      num: "04",
+      href: "/blog/da-nang-beach-wedding-experience/",
+      titleEn: "Da Nang Beach & Destination Wedding Guide",
+      titleVi: "Kinh Nghiệm Đám Cưới Biển Đà Nẵng & Elopement",
+      descEn: "Real sunset story from InterContinental Da Nang plus practical light, season, and timeline notes for coastal weddings.",
+      descVi: "Câu chuyện hoàng hôn thực tế tại InterContinental Đà Nẵng cùng kinh nghiệm chọn mùa và lịch trình cưới biển.",
+    },
+  ];
+
   $("main").innerHTML = `
     <section class="section">
       <div class="page-lead">
         <span class="eyebrow">${lang === "vi" ? "DÀNH CHO KHÁCH HÀNG QUỐC TẾ & VIỆT KIỀU" : "FOR INTERNATIONAL COUPLES & TRAVELERS"}</span>
-        <h2>${lang === "vi" ? "Chụp ảnh cưới & Áo Dài tại Việt Nam." : "Capturing your story across Vietnam."}</h2>
+        <h1>${lang === "vi" ? "Chụp ảnh cưới, cặp đôi & cầu hôn tại Việt Nam." : "English-speaking couple, proposal & wedding photographer in Vietnam."}</h1>
         <p class="muted">${
           lang === "vi"
-            ? "Bạn đang lên kế hoạch du lịch Việt Nam, về thăm quê hương hay tổ chức destination wedding? Sinx đồng hành trọn vẹn từ khâu tư vấn địa điểm, trang phục áo dài đến khi bạn nhận được album ảnh."
-            : "Whether you're visiting Ho Chi Minh City for a few days, celebrating a heritage Ao Dai session, or planning an intimate destination wedding across Vietnam, we make planning from abroad effortless."
+            ? "Bạn đang lên kế hoạch du lịch Việt Nam, cầu hôn bất ngờ, chụp ảnh cặp đôi, đính hôn, Áo Dài hay tổ chức đám cưới điểm đến? SINX PHOTO đồng hành song ngữ Anh – Việt từ khâu chọn địa điểm, giờ ánh sáng, trang phục đến khi giao trọn bộ ảnh chất lượng cao."
+            : "Visiting Ho Chi Minh City on vacation or honeymoon, planning a secret surprise proposal, celebrating a heritage Ao Dai engagement session, or hosting a destination wedding across Vietnam? Our bilingual English–Vietnamese team makes planning from abroad effortless."
         }</p>
       </div>
 
@@ -4492,15 +4527,38 @@ function renderInternationalPage() {
       </div>
     </section>
 
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:18px">
+        <span class="eyebrow">${lang === "vi" ? "CẨM NANG LÊN KẾ HOẠCH" : "VIETNAM PLANNING GUIDES"}</span>
+        <h2>${lang === "vi" ? "Kinh nghiệm thực tế cho cặp đôi quốc tế & Việt kiều." : "Essential guides for overseas couples visiting Vietnam."}</h2>
+      </div>
+      <div class="steps-grid">
+        ${intlGuides
+          .map(
+            (g) => `<a class="step-card" href="${escHtml(g.href)}" style="text-decoration:none;color:inherit;display:block">
+              <span class="eyebrow">${escHtml(g.num)}</span>
+              <h3>${escHtml(lang === "vi" ? g.titleVi : g.titleEn)}</h3>
+              <p class="muted" style="margin-bottom:12px">${escHtml(lang === "vi" ? g.descVi : g.descEn)}</p>
+              <span class="eyebrow" style="color:var(--ink)">${lang === "vi" ? "Đọc hướng dẫn →" : "Read guide →"}</span>
+            </a>`,
+          )
+          .join("")}
+      </div>
+      <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn light" href="/portfolio/photography/?category=couple">${lang === "vi" ? "Xem album Cặp đôi & Cầu hôn" : "View Couple & Proposal Galleries"}</a>
+        <a class="btn light" href="/services/">${lang === "vi" ? "Xem gói chụp (VND / USD)" : "View Packages in USD"}</a>
+      </div>
+    </section>
+
     <section class="banner">
       <span class="eyebrow">${lang === "vi" ? "TƯ VẤN LỊCH TRÌNH MIỄN PHÍ" : "FREE LOCATION & TIMING CONSULTATION"}</span>
       <h2>${lang === "vi" ? "Hãy chia sẻ ngày bạn đến Việt Nam." : "Tell us when you're visiting Vietnam."}</h2>
       <p>${
         lang === "vi"
-          ? "Chúng tôi sẽ gợi ý cung đường chụp đẹp, giờ ánh sáng tốt nhất và hỗ trợ thuê áo dài phù hợp."
-          : "Send us your travel window and preferred city — we'll reply with availability, USD package options, and custom route ideas."
+          ? "Chúng tôi sẽ gợi ý cung đường chụp đẹp, giờ ánh sáng tốt nhất, kịch bản cầu hôn bí mật và hỗ trợ thuê áo dài phù hợp."
+          : "Send us your travel dates and preferred city — we'll reply within 24 hours with availability, USD package options, and custom route ideas."
       }</p>
-      <a class="btn light" href="/contact/?service=Couple%20/%20Ao%20Dai%20Session">${
+      <a class="btn light" href="/contact/?service=Couple%20%26%20Proposal">${
         lang === "vi" ? "Nhắn tin ngay" : "Plan your Vietnam shoot"
       }</a>
     </section>`;

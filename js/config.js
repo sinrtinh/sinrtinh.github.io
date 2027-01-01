@@ -121,9 +121,9 @@ window.SINX_CONFIG = {
     heroEyebrowVi: "NHIẾP ẢNH & PHIM PHÓNG SỰ CƯỚI VIỆT NAM",
     heroTitleEn: "For all that remains.",
     heroTitleVi: "Những điều còn mãi.",
-    heroDescEn: "Unscripted moments. Honest emotions. Documentary wedding & Ao Dai couple stories across Saigon and Vietnam.",
+    heroDescEn: "Unscripted moments. Honest emotions. English-speaking documentary wedding, couple, proposal & Ao Dai stories across Saigon and Vietnam.",
     heroDescVi:
-      "Những khoảnh khắc không sắp đặt. Những cảm xúc chân thật. Lưu giữ câu chuyện cưới và cặp đôi tại Sài Gòn cùng khắp Việt Nam.",
+      "Những khoảnh khắc không sắp đặt. Những cảm xúc chân thật. Phóng sự cưới, cặp đôi, cầu hôn & Áo Dài tại Sài Gòn cùng khắp Việt Nam.",
     bannerEyebrowEn: "A LITTLE LESS POSING, A LITTLE MORE LIVING.",
     bannerEyebrowVi: "ÍT TẠO DÁNG HƠN, TẬN HƯỞNG NHIỀU HƠN.",
     bannerTitleEn: "You live it. I'll remember it.",
@@ -19484,56 +19484,64 @@ window.SINX_CONFIG = {
   international: {
     destinations: [
       {
-        photo: "saigon-apartment",
+        photo: "saigon-couple-michael-ivana-23",
         nameEn: "Saigon (Ho Chi Minh City)",
         nameVi: "Sài Gòn (TP. Hồ Chí Minh)",
-        noteEn: "Home base — no travel fee. Vintage apartments, Saigon Riverside, flower markets & hidden alleys.",
-        noteVi: "Khu vực chính — không phụ phí di chuyển. Chung cư cũ, bờ sông Sài Gòn, chợ hoa và hẻm xưa.",
+        noteEn:
+          "Home base — no travel fee. Ideal for Ho Chi Minh City couple, engagement, surprise proposal, honeymoon, and heritage Ao Dai photoshoots across Saigon Opera House, vintage alleys, and the riverfront.",
+        noteVi:
+          "Trụ sở chính — không phụ phí di chuyển. Lý tưởng cho chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài và phóng sự cưới tại Nhà hát Thành phố, chung cư xưa và bờ sông Sài Gòn.",
       },
       {
-        photo: "saigon-blossoms",
+        photo: "irfan-atikah-90",
         nameEn: "Hoi An & Da Nang",
         nameVi: "Hội An & Đà Nẵng",
-        noteEn: "Golden lantern streets, heritage yellow walls, and quiet coastal sunrises.",
-        noteVi: "Phố đèn lồng, tường vàng cổ kính và bình minh yên bình bên bờ biển miền Trung.",
+        noteEn:
+          "Lantern-lit Hoi An Ancient Town couple sessions, sunrise beach portraits, and luxury destination weddings along Da Nang's coastline.",
+        noteVi:
+          "Chụp cặp đôi tại phố cổ đèn lồng Hội An, bình minh ven biển và đám cưới điểm đến tại các khu nghỉ dưỡng Đà Nẵng.",
       },
       {
-        photo: "saigon-balcony",
-        nameEn: "Da Lat Highlands",
-        nameVi: "Cao nguyên Đà Lạt",
-        noteEn: "Misty pine forests, cool mountain air, and intimate European-inspired villas.",
-        noteVi: "Rừng thông sương sớm, tiết trời se lạnh và những căn biệt thự cổ riêng tư.",
+        photo: "binh-ha-06",
+        nameEn: "Da Lat & Central Highlands",
+        nameVi: "Đà Lạt & Cao Nguyên",
+        noteEn:
+          "Misty pine forests, dramatic waterfalls, and European-inspired hillside villas — tailored for intimate Vietnam elopements and editorial pre-wedding stories.",
+        noteVi:
+          "Rừng thông sương sớm, thác nước hùng vĩ và biệt thự cổ — lựa chọn lý tưởng cho elopement riêng tư và pre-wedding lãng mạn.",
       },
       {
-        photo: "saigon-riverside",
-        nameEn: "Phu Quoc & Coastal Resorts",
-        nameVi: "Phú Quốc & Biển đảo",
-        noteEn: "Barefoot sunset vows, beachfront elopements, and destination resort celebrations.",
-        noteVi: "Lời hẹn ước hoàng hôn trên biển, elopement và tiệc cưới resort cùng bạn bè quốc tế.",
+        photo: "vung-tau-pre-wedding-thinh-nhi-03",
+        nameEn: "Phu Quoc, Ho Tram & Coastal Resorts",
+        nameVi: "Phú Quốc, Hồ Tràm & Biển Đảo",
+        noteEn:
+          "Barefoot sunset vows, surprise beach proposals, and multi-day destination weddings across Phu Quoc, Ho Tram, Vung Tau, Nha Trang, and Cam Ranh.",
+        noteVi:
+          "Lời hẹn ước hoàng hôn trên biển, cầu hôn bất ngờ và đám cưới resort nhiều ngày tại Phú Quốc, Hồ Tràm, Vũng Tàu, Nha Trang và Cam Ranh.",
       },
     ],
     steps: [
       {
         num: "01",
-        titleEn: "Say Hello & Share Your Dates",
+        titleEn: "Say Hello & Share Your Travel Dates",
         titleVi: "Gửi lời chào & Ngày dự kiến",
-        descEn: "Message via the form, WhatsApp, or Instagram. We reply within 24 hours in English or Vietnamese.",
-        descVi: "Nhắn qua form, WhatsApp hoặc Instagram. Chúng tôi phản hồi trong vòng 24 giờ bằng tiếng Anh hoặc Việt.",
+        descEn: "Message via the form, WhatsApp, or Instagram. Our English-speaking team replies within 24 hours.",
+        descVi: "Nhắn qua form, WhatsApp hoặc Instagram. Đội ngũ song ngữ phản hồi trong vòng 24 giờ bằng tiếng Anh hoặc Việt.",
       },
       {
         num: "02",
-        titleEn: "Custom Route & Ao Dai Support",
-        titleVi: "Lên lịch trình & Hỗ trợ Áo Dài",
+        titleEn: "Custom Route, Proposal & Ao Dai Support",
+        titleVi: "Lên lịch trình, Cầu hôn & Hỗ trợ Áo Dài",
         descEn:
-          "We help plan the best light, recommend trusted Ao Dai tailors/rentals and hair & makeup artists in Saigon.",
+          "We plan crowd-free golden-hour routes, secret proposal cues, and recommend trusted Ao Dai rentals and hair & makeup artists in Saigon.",
         descVi:
-          "Tư vấn khung giờ ánh sáng đẹp, giới thiệu địa chỉ thuê/may áo dài và trang điểm uy tín tại Sài Gòn.",
+          "Tư vấn khung giờ ánh sáng vắng người, kịch bản cầu hôn bí mật, giới thiệu địa chỉ thuê/may Áo Dài và trang điểm uy tín tại Sài Gòn.",
       },
       {
         num: "03",
-        titleEn: "Easy Remote Deposit",
+        titleEn: "Easy Remote Booking & Deposit",
         titleVi: "Giữ lịch từ xa linh hoạt",
-        descEn: "Reserve your date smoothly via Wise, PayPal, or international bank transfer with a clear bilingual contract.",
+        descEn: "Reserve your date smoothly via Wise, PayPal, or international bank transfer with a clear bilingual agreement.",
         descVi: "Giữ lịch dễ dàng qua Wise, PayPal hoặc chuyển khoản ngân hàng kèm thỏa thuận song ngữ rõ ràng.",
       },
       {
@@ -19548,7 +19556,7 @@ window.SINX_CONFIG = {
     ],
   },
 
-  blogRevision: 18,
+  blogRevision: 19,
 
   blogPosts: [
     {
@@ -19591,6 +19599,7 @@ window.SINX_CONFIG = {
         "<h3>4. Essential Timing &amp; Practical Tips for Proposing in Vietnam</h3>",
         "<ul><li><strong>Chase golden hour — never midday sun:</strong> Plan your proposal either right after sunrise (6:00 – 7:30 AM) or 45–60 minutes before sunset (4:30 – 5:30 PM depending on season) for soft, flattering light and calm backgrounds.</li><li><strong>Skip the bulky ring box in tight pockets:</strong> Linen trousers and tailored resort wear show a square box easily. A slim flat ring pouch or an inner jacket pocket keeps the silhouette invisible until the moment arrives.</li><li><strong>Coordinate discreetly with your resort:</strong> Five-star resorts in Phu Quoc, Da Nang, Hoi An, and Ho Tram are wonderfully supportive of surprise proposals, though many require advance vendor registration for outside photographers. Share your hotel name early so everything clears quietly.</li><li><strong>Always have a weather backup nearby:</strong> Tropical skies can shift quickly — choosing a spot near a covered pavilion, villa veranda, or heritage colonnade ensures a passing shower never disrupts your moment.</li><li><strong>Hold the moment for a few extra seconds:</strong> Take a deep breath when you kneel and pause before standing up — it lets your partner absorb what is happening and gives us crisp, emotional frames from multiple angles.</li></ul>",
         "<p>Whether you are imagining a sunset beach proposal in <strong>Phu Quoc</strong> or <strong>Da Nang</strong>, a dawn lantern-alley moment in <strong>Hoi An</strong>, or a private garden surprise in <strong>Ho Chi Minh City (Saigon)</strong>, <a href=\"/contact/\">message SINX PHOTO privately</a> with your travel dates and rough idea (or browse our <a href=\"/international/\">guide for international couples</a>). Every message stays strictly confidential while we help you plan an unforgettable “Yes!” in Vietnam.</p>",
+        "<p><strong>Continue exploring:</strong> Browse real <a href=\"/portfolio/photography/?category=couple\">Couple &amp; Proposal galleries</a>, read our <a href=\"/blog/ho-chi-minh-city-couple-engagement-photoshoot/\">Ho Chi Minh City couple &amp; honeymoon photoshoot guide</a>, or visit our <a href=\"/international/\">For International Couples page</a> to plan seamlessly from abroad.</p>",
       ],
       bodyVi: [
         "<p>Lên kế hoạch cho một màn <strong>cầu hôn bất ngờ tại Việt Nam</strong> trong khi vừa lo lịch trình chuyến đi, đặt phòng khách sạn, vừa giấu kín chiếc nhẫn trong hành lý là một cảm giác vừa hồi hộp vừa cực kỳ đáng nhớ. Giữa những cung đường mới, thời tiết nhiệt đới dễ thay đổi và sự đông đúc ở các điểm du lịch nổi tiếng, ranh giới giữa một buổi cầu hôn lúng túng và một khoảnh khắc trọn vẹn suốt đời nằm gọn trong 3 yếu tố: <strong>địa điểm đủ riêng tư, khung giờ ánh sáng đẹp và một “cái cớ” hoàn toàn tự nhiên</strong>.</p>",
@@ -19624,6 +19633,7 @@ window.SINX_CONFIG = {
         "<h3>4. Những lưu ý nhỏ nhưng cực kỳ quan trọng khi cầu hôn tại Việt Nam</h3>",
         "<ul><li><strong>Ưu tiên giờ vàng — tránh nắng gắt giữa trưa:</strong> Hãy chọn ngay sau bình minh (6:00 – 7:30 sáng) hoặc 45–60 phút trước hoàng hôn (16:30 – 17:30 tùy mùa) để ánh sáng dịu đẹp trên da và hậu cảnh thoáng đãng.</li><li><strong>Đừng để hộp nhẫn vuông cộm trong túi quần:</strong> Quần vải linen hay đồ đi biển rất dễ lộ vết hằn hộp nhẫn vuông. Một chiếc túi nhung mỏng hoặc ngăn trong áo khoác nhẹ sẽ giúp giấu chiếc nhẫn hoàn toàn kín đáo.</li><li><strong>Báo trước kín đáo với resort:</strong> Các khu nghỉ dưỡng 5 sao tại Phú Quốc, Đà Nẵng, Hội An hay Hồ Tràm đều rất nhiệt tình hỗ trợ cầu hôn bất ngờ, nhưng nhiều nơi cần đăng ký trước cho ekip chụp ảnh bên ngoài. Hãy nhắn sớm tên khách sạn để mọi thủ tục trôi chảy mà không làm lộ bí mật.</li><li><strong>Luôn có phương án B cho thời tiết:</strong> Thời tiết vùng biển và nhiệt đới đôi khi có mưa rào bất chợt. Chọn điểm có sẵn nhà chòi gỗ, hiên biệt thự hay hành lang cổ ngay kế bên giúp buổi cầu hôn vẫn trọn vẹn dù trời chuyển mưa.</li><li><strong>Giữ nhịp chậm lại vài giây khi quỳ xuống:</strong> Khi quỳ xuống trao nhẫn, hãy hít thở sâu và giữ khoảnh khắc ấy lâu hơn một chút thay vì đứng dậy quá vội — vừa để người ấy kịp cảm nhận trọn vẹn niềm hạnh phúc, vừa giúp ống kính ghi được những khung hình giàu cảm xúc nhất từ nhiều góc độ.</li></ul>",
         "<p>Dù trong lòng bạn đang ấp ủ một buổi chiều hoàng hôn bên biển <strong>Phú Quốc</strong>, <strong>Đà Nẵng</strong>, một sớm bình minh đèn lồng tại <strong>Hội An</strong> hay một góc vườn ấm áp ngay giữa <strong>TP. Hồ Chí Minh (Sài Gòn)</strong>, hãy <a href=\"/vi/contact/\">nhắn riêng cho SINX PHOTO</a> ngày dự kiến và ý tưởng ban đầu của bạn (hoặc xem thêm <a href=\"/vi/international/\">hướng dẫn cho cặp đôi quốc tế &amp; Việt kiều</a>). Tụi mình bảo mật hoàn toàn mọi tin nhắn và giúp bạn biến ngày ấy thành một kỷ niệm không bao giờ quên.</p>",
+        "<p><strong>Xem thêm:</strong> Khám phá các bộ ảnh <a href=\"/vi/portfolio/photography/?category=couple\">Cặp đôi &amp; Cầu hôn thực tế</a>, đọc thêm <a href=\"/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/\">8 địa điểm chụp cặp đôi &amp; đính hôn tại TP.HCM</a> hoặc xem <a href=\"/vi/international/\">hướng dẫn đặt lịch từ xa cho cặp đôi quốc tế &amp; Việt kiều</a>.</p>",
       ],
     },
     {
@@ -19851,6 +19861,7 @@ window.SINX_CONFIG = {
         "<p>More than a checklist of landmarks, the best Saigon couple, Ao Dai, or pre-wedding gallery happens when your shoot feels like a slow, joyful date through the city — stopping for iced coffee, wandering shaded lanes together, and letting genuine smiles lead every frame.</p>",
         "<figure class=\"blog-inline-figure\"><img src=\"/media/photos/film-saigon-indian-couple-1600.webp\" alt=\"Authentic candid couple portrait captured on 35mm analog film in Saigon Ho Chi Minh City\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Organic grain and nostalgic warmth from real 35mm analog film in Saigon — explore our <a href=\"/portfolio/photography/?category=film\">35mm Film gallery</a>.</figcaption></figure>",
         "<p>You can also weave in a roll of genuine <strong>35mm analog film</strong> for unmistakable nostalgic grain, with curated preview highlights delivered within 48–72 hours while you are still traveling. Explore our <a href=\"/international/\">guide for international couples</a> or <a href=\"/contact/\">message SINX PHOTO to plan your Saigon photoshoot itinerary</a>.</p>",
+        "<p><strong>More Saigon inspiration:</strong> Explore our latest <a href=\"/portfolio/michael-ivana-saigon/\">Saigon Opera House &amp; riverfront couple session (Michael &amp; Ivana)</a>, browse all <a href=\"/portfolio/photography/?category=couple\">Couple &amp; Proposal galleries</a>, or read our full <a href=\"/blog/ho-chi-minh-city-couple-engagement-photoshoot/\">Ho Chi Minh City engagement &amp; honeymoon route guide</a>.</p>",
       ],
       bodyVi: [
         "<p>Ít thành phố nào giữ được sự giao thoa đầy chất thơ như TP. Hồ Chí Minh. Chỉ trong khoảng mười phút di chuyển, hai bạn có thể đi từ những công trình kiến trúc Pháp hơn trăm năm tuổi giữa trung tâm, len lỏi vào nhịp sống mộc mạc của khu Chợ Lớn xưa, rồi bất ngờ đứng đón gió chiều bên bờ sông Sài Gòn hiện đại. Dù hai bạn đang lên kế hoạch cho một bộ <strong>chụp ảnh cặp đôi Sài Gòn</strong> dạo phố, một bộ <strong>chụp ảnh Áo Dài Sài Gòn</strong> đầy hoài niệm hay bộ <strong>ảnh cưới (Pre-Wedding) TP.HCM</strong> mang dấu ấn riêng, chọn đúng bối cảnh sẽ giúp từng khung hình lưu giữ trọn vẹn hơi thở của thành phố này.</p>",
@@ -19913,6 +19924,7 @@ window.SINX_CONFIG = {
         "<p>Hơn cả một danh sách điểm check-in, một bộ ảnh cặp đôi, Áo Dài hay ảnh cưới đẹp nhất là khi hai bạn thực sự có một buổi hẹn hò chậm rãi giữa lòng Sài Gòn — dừng chân bên quán cà phê sáng, thong thả bước qua những góc phố rợp bóng cây và để nụ cười tự nhiên dẫn lối.</p>",
         "<figure class=\"blog-inline-figure\"><img src=\"/media/photos/film-saigon-indian-couple-1600.webp\" alt=\"Chụp ảnh cặp đôi film 35mm tự nhiên mộc mạc tại Sài Gòn TP.HCM\" width=\"1600\" height=\"1067\" loading=\"lazy\" decoding=\"async\" /><figcaption>Chất hạt grain hoài niệm từ máy ảnh Film 35mm nguyên bản giữa lòng Sài Gòn — xem thêm <a href=\"/vi/portfolio/photography/?category=film\">bộ sưu tập Ảnh Film 35mm</a>.</figcaption></figure>",
         "<p>Hai bạn cũng có thể kết hợp thêm một cuộn <strong>film 35mm nguyên bản</strong> để mang lại sắc màu hạt film hoài niệm đặc trưng, kèm bộ ảnh preview chọn lọc gửi sớm trong 48–72 giờ ngay trong chuyến đi. Xem thêm <a href=\"/vi/international/\">cẩm nang dành cho khách quốc tế &amp; Việt kiều</a> hoặc <a href=\"/vi/contact/\">nhắn tin để cùng lên lịch trình chụp ảnh tại Sài Gòn</a>.</p>",
+        "<p><strong>Gợi ý xem thêm:</strong> Xem bộ ảnh <a href=\"/vi/portfolio/michael-ivana-saigon/\">cặp đôi Nhà hát Thành phố &amp; sông Sài Gòn (Michael &amp; Ivana)</a>, toàn bộ <a href=\"/vi/portfolio/photography/?category=couple\">album Cặp đôi &amp; Cầu hôn</a> hoặc <a href=\"/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/\">lộ trình chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a>.</p>",
       ],
     },
     {
@@ -20094,6 +20106,7 @@ window.SINX_CONFIG = {
         "<figure class=\"blog-inline-figure\"><img src=\"/media/photos/viet-trinh-saigon-opera-house-19-1600.webp\" alt=\"Timeless monochrome Saigon café portrait near Saigon Opera House — Viet &amp; Trinh\" width=\"1600\" height=\"1068\" loading=\"lazy\" decoding=\"async\" /><figcaption>Classic monochrome mood at a vintage Saigon café near Lam Son Square — pairing nostalgic city textures with unscripted moments (<a href=\"/portfolio/viet-trinh-saigon/\">Viet &amp; Trinh</a>).</figcaption></figure>",
         "<h3>4. Reliving the Moment With Fast 48–72 Hour Previews</h3>",
         "<p>We know you will want to share the joyful news with family and close friends right away while still on your trip. Every Saigon proposal and engagement walk includes a curated set of preview highlights delivered within 48–72 hours so you can relive that big “yes” immediately. <a href=\"/contact/\">Reach out to plan your secret proposal or 35mm couple walk in Saigon</a>.</p>",
+        "<p><strong>Planning across Vietnam?</strong> Read our complete <a href=\"/blog/how-to-plan-a-surprise-proposal-in-vietnam/\">Vietnam surprise proposal guide (Saigon, Da Nang, Hoi An &amp; Phu Quoc)</a>, browse <a href=\"/portfolio/photography/?category=couple\">Couple &amp; Proposal galleries</a>, or see how overseas couples book on our <a href=\"/international/\">International Couples page</a>.</p>",
       ],
       bodyVi: [
         "<p>Lên kế hoạch <strong>chụp ảnh cầu hôn bất ngờ Sài Gòn</strong> hay một bộ ảnh đính hôn giữa lòng thành phố không cần quá cầu kỳ hay gượng gạo. Chỉ cần chọn đúng góc sáng yên tĩnh và thống nhất kịch bản gọn gàng qua Zalo hoặc WhatsApp trước đó, nửa kia sẽ hoàn toàn bất ngờ trong khi từng ánh mắt và nụ cười vỡ òa đều được ghi lại chân thật.</p>",
@@ -20107,6 +20120,7 @@ window.SINX_CONFIG = {
         "<figure class=\"blog-inline-figure\"><img src=\"/media/photos/viet-trinh-saigon-opera-house-19-1600.webp\" alt=\"Chân dung cặp đôi trắng đen tại quán cà phê Công trường Lam Sơn Sài Gòn — Việt &amp; Trinh\" width=\"1600\" height=\"1068\" loading=\"lazy\" decoding=\"async\" /><figcaption>Chất hoài niệm trắng đen tại góc quán cà phê gần Công trường Lam Sơn — mộc mạc, tự nhiên và giàu cảm xúc (<a href=\"/vi/portfolio/viet-trinh-saigon/\">Việt &amp; Trinh</a>).</figcaption></figure>",
         "<h3>4. Chia sẻ niềm vui ngay trong chuyến đi với bộ ảnh preview 48–72 giờ</h3>",
         "<p>Để hai bạn kịp chia sẻ tin vui với gia đình và bạn bè ngay khi vẫn còn đang trong chuyến đi, mỗi buổi chụp cầu hôn và cặp đôi đều được gửi sớm bộ ảnh preview chọn lọc trong vòng 48–72 giờ. <a href=\"/vi/contact/\">Nhắn tin cho SINX PHOTO</a> để cùng âm thầm chuẩn bị một khoảnh khắc bất ngờ thật trọn vẹn.</p>",
+        "<p><strong>Lên kế hoạch cầu hôn tại nhiều điểm đến Việt Nam?</strong> Đọc thêm <a href=\"/vi/blog/how-to-plan-a-surprise-proposal-in-vietnam/\">kinh nghiệm cầu hôn bất ngờ tại Sài Gòn, Đà Nẵng, Hội An &amp; Phú Quốc</a>, xem <a href=\"/vi/portfolio/photography/?category=couple\">album Cặp đôi &amp; Cầu hôn</a> hoặc <a href=\"/vi/international/\">quy trình đặt lịch từ xa</a>.</p>",
       ],
     },
     {
@@ -20128,6 +20142,7 @@ window.SINX_CONFIG = {
         "<h3>4. Practical Photo &amp; Film Tips for Overseas and Mixed-Culture Couples</h3>",
         "<ul><li><strong>Open the windows &amp; keep clutter clear:</strong> Natural daylight beside the ancestral altar creates soft, editorial skin tones and avoids harsh ceiling-light shadows.</li><li><strong>Brief an informal translator or MC:</strong> Having a bilingual cousin or MC summarize elders’ blessings in English helps overseas guests feel deeply connected — and creates genuine laughter and tears on camera.</li><li><strong>Record the real voices:</strong> Pairing documentary photography with a sound-focused <a href=\"/portfolio/videography/\">wedding film</a> preserves your parents’ exact words and laughter for decades.</li></ul>",
         "<p>At SINX PHOTO, our bilingual English–Vietnamese team guides both families gently when needed while staying quiet during sacred rituals. <a href=\"/contact/\">Share your wedding plans with us</a> for a custom tea-ceremony and reception timeline.</p>",
+        "<p><strong>Visiting Vietnam from abroad?</strong> Explore our <a href=\"/international/\">Guide for International &amp; Overseas Vietnamese Couples</a> for remote planning tips, or pair your wedding trip with a relaxed <a href=\"/blog/ho-chi-minh-city-couple-engagement-photoshoot/\">Ho Chi Minh City couple &amp; Ao Dai session</a>.</p>",
       ],
       bodyVi: [
         "<p>Dù tổ chức tại Sài Gòn, Đà Nẵng hay bất cứ tỉnh thành nào, buổi sáng <strong>Lễ Gia Tiên</strong> luôn là phần thiêng liêng và đong đầy cảm xúc nhất của ngày cưới Việt Nam. Hiểu rõ <strong>trình tự lễ gia tiên đám cưới</strong> không chỉ giúp các cặp đôi trẻ, Việt kiều và gia đình đa văn hóa bớt bỡ ngỡ, mà còn giữ cho không khí đón dâu diễn ra ấm cúng, trôi chảy và trọn vẹn từng khoảnh khắc.</p>",
@@ -20140,6 +20155,7 @@ window.SINX_CONFIG = {
         "<h3>4. Kinh nghiệm chụp ảnh &amp; quay phim Lễ Gia Tiên trọn vẹn cảm xúc</h3>",
         "<ul><li><strong>Tận dụng ánh sáng tự nhiên:</strong> Mở rèm cửa sổ gần khu vực làm lễ và giữ không gian quanh bàn thờ gọn gàng giúp màu da, hoa tươi và tà Áo Dài lên hình trong trẻo nhất.</li><li><strong>Có người phiên dịch nhỏ gọn cho nhà trai/khách ngoại:</strong> Một người thân hoặc MC song ngữ tóm tắt lời dặn dò của ba mẹ sang tiếng Anh giúp khách quốc tế hòa vào cảm xúc chung và tạo nên những tràng cười, giọt nước mắt rất thật.</li><li><strong>Thu trọn âm thanh lời chúc:</strong> Kết hợp chụp phóng sự với <a href=\"/vi/portfolio/videography/\">quay phim phóng sự cưới</a> thu âm trực tiếp giúp lưu giữ nguyên vẹn giọng nói của ông bà, cha mẹ nhiều năm về sau.</li></ul>",
         "<p>Đội ngũ song ngữ Anh – Việt của SINX PHOTO luôn đồng hành tinh tế, hỗ trợ điều phối nhẹ nhàng khi cần và lặng lẽ ghi lại mọi nghi thức thiêng liêng. <a href=\"/vi/contact/\">Liên hệ với chúng tôi</a> để nhận gợi ý timeline lễ gia tiên &amp; tiệc tối phù hợp nhất cho hai bạn.</p>",
+        "<p><strong>Về Việt Nam cưới từ nước ngoài?</strong> Xem thêm <a href=\"/vi/international/\">hướng dẫn đặt lịch cho Việt kiều &amp; khách quốc tế</a> hoặc kết hợp chuyến đi với một buổi <a href=\"/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/\">chụp ảnh cặp đôi &amp; Áo Dài tại Sài Gòn</a>.</p>",
       ],
     },
     {
@@ -20160,6 +20176,7 @@ window.SINX_CONFIG = {
         "<ul><li><strong>Build a 20-minute sunset walk just for the two of you:</strong> Right after the ceremony hugs, slipping away along the shoreline while guests enjoy cocktail hour gives you room to breathe — and creates the most honest, wind-swept portraits of the day.</li><li><strong>Keep resort transfers simple:</strong> Choosing one resort for preparations, beach ceremony, and evening reception removes travel stress so elders and kids stay comfortable all night.</li><li><strong>Capture the ocean breeze and voices:</strong> Pairing documentary photography with natural sound recording preserves the laughter of toasts and the waves rolling behind your vows.</li></ul>",
         "<h3>4. Reliving Jack &amp; Jenna’s InterContinental Da Nang Beach Wedding</h3>",
         "<p>By nightfall, string lights glowed above long banquet tables, shoes came off on the sand, and two families from opposite sides of the world danced together as one. Step inside their full gallery at <a href=\"/portfolio/jack-jenna-danang/\">Beach Wedding at InterContinental Da Nang | Jack &amp; Jenna</a>, or <a href=\"/contact/\">share your own Vietnam destination wedding story with SINX PHOTO</a>.</p>",
+        "<p><strong>Planning a Vietnam destination wedding or beach proposal?</strong> See how overseas couples plan with our bilingual team on our <a href=\"/international/\">International Couples page</a>, read our <a href=\"/blog/how-to-plan-a-surprise-proposal-in-vietnam/\">Vietnam surprise proposal guide</a>, or explore <a href=\"/blog/intimate-elopement/\">7 best places to elope in Vietnam</a>.</p>",
       ],
       bodyVi: [
         "<p>Khi Jack và Jenna chọn vịnh biển riêng tư tại <strong>InterContinental Đà Nẵng Sun Peninsula Resort</strong> cho đám cưới điểm đến tại Việt Nam, mong muốn lớn nhất của hai bạn thật giản dị: để gia đình và những người bạn thân đã bay nửa vòng trái đất sang chung vui cảm thấy như đang tận hưởng một kỳ nghỉ ấm áp, thong thả bên nhau chứ không phải chạy theo một lịch trình dày đặc.</p>",
@@ -20171,6 +20188,7 @@ window.SINX_CONFIG = {
         "<ul><li><strong>Chừa 20 phút dạo biển riêng của hai bạn:</strong> Ngay sau nghi thức lễ, trong lúc khách mời thưởng thức tiệc cocktail, hai bạn có thể đi bộ chậm rãi dọc bờ cát — đó là lúc cảm xúc lắng lại chân thật nhất và cho ra những khung hình tự nhiên đẹp nhất ngày cưới.</li><li><strong>Tổ chức trọn vẹn trong cùng một khu resort:</strong> Gộp chung nơi chuẩn bị, bãi biển làm lễ và không gian tiệc tối giúp ông bà, cha mẹ và khách bay xa không bị mệt vì di chuyển nhiều chặng.</li><li><strong>Ghi lại tiếng sóng và giọng nói thật:</strong> Kết hợp chụp ảnh phóng sự cùng thu âm tự nhiên giúp lưu giữ trọn vẹn tiếng sóng vỗ hòa cùng tiếng cười và lời chúc phúc trong đêm tiệc.</li></ul>",
         "<h3>4. Nhìn lại câu chuyện hoàng hôn của Jack &amp; Jenna tại Đà Nẵng</h3>",
         "<p>Khi đêm buông xuống dưới ánh đèn vàng bên bờ biển, ai cũng tháo giày đi chân trần trên cát và hai gia đình đến từ hai phương trời đã hòa làm một trong những điệu nhảy cuối đêm. Bạn có thể xem trọn bộ ảnh tại <a href=\"/vi/portfolio/jack-jenna-danang/\">Đám cưới biển InterContinental Đà Nẵng | Jack &amp; Jenna</a>, hoặc <a href=\"/vi/contact/\">kể cho SINX PHOTO nghe câu chuyện ngày cưới sắp tới của hai bạn</a>.</p>",
+        "<p><strong>Lên kế hoạch đám cưới biển hoặc cầu hôn tại Việt Nam?</strong> Xem <a href=\"/vi/international/\">hướng dẫn dành cho cặp đôi quốc tế &amp; Việt kiều</a>, đọc <a href=\"/vi/blog/how-to-plan-a-surprise-proposal-in-vietnam/\">kinh nghiệm cầu hôn bất ngờ tại Việt Nam</a> hoặc <a href=\"/vi/blog/intimate-elopement/\">7 địa điểm elopement đẹp nhất Việt Nam</a>.</p>",
       ],
     },
     {

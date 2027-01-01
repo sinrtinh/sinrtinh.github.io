@@ -342,12 +342,12 @@ const faqSchemaVi = {
 
 const routeSeoVi = {
   "/": {
-    title: "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới & Cặp Đôi Sài Gòn",
+    title: "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới, Cặp Đôi & Cầu Hôn Sài Gòn",
     desc: trimMetaDesc(
-      "SINX PHOTO — Nhiếp ảnh gia phóng sự cưới, chụp cặp đôi Áo Dài, pre-wedding, elopement và ảnh film 35mm tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Hội An.",
+      "SINX PHOTO — Nhiếp ảnh gia phóng sự cưới, cặp đôi, cầu hôn bất ngờ, Áo Dài, pre-wedding & elopement tại Sài Gòn (TP.HCM) và khắp Việt Nam. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tự Nhiên Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/about-us/">Về chúng tôi</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Cầu Hôn Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/portfolio/photography/?category=couple">Album Cặp đôi &amp; Cầu hôn</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -374,12 +374,12 @@ const routeSeoVi = {
     mainHtml: `<section class="section"><h1>Quay Phim Phóng Sự Cưới Sài Gòn &amp; Việt Nam — SINX PHOTO</h1><p>Những thước phim cưới phóng sự, pre-wedding, elopement và couple giàu cảm xúc tại TP.HCM (Sài Gòn), Đà Nẵng, Hội An, Đà Lạt và Phú Quốc — giữ trọn giọng nói thật, lời thề nguyện và nhịp thở tự nhiên của ngày cưới.</p>${filmsHtmlVi}<h2>Phong Cách Quay Phim Phóng Sự Cưới Tại SINX PHOTO</h2><article><h3>01 · Ekip Chụp &amp; Quay Đồng Bộ</h3><p>Đặt combo Chụp ảnh &amp; Quay phim cùng một ekip giúp đồng nhất màu sắc, nhịp kể chuyện và di chuyển tinh tế mà không che góc máy hay làm gián đoạn cảm xúc trong lễ gia tiên và tiệc tối.</p></article><article><h3>02 · Âm Thanh Thật &amp; Lời Thề Nguyện</h3><p>Thu âm trực tiếp lời chúc phúc của cha mẹ, lời thề nguyện riêng tư và bài phát biểu trong tiệc để mỗi thước phim đều lưu giữ giọng nói sống động nhiều năm về sau.</p></article><article><h3>03 · Phim Highlight, SDE Chiếu Tiệc &amp; Bản Full Phát Biểu</h3><p>Bàn giao phim phóng sự 5–8 phút chuẩn điện ảnh, tùy chọn dựng nhanh SDE (Same Day Edit) chiếu ngay tối tiệc và bản lưu trữ đầy đủ nghi lễ cùng các bài phát biểu.</p></article><p>Phục vụ tại TP.HCM (GEM Center, Rex Hotel, The Myst Đồng Khởi, Asiana Plaza, SOFÉ Coffee…) và đám cưới điểm đến tại Đà Nẵng, Hội An, Đà Lạt, Phú Quốc với báo giá trọn gói minh bạch không phí ẩn.</p><p><a href="/vi/portfolio/photography/">Xem album ảnh cưới</a> · <a href="/vi/services/">Xem bảng giá dịch vụ</a> · <a href="/vi/contact/?service=Videography">Tư vấn combo Chụp + Quay phim cưới</a></p></section>`,
   },
   "/international/": {
-    title: "Chụp Ảnh Cưới & Áo Dài Tại Việt Nam Cho Việt Kiều | SINX PHOTO",
+    title: "Chụp Ảnh Cưới, Cặp Đôi & Cầu Hôn Tại Việt Nam Cho Khách Quốc Tế | SINX PHOTO",
     desc: trimMetaDesc(
-      "Hướng dẫn chụp ảnh cặp đôi Áo Dài, lễ gia tiên và đám cưới điểm đến tại Sài Gòn, Hội An, Đà Nẵng, Đà Lạt dành cho cặp đôi Việt kiều và quốc tế.",
+      "Nhiếp ảnh gia song ngữ Anh – Việt tại TP.HCM & khắp Việt Nam cho khách quốc tế và Việt kiều: chụp cặp đôi, cầu hôn bất ngờ, Áo Dài, Lễ Gia Tiên & đám cưới điểm đến.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Dành Cho Cặp Đôi Việt Kiều &amp; Quốc Tế Về Việt Nam Chụp Ảnh</h1><p>SINX PHOTO đồng hành trọn gói song ngữ Anh – Việt, hỗ trợ tư vấn lịch trình từ xa, gợi ý địa điểm thuê Áo Dài, makeup và bàn giao thư viện ảnh online nhanh chóng.</p><h2>Các Điểm Đến Nổi Bật Tại Việt Nam</h2><ul>${destHtmlVi}</ul><h2>Quy Trình Đặt Lịch Từ Xa</h2><ol>${stepsHtmlVi}</ol><p><a href="/vi/services/">Xem gói dịch vụ</a> · <a href="/vi/contact/">Liên hệ lên kế hoạch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Dành Cho Cặp Đôi Quốc Tế &amp; Việt Kiều Đến Việt Nam Chụp Ảnh</h1><p>SINX PHOTO đồng hành trọn gói song ngữ Anh – Việt cho các buổi chụp cặp đôi du lịch, cầu hôn bất ngờ, đính hôn, trăng mật, chụp Áo Dài, Lễ Gia Tiên và đám cưới điểm đến tại Sài Gòn (TP.HCM), Hội An, Đà Nẵng, Đà Lạt, Phú Quốc và Hồ Tràm.</p><h2>Các Điểm Đến Nổi Bật Tại Việt Nam</h2><ul>${destHtmlVi}</ul><h2>Quy Trình Đặt Lịch Từ Xa</h2><ol>${stepsHtmlVi}</ol><h2>Cẩm Nang Lên Kế Hoạch Chụp Ảnh Tại Việt Nam</h2><ul><li><a href="/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/">8 Địa Điểm Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Trăng Mật Đẹp Nhất TP.HCM (Sài Gòn)</a></li><li><a href="/vi/blog/how-to-plan-a-surprise-proposal-in-vietnam/">Kinh Nghiệm Lên Kế Hoạch Cầu Hôn Bất Ngờ Tại Việt Nam</a></li><li><a href="/vi/blog/vietnamese-tea-ceremony-guide/">Trình Tự Nghi Thức Lễ Gia Tiên Cho Cặp Đôi &amp; Việt Kiều</a></li><li><a href="/vi/blog/da-nang-beach-wedding-experience/">Kinh Nghiệm Tổ Chức Đám Cưới Biển Đà Nẵng</a></li></ul><p><a href="/vi/portfolio/photography/?category=couple">Xem album Cặp đôi &amp; Cầu hôn</a> · <a href="/vi/services/">Xem gói dịch vụ</a> · <a href="/vi/contact/">Liên hệ lên kế hoạch</a></p></section>`,
   },
   "/services/": {
     title: "Dịch Vụ & Bảng Giá Chụp Ảnh Phóng Sự Cưới | SINX PHOTO",
@@ -465,8 +465,8 @@ fs.writeFileSync(wp, w);
 const routeStaticMain = {
   "index.html": `
       <section class="section">
-        <h1>SINX PHOTO — Documentary Wedding &amp; Couple Photographer in Saigon, Vietnam</h1>
-        <p>Unscripted moments, honest emotions. Documentary wedding day, Ao Dai couple, pre-wedding, and intimate elopement photography &amp; wedding films based in Ho Chi Minh City (Saigon), available across Vietnam (Da Lat, Hoi An, Da Nang, Phu Quoc, Ha Long) and worldwide.</p>
+        <h1>SINX PHOTO — Documentary Wedding, Couple &amp; Proposal Photographer in Saigon, Vietnam</h1>
+        <p>Unscripted moments, honest emotions. English-speaking documentary wedding day, couple, surprise proposal, engagement, honeymoon, Ao Dai, pre-wedding, and intimate elopement photographer &amp; filmmaker based in Ho Chi Minh City (Saigon), available across Vietnam (Hoi An, Da Nang, Da Lat, Phu Quoc, Vung Tau, Ho Tram) and worldwide.</p>
         <h2>About Tinh &amp; SINX PHOTO</h2>
         <p>${esc(about.body1En)}</p>
         <p>${esc(about.body1Vi)}</p>
@@ -478,7 +478,7 @@ const routeStaticMain = {
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/about-us/">About Us</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/international/">For International Couples</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/portfolio/photography/?category=couple">Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -567,8 +567,8 @@ const routeStaticMain = {
 
   "international/index.html": `
       <section class="section">
-        <h1>For International Couples Visiting Vietnam — SINX PHOTO</h1>
-        <p>Planning a couple photoshoot, Saigon Ao Dai session, engagement, or destination wedding in Vietnam from abroad? SINX PHOTO offers fluent bilingual English–Vietnamese guidance, remote planning, Ao Dai &amp; makeup coordination, and fast online gallery delivery.</p>
+        <h1>English-Speaking Couple, Proposal &amp; Destination Wedding Photographer in Vietnam — SINX PHOTO</h1>
+        <p>Visiting Ho Chi Minh City on vacation or honeymoon, planning a secret surprise proposal, celebrating a heritage Ao Dai engagement shoot, or hosting a destination wedding in Vietnam? SINX PHOTO offers fluent bilingual English–Vietnamese guidance, remote planning, Ao Dai &amp; makeup coordination, and fast online gallery delivery.</p>
         <h2>Popular Vietnam Destinations</h2>
         <ul>
           ${destHtmlEn}
@@ -577,13 +577,20 @@ const routeStaticMain = {
         <ol>
           ${stepsHtmlEn}
         </ol>
-        <p><a href="/services/">View Packages in USD</a> · <a href="/contact/">Start Planning Your Vietnam Shoot</a></p>
+        <h2>Essential Planning Guides for Overseas Couples</h2>
+        <ul>
+          <li><a href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Best Places for a Couple, Engagement or Honeymoon Photoshoot in Ho Chi Minh City (Saigon)</a></li>
+          <li><a href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">How to Plan a Surprise Proposal in Vietnam</a></li>
+          <li><a href="/blog/vietnamese-tea-ceremony-guide/">Vietnamese Tea Ceremony (Le Gia Tien) Guide for Overseas Couples</a></li>
+          <li><a href="/blog/da-nang-beach-wedding-experience/">Da Nang Beach Wedding &amp; Sunset Planning Guide</a></li>
+        </ul>
+        <p><a href="/portfolio/photography/?category=couple">View Couple &amp; Proposal Galleries</a> · <a href="/services/">View Packages in USD</a> · <a href="/contact/?service=Couple%20%26%20Proposal">Start Planning Your Vietnam Shoot</a></p>
       </section>`,
 
   "blog/index.html": `
       <section class="section">
-        <h1>Journal &amp; Wedding Stories — SINX PHOTO Vietnam</h1>
-        <p>Personal stories from our couples and practical wedding guides across Vietnam — Saigon Ao Dai sessions, Da Nang beach weddings, surprise proposals &amp; 35mm analog film, Vietnamese Tea Ceremonies (Lễ Gia Tiên), documentary reportage, and intimate elopements.</p>
+        <h1>Journal &amp; Vietnam Wedding Photography Guides — SINX PHOTO</h1>
+        <p>Practical guides and real stories for couples visiting Vietnam — Ho Chi Minh City couple, engagement &amp; honeymoon photoshoots, surprise proposals, Saigon Ao Dai sessions, Da Nang beach weddings, Vietnamese Tea Ceremonies (Le Gia Tien), 35mm analog film, and intimate elopements.</p>
         <ul>
           ${blogsListHtmlEn}
         </ul>
