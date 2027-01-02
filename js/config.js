@@ -19557,7 +19557,7 @@ window.SINX_CONFIG = {
     ],
   },
 
-  blogRevision: 20,
+  blogRevision: 21,
 
   blogPosts: [
     {
