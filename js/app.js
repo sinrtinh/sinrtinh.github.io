@@ -92,6 +92,7 @@ const validPaths = [
   "/vietnam-surprise-proposal-photographer/",
   "/ao-dai-photoshoot-saigon/",
   "/saigon-wedding-photographer/",
+  "/vietnam-destination-wedding-photographer/",
   "/blog/",
   "/info/",
   "/about-us/",
@@ -118,7 +119,7 @@ const routes = {
 
 const pageTitles = {
   "/": {
-    en: "Vietnam Wedding Photographer & Ho Chi Minh City Couple Photographer | SINX PHOTO",
+    en: "Vietnam Wedding & Ho Chi Minh City Couple Photographer | SINX PHOTO",
     vi: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
   },
   "/portfolio/": {
@@ -160,6 +161,10 @@ const pageTitles = {
   "/saigon-wedding-photographer/": {
     en: "Saigon Wedding Photographer (Ho Chi Minh City) | SINX PHOTO",
     vi: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) — Lễ Gia Tiên, Tiệc Cưới & SDE | SINX PHOTO",
+  },
+  "/vietnam-destination-wedding-photographer/": {
+    en: "Vietnam Destination Wedding Photographer | SINX PHOTO",
+    vi: "Chụp Phóng Sự Đám Cưới Điểm Đến Việt Nam (Đà Nẵng, Phú Quốc, Đà Lạt) | SINX PHOTO",
   },
   "/blog/": {
     en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
@@ -4808,6 +4813,7 @@ function renderInternationalPage() {
       </div>
       <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
         <a class="btn" href="/saigon-wedding-photographer/">${lang === "vi" ? "Chụp phóng sự cưới Sài Gòn" : "Saigon Wedding Photographer"}</a>
+        <a class="btn" href="/vietnam-destination-wedding-photographer/">${lang === "vi" ? "Đám cưới điểm đến Việt Nam" : "Vietnam Destination Weddings"}</a>
         <a class="btn" href="/ho-chi-minh-city-couple-photographer/">${lang === "vi" ? "Chụp cặp đôi & đính hôn TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
         <a class="btn" href="/vietnam-surprise-proposal-photographer/">${lang === "vi" ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal Photographer"}</a>
         <a class="btn" href="/ao-dai-photoshoot-saigon/">${lang === "vi" ? "Chụp Áo Dài Sài Gòn" : "Ao Dai Photoshoot Saigon"}</a>
@@ -6298,9 +6304,9 @@ function renderSaigonWeddingPage() {
         .join("")}
       <div class="faq-cta-row">
         <a class="btn" href="/contact/?service=Wedding%20day">${isVi ? "Kiểm tra lịch trống ngày cưới" : "Check Your Wedding Date"}</a>
+        <a class="btn light" href="/vietnam-destination-wedding-photographer/">${isVi ? "Đám cưới điểm đến (Đà Nẵng, Phú Quốc)" : "Vietnam Destination Weddings"}</a>
         <a class="btn light" href="/portfolio/videography/">${isVi ? "Xem Phim Phóng Sự Cưới & SDE" : "Watch Wedding Films & SDE"}</a>
         <a class="btn light" href="/blog/vietnamese-tea-ceremony-guide/">${isVi ? "Cẩm nang Lễ Gia Tiên" : "Tea Ceremony Guide"}</a>
-        <a class="btn light" href="/blog/phong-su-cuoi-vs-truyen-thong/">${isVi ? "Phóng sự vs Truyền thống" : "Documentary vs Traditional"}</a>
       </div>
     </section>
 
@@ -6323,8 +6329,426 @@ function renderSaigonWeddingPage() {
 }
 
 /* ==========================================================================
+   Dedicated SEO Landing Page: Vietnam Destination Wedding Photographer
+   ========================================================================== */
+
+function renderVietnamDestinationWeddingPage() {
+  const isVi = lang === "vi";
+  const c = CFG.contact || {};
+  const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
+  const waText = isVi
+    ? "Chào SINX PHOTO, tụi mình muốn nhận tư vấn chụp/quay phóng sự đám cưới điểm đến tại Việt Nam (Đà Nẵng / Phú Quốc / Hồ Tràm / Đà Lạt)."
+    : "Hi SINX PHOTO, we're planning a destination wedding in Vietnam and would love to check your availability and travel quote.";
+  const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : "/contact/?service=Wedding%20day";
+
+  const featuredSlugs = [
+    "jack-jenna-danang",
+    "david-thao-ho-tram",
+    "irfan-atikah-danang-hoian",
+    "binh-ha-dalat",
+    "huy-diu-dak-nong",
+    "edward-vicky-ho-tram",
+  ];
+  const allStories = CFG.stories || [];
+  const featuredStories = featuredSlugs.map((slug) => allStories.find((s) => s.slug === slug)).filter(Boolean);
+
+  const regions = [
+    {
+      photo: "jack-jenna-14",
+      tagEn: "DA NANG & HOI AN · BEST FEB – AUG",
+      tagVi: "ĐÀ NẴNG & HỘI AN · ĐẸP NHẤT THÁNG 2 – 8",
+      titleEn: "InterContinental Da Nang, Ocean Resorts & Hoi An",
+      titleVi: "Biển Đà Nẵng, Sơn Trà & Phố cổ Hội An",
+      descEn:
+        "Cliffside luxury at InterContinental Danang Sun Peninsula, private beachfront vows on My Khe, and romantic lantern-lit welcome dinners along Hoi An's riverfront.",
+      descVi:
+        "Sang trọng trên bán đảo Sơn Trà (InterContinental Đà Nẵng), lễ thề nguyện bên bãi biển riêng tư và tiệc chào đón lung linh ánh đèn lồng Hội An.",
+    },
+    {
+      photo: "david-thao-melia-ho-tram-071",
+      tagEn: "HO TRAM & PHU QUOC · BEST NOV – APR",
+      tagVi: "HỒ TRÀM & PHÚ QUỐC · ĐẸP NHẤT THÁNG 11 – 4",
+      titleEn: "Melia Ho Tram, The Grand & Phu Quoc Sunset Beaches",
+      titleVi: "Meliá Hồ Tràm & Bãi biển Hoàng hôn Phú Quốc",
+      descEn:
+        "West-facing golden sunsets over calm waters, barefoot garden-to-beach ceremonies, and joyful starlit receptions at Vietnam's premier southern beach resorts.",
+      descVi:
+        "Hoàng hôn rực rỡ hướng Tây trên mặt biển lặng, lễ cưới ngoài trời thoáng đãng tại Meliá Hồ Tràm, The Grand và các resort biển hàng đầu Phú Quốc.",
+    },
+    {
+      photo: "binh-ha-06",
+      tagEn: "DA LAT · BEST NOV – MAY",
+      tagVi: "ĐÀ LẠT · ĐẸP NHẤT THÁNG 11 – 5",
+      titleEn: "Misty Pine Forests & Highland Boutique Estates",
+      titleVi: "Đồi thông Sương sớm & Biệt thự Cao nguyên",
+      descEn:
+        "Crisp mountain air, sun-filtered pine clearings, and intimate candlelit dinners — ideal for editorial destination weddings and quiet elopements.",
+      descVi:
+        "Không khí se lạnh, nắng xuyên đồi thông và bữa tiệc tối bên ánh nến ấm cúng — sinh ra cho những đám cưới thân mật đậm chất điện ảnh.",
+    },
+    {
+      photo: "huy-diu-40",
+      tagEn: "ELOPEMENTS & MULTI-DAY CELEBRATIONS",
+      tagVi: "ELOPEMENT & LỊCH TRÌNH 2–3 NGÀY",
+      titleEn: "Central Highlands Elopements & Multi-Day Weekends",
+      titleVi: "Elopement Thiên nhiên & Tiệc cưới Cuối tuần",
+      descEn:
+        "From waterfall vows in Dak Nong to 2–3 day cross-cultural weekends blending Welcome Cocktails, Vietnamese Tea Ceremonies, Indian rituals, and beach parties.",
+      descVi:
+        "Từ lời thề nguyện giữa thác Liêng Nung Đắk Nông đến hành trình 2–3 ngày kết hợp Welcome Dinner, Lễ Gia Tiên, nghi thức đa văn hóa và tiệc biển.",
+    },
+  ];
+
+  const destSteps = [
+    {
+      num: "01",
+      titleEn: "Arrive 1 Day Early & Scout On-Site",
+      titleVi: "Đến sớm 1 ngày & Khảo sát Resort",
+      descEn:
+        "We fly in at least 24 hours ahead to walk the resort with your wedding planner, map sunset light, and verify covered Plan B spaces.",
+      descVi:
+        "Ekip luôn có mặt trước ít nhất 1 ngày để khảo sát góc nắng hoàng hôn, hướng gió biển và phương án dự phòng có mái che cùng wedding planner.",
+    },
+    {
+      num: "02",
+      titleEn: "Transparent At-Cost Travel Quotes",
+      titleVi: "Báo phí di chuyển Minh bạch",
+      descEn:
+        "Exact domestic flights and modest crew accommodation quoted upfront at cost — zero hidden destination surcharges or surprise invoices.",
+      descVi:
+        "Vé máy bay nội địa và lưu trú của ekip được liệt kê rõ ràng theo chi phí thực tế ngay trong báo giá ban đầu — tuyệt đối không phí ẩn.",
+    },
+    {
+      num: "03",
+      titleEn: "Unified Photo + Documentary Film & SDE",
+      titleVi: "Combo Chụp + Quay Đồng bộ & SDE",
+      descEn:
+        "One cohesive Saigon-based team traveling together — matching color palettes, wind-clean vow audio, and optional Same Day Edit (SDE) at dinner.",
+      descVi:
+        "Một ekip Chụp + Quay đồng bộ di chuyển cùng nhau — đồng nhất màu sắc, thu âm không dây trong trẻo giữa gió biển và tùy chọn dựng nhanh SDE.",
+    },
+    {
+      num: "04",
+      titleEn: "On-Site 3-Layer Backup & 48h Previews",
+      titleVi: "Sao lưu 3 lớp tại Resort & Preview 48h",
+      descEn:
+        "Dual-card recording plus rugged SSD backups before leaving the resort, with 30–50 edited highlights delivered within 48 hours.",
+      descVi:
+        "Ghi song song 2 thẻ nhớ và sao lưu ổ cứng SSD 3 lớp ngay tại resort, gửi trước 30–50 ảnh đẹp sau 48 giờ khi khách mời vẫn còn đang vui tiệc.",
+    },
+  ];
+
+  const destFaqs = [
+    {
+      qEn: "How much does a Vietnam destination wedding photographer cost, and how do travel fees work?",
+      aEn: "Our destination full-day wedding photography across Vietnam starts from $1,000 USD (20,000,000 VND) and intimate destination elopements start from $750 USD (18,000,000 VND). For locations outside Ho Chi Minh City (Da Nang, Hoi An, Phu Quoc, Ho Tram, Da Lat), travel and accommodation are quoted transparently upfront at cost — zero surprise markups or hidden fees. Indicative starting prices; final quotes depend on concept, dates, and location.",
+      qVi: "Chi phí chụp phóng sự đám cưới điểm đến (Destination Wedding) tại Việt Nam và phụ phí di chuyển tính như thế nào?",
+      aVi: "Gói chụp phóng sự ngày cưới điểm đến khởi điểm từ 20.000.000đ ($1.000 USD) và tiệc cưới thân mật / elopement từ 18.000.000đ ($750 USD). Với các địa điểm ngoài TP.HCM (Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm, Đà Lạt), chi phí vé máy bay và lưu trú của ekip được báo rõ ngay từ đầu theo chi phí thực tế — tuyệt đối không phí ẩn. Mức giá khởi điểm mang tính tham khảo và tùy concept, ngày cưới, địa điểm.",
+    },
+    {
+      qEn: "Which Vietnam destination wedding venues and resorts have you photographed?",
+      aEn: "We regularly photograph coastal and highland celebrations across Vietnam — including InterContinental Danang Sun Peninsula Resort, Meliá Ho Tram Beach Resort, The Grand Ho Tram, Hoi An riverside resorts, Phu Quoc beachfront villas, Da Lat pine-forest estates, and dramatic Central Highlands waterfall elopements in Dak Nong.",
+      qVi: "SINX PHOTO đã chụp thực tế tại những resort và điểm đến cưới nào khắp Việt Nam?",
+      aVi: "Ekip thường xuyên đồng hành tại các resort biển và cao nguyên hàng đầu Việt Nam như InterContinental Đà Nẵng Sun Peninsula, Meliá Hồ Tràm, The Grand Hồ Tràm, các khu nghỉ dưỡng ven sông Hội An, biệt thự biển Phú Quốc, đồi thông Đà Lạt và elopement giữa thiên nhiên Đắk Nông.",
+    },
+    {
+      qEn: "When is the best season for a destination beach or highland wedding in Vietnam?",
+      aEn: "Because Vietnam spans three distinct climates, there is always a great window: Da Nang & Hoi An shine brightest from February through August (calm turquoise sea and dry skies); Phu Quoc, Ho Tram & Southern beaches are ideal from November through April; and Da Lat offers crisp, romantic highland weather from November through May.",
+      qVi: "Mùa nào đẹp nhất để tổ chức đám cưới biển hoặc cao nguyên tại Việt Nam?",
+      aVi: "Việt Nam có 3 vùng khí hậu nên quanh năm đều có mùa đẹp: Đà Nẵng & Hội An nắng trong biển lặng nhất từ tháng 2 đến tháng 8; Phú Quốc, Hồ Tràm & biển phía Nam lý tưởng từ tháng 11 đến tháng 4; còn Đà Lạt se lạnh, ít mưa đẹp nhất từ tháng 11 đến tháng 5.",
+    },
+    {
+      qEn: "Do you cover multi-day destination weddings (Welcome Dinner, Tea Ceremony, Sangeet/Mehndi & Beach Reception)?",
+      aEn: "Yes! Many of our overseas and cross-cultural couples host 2–3 day celebrations — combining a welcome sunset cocktail, Vietnamese Tea Ceremony (Lễ Gia Tiên) or Indian ceremonies, beach vows, and farewell brunch. We tailor seamless multi-day Photo + Documentary Film coverage so every chapter feels cohesive.",
+      qVi: "Ekip có nhận chụp đám cưới điểm đến kéo dài 2–3 ngày (Welcome Dinner, Lễ Gia Tiên & Tiệc biển) không?",
+      aVi: "Có! Phần lớn các cặp đôi quốc tế và Việt kiều tổ chức lịch trình 2–3 ngày kết hợp tiệc chào đón hoàng hôn, Lễ Gia Tiên (hoặc nghi thức đa văn hóa), lễ thề nguyện bên biển và tiệc tối. Ekip thiết kế lịch trình Chụp + Quay xuyên suốt để toàn bộ câu chuyện liền mạch và giàu cảm xúc.",
+    },
+    {
+      qEn: "Can you bring a unified Photo + Documentary Film team (plus Same Day Edit / SDE) to Da Nang, Phu Quoc, or Da Lat?",
+      aEn: "Yes. Traveling together as one unified Saigon-based Photo + Film team guarantees cohesive color grading, crisp wireless audio for ocean-breeze vows and speeches, and optional Same Day Edit (SDE) highlight films screened right at your resort reception.",
+      qVi: "Ekip có hỗ trợ mang trọn gói Combo Chụp + Quay Phim Phóng Sự & SDE ra Đà Nẵng, Phú Quốc hay Đà Lạt không?",
+      aVi: "Có. Di chuyển đồng bộ cùng một ekip Chụp + Quay từ Sài Gòn giúp đồng nhất tuyệt đối màu sắc, thu âm không dây trong trẻo lời thề nguyện giữa gió biển và có thể dựng nhanh phim SDE chiếu ngay tối tiệc tại resort.",
+    },
+    {
+      qEn: "How early do you arrive at the destination, and how do you handle sudden beach weather?",
+      aEn: "For flights to Da Nang, Phu Quoc, or Da Lat, our team arrives at least 1 day early to scout the resort's exact sunset angle, wind direction, and indoor/covered rain backup spaces alongside your wedding planner — zero flight-delay risk on your wedding morning.",
+      qVi: "Ekip có mặt trước ngày cưới bao lâu và xử lý thế nào nếu trời biển bất chợt đổi thời tiết?",
+      aVi: "Với các điểm đến cần bay như Đà Nẵng, Phú Quốc hay Đà Lạt, ekip luôn có mặt trước ít nhất 1 ngày để khảo sát trực tiếp góc hoàng hôn, hướng gió và không gian dự phòng có mái che cùng wedding planner — đảm bảo an toàn tuyệt đối, không lo rủi ro trễ chuyến bay.",
+    },
+    {
+      qEn: "How do you back up files on the road and how fast will we receive our destination wedding gallery?",
+      aEn: "Every camera records simultaneously to dual memory cards, and we carry rugged travel SSDs to create 3-layer backups before leaving your resort. You receive 30–50 hand-edited preview highlights within 48 hours so your guests can relive the weekend while still traveling, followed by your complete gallery in 3–4 weeks.",
+      qVi: "Khi đi chụp xa ở tỉnh/đảo, ekip bảo vệ dữ liệu thế nào và bao lâu nhận ảnh?",
+      aVi: "Mọi máy đều ghi song song 2 thẻ nhớ và ekip mang theo ổ cứng SSD chuyên dụng để sao lưu 3 lớp ngay tại resort trước khi bay về. Hai bạn nhận 30–50 ảnh preview chỉnh kỹ trong vòng 48 giờ khi khách mời vẫn còn đang tận hưởng kỳ nghỉ, và nhận trọn bộ ảnh sau 3–4 tuần.",
+    },
+  ];
+
+  const destPkgs = (CFG.packages || []).filter((p) => p.id === "Wedding day" || p.id === "Elopement");
+  const pkgCardsHtml = destPkgs
+    .map((pkg) => {
+      const tag = isVi ? pkg.tagVi : pkg.tagEn;
+      const title = isVi ? pkg.titleVi : pkg.titleEn;
+      const price = isVi ? pkg.priceVi : pkg.priceEn;
+      const duration = isVi ? pkg.durationVi : pkg.durationEn;
+      const desc = isVi ? pkg.descVi : pkg.descEn;
+      const inc = isVi ? pkg.includesVi : pkg.includesEn;
+      const cta = isVi ? "Nhận báo giá điểm đến chi tiết" : "Request destination quote";
+      return `<article class="service">
+        <div class="service-head">
+          <span class="eyebrow">${escHtml(tag)}</span>
+          <span class="service-price">${escHtml(price)}</span>
+        </div>
+        <h3>${escHtml(title)}</h3>
+        <div class="service-duration">${escHtml(duration)}</div>
+        <p>${escHtml(desc)}</p>
+        <ul class="service-list">${inc.map((item) => `<li>${escHtml(item)}</li>`).join("")}</ul>
+        <button type="button" class="btn light inquiry" data-service="${escHtml(pkg.id)}">${cta}</button>
+      </article>`;
+    })
+    .join("");
+
+  const storiesHtml = featuredStories
+    .map((s, idx) => {
+      const coverKey = s.img || ((s.photos && s.photos[0] && s.photos[0].photo) || "jack-jenna-14");
+      const sTitle = isVi ? s.vi || s.en : s.en;
+      const sMeta = isVi ? s.metaVi || s.dateVi || "Việt Nam" : s.metaEn || s.dateEn || "Vietnam";
+      const href = pageUrl(`/portfolio/${s.slug}/`);
+      return `<a class="story" href="${escHtml(href)}">
+        <div class="story-media">
+          ${pictureMarkup(coverKey, sTitle, {
+            sizes: "(max-width:560px) 100vw, (max-width:900px) 50vw, 420px",
+            loading: idx < 2 ? "eager" : "lazy",
+            priority: idx === 0,
+          })}
+        </div>
+        <div class="story-meta">
+          <span class="eyebrow">${escHtml(sMeta)}</span>
+          <h3>${escHtml(sTitle)}</h3>
+        </div>
+      </a>`;
+    })
+    .join("");
+
+  $("main").innerHTML = `
+    <section class="section">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">${isVi ? "Trang chủ" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <span>${isVi ? "Đám Cưới Điểm Đến Việt Nam" : "Vietnam Destination Wedding Photographer"}</span>
+      </nav>
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "VIỆT NAM · ĐÀ NẴNG, HỘI AN, PHÚ QUỐC, HỒ TRÀM & ĐÀ LẠT" : "VIETNAM DESTINATION WEDDINGS · DA NANG, HOI AN, PHU QUOC, HO TRAM & DA LAT"}</span>
+        <h1>${isVi ? "Chụp & Quay Phóng Sự Đám Cưới Điểm Đến Việt Nam" : "Vietnam Destination Wedding Photographer — Beach Resorts & Elopements"}</h1>
+        <p class="muted">${
+          isVi
+            ? "Tổ chức đám cưới biển hoặc tiệc cưới cuối tuần tại InterContinental Đà Nẵng, Meliá Hồ Tràm, Phú Quốc, Hội An hay Đà Lạt? SINX PHOTO đồng hành song ngữ Anh – Việt với ekip Chụp + Quay đồng bộ, luôn đến trước 1 ngày khảo sát resort, báo chi phí di chuyển minh bạch không phí ẩn và giao trước ảnh preview sau 48 giờ."
+            : "Planning a luxury beach resort wedding or adventurous highland elopement in Vietnam? Based in Saigon and traveling nationwide across Da Nang, Hoi An, Phu Quoc, Ho Tram, and Da Lat, we deliver candid documentary photography, unified Film & SDE, transparent at-cost travel quotes, early venue scouting, and 48-hour previews."
+        }</p>
+        <div class="lp-cta-row">
+          <a class="btn" href="/contact/?service=Wedding%20day">${isVi ? "Kiểm tra lịch & báo giá điểm đến" : "Check Date & Travel Quote"}</a>
+          <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp tư vấn trực tiếp" : "Chat on WhatsApp"}</a>
+        </div>
+        <div class="lp-trust-strip" aria-label="Highlights">
+          <span class="lp-trust-pill">${isVi ? "Đến trước 1 ngày khảo sát" : "Arrive 1 Day Early to Scout"}</span>
+          <span class="lp-trust-pill">${isVi ? "Phí di chuyển báo rõ theo thực tế" : "At-Cost Travel · Zero Markups"}</span>
+          <span class="lp-trust-pill">${isVi ? "Combo Chụp + Quay & SDE" : "Unified Photo + Film & SDE"}</span>
+          <span class="lp-trust-pill">${isVi ? "Preview 48h khi khách vẫn ở Resort" : "48h Resort Previews"}</span>
+        </div>
+      </div>
+
+      <div class="section-top" style="margin-top:42px">
+        <div>
+          <span class="eyebrow">${isVi ? "ĐÁM CƯỚI BIỂN & ELOPEMENT THỰC TẾ" : "REAL VIETNAM DESTINATION GALLERIES"}</span>
+          <h2>${isVi ? "Những đám cưới điểm đến & elopement khắp Việt Nam." : "Real beach resorts, mountain vows & 35mm film stories."}</h2>
+        </div>
+        <a class="section-link" href="/portfolio/photography/?category=wedding">${isVi ? "Xem tất cả album cưới →" : "View all wedding galleries →"}</a>
+      </div>
+      <div class="stories">${storiesHtml}</div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "4 VÙNG ĐẤT ĐẸP NHẤT CHO ĐÁM CƯỚI ĐIỂM ĐẾN" : "4 ICONIC VIETNAM WEDDING REGIONS"}</span>
+          <h2>${isVi ? "Khám phá các điểm đến cưới hàng đầu Việt Nam & mùa đẹp nhất." : "Where to host your destination wedding in Vietnam — and when."}</h2>
+          <p class="muted">${
+            isVi
+              ? "Từ bờ biển xanh Đà Nẵng, hoàng hôn Phú Quốc – Hồ Tràm đến rừng thông mờ sương Đà Lạt, mỗi vùng đều có khung mùa nắng đẹp và góc ánh sáng riêng biệt."
+              : "From turquoise Da Nang coastlines and west-facing Phu Quoc sunsets to misty Da Lat pines, we help you align ceremony timing with Vietnam's cleanest light."
+          }</p>
+        </div>
+        <div class="dest-grid">
+          ${regions
+            .map(
+              (r) => `<article class="dest-card">
+                ${pictureMarkup(r.photo, isVi ? r.titleVi : r.titleEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+                <div class="dest-card-body">
+                  <span class="eyebrow">${escHtml(isVi ? r.tagVi : r.tagEn)}</span>
+                  <h3 style="margin-top:8px">${escHtml(isVi ? r.titleVi : r.titleEn)}</h3>
+                  <p class="muted" style="margin:0">${escHtml(isVi ? r.descVi : r.descEn)}</p>
+                </div>
+              </article>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:24px">
+        <span class="eyebrow">${isVi ? "HẬU CẦN CHUYÊN NGHIỆP TOÀN QUỐC" : "NATIONWIDE DESTINATION LOGISTICS"}</span>
+        <h2>${isVi ? "Mọi chi tiết đi tỉnh / ra đảo đều được chuẩn bị chu toàn." : "Seamless travel, early scouting & pro-grade backup anywhere in Vietnam."}</h2>
+      </div>
+      <div class="steps-grid">
+        ${destSteps
+          .map(
+            (st) => `<article class="step-card">
+              <span class="eyebrow">${escHtml(st.num)}</span>
+              <h3>${escHtml(isVi ? st.titleVi : st.titleEn)}</h3>
+              <p class="muted">${escHtml(isVi ? st.descVi : st.descEn)}</p>
+            </article>`,
+          )
+          .join("")}
+      </div>
+
+      <div class="lp-fit-grid">
+        <div class="lp-fit-card">
+          <span class="eyebrow">${isVi ? "DÀNH CHO CẶP ĐÔI TỪ XA & VIỆT KIỀU" : "DESIGNED FOR OVERSEAS & CROSS-CULTURAL COUPLES"}</span>
+          <h3>${isVi ? "Lên kế hoạch từ Mỹ, Úc, Singapore hay Châu Âu cực dễ dàng" : "Effortless planning from abroad with a bilingual local crew"}</h3>
+          <ul>
+            <li>${isVi ? "Tư vấn qua video call theo múi giờ của bạn, phối hợp trực tiếp với wedding planner tại Đà Nẵng, Phú Quốc hoặc resort." : "Timezone-friendly video calls and direct coordination with your Vietnam wedding planner and resort event manager."}</li>
+            <li>${isVi ? "Kinh nghiệm xử lý lịch trình đa ngày: Welcome Dinner, Lễ Gia Tiên, nghi thức cưới Ấn Độ / phương Tây và tiệc biển." : "Experienced with multi-day itineraries combining Welcome Cocktails, Vietnamese Tea Ceremonies, Indian celebrations, and beach vows."}</li>
+            <li>${isVi ? "Hợp đồng song ngữ Anh – Việt minh bạch, thanh toán quốc tế thuận tiện và tùy chọn chụp thêm máy film 35mm." : "Clear bilingual contracts, easy international payment options, and optional 35mm analog film coverage."}</li>
+          </ul>
+        </div>
+        <div class="lp-fit-card is-muted">
+          <span class="eyebrow">${isVi ? "KẾT HỢP CHỤP + QUAY PHIM PHÓNG SỰ" : "ONE UNIFIED PHOTO + FILM TEAM"}</span>
+          <h3>${isVi ? "Tiết kiệm chi phí đi lại & đồng nhất chất lượng nghệ thuật" : "Streamlined travel logistics & cohesive visual storytelling"}</h3>
+          <ul>
+            <li>${isVi ? "Đặt chung ekip Chụp + Quay từ SINX PHOTO giúp tối ưu chi phí bay/khách sạn và không bao giờ xảy ra cảnh hai ekip vướng góc nhau trên bãi biển." : "Booking Photo + Film under one roof streamlines flights and avoids rival crews getting in each other's frames on the beach."}</li>
+            <li>${isVi ? "Thu âm chống gió biển chuyên dụng cho lời thề nguyện ngoài trời và bài phát biểu tối tiệc." : "Wind-protected wireless lapel mics keep oceanfront vows and sunset speeches crystal clear."}</li>
+            <li>${isVi ? "Tùy chọn dựng nhanh SDE chiếu ngay đêm tiệc tại resort để toàn thể gia đình, bạn bè cùng sống lại cảm xúc." : "Optional Same Day Edit (SDE) highlight film screened right at your resort reception."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "GÓI ĐÁM CƯỚI ĐIỂM ĐẾN THAM KHẢO" : "INDICATIVE STARTING RATES"}</span>
+          <h2>${isVi ? "Các gói chụp phóng sự đám cưới điểm đến & elopement." : "Vietnam destination wedding & elopement packages."}</h2>
+          <p class="muted">${
+            isVi
+              ? "* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết."
+              : "* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details."
+          }</p>
+        </div>
+        <div class="services-grid">${pkgCardsHtml}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CẢM NHẬN TỪ CÁC CẶP ĐÔI" : "COUPLE REVIEWS"}</span>
+        <h2>${isVi ? "Lời chia sẻ từ các cặp đôi đã tổ chức cưới cùng SINX PHOTO." : "Kind words from destination couples across Vietnam."}</h2>
+      </div>
+      <div class="testimonials-grid" id="vn-dest-testimonials"></div>
+    </section>
+
+    <section class="section faq" id="vn-dest-faq">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CÂU HỎI THƯỜNG GẶP · ĐÁM CƯỚI ĐIỂM ĐẾN" : "VIETNAM DESTINATION WEDDING FAQ"}</span>
+        <h2>${isVi ? "Giải đáp về mùa đẹp, chi phí di chuyển, resort & combo SDE." : "Questions couples ask before booking a destination wedding in Vietnam."}</h2>
+      </div>
+      ${destFaqs
+        .map(
+          (f) => `<details>
+            <summary>${escHtml(isVi ? f.qVi : f.qEn)}</summary>
+            <p>${escHtml(isVi ? f.aVi : f.aEn)}</p>
+          </details>`,
+        )
+        .join("")}
+      <div class="faq-cta-row">
+        <a class="btn" href="/contact/?service=Wedding%20day">${isVi ? "Nhận báo giá điểm đến" : "Request Travel & Date Quote"}</a>
+        <a class="btn light" href="/saigon-wedding-photographer/">${isVi ? "Chụp phóng sự cưới Sài Gòn" : "Saigon Wedding Photographer"}</a>
+        <a class="btn light" href="/blog/da-nang-beach-wedding-experience/">${isVi ? "Kinh nghiệm đám cưới biển Đà Nẵng" : "Da Nang Beach Wedding Guide"}</a>
+        <a class="btn light" href="/portfolio/videography/">${isVi ? "Xem Phim Cưới & SDE" : "Watch Wedding Films & SDE"}</a>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span class="eyebrow">${isVi ? "ĐỒNG HÀNH KHẮP VIỆT NAM" : "AVAILABLE NATIONWIDE & WORLDWIDE"}</span>
+      <h2>${isVi ? "Đà Nẵng, Phú Quốc, Hội An, Hồ Tràm hay Đà Lạt — hãy kể chúng tôi nghe." : "Planning your dream destination wedding in Vietnam?"}</h2>
+      <p>${
+        isVi
+          ? "Chia sẻ ngày cưới dự kiến, địa điểm resort và quy mô khách mời — SINX PHOTO sẽ phản hồi trong vòng 24 giờ kèm lịch trống và báo giá trọn gói minh bạch."
+          : "Send us your wedding dates, resort location, and guest count — we reply within 24 hours with availability and a transparent USD / VND quote."
+      }</p>
+      <div class="lp-cta-row" style="justify-content:center">
+        <a class="btn light" href="/contact/?service=Wedding%20day">${isVi ? "Gửi yêu cầu qua Form" : "Inquire via Form"}</a>
+        <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp ngay" : "Chat on WhatsApp"}</a>
+      </div>
+    </section>`;
+
+  bindInquiryButtons();
+  renderTestimonialsGrid("vn-dest-testimonials");
+}
+
+/* ==========================================================================
    Blog, Info, About, Services, FAQ, Contact, Follow
    ========================================================================== */
+
+const BLOG_HUB_CATALOG = {
+  wedding: {
+    path: "/saigon-wedding-photographer/",
+    en: "Saigon Wedding Photographer (Documentary & Tea Ceremony)",
+    vi: "Chụp Phóng Sự Cưới Sài Gòn & Lễ Gia Tiên",
+    descEn: "Full-day documentary wedding coverage across GEM Center, Chloe Gallery, The Myst, Rex Hotel & SDE films.",
+    descVi: "Phóng sự ngày cưới tự nhiên tại GEM Center, Chloe Gallery, The Myst, Rex Hotel kèm Combo Chụp + Quay & SDE.",
+  },
+  destination: {
+    path: "/vietnam-destination-wedding-photographer/",
+    en: "Vietnam Destination Wedding Photographer",
+    vi: "Chụp Phóng Sự Đám Cưới Điểm Đến Việt Nam",
+    descEn: "Beach resorts, elopements & multi-day celebrations in Da Nang, Hoi An, Phu Quoc, Ho Tram & Da Lat.",
+    descVi: "Đám cưới biển, resort & elopement tại Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm và Đà Lạt — báo phí di chuyển minh bạch.",
+  },
+  couple: {
+    path: "/ho-chi-minh-city-couple-photographer/",
+    en: "Ho Chi Minh City Couple & Engagement Photographer",
+    vi: "Chụp Ảnh Cặp Đôi & Đính Hôn TP.HCM (Sài Gòn)",
+    descEn: "Relaxed 2-hour Saigon routes, real couple galleries, indicative rates, and 48h sneak peeks.",
+    descVi: "4 lộ trình 2 giờ đẹp nhất Sài Gòn, album cặp đôi thực tế, gói chụp tham khảo và trả ảnh preview sau 48h.",
+  },
+  proposal: {
+    path: "/vietnam-surprise-proposal-photographer/",
+    en: "Vietnam Surprise Proposal Photographer",
+    vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam",
+    descEn: "100% undercover planning over WhatsApp, zero-flash evening mastery & post-Yes engagement walk.",
+    descVi: "Quy trình 4 bước giữ bí mật 100%, chụp tối không đánh flash và chụp đính hôn ngay sau khoảnh khắc đồng ý.",
+  },
+  aodai: {
+    path: "/ao-dai-photoshoot-saigon/",
+    en: "Ao Dai Photoshoot Saigon (Ho Chi Minh City)",
+    vi: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM)",
+    descEn: "Curated District 1–3 Ao Dai rental & hotel makeup referrals, 4 Indochine heritage routes & 35mm film.",
+    descVi: "Gợi ý tiệm thuê/may nhanh Áo Dài Q.1–Q.3, kết nối makeup tận khách sạn và 4 bối cảnh di sản Đông Dương.",
+  },
+};
+
+const BLOG_HUB_MAP = {
+  "how-to-plan-a-surprise-proposal-in-vietnam": ["proposal", "couple"],
+  "saigon-proposal-35mm-film-guide": ["proposal", "couple"],
+  "ho-chi-minh-city-couple-engagement-photoshoot": ["couple", "aodai"],
+  "saigon-morning": ["couple", "aodai"],
+  "ao-dai-saigon-guide": ["aodai", "couple"],
+  "vietnamese-tea-ceremony-guide": ["wedding", "aodai"],
+  "phong-su-cuoi-vs-truyen-thong": ["wedding", "destination"],
+  "black-and-white": ["wedding", "destination"],
+  "da-nang-beach-wedding-experience": ["destination", "wedding"],
+  "intimate-elopement": ["destination", "wedding"],
+};
 
 function renderBlogPage() {
   const posts = CFG.blogPosts || [];
@@ -6347,16 +6771,31 @@ function renderBlogPage() {
         }
       });
     }
+    const isVi = lang === "vi";
+    const hubKeys = BLOG_HUB_MAP[post.id] || ["wedding", "couple"];
+    const hubCardsHtml = hubKeys
+      .map((k) => BLOG_HUB_CATALOG[k])
+      .filter(Boolean)
+      .map(
+        (h) => `<article class="lp-fit-card">
+          <span class="eyebrow">${isVi ? "DỊCH VỤ LIÊN QUAN" : "RELATED SERVICE GUIDE"}</span>
+          <h3 style="margin-top:8px"><a href="${escHtml(h.path)}" style="text-decoration:none;color:inherit">${escHtml(isVi ? h.vi : h.en)}</a></h3>
+          <p class="muted" style="margin-bottom:14px">${escHtml(isVi ? h.descVi : h.descEn)}</p>
+          <a class="btn light" href="${escHtml(h.path)}">${isVi ? "Xem hướng dẫn & gói chụp →" : "Explore guide & rates →"}</a>
+        </article>`,
+      )
+      .join("");
     $("main").innerHTML = `
       <section class="section">
         <article class="blog-article">
-          <button type="button" class="blog-back" id="blog-back">${lang === "vi" ? "← Quay lại Cẩm nang" : "← Back to Journal"}</button>
+          <button type="button" class="blog-back" id="blog-back">${isVi ? "← Quay lại Cẩm nang" : "← Back to Journal"}</button>
           <span class="eyebrow" style="display:block">${escHtml(post.date)}</span>
           <h1>${escHtml(post[lang])}</h1>
           ${pictureMarkup(post.img, post[lang], { sizes: "(max-width:900px) 100vw, 820px", mono: Boolean(post.mono) })}
           <div class="rich-copy">${bodyHtml}</div>
-          <div style="margin-top:34px">
-            <a class="btn light" href="/contact/">${lang === "vi" ? "Kể tôi nghe câu chuyện của bạn" : "Tell me your story"}</a>
+          <div class="lp-fit-grid" style="margin-top:34px">${hubCardsHtml}</div>
+          <div style="margin-top:26px">
+            <a class="btn" href="/contact/">${isVi ? "Kể tôi nghe câu chuyện của bạn" : "Tell me your story"}</a>
           </div>
         </article>
       </section>`;
@@ -6422,42 +6861,48 @@ function renderInfoPage() {
         </article>
         <article class="service">
           <span class="eyebrow">03</span>
+          <h3 data-en="Vietnam Destination Weddings" data-vi="Đám Cưới Điểm Đến Việt Nam">Vietnam Destination Weddings</h3>
+          <p data-en="Beach resort weddings &amp; highland elopements across Da Nang, Hoi An, Phu Quoc, Ho Tram &amp; Da Lat — early scouting, at-cost travel &amp; 48h previews." data-vi="Chụp &amp; quay phóng sự đám cưới biển, resort &amp; elopement tại Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm, Đà Lạt — khảo sát sớm, báo phí minh bạch.">Beach resort weddings &amp; highland elopements across Da Nang, Hoi An, Phu Quoc, Ho Tram &amp; Da Lat — early scouting, at-cost travel &amp; 48h previews.</p>
+          <a class="btn light" href="/vietnam-destination-wedding-photographer/" data-en="Explore Destination Weddings" data-vi="Xem đám cưới điểm đến">Explore Destination Weddings</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">04</span>
           <h3 data-en="Ho Chi Minh City Couple Photographer" data-vi="Chụp Ảnh Cặp Đôi TP.HCM">Ho Chi Minh City Couple Photographer</h3>
           <p data-en="Dedicated guide for Saigon couple, engagement, honeymoon, surprise proposal &amp; Ao Dai shoots — 2-hour routes, real galleries, and FAQ." data-vi="Trang chuyên biệt cho chụp cặp đôi, đính hôn, trăng mật, cầu hôn &amp; Áo Dài tại Sài Gòn — lộ trình 2 giờ, album thật và hỏi đáp.">Dedicated guide for Saigon couple, engagement, honeymoon, surprise proposal &amp; Ao Dai shoots — 2-hour routes, real galleries, and FAQ.</p>
           <a class="btn light" href="/ho-chi-minh-city-couple-photographer/" data-en="Explore Saigon Couple Guide" data-vi="Xem chi tiết">Explore Saigon Couple Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">04</span>
+          <span class="eyebrow">05</span>
           <h3 data-en="Vietnam Surprise Proposal Photographer" data-vi="Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam">Vietnam Surprise Proposal Photographer</h3>
           <p data-en="Discreet undercover proposal photography in Saigon, Da Nang, Hoi An, Phu Quoc &amp; Da Lat — secret planning playbook, zero-flash coverage, and FAQ." data-vi="Dịch vụ chụp ảnh cầu hôn bất ngờ, ẩn mình kín đáo tại Sài Gòn, Đà Nẵng, Hội An, Phú Quốc &amp; Đà Lạt — quy trình 4 bước bí mật, chụp tối không flash.">Discreet undercover proposal photography in Saigon, Da Nang, Hoi An, Phu Quoc &amp; Da Lat — secret planning playbook, zero-flash coverage, and FAQ.</p>
           <a class="btn light" href="/vietnam-surprise-proposal-photographer/" data-en="Plan a Surprise Proposal" data-vi="Xem hướng dẫn cầu hôn">Plan a Surprise Proposal</a>
         </article>
         <article class="service">
-          <span class="eyebrow">05</span>
+          <span class="eyebrow">06</span>
           <h3 data-en="Ao Dai Photoshoot Saigon" data-vi="Chụp Ảnh Áo Dài Sài Gòn">Ao Dai Photoshoot Saigon</h3>
           <p data-en="Editorial, unposed Ao Dai photography in Ho Chi Minh City — trusted rental &amp; makeup referrals, 4 Indochine heritage routes, and 48h sneak peeks." data-vi="Chụp ảnh Áo Dài tự nhiên, tinh tế tại TP.HCM — gợi ý tiệm thuê Áo Dài &amp; makeup, 4 cung đường di sản Đông Dương và ảnh preview 48h.">Editorial, unposed Ao Dai photography in Ho Chi Minh City — trusted rental &amp; makeup referrals, 4 Indochine heritage routes, and 48h sneak peeks.</p>
           <a class="btn light" href="/ao-dai-photoshoot-saigon/" data-en="Explore Ao Dai Guide" data-vi="Xem hướng dẫn Áo Dài">Explore Ao Dai Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">06</span>
+          <span class="eyebrow">07</span>
           <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
           <p data-en="Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days." data-vi="Các gói chụp couple, pre-wedding, elopement và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days.</p>
           <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
         </article>
         <article class="service">
-          <span class="eyebrow">07</span>
+          <span class="eyebrow">08</span>
           <h3 data-en="International Couples" data-vi="Khách quốc tế">International Couples</h3>
           <p data-en="Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking." data-vi="Hướng dẫn chi tiết dành cho các cặp đôi từ nước ngoài về Việt Nam chụp ảnh.">Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking.</p>
           <a class="btn light" href="/international/" data-en="Open Guide" data-vi="Xem cẩm nang">Open Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">08</span>
+          <span class="eyebrow">09</span>
           <h3 data-en="FAQ" data-vi="Câu hỏi thường gặp">FAQ</h3>
           <p data-en="Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery." data-vi="Giải đáp chi tiết về phóng sự cưới, quay phim &amp; SDE, báo giá minh bạch, phương án trời mưa và thời gian trả ảnh.">Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery.</p>
           <a class="btn light" href="/faq/" data-en="Read FAQ" data-vi="Xem câu hỏi thường gặp">Read FAQ</a>
         </article>
         <article class="service">
-          <span class="eyebrow">09</span>
+          <span class="eyebrow">10</span>
           <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
           <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
           <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
@@ -7188,7 +7633,8 @@ function updateActiveNav() {
         p === "/ho-chi-minh-city-couple-photographer/" ||
         p === "/vietnam-surprise-proposal-photographer/" ||
         p === "/ao-dai-photoshoot-saigon/" ||
-        p === "/saigon-wedding-photographer/");
+        p === "/saigon-wedding-photographer/" ||
+        p === "/vietnam-destination-wedding-photographer/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -7237,6 +7683,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
   else if (p === "/ao-dai-photoshoot-saigon/") renderAoDaiSaigonPage();
   else if (p === "/saigon-wedding-photographer/") renderSaigonWeddingPage();
+  else if (p === "/vietnam-destination-wedding-photographer/") renderVietnamDestinationWeddingPage();
   else if (p === "/blog/") renderBlogPage();
   else if (p === "/info/") renderInfoPage();
   else if (p === "/about-us/") renderAboutPage();
@@ -7313,6 +7760,7 @@ function renderLanguageContent() {
   if (currentRoute.pathname === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
   if (currentRoute.pathname === "/ao-dai-photoshoot-saigon/") renderAoDaiSaigonPage();
   if (currentRoute.pathname === "/saigon-wedding-photographer/") renderSaigonWeddingPage();
+  if (currentRoute.pathname === "/vietnam-destination-wedding-photographer/") renderVietnamDestinationWeddingPage();
   if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();
   if (activeStorySlug && currentRoute.pathname === "/portfolio/story/") renderStoryPage();
   if ($("gallery") && $("gallery").open) showGallery();
@@ -7786,6 +8234,7 @@ document.addEventListener("keydown", (e) => {
 // Search Engine
 const searchPages = [
   { en: "Saigon Wedding Photographer (Documentary & Tea Ceremony)", vi: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Lễ Gia Tiên", path: "/saigon-wedding-photographer/", terms: "saigon wedding photographer ho chi minh city documentary wedding tea ceremony le gia tien gem center chloe gallery the myst rex hotel white palace sde photo video chụp phóng sự cưới sài gòn tp hcm lễ gia tiên tiệc cưới" },
+  { en: "Vietnam Destination Wedding Photographer (Da Nang, Phu Quoc, Da Lat)", vi: "Chụp Phóng Sự Đám Cưới Điểm Đến Việt Nam (Đà Nẵng, Phú Quốc, Đà Lạt)", path: "/vietnam-destination-wedding-photographer/", terms: "vietnam destination wedding photographer da nang beach wedding phu quoc hoi an ho tram da lat elopement intercontinental melia resort chụp đám cưới biển đà nẵng phú quốc hội an hồ tràm đà lạt" },
   { en: "Ho Chi Minh City Couple & Engagement Photographer", vi: "Chụp Ảnh Cặp Đôi & Đính Hôn TP.HCM (Sài Gòn)", path: "/ho-chi-minh-city-couple-photographer/", terms: "ho chi minh city couple photographer saigon engagement photoshoot honeymoon vacation ao dai surprise proposal routes chụp ảnh cặp đôi sài gòn đính hôn" },
   { en: "Vietnam Surprise Proposal Photographer", vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam", path: "/vietnam-surprise-proposal-photographer/", terms: "vietnam surprise proposal photographer secret undercover proposal saigon ho chi minh city da nang hoi an phu quoc da lat rooftop beach chụp ảnh cầu hôn bất ngờ kín đáo sài gòn đà nẵng phú quốc" },
   { en: "Ao Dai Photoshoot Saigon (Ho Chi Minh City)", vi: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM)", path: "/ao-dai-photoshoot-saigon/", terms: "ao dai photoshoot saigon ho chi minh city traditional vietnamese dress rental makeup fine arts museum heritage couple portrait chụp ảnh áo dài sài gòn tp hcm thuê áo dài bảo tàng mỹ thuật" },

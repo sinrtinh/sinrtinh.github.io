@@ -712,6 +712,99 @@ const saigonWeddingStoriesListHtmlVi = saigonWeddingStorySlugs
   .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
   .join("");
 
+const vnDestWeddingFaqItems = [
+  {
+    qEn: "How much does a Vietnam destination wedding photographer cost, and how do travel fees work?",
+    aEn: "Our destination full-day wedding photography across Vietnam starts from $1,000 USD (20,000,000 VND) and intimate destination elopements start from $750 USD (18,000,000 VND). For locations outside Ho Chi Minh City (Da Nang, Hoi An, Phu Quoc, Ho Tram, Da Lat), travel and accommodation are quoted transparently upfront at cost — zero surprise markups or hidden fees. Indicative starting prices; final quotes depend on concept, dates, and location.",
+    qVi: "Chi phí chụp phóng sự đám cưới điểm đến (Destination Wedding) tại Việt Nam và phụ phí di chuyển tính như thế nào?",
+    aVi: "Gói chụp phóng sự ngày cưới điểm đến khởi điểm từ 20.000.000đ ($1.000 USD) và tiệc cưới thân mật / elopement từ 18.000.000đ ($750 USD). Với các địa điểm ngoài TP.HCM (Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm, Đà Lạt), chi phí vé máy bay và lưu trú của ekip được báo rõ ngay từ đầu theo chi phí thực tế — tuyệt đối không phí ẩn. Mức giá khởi điểm mang tính tham khảo và tùy concept, ngày cưới, địa điểm.",
+  },
+  {
+    qEn: "Which Vietnam destination wedding venues and resorts have you photographed?",
+    aEn: "We regularly photograph coastal and highland celebrations across Vietnam — including InterContinental Danang Sun Peninsula Resort, Meliá Ho Tram Beach Resort, The Grand Ho Tram, Hoi An riverside resorts, Phu Quoc beachfront villas, Da Lat pine-forest estates, and dramatic Central Highlands waterfall elopements in Dak Nong.",
+    qVi: "SINX PHOTO đã chụp thực tế tại những resort và điểm đến cưới nào khắp Việt Nam?",
+    aVi: "Ekip thường xuyên đồng hành tại các resort biển và cao nguyên hàng đầu Việt Nam như InterContinental Đà Nẵng Sun Peninsula, Meliá Hồ Tràm, The Grand Hồ Tràm, các khu nghỉ dưỡng ven sông Hội An, biệt thự biển Phú Quốc, đồi thông Đà Lạt và elopement giữa thiên nhiên Đắk Nông.",
+  },
+  {
+    qEn: "When is the best season for a destination beach or highland wedding in Vietnam?",
+    aEn: "Because Vietnam spans three distinct climates, there is always a great window: Da Nang & Hoi An shine brightest from February through August (calm turquoise sea and dry skies); Phu Quoc, Ho Tram & Southern beaches are ideal from November through April; and Da Lat offers crisp, romantic highland weather from November through May.",
+    qVi: "Mùa nào đẹp nhất để tổ chức đám cưới biển hoặc cao nguyên tại Việt Nam?",
+    aVi: "Việt Nam có 3 vùng khí hậu nên quanh năm đều có mùa đẹp: Đà Nẵng & Hội An nắng trong biển lặng nhất từ tháng 2 đến tháng 8; Phú Quốc, Hồ Tràm & biển phía Nam lý tưởng từ tháng 11 đến tháng 4; còn Đà Lạt se lạnh, ít mưa đẹp nhất từ tháng 11 đến tháng 5.",
+  },
+  {
+    qEn: "Do you cover multi-day destination weddings (Welcome Dinner, Tea Ceremony, Sangeet/Mehndi & Beach Reception)?",
+    aEn: "Yes! Many of our overseas and cross-cultural couples host 2–3 day celebrations — combining a welcome sunset cocktail, Vietnamese Tea Ceremony (Lễ Gia Tiên) or Indian ceremonies, beach vows, and farewell brunch. We tailor seamless multi-day Photo + Documentary Film coverage so every chapter feels cohesive.",
+    qVi: "Ekip có nhận chụp đám cưới điểm đến kéo dài 2–3 ngày (Welcome Dinner, Lễ Gia Tiên & Tiệc biển) không?",
+    aVi: "Có! Phần lớn các cặp đôi quốc tế và Việt kiều tổ chức lịch trình 2–3 ngày kết hợp tiệc chào đón hoàng hôn, Lễ Gia Tiên (hoặc nghi thức đa văn hóa), lễ thề nguyện bên biển và tiệc tối. Ekip thiết kế lịch trình Chụp + Quay xuyên suốt để toàn bộ câu chuyện liền mạch và giàu cảm xúc.",
+  },
+  {
+    qEn: "Can you bring a unified Photo + Documentary Film team (plus Same Day Edit / SDE) to Da Nang, Phu Quoc, or Da Lat?",
+    aEn: "Yes. Traveling together as one unified Saigon-based Photo + Film team guarantees cohesive color grading, crisp wireless audio for ocean-breeze vows and speeches, and optional Same Day Edit (SDE) highlight films screened right at your resort reception.",
+    qVi: "Ekip có hỗ trợ mang trọn gói Combo Chụp + Quay Phim Phóng Sự & SDE ra Đà Nẵng, Phú Quốc hay Đà Lạt không?",
+    aVi: "Có. Di chuyển đồng bộ cùng một ekip Chụp + Quay từ Sài Gòn giúp đồng nhất tuyệt đối màu sắc, thu âm không dây trong trẻo lời thề nguyện giữa gió biển và có thể dựng nhanh phim SDE chiếu ngay tối tiệc tại resort.",
+  },
+  {
+    qEn: "How early do you arrive at the destination, and how do you handle sudden beach weather?",
+    aEn: "For flights to Da Nang, Phu Quoc, or Da Lat, our team arrives at least 1 day early to scout the resort's exact sunset angle, wind direction, and indoor/covered rain backup spaces alongside your wedding planner — zero flight-delay risk on your wedding morning.",
+    qVi: "Ekip có mặt trước ngày cưới bao lâu và xử lý thế nào nếu trời biển bất chợt đổi thời tiết?",
+    aVi: "Với các điểm đến cần bay như Đà Nẵng, Phú Quốc hay Đà Lạt, ekip luôn có mặt trước ít nhất 1 ngày để khảo sát trực tiếp góc hoàng hôn, hướng gió và không gian dự phòng có mái che cùng wedding planner — đảm bảo an toàn tuyệt đối, không lo rủi ro trễ chuyến bay.",
+  },
+  {
+    qEn: "How do you back up files on the road and how fast will we receive our destination wedding gallery?",
+    aEn: "Every camera records simultaneously to dual memory cards, and we carry rugged travel SSDs to create 3-layer backups before leaving your resort. You receive 30–50 hand-edited preview highlights within 48 hours so your guests can relive the weekend while still traveling, followed by your complete gallery in 3–4 weeks.",
+    qVi: "Khi đi chụp xa ở tỉnh/đảo, ekip bảo vệ dữ liệu thế nào và bao lâu nhận ảnh?",
+    aVi: "Mọi máy đều ghi song song 2 thẻ nhớ và ekip mang theo ổ cứng SSD chuyên dụng để sao lưu 3 lớp ngay tại resort trước khi bay về. Hai bạn nhận 30–50 ảnh preview chỉnh kỹ trong vòng 48 giờ khi khách mời vẫn còn đang tận hưởng kỳ nghỉ, và nhận trọn bộ ảnh sau 3–4 tuần.",
+  },
+];
+
+const vnDestWeddingFaqSchemaEn = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: vnDestWeddingFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qEn,
+    acceptedAnswer: { "@type": "Answer", text: f.aEn },
+  })),
+};
+
+const vnDestWeddingFaqSchemaVi = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "vi",
+  mainEntity: vnDestWeddingFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qVi,
+    acceptedAnswer: { "@type": "Answer", text: f.aVi },
+  })),
+};
+
+const vnDestWeddingFaqHtmlEn = vnDestWeddingFaqItems
+  .map((f) => `<article><h3>${esc(f.qEn)}</h3><p>${esc(f.aEn)}</p></article>`)
+  .join("");
+const vnDestWeddingFaqHtmlVi = vnDestWeddingFaqItems
+  .map((f) => `<article><h3>${esc(f.qVi)}</h3><p>${esc(f.aVi)}</p></article>`)
+  .join("");
+
+const vnDestWeddingStorySlugs = [
+  "jack-jenna-danang",
+  "david-thao-ho-tram",
+  "irfan-atikah-danang-hoian",
+  "binh-ha-dalat",
+  "huy-diu-dak-nong",
+  "edward-vicky-ho-tram",
+];
+const vnDestWeddingStoriesListHtmlEn = vnDestWeddingStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/portfolio/${esc(s.slug)}/">${esc(s.en)}</a> — ${esc(s.de || "")}</li>`)
+  .join("");
+const vnDestWeddingStoriesListHtmlVi = vnDestWeddingStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
+  .join("");
+
 const routeSeoVi = {
   "/": {
     title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
@@ -719,7 +812,7 @@ const routeSeoVi = {
       "SINX PHOTO — Chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn (TP.HCM)</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn (TP.HCM)</a> · <a href="/vi/vietnam-destination-wedding-photographer/">Chụp phóng sự cưới điểm đến Việt Nam</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a></p></section>`,
   },
   "/ho-chi-minh-city-couple-photographer/": {
     title: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
@@ -754,8 +847,17 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh & quay phim phóng sự cưới tự nhiên tại Sài Gòn (TP.HCM): Lễ Gia Tiên, tiệc thân mật, sảnh lớn (GEM Center, Chloe Gallery, The Myst) & SDE.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Phóng Sự Cưới Sài Gòn</span></nav><h1>Chụp &amp; Quay Phóng Sự Cưới Sài Gòn (TP.HCM) — Lễ Gia Tiên, Tiệc Thân Mật &amp; Sảnh Tiệc</h1><p>SINX PHOTO đồng hành lưu giữ trọn vẹn ngày trọng đại của hai bạn tại TP.HCM bằng ngôn ngữ phóng sự cưới tự nhiên, chân thật và không sắp đặt — từ những phút giây lắng đọng trong Lễ Gia Tiên sáng sớm, nghi thức trao nhẫn ngoài trời đến không khí bùng nổ của tiệc tối. Ekip song ngữ Anh – Việt, hỗ trợ combo Chụp + Quay đồng bộ &amp; dựng nhanh SDE chiếu tiệc, sao lưu 3 lớp và gửi ảnh preview trong 48 giờ.</p><h2>Các Bộ Ảnh Phóng Sự Cưới Thực Tế Tại TP.HCM</h2><ul>${saigonWeddingStoriesListHtmlVi}</ul><h2>4 Phong Cách &amp; Không Gian Cưới Tiêu Biểu Tại Sài Gòn</h2><ul><li><strong>Lễ Gia Tiên Truyền Thống &amp; Đa Văn Hóa:</strong> Bắt trọn từng nghi thức dâng hương, rót trà, trao sính lễ và giọt nước mắt của ba mẹ hai họ.</li><li><strong>Sảnh Tiệc Sang Trọng (GEM Center, White Palace, Rex Hotel, Asiana Plaza):</strong> Làm chủ ánh sáng sân khấu phức tạp, ghi lại trọn vẹn bài phát biểu và tương tác khách mời.</li><li><strong>Tiệc Cưới Thân Mật Boutique (The Myst Đồng Khởi, Park Hyatt, Villa Sông):</strong> Tinh tế, gần gũi, tôn trọng không gian riêng tư của những bữa tiệc 30–100 khách.</li><li><strong>Tiệc Cưới Sân Vườn &amp; Ven Sông (Chloe Gallery, SOFÉ Coffee, Thảo Điền):</strong> Ánh nắng hoàng hôn mềm mại, lời thề nguyện ngoài trời và điệu nhảy dưới ánh đèn dây.</li></ul><h2>Gói Chụp Phóng Sự Cưới Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Phóng Sự Ngày Cưới Trọn Ngày:</strong> Từ 20.000.000đ ($1.000 USD) · Lễ Gia Tiên + Chuẩn bị + Tiệc tối · 2 máy ghi song song 2 thẻ nhớ · preview 48 giờ. <strong>Gói Tiệc Cưới Thân Mật / Elopement:</strong> Từ 18.000.000đ ($750 USD). Tùy chọn <strong>Combo Chụp + Quay Phóng Sự &amp; SDE chiếu tiệc</strong>.</p><h2>Câu Hỏi Thường Gặp Khi Đặt Chụp Phóng Sự Cưới Tại Sài Gòn</h2>${saigonWeddingFaqHtmlVi}<p><a href="/vi/contact/?service=Wedding%20day">Kiểm tra lịch trống &amp; nhận báo giá ngày cưới</a> · <a href="/vi/portfolio/videography/">Xem phim phóng sự cưới &amp; SDE</a> · <a href="/vi/blog/vietnamese-tea-ceremony-guide/">Cẩm nang trình tự Lễ Gia Tiên</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Phóng Sự Cưới Sài Gòn</span></nav><h1>Chụp &amp; Quay Phóng Sự Cưới Sài Gòn (TP.HCM) — Lễ Gia Tiên, Tiệc Thân Mật &amp; Sảnh Tiệc</h1><p>SINX PHOTO đồng hành lưu giữ trọn vẹn ngày trọng đại của hai bạn tại TP.HCM bằng ngôn ngữ phóng sự cưới tự nhiên, chân thật và không sắp đặt — từ những phút giây lắng đọng trong Lễ Gia Tiên sáng sớm, nghi thức trao nhẫn ngoài trời đến không khí bùng nổ của tiệc tối. Ekip song ngữ Anh – Việt, hỗ trợ combo Chụp + Quay đồng bộ &amp; dựng nhanh SDE chiếu tiệc, sao lưu 3 lớp và gửi ảnh preview trong 48 giờ.</p><h2>Các Bộ Ảnh Phóng Sự Cưới Thực Tế Tại TP.HCM</h2><ul>${saigonWeddingStoriesListHtmlVi}</ul><h2>4 Phong Cách &amp; Không Gian Cưới Tiêu Biểu Tại Sài Gòn</h2><ul><li><strong>Lễ Gia Tiên Truyền Thống &amp; Đa Văn Hóa:</strong> Bắt trọn từng nghi thức dâng hương, rót trà, trao sính lễ và giọt nước mắt của ba mẹ hai họ.</li><li><strong>Sảnh Tiệc Sang Trọng (GEM Center, White Palace, Rex Hotel, Asiana Plaza):</strong> Làm chủ ánh sáng sân khấu phức tạp, ghi lại trọn vẹn bài phát biểu và tương tác khách mời.</li><li><strong>Tiệc Cưới Thân Mật Boutique (The Myst Đồng Khởi, Park Hyatt, Villa Sông):</strong> Tinh tế, gần gũi, tôn trọng không gian riêng tư của những bữa tiệc 30–100 khách.</li><li><strong>Tiệc Cưới Sân Vườn &amp; Ven Sông (Chloe Gallery, SOFÉ Coffee, Thảo Điền):</strong> Ánh nắng hoàng hôn mềm mại, lời thề nguyện ngoài trời và điệu nhảy dưới ánh đèn dây.</li></ul><h2>Gói Chụp Phóng Sự Cưới Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Phóng Sự Ngày Cưới Trọn Ngày:</strong> Từ 20.000.000đ ($1.000 USD) · Lễ Gia Tiên + Chuẩn bị + Tiệc tối · 2 máy ghi song song 2 thẻ nhớ · preview 48 giờ. <strong>Gói Tiệc Cưới Thân Mật / Elopement:</strong> Từ 18.000.000đ ($750 USD). Tùy chọn <strong>Combo Chụp + Quay Phóng Sự &amp; SDE chiếu tiệc</strong>.</p><h2>Câu Hỏi Thường Gặp Khi Đặt Chụp Phóng Sự Cưới Tại Sài Gòn</h2>${saigonWeddingFaqHtmlVi}<p><a href="/vi/contact/?service=Wedding%20day">Kiểm tra lịch trống &amp; nhận báo giá ngày cưới</a> · <a href="/vi/vietnam-destination-wedding-photographer/">Đám cưới điểm đến Đà Nẵng, Phú Quốc, Đà Lạt</a> · <a href="/vi/portfolio/videography/">Xem phim phóng sự cưới &amp; SDE</a></p></section>`,
     faqJsonLd: saigonWeddingFaqSchemaVi,
+  },
+  "/vietnam-destination-wedding-photographer/": {
+    title: "Chụp Phóng Sự Đám Cưới Điểm Đến Việt Nam (Đà Nẵng, Phú Quốc, Đà Lạt) | SINX PHOTO",
+    desc: trimMetaDesc(
+      "Chụp ảnh & quay phim phóng sự đám cưới biển, resort & elopement tại Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm & Đà Lạt. Báo phí di chuyển minh bạch, preview sau 48h.",
+      158
+    ),
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Đám Cưới Điểm Đến Việt Nam</span></nav><h1>Chụp &amp; Quay Phóng Sự Đám Cưới Điểm Đến Việt Nam (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt)</h1><p>Tổ chức đám cưới biển hoặc tiệc cưới cuối tuần tại InterContinental Đà Nẵng, Meliá Hồ Tràm, biệt thự biển Phú Quốc, phố cổ Hội An hay rừng thông Đà Lạt? SINX PHOTO đồng hành song ngữ Anh – Việt với ekip Chụp + Quay phóng sự đồng bộ, luôn đến trước 1 ngày khảo sát ánh sáng, báo chi phí di chuyển minh bạch không phí ẩn và giao ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Đám Cưới Biển &amp; Elopement Thực Tế Khắp Việt Nam</h2><ul>${vnDestWeddingStoriesListHtmlVi}</ul><h2>4 Điểm Đến Đám Cưới &amp; Elopement Đẹp Nhất Việt Nam</h2><ul><li><strong>Đà Nẵng &amp; Hội An (Tháng 2 – Tháng 8):</strong> InterContinental Sun Peninsula, bãi biển bán đảo Sơn Trà và resort ven sông Hội An thanh bình.</li><li><strong>Hồ Tràm &amp; Phú Quốc (Tháng 11 – Tháng 4):</strong> Meliá Hồ Tràm, The Grand Hồ Tràm và bãi biển hoàng hôn hướng Tây riêng tư tại Phú Quốc.</li><li><strong>Đà Lạt &amp; Tây Nguyên (Tháng 11 – Tháng 5):</strong> Đồi thông sương sớm, biệt thự cao nguyên và elopement thác nước Đắk Nông đậm chất điện ảnh.</li><li><strong>Hành trình 2–3 ngày trọn vẹn:</strong> Tiệc chào đón hoàng hôn (Welcome Dinner), Lễ Gia Tiên, lễ thề nguyện bên biển &amp; tiệc tối dưới bầu trời sao.</li></ul><h2>Gói Chụp Đám Cưới Điểm Đến Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Phóng Sự Ngày Cưới Điểm Đến:</strong> Từ 20.000.000đ ($1.000 USD) · <strong>Gói Elopement / Tiệc Thân Mật:</strong> Từ 18.000.000đ ($750 USD) · Tùy chọn <strong>Combo Chụp + Quay Phim &amp; SDE chiếu tiệc</strong> và lịch trình 2–3 ngày.</p><h2>Câu Hỏi Thường Gặp Về Đám Cưới Điểm Đến Tại Việt Nam</h2>${vnDestWeddingFaqHtmlVi}<p><a href="/vi/contact/?service=Wedding%20day">Nhận tư vấn &amp; báo giá đám cưới điểm đến</a> · <a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn</a> · <a href="/vi/blog/da-nang-beach-wedding-experience/">Kinh nghiệm tổ chức đám cưới biển Đà Nẵng</a></p></section>`,
+    faqJsonLd: vnDestWeddingFaqSchemaVi,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -886,7 +988,7 @@ const routeStaticMain = {
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/saigon-wedding-photographer/">Saigon Wedding Photographer</a> · <a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/saigon-wedding-photographer/">Saigon Wedding Photographer</a> · <a href="/vietnam-destination-wedding-photographer/">Vietnam Destination Wedding Photographer</a> · <a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
       </section>`,
 
   "ho-chi-minh-city-couple-photographer/index.html": `
@@ -1049,12 +1151,54 @@ const routeStaticMain = {
         ${saigonWeddingFaqHtmlEn}
         <h2>Related Saigon Wedding Guides</h2>
         <ul>
+          <li><a href="/vietnam-destination-wedding-photographer/">Vietnam Destination Wedding Photographer (Da Nang, Phu Quoc, Hoi An &amp; Da Lat)</a></li>
           <li><a href="/blog/vietnamese-tea-ceremony-guide/">Vietnamese Tea Ceremony (Lễ Gia Tiên) Guide for Couples &amp; Viet Kieu</a></li>
           <li><a href="/blog/phong-su-cuoi-vs-truyen-thong/">Documentary Wedding Photography vs. Traditional Photography in Vietnam</a></li>
           <li><a href="/portfolio/videography/">Documentary Wedding Films &amp; Same Day Edit (SDE)</a></li>
-          <li><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple &amp; Engagement Photographer</a></li>
         </ul>
         <p><a href="/contact/?service=Wedding%20day">Check Availability for Your Wedding Date</a> · <a href="/portfolio/photography/?category=wedding">View All Wedding Day Galleries</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
+      </section>`,
+
+  "vietnam-destination-wedding-photographer/index.html": `
+      <section class="section">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Vietnam Destination Wedding Photographer</span></nav>
+        <span class="eyebrow">VIETNAM DESTINATION WEDDINGS · DA NANG, HOI AN, PHU QUOC, HO TRAM &amp; DA LAT</span>
+        <h1>Vietnam Destination Wedding Photographer — Beach Resorts, Elopements &amp; Multi-Day Stories</h1>
+        <p>Planning a destination beach wedding or multi-day resort celebration in Vietnam? Based in Ho Chi Minh City and traveling nationwide, SINX PHOTO photographs luxury resort weddings and adventurous elopements at InterContinental Da Nang, Meliá Ho Tram, Phu Quoc sunset beaches, Hoi An riverside estates, Da Lat pine forests, and Central Highlands waterfalls — with unified Photo + Documentary Film &amp; SDE, transparent travel logistics, early scouting, and 48-hour preview highlights.</p>
+        <h2>Real Vietnam Destination Weddings &amp; Elopements</h2>
+        <ul>
+          ${vnDestWeddingStoriesListHtmlEn}
+        </ul>
+        <h2>4 Premier Destination Wedding Regions in Vietnam</h2>
+        <ul>
+          <li><strong>Da Nang &amp; Hoi An (Best Feb – Aug):</strong> InterContinental Danang Sun Peninsula, private oceanfront resorts, Son Tra cliffs, and lantern-lit riverside dinners.</li>
+          <li><strong>Ho Tram &amp; Phu Quoc (Best Nov – Apr):</strong> Meliá Ho Tram, The Grand Ho Tram, and west-facing Phu Quoc sunset beaches ideal for barefoot vows and ocean-breeze receptions.</li>
+          <li><strong>Da Lat &amp; Central Highlands (Best Nov – May):</strong> Cool pine-forest estates, misty lakefront vows, and cinematic waterfall elopements in Dak Nong.</li>
+          <li><strong>Multi-Day Celebrations (2–3 Days):</strong> Seamless documentary coverage across Welcome Dinners, Vietnamese Tea Ceremonies or Indian ceremonies, beach vows, and farewell brunches.</li>
+        </ul>
+        <h2>Stress-Free Destination Wedding Logistics</h2>
+        <ol>
+          <li><strong>Early Arrival &amp; Venue Scouting:</strong> We arrive at least 1 day early to walk the resort with your planner, test sunset angles, and confirm covered rain backup spaces.</li>
+          <li><strong>Transparent At-Cost Travel Quotes:</strong> Clear upfront USD / VND pricing with exact flight and hotel costs listed — zero hidden destination surcharges.</li>
+          <li><strong>Unified Photo + Documentary Film &amp; SDE:</strong> Cohesive color, wind-clean vow audio, and optional Same Day Edit (SDE) screened right at your resort dinner.</li>
+          <li><strong>On-the-Road 3-Layer Backup &amp; 48h Previews:</strong> Dual-card recording + travel SSD redundancy on-site, plus 30–50 sneak peeks in 48 hours while guests are still celebrating.</li>
+        </ol>
+        <h2>Indicative Starting Destination Wedding Packages</h2>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        <ul>
+          <li><strong>Destination Full Wedding Day (From $1,000 / 20,000,000 VND + travel at cost):</strong> Complete documentary coverage across Da Nang, Hoi An, Phu Quoc, Ho Tram, or Da Lat with 48-hour previews.</li>
+          <li><strong>Destination Elopement &amp; Intimate Celebration (From $750 / 18,000,000 VND + travel at cost):</strong> Coastal or highland vows for 2–50 guests, with optional 2–3 day coverage, 35mm analog film, and unified Photo + Film.</li>
+        </ul>
+        <h2>Vietnam Destination Wedding FAQ</h2>
+        ${vnDestWeddingFaqHtmlEn}
+        <h2>Related Vietnam Wedding Guides</h2>
+        <ul>
+          <li><a href="/blog/da-nang-beach-wedding-experience/">Da Nang Beach Wedding Photography Experience &amp; Planning Guide</a></li>
+          <li><a href="/blog/intimate-elopement/">Intimate Elopement Photography in Vietnam</a></li>
+          <li><a href="/saigon-wedding-photographer/">Saigon (Ho Chi Minh City) Documentary Wedding Photographer</a></li>
+          <li><a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a></li>
+        </ul>
+        <p><a href="/contact/?service=Wedding%20day">Check Destination Availability &amp; Travel Quote</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -1276,6 +1420,7 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
     "vietnam-surprise-proposal-photographer/index.html": vnProposalFaqSchemaEn,
     "ao-dai-photoshoot-saigon/index.html": aoDaiFaqSchemaEn,
     "saigon-wedding-photographer/index.html": saigonWeddingFaqSchemaEn,
+    "vietnam-destination-wedding-photographer/index.html": vnDestWeddingFaqSchemaEn,
   };
   if (faqSchemaMap[relPath]) {
     const schemaObj = faqSchemaMap[relPath];
@@ -1300,10 +1445,11 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
 const today = new Date().toISOString().slice(0, 10);
 const staticRoutes = [
   "https://sinxphoto.com/",
+  "https://sinxphoto.com/saigon-wedding-photographer/",
+  "https://sinxphoto.com/vietnam-destination-wedding-photographer/",
   "https://sinxphoto.com/ho-chi-minh-city-couple-photographer/",
   "https://sinxphoto.com/vietnam-surprise-proposal-photographer/",
   "https://sinxphoto.com/ao-dai-photoshoot-saigon/",
-  "https://sinxphoto.com/saigon-wedding-photographer/",
   "https://sinxphoto.com/portfolio/",
   "https://sinxphoto.com/portfolio/photography/",
   "https://sinxphoto.com/portfolio/videography/",
@@ -1341,8 +1487,52 @@ const heroSitemapImages = (C.featuredPhotos || [])
   })
   .filter(Boolean);
 
+const landingPageSitemapImages = {
+  "https://sinxphoto.com/saigon-wedding-photographer/": [
+    { u: "/media/photos/phong-thanh-50-1600.jpg", en: "Intimate Wedding at GEM Center Saigon — SINX PHOTO", vi: "Tiệc cưới thân mật tại GEM Center Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/henry-kathy-chloe-gallery-049-1600.jpg", en: "Garden & Ballroom Wedding at Chloe Gallery Saigon — SINX PHOTO", vi: "Tiệc cưới sân vườn Chloe Gallery Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/ngoc-nguyet-085-1600.jpg", en: "Vietnamese Tea Ceremony & Rex Hotel Wedding Ho Chi Minh City — SINX PHOTO", vi: "Lễ Gia Tiên & Tiệc cưới Rex Hotel TP.HCM — SINX PHOTO" },
+    { u: "/media/photos/minh-uyen-20-1600.jpg", en: "Intimate Boutique Wedding at The Myst Dong Khoi Saigon — SINX PHOTO", vi: "Tiệc cưới ấm cúng tại The Myst Đồng Khởi Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/binh-ha-white-palace-053-1600.jpg", en: "Ballroom Documentary Wedding at White Palace Saigon — SINX PHOTO", vi: "Phóng sự cưới sảnh tiệc White Palace Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/quan-thuy-105-1600.jpg", en: "Riverside Garden Wedding at SOFÉ Coffee Saigon — SINX PHOTO", vi: "Tiệc cưới sân vườn ven sông SOFÉ Coffee Sài Gòn — SINX PHOTO" },
+  ],
+  "https://sinxphoto.com/vietnam-destination-wedding-photographer/": [
+    { u: "/media/photos/jack-jenna-14-1600.jpg", en: "Beach Wedding at InterContinental Da Nang Vietnam — SINX PHOTO", vi: "Đám cưới biển InterContinental Đà Nẵng — SINX PHOTO" },
+    { u: "/media/photos/david-thao-melia-ho-tram-071-1600.jpg", en: "Destination Beach Wedding at Melia Ho Tram Vietnam — SINX PHOTO", vi: "Đám cưới biển Meliá Hồ Tràm — SINX PHOTO" },
+    { u: "/media/photos/irfan-atikah-90-1600.jpg", en: "Da Nang & Hoi An Destination Couple Photography — SINX PHOTO", vi: "Chụp ảnh cặp đôi điểm đến Đà Nẵng & Hội An — SINX PHOTO" },
+    { u: "/media/photos/binh-ha-06-1600.jpg", en: "Highland Pre-Wedding & Elopement in Da Lat Vietnam — SINX PHOTO", vi: "Ảnh cưới & Elopement tại đồi thông Đà Lạt — SINX PHOTO" },
+    { u: "/media/photos/huy-diu-40-1600.jpg", en: "Waterfall Elopement in Dak Nong Central Highlands Vietnam — SINX PHOTO", vi: "Elopement thác Liêng Nung Đắk Nông — SINX PHOTO" },
+    { u: "/media/photos/edward-vicky-35mm-film-ho-tram-09-1600.jpg", en: "35mm Analog Film Destination Wedding at Ho Tram Vietnam — SINX PHOTO", vi: "Ảnh cưới Film 35mm tại Hồ Tràm — SINX PHOTO" },
+  ],
+  "https://sinxphoto.com/ho-chi-minh-city-couple-photographer/": [
+    { u: "/media/photos/saigon-couple-michael-ivana-01-1600.jpg", en: "Saigon Opera House Couple Photoshoot Ho Chi Minh City — SINX PHOTO", vi: "Chụp ảnh cặp đôi Nhà hát Thành phố Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/harmuqri-erza-couple-saigon-01-1600.jpg", en: "Ho Chi Minh City Museum Couple & Engagement Session — SINX PHOTO", vi: "Chụp ảnh cặp đôi Bảo tàng TP.HCM — SINX PHOTO" },
+    { u: "/media/photos/thanh-thao-saigon-prewedding-02-1600.jpg", en: "Ba Son Bridge & Saigon Riverfront Sunset Couple Photos — SINX PHOTO", vi: "Hoàng hôn Cầu Ba Son & Bờ sông Thủ Thiêm — SINX PHOTO" },
+    { u: "/media/photos/bruno-nhung-proposal-saigon-01-1600.jpg", en: "Surprise Proposal & Engagement Photoshoot in Ho Chi Minh City — SINX PHOTO", vi: "Chụp ảnh cầu hôn & đính hôn tại TP.HCM — SINX PHOTO" },
+    { u: "/media/photos/ben-lily-03-1600.jpg", en: "Saigon Ao Dai Couple Photoshoot — SINX PHOTO", vi: "Chụp ảnh cặp đôi Áo Dài Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/bhuvan-chetna-03-1600.jpg", en: "International Couple Photoshoot in Ho Chi Minh City — SINX PHOTO", vi: "Chụp ảnh cặp đôi quốc tế tại Sài Gòn — SINX PHOTO" },
+  ],
+  "https://sinxphoto.com/vietnam-surprise-proposal-photographer/": [
+    { u: "/media/photos/bruno-nhung-proposal-saigon-01-1600.jpg", en: "Undercover Surprise Proposal in Ho Chi Minh City Saigon — SINX PHOTO", vi: "Chụp ảnh cầu hôn bất ngờ kín đáo tại Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/bruno-nhung-proposal-saigon-05-1600.jpg", en: "Emotional Yes Moment Surprise Proposal Saigon — SINX PHOTO", vi: "Khoảnh khắc đồng ý cầu hôn bất ngờ tại TP.HCM — SINX PHOTO" },
+    { u: "/media/photos/irfan-atikah-90-1600.jpg", en: "Da Nang & Hoi An Proposal & Engagement Photography — SINX PHOTO", vi: "Chụp ảnh cầu hôn & đính hôn Đà Nẵng Hội An — SINX PHOTO" },
+    { u: "/media/photos/david-thao-melia-ho-tram-002-1600.jpg", en: "Beach Sunset Proposal Setting in Phu Quoc & Ho Tram Vietnam — SINX PHOTO", vi: "Bối cảnh cầu hôn bãi biển hoàng hôn Phú Quốc & Hồ Tràm — SINX PHOTO" },
+    { u: "/media/photos/binh-ha-06-1600.jpg", en: "Misty Pine Forest Proposal & Engagement in Da Lat — SINX PHOTO", vi: "Cầu hôn & đính hôn giữa rừng thông Đà Lạt — SINX PHOTO" },
+    { u: "/media/photos/saigon-couple-michael-ivana-01-1600.jpg", en: "Post-Proposal Engagement Walk in District 1 Saigon — SINX PHOTO", vi: "Dạo phố chụp ảnh đính hôn Quận 1 sau khi cầu hôn — SINX PHOTO" },
+  ],
+  "https://sinxphoto.com/ao-dai-photoshoot-saigon/": [
+    { u: "/media/photos/ben-lily-03-1600.jpg", en: "Saigon Ao Dai Couple Photoshoot in Ho Chi Minh City — SINX PHOTO", vi: "Chụp ảnh cặp đôi Áo Dài tại Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/saigon-blossoms-1600.jpg", en: "Couple in Red and Silver Ao Dai Along Saigon Blossom Path — SINX PHOTO", vi: "Cặp đôi diện Áo Dài dạo bước trên con đường hoa Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/thanh-nhi-prewedding-saigon-03-1600.jpg", en: "Ao Dai & Heritage Photoshoot at Fine Arts Museum Ho Chi Minh City — SINX PHOTO", vi: "Chụp ảnh Áo Dài tại Bảo tàng Mỹ thuật TP.HCM — SINX PHOTO" },
+    { u: "/media/photos/harmuqri-erza-couple-saigon-01-1600.jpg", en: "Indochine Heritage Portraits at Ho Chi Minh City Museum — SINX PHOTO", vi: "Chụp ảnh di sản Đông Dương tại Bảo tàng TP.HCM — SINX PHOTO" },
+    { u: "/media/photos/saigon-couple-michael-ivana-01-1600.jpg", en: "Sunrise Heritage Photoshoot at Saigon Opera House — SINX PHOTO", vi: "Chụp ảnh bình minh Nhà hát Thành phố Sài Gòn — SINX PHOTO" },
+    { u: "/media/photos/ngoc-nguyet-085-1600.jpg", en: "Traditional Vietnamese Ao Dai & Tea Ceremony in Saigon — SINX PHOTO", vi: "Áo Dài truyền thống & Lễ Gia Tiên tại Sài Gòn — SINX PHOTO" },
+  ],
+};
+
 function imagesForSitemapUrl(enUrl) {
   if (enUrl === "https://sinxphoto.com/") return heroSitemapImages;
+  if (landingPageSitemapImages[enUrl]) return landingPageSitemapImages[enUrl];
   const sm = enUrl.match(/^https:\/\/sinxphoto\.com\/portfolio\/([^/]+)\/$/);
   if (sm && storyMap[sm[1]]) return storyMap[sm[1]].images || [];
   const bm = enUrl.match(/^https:\/\/sinxphoto\.com\/blog\/([^/]+)\/$/);
@@ -1426,6 +1616,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Ho Chi Minh Cit
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
 - [Saigon Wedding Photographer](https://sinxphoto.com/saigon-wedding-photographer/) · [Chụp Phóng Sự Cưới Sài Gòn (VI)](https://sinxphoto.com/vi/saigon-wedding-photographer/): Candid documentary wedding photography, Vietnamese Tea Ceremonies (Lễ Gia Tiên), intimate & ballroom celebrations (GEM Center, Chloe Gallery, The Myst, Rex Hotel, White Palace), unified Photo + Film & SDE.
+- [Vietnam Destination Wedding Photographer](https://sinxphoto.com/vietnam-destination-wedding-photographer/) · [Chụp Phóng Sự Đám Cưới Điểm Đến Việt Nam (VI)](https://sinxphoto.com/vi/vietnam-destination-wedding-photographer/): Beach, resort & highland destination wedding photography and documentary films across Da Nang, Hoi An, Phu Quoc, Ho Tram & Da Lat with transparent travel quotes, early scouting, and 48h previews.
 - [Ho Chi Minh City Couple & Engagement Photographer](https://sinxphoto.com/ho-chi-minh-city-couple-photographer/) · [Chụp Ảnh Cặp Đôi TP.HCM (VI)](https://sinxphoto.com/vi/ho-chi-minh-city-couple-photographer/): Dedicated Saigon couple, engagement, honeymoon, surprise proposal & Ao Dai photoshoot guide, 2-hour routes, galleries, indicative starting rates, and FAQ.
 - [Vietnam Surprise Proposal Photographer](https://sinxphoto.com/vietnam-surprise-proposal-photographer/) · [Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (VI)](https://sinxphoto.com/vi/vietnam-surprise-proposal-photographer/): Discreet undercover surprise proposal photography across Saigon, Da Nang, Hoi An, Phu Quoc & Da Lat — 4-step secret playbook, zero-flash low-light coverage, indicative rates, and FAQ.
 - [Ao Dai Photoshoot Saigon](https://sinxphoto.com/ao-dai-photoshoot-saigon/) · [Chụp Ảnh Áo Dài Sài Gòn (VI)](https://sinxphoto.com/vi/ao-dai-photoshoot-saigon/): Authentic Saigon Ao Dai photography for couples, travelers & Viet Kieu — curated rental & hotel makeup referrals, 4 Indochine heritage routes, indicative rates, and FAQ.
