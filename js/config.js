@@ -19562,6 +19562,7 @@ window.SINX_CONFIG = {
   blogPosts: [
     {
       id: "how-to-plan-a-surprise-proposal-in-vietnam",
+      category: "guides",
       img: "bruno-nhung-proposal-saigon-05",
       date: "2027 · Guide",
       en: "How to Plan a Surprise Proposal in Vietnam (Saigon, Da Nang, Phu Quoc & Hoi An)",
@@ -19639,6 +19640,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "ho-chi-minh-city-couple-engagement-photoshoot",
+      category: "guides",
       img: "thanh-thao-saigon-prewedding-19",
       date: "2027 · Guide",
       en: "Best Places for a Couple, Engagement or Honeymoon Photoshoot in Ho Chi Minh City (Saigon)",
@@ -19730,6 +19732,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "saigon-morning",
+      category: "guides",
       img: "henry-kathy-chloe-gallery-049",
       date: "2026 · Saigon",
       en: "Wedding Photography Styles Explained: Traditional, Candid Documentary & Guided Portraits",
@@ -19795,6 +19798,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "ao-dai-saigon-guide",
+      category: "guides",
       img: "saigon-blossoms",
       date: "2026 · Travel Guide",
       en: "Top 10 Best Photo Spots in Saigon (Ho Chi Minh City): Couple, Ao Dai & Pre-Wedding Guide",
@@ -19930,6 +19934,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "black-and-white",
+      category: "guides",
       img: "phong-thanh-10",
       mono: true,
       date: "2026 · Notes",
@@ -19974,6 +19979,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "intimate-elopement",
+      category: "guides",
       img: "huy-diu-40",
       date: "2026 · Elopement Guide",
       en: "What Is an Elopement Wedding? Origin & 7 Best Places to Elope in Vietnam",
@@ -20089,6 +20095,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "saigon-proposal-35mm-film-guide",
+      category: "guides",
       img: "bhuvan-chetna-03",
       date: "2026 · Proposal & Film",
       en: "How to Plan a Surprise Proposal & 35mm Film Engagement Photoshoot in Saigon (Ho Chi Minh City)",
@@ -20126,6 +20133,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "vietnamese-tea-ceremony-guide",
+      category: "guides",
       img: "ngoc-nguyet-085",
       date: "2026 · Wedding Guide",
       en: "Vietnamese Tea Ceremony (Lễ Gia Tiên) Step-by-Step Guide & Timeline for Overseas Couples",
@@ -20161,6 +20169,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "da-nang-beach-wedding-experience",
+      category: "guides",
       img: "jack-jenna-14",
       date: "2026 · Couple Story",
       en: "Da Nang Beach Wedding Guide: Sunset Story & Tips From InterContinental Da Nang (Jack & Jenna)",
@@ -20194,6 +20203,7 @@ window.SINX_CONFIG = {
     },
     {
       id: "phong-su-cuoi-vs-truyen-thong",
+      category: "guides",
       img: "quan-thuy-105",
       date: "2026 · Documentary Notes",
       en: "What Is Documentary Wedding Photography? Documentary vs Traditional Wedding Coverage in Vietnam",
