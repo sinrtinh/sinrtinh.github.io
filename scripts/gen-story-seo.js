@@ -433,6 +433,99 @@ const hcmcStoriesListHtmlVi = hcmcStorySlugs
   .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
   .join("");
 
+const vnProposalFaqItems = [
+  {
+    qEn: "How much does a surprise proposal photographer in Vietnam cost?",
+    aEn: "Our Ho Chi Minh City (Saigon) surprise proposal packages start from $250 USD (6,500,000 VND) for up to 2 hours — covering secret WhatsApp planning, undercover photography of the proposal moment, a relaxed post-Yes engagement portrait walk, curated unedited photos + 35–50 edited high-resolution images, and 48-hour preview highlights. Destination proposals in Da Nang, Hoi An, Phu Quoc, Ho Tram, or Da Lat start from $650 USD. Indicative starting prices; final quotes depend on concept, dates, and location.",
+    qVi: "Chi phí thuê nhiếp ảnh gia chụp cầu hôn bất ngờ tại Việt Nam là bao nhiêu?",
+    aVi: "Gói chụp cầu hôn bất ngờ tại TP.HCM (Sài Gòn) khởi điểm từ 6.500.000đ ($250 USD) cho tối đa 2 giờ — gồm lên kịch bản bí mật qua WhatsApp/Zalo, chụp kín đáo khoảnh khắc ngỏ lời, dạo phố chụp ảnh đính hôn ngay sau đó, toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ và ảnh preview trong 48 giờ. Gói cầu hôn điểm đến tại Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm, Đà Lạt khởi điểm từ 15.000.000đ ($650 USD). Mức giá khởi điểm mang tính tham khảo, báo giá chính thức tùy concept, ngày chụp và địa điểm.",
+  },
+  {
+    qEn: "How do you stay completely hidden so my partner doesn't suspect anything?",
+    aEn: "Before the big day, we send you exact Google Maps pins, reference photos of the angle and light, and a natural positioning cue. On the day, we arrive 30 minutes early dressed like casual tourists or cafe guests using silent-shutter cameras and telephoto lenses — no giant gear bags, no assistant crowding the scene, and zero eye contact until after you drop to one knee.",
+    qVi: "Ekip làm sao để ẩn mình hoàn toàn mà nửa kia không nghi ngờ?",
+    aVi: "Trước ngày cầu hôn, SINX PHOTO gửi sẵn định vị Google Maps, ảnh góc đứng và ám hiệu tự nhiên. Đến ngày chụp, ekip có mặt sớm 30 phút, ăn mặc bình thường như du khách hoặc khách quán cà phê, dùng máy ảnh màn trập im lặng và ống kính tele tầm xa — không mang đồ nghề cồng kềnh, không nhìn về phía bạn cho đến khi bạn quỳ xuống ngỏ lời.",
+  },
+  {
+    qEn: "Can you shoot evening, sunset, or rooftop proposals without ruining the mood with flash?",
+    aEn: "Yes. We specialize in low-light documentary photography using fast prime lenses (f/1.2–f/1.8) and high-ISO full-frame cameras, capturing candlelight dinners, Saigon rooftop skylines, lantern-lit Hoi An alleys, and beach twilight completely without harsh camera flash so the moment stays intimate and real.",
+    qVi: "Ekip có chụp được cầu hôn buổi tối, hoàng hôn hay rooftop mà không đánh đèn flash chói mắt không?",
+    aVi: "Có. Tụi mình chuyên chụp phóng sự thiếu sáng bằng ống kính khẩu độ lớn (f/1.2–f/1.8) và thân máy full-frame chịu ISO cao, bắt trọn khoảnh khắc bên ánh nến, rooftop Sài Gòn, phố đèn lồng Hội An hay biển lúc chạng vạng mà không cần đánh đèn flash làm mất tự nhiên.",
+  },
+  {
+    qEn: "Where are the best places to propose in Vietnam (Saigon, Da Nang, Phu Quoc, Hoi An, Da Lat)?",
+    aEn: "Favorite proposal spots include Ho Chi Minh City (Saigon riverfront & Ba Son Bridge at golden hour, Landmark 81 / District 1 private rooftops, hidden heritage courtyards), Da Nang & Hoi An (Son Tra Peninsula, InterContinental / private beachfronts, quiet riverside corners away from lantern crowds), Phu Quoc & Ho Tram (west-facing sunset beaches and resort jetties), and Da Lat (misty pine hills and lakeside golden hour). We match the spot to your partner's personality — public energy or total privacy.",
+    qVi: "Những địa điểm cầu hôn đẹp và kín đáo nhất ở Việt Nam là ở đâu?",
+    aVi: "Các tọa độ được chọn nhiều nhất gồm TP.HCM (bờ sông Thủ Thiêm & Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1, khu vườn/kiến trúc Đông Dương yên tĩnh), Đà Nẵng & Hội An (bán đảo Sơn Trà, bãi biển resort riêng, góc sông thanh bình tránh đông), Phú Quốc & Hồ Tràm (bãi biển ngắm hoàng hôn, cầu gỗ hướng biển) và Đà Lạt (đồi thông sương sớm, hồ nước lúc chiều tà). Tụi mình sẽ gợi ý bối cảnh đúng tính cách của nửa kia.",
+  },
+  {
+    qEn: "Do we get engagement portraits right after the proposal, and how fast are previews delivered?",
+    aEn: "Yes! After giving you a few quiet minutes to breathe, cry, and celebrate, we step over to introduce ourselves and guide a relaxed 45–60 minute celebratory engagement walk around the area. You receive 15–20 hand-edited preview highlights within 48 hours so you can announce your engagement to family and friends immediately, followed by the full gallery in 7–10 days.",
+    qVi: "Sau khi cầu hôn xong có chụp thêm ảnh đính hôn không và bao lâu có ảnh?",
+    aVi: "Có! Sau khi để hai bạn có vài phút riêng tư tận hưởng cảm xúc vỡ òa, tụi mình sẽ bước tới chào hỏi và cùng hai bạn đi dạo chụp thêm 45–60 phút ảnh đính hôn tự nhiên ngay khu vực đó. Hai bạn nhận 15–20 ảnh preview chỉnh kỹ trong vòng 48 giờ để kịp báo tin vui cho gia đình, và nhận trọn bộ ảnh sau 7–10 ngày.",
+  },
+  {
+    qEn: "Can you help with flowers, dinner setup, ring-box timing, or 35mm film add-ons?",
+    aEn: "Yes. While we focus on discreet photography and optional documentary highlight video, we regularly coordinate with local Saigon, Da Nang, and Phu Quoc florists, hotel concierges, and private rooftop venues — plus share simple tips on hiding the ring box and syncing your live location via WhatsApp. Optional 35mm analog film rolls can also be added.",
+    qVi: "SINX PHOTO có hỗ trợ kết nối hoa tươi, setup bàn tiệc hay chụp kèm film 35mm không?",
+    aVi: "Có. Bên cạnh chụp ảnh kín đáo và tùy chọn quay clip highlight, ekip thường xuyên phối hợp cùng tiệm hoa địa phương, quản lý nhà hàng/rooftop và khách sạn tại Sài Gòn, Đà Nẵng, Phú Quốc — đồng thời chia sẻ mẹo giấu hộp nhẫn và chia sẻ định vị trực tiếp qua WhatsApp. Bạn cũng có thể yêu cầu chụp thêm cuộn film 35mm.",
+  },
+  {
+    qEn: "What if it rains or our flight/dinner schedule shifts last minute?",
+    aEn: "We watch the tropical weather radar hour-by-hour and always lock in a covered Plan B (private balcony, heritage colonnade, or atmospheric lounge) alongside your outdoor Plan A. If a sudden Saigon shower or flight delay happens, we stay flexible on the timing window so you never feel rushed before asking the biggest question of your life.",
+    qVi: "Nếu trời bất ngờ mưa hoặc lịch bay/ăn tối thay đổi phút chót thì sao?",
+    aVi: "Ekip luôn theo dõi radar thời tiết từng giờ và chuẩn bị sẵn Phương án B có mái che đẹp (ban công riêng, hành lang kiến trúc cổ hoặc lounge ấm cúng) song song với Phương án A ngoài trời. Nếu gặp mưa bất chợt hay trễ chuyến bay, tụi mình linh hoạt điều chỉnh khung giờ để bạn luôn bình tĩnh cho khoảnh khắc quan trọng nhất.",
+  },
+];
+
+const vnProposalFaqSchemaEn = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: vnProposalFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qEn,
+    acceptedAnswer: { "@type": "Answer", text: f.aEn },
+  })),
+};
+
+const vnProposalFaqSchemaVi = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "vi",
+  mainEntity: vnProposalFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qVi,
+    acceptedAnswer: { "@type": "Answer", text: f.aVi },
+  })),
+};
+
+const vnProposalFaqHtmlEn = vnProposalFaqItems
+  .map((f) => `<article><h3>${esc(f.qEn)}</h3><p>${esc(f.aEn)}</p></article>`)
+  .join("");
+const vnProposalFaqHtmlVi = vnProposalFaqItems
+  .map((f) => `<article><h3>${esc(f.qVi)}</h3><p>${esc(f.aVi)}</p></article>`)
+  .join("");
+
+const vnProposalStorySlugs = [
+  "bruno-nhung-saigon",
+  "michael-ivana-saigon",
+  "irfan-atikah-danang-hoian",
+  "david-thao-ho-tram",
+  "binh-ha-dalat",
+  "huy-diu-dak-nong",
+];
+const vnProposalStoriesListHtmlEn = vnProposalStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/portfolio/${esc(s.slug)}/">${esc(s.en)}</a> — ${esc(s.de || "")}</li>`)
+  .join("");
+const vnProposalStoriesListHtmlVi = vnProposalStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
+  .join("");
+
 const routeSeoVi = {
   "/": {
     title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
@@ -440,7 +533,7 @@ const routeSeoVi = {
       "SINX PHOTO — Chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
   },
   "/ho-chi-minh-city-couple-photographer/": {
     title: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
@@ -448,8 +541,17 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh cặp đôi, đính hôn, cầu hôn, trăng mật & Áo Dài tự nhiên tại TP.HCM (Sài Gòn) cùng SINX PHOTO. Lộ trình 2 giờ gọn nhẹ, trả ảnh preview sau 48h.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Xem cẩm nang 8 địa điểm chụp cặp đôi TP.HCM</a> · <a href="/vi/international/">Dành cho khách quốc tế &amp; Việt kiều</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Xem cẩm nang 8 địa điểm chụp cặp đôi TP.HCM</a></p></section>`,
     faqJsonLd: hcmcCoupleFaqSchemaVi,
+  },
+  "/vietnam-surprise-proposal-photographer/": {
+    title: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc) | SINX PHOTO",
+    desc: trimMetaDesc(
+      "Dịch vụ chụp ảnh cầu hôn bất ngờ, kín đáo tại TP.HCM (Sài Gòn), Đà Nẵng, Hội An, Phú Quốc & Đà Lạt. Lên kịch bản bí mật, chụp tối không flash, ảnh preview sau 48h.",
+      158
+    ),
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam</span></nav><h1>Chụp Ảnh Cầu Hôn Bất Ngờ &amp; Kín Đáo Tại Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc)</h1><p>SINX PHOTO đồng hành bí mật từ bước chọn địa điểm, canh ánh sáng, gửi định vị và ám hiệu tự nhiên cho đến khoảnh khắc bạn quỳ gối ngỏ lời — hoàn toàn ẩn mình, không đánh đèn flash chói mắt và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Những Câu Chuyện Cầu Hôn &amp; Cặp Đôi Thực Tế Tại Việt Nam</h2><ul>${vnProposalStoriesListHtmlVi}</ul><h2>Quy Trình 4 Bước Giữ Trọn Bí Mật 100%</h2><ol><li><strong>Lên kịch bản bí mật qua WhatsApp/Zalo:</strong> Thống nhất thời điểm, định vị Google Maps chính xác, hướng nắng và ám hiệu tự nhiên.</li><li><strong>Ẩn mình hoàn toàn &amp; không flash:</strong> Ekip có mặt trước 30 phút, ăn mặc như khách tham quan, dùng màn trập im lặng và ống kính tele tầm xa.</li><li><strong>Bắt trọn giây phút "Đồng ý":</strong> Ghi lại ánh mắt bất ngờ, nụ cười, giọt nước mắt vỡ òa và chiếc nhẫn một cách chân thật nhất.</li><li><strong>Dạo phố chụp đính hôn &amp; Preview 48 giờ:</strong> Sau vài phút riêng tư, ekip cùng hai bạn chụp thêm 45–60 phút ảnh đính hôn và giao ảnh preview trong 48 giờ.</li></ol><h2>4 Điểm Đến Cầu Hôn Đẹp Nhất Việt Nam</h2><ul><li><strong>TP.HCM (Sài Gòn):</strong> Bờ sông Thủ Thiêm, Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1 và không gian kiến trúc Đông Dương.</li><li><strong>Đà Nẵng &amp; Hội An:</strong> Bán đảo Sơn Trà, bãi biển riêng tư và góc phố cổ yên bình tránh đám đông.</li><li><strong>Phú Quốc &amp; Hồ Tràm:</strong> Bãi biển ngắm hoàng hôn hướng Tây và cầu gỗ resort lãng mạn.</li><li><strong>Đà Lạt &amp; Tây Nguyên:</strong> Đồi thông sương sớm, bờ hồ hoàng hôn và không khí se lạnh riêng tư.</li></ul><h2>Gói Chụp Cầu Hôn Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Cầu Hôn Sài Gòn (tối đa 2 giờ):</strong> Từ 6.500.000đ ($250 USD) · lên kịch bản bí mật + chụp cầu hôn + chụp đính hôn sau đó + preview 48 giờ. <strong>Gói Cầu Hôn Điểm Đến (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Về Chụp Ảnh Cầu Hôn Bất Ngờ Tại Việt Nam</h2>${vnProposalFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Nhắn tin bí mật lên kịch bản cầu hôn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a> · <a href="/vi/blog/how-to-plan-a-surprise-proposal-in-vietnam/">Cẩm nang lên kế hoạch cầu hôn tại Việt Nam</a></p></section>`,
+    faqJsonLd: vnProposalFaqSchemaVi,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -580,7 +682,7 @@ const routeStaticMain = {
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Saigon Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Saigon Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
       </section>`,
 
   "ho-chi-minh-city-couple-photographer/index.html": `
@@ -617,11 +719,53 @@ const routeStaticMain = {
         ${hcmcCoupleFaqHtmlEn}
         <h2>Related Saigon Planning Guides</h2>
         <ul>
+          <li><a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
           <li><a href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Best Places for a Couple, Engagement or Honeymoon Photoshoot in Ho Chi Minh City (Saigon)</a></li>
           <li><a href="/blog/ao-dai-saigon-guide/">Top 10 Saigon Photoshoot Locations for Couples &amp; Ao Dai</a></li>
           <li><a href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">How to Plan a Surprise Proposal in Vietnam (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
         </ul>
         <p><a href="/contact/?service=Couple%20Session">Check Availability &amp; Book Your Saigon Session</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
+      </section>`,
+
+  "vietnam-surprise-proposal-photographer/index.html": `
+      <section class="section">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Vietnam Surprise Proposal Photographer</span></nav>
+        <span class="eyebrow">VIETNAM SURPRISE PROPOSAL · SAIGON, DA NANG, HOI AN &amp; PHU QUOC</span>
+        <h1>Vietnam Surprise Proposal Photographer — Discreet, Undercover &amp; Unposed</h1>
+        <p>Planning to ask the biggest question of your life in Vietnam? SINX PHOTO is an English-speaking surprise proposal photographer based in Ho Chi Minh City (Saigon) and available across Da Nang, Hoi An, Phu Quoc, Ho Tram, and Da Lat. We help you secretly plan the exact spot, light, and cue over WhatsApp, blend in completely with silent-shutter cameras and zero intrusive flash, capture the raw "Yes!", and guide a relaxed celebratory engagement walk — with curated preview highlights delivered within 48 hours.</p>
+        <h2>Real Vietnam Proposal, Engagement &amp; Couple Stories</h2>
+        <ul>
+          ${vnProposalStoriesListHtmlEn}
+        </ul>
+        <h2>How We Keep Your Proposal 100% Secret — 4-Step Undercover Playbook</h2>
+        <ol>
+          <li><strong>Secret WhatsApp Planning &amp; Exact Pin Drop:</strong> Share your dates and city; we send Google Maps pins, golden-hour timing, angle diagrams, and a simple natural cue so nothing feels scripted.</li>
+          <li><strong>Undercover Positioning &amp; Zero Harsh Flash:</strong> We arrive 30 minutes early dressed like casual tourists or cafe guests using silent shutters, telephoto glass, and fast low-light lenses.</li>
+          <li><strong>The Unrehearsed "Yes!" Moment:</strong> Every heartbeat — the pause, the drop to one knee, the gasp, happy tears, and embrace — captured candidly without interrupting your privacy.</li>
+          <li><strong>Celebratory Engagement Walk &amp; 48h Previews:</strong> After giving you a few quiet minutes together, we step over for a relaxed 45–60 minute engagement portrait walk and deliver 15–20 edited sneak peeks within 48 hours.</li>
+        </ol>
+        <h2>4 Iconic Vietnam Surprise Proposal Destinations</h2>
+        <ul>
+          <li><strong>Ho Chi Minh City (Saigon):</strong> Thu Thiem riverfront and Ba Son Bridge at golden hour, private District 1 rooftops overlooking the skyline, or quiet French-Indochine courtyards.</li>
+          <li><strong>Da Nang &amp; Hoi An:</strong> Dramatic Son Tra Peninsula viewpoints, secluded resort beaches, and serene lantern-lit riverside corners away from tourist crowds.</li>
+          <li><strong>Phu Quoc &amp; Ho Tram:</strong> West-facing sunset beaches, quiet coastal jetties, and luxury beachfront villas designed for total privacy.</li>
+          <li><strong>Da Lat &amp; Central Highlands:</strong> Misty pine forests at sunrise, tranquil lakeside docks, and cool highland twilight.</li>
+        </ul>
+        <h2>Indicative Starting Proposal Packages</h2>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        <ul>
+          <li><strong>Ho Chi Minh City (Saigon) Surprise Proposal (Up to 2 hours · From $250 / 6,500,000 VND):</strong> Secret planning via WhatsApp, discreet proposal coverage, post-Yes engagement portrait walk, all curated unedited photos + 35–50 edited high-resolution images, and 48-hour preview highlights.</li>
+          <li><strong>Vietnam Destination Surprise Proposal (Da Nang, Phu Quoc, Hoi An, Da Lat · From $650 / 15,000,000 VND):</strong> On-location scouting, secret planning, discreet proposal &amp; extended engagement session, 250+ edited color &amp; monochrome photographs, and 48-hour sneak peeks.</li>
+        </ul>
+        <h2>Vietnam Surprise Proposal FAQ</h2>
+        ${vnProposalFaqHtmlEn}
+        <h2>Related Proposal &amp; Saigon Guides</h2>
+        <ul>
+          <li><a href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">How to Plan a Surprise Proposal in Vietnam (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
+          <li><a href="/blog/saigon-proposal-35mm-film-guide/">Saigon Surprise Proposal &amp; 35mm Analog Film Guide</a></li>
+          <li><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple &amp; Engagement Photographer</a></li>
+        </ul>
+        <p><a href="/contact/?service=Couple%20Session">Message Secretly to Plan Your Proposal</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -837,8 +981,17 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
     html = html.replace(/<main id="main">[\s\S]*?<\/main>/, mainContent);
   }
 
-  if (relPath === "faq/index.html" || relPath === "ho-chi-minh-city-couple-photographer/index.html") {
-    const schemaObj = relPath === "faq/index.html" ? faqSchemaEn : hcmcCoupleFaqSchemaEn;
+  if (
+    relPath === "faq/index.html" ||
+    relPath === "ho-chi-minh-city-couple-photographer/index.html" ||
+    relPath === "vietnam-surprise-proposal-photographer/index.html"
+  ) {
+    const schemaObj =
+      relPath === "faq/index.html"
+        ? faqSchemaEn
+        : relPath === "ho-chi-minh-city-couple-photographer/index.html"
+          ? hcmcCoupleFaqSchemaEn
+          : vnProposalFaqSchemaEn;
     const faqScript =
       `<!-- FAQ_SCHEMA:BEGIN -->\n    <script id="faq-jsonld" type="application/ld+json">\n${JSON.stringify(
         schemaObj,
@@ -861,6 +1014,7 @@ const today = new Date().toISOString().slice(0, 10);
 const staticRoutes = [
   "https://sinxphoto.com/",
   "https://sinxphoto.com/ho-chi-minh-city-couple-photographer/",
+  "https://sinxphoto.com/vietnam-surprise-proposal-photographer/",
   "https://sinxphoto.com/portfolio/",
   "https://sinxphoto.com/portfolio/photography/",
   "https://sinxphoto.com/portfolio/videography/",
@@ -983,6 +1137,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Ho Chi Minh Cit
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
 - [Ho Chi Minh City Couple & Engagement Photographer](https://sinxphoto.com/ho-chi-minh-city-couple-photographer/) · [Chụp Ảnh Cặp Đôi TP.HCM (VI)](https://sinxphoto.com/vi/ho-chi-minh-city-couple-photographer/): Dedicated Saigon couple, engagement, honeymoon, surprise proposal & Ao Dai photoshoot guide, 2-hour routes, galleries, indicative starting rates, and FAQ.
+- [Vietnam Surprise Proposal Photographer](https://sinxphoto.com/vietnam-surprise-proposal-photographer/) · [Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (VI)](https://sinxphoto.com/vi/vietnam-surprise-proposal-photographer/): Discreet undercover surprise proposal photography across Saigon, Da Nang, Hoi An, Phu Quoc & Da Lat — 4-step secret playbook, zero-flash low-light coverage, indicative rates, and FAQ.
 - [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All ${(C.stories || []).length} curated wedding, couple, proposal, engagement, Ao Dai, pre-wedding, elopement & 35mm film galleries.
 - [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/vi/portfolio/videography/): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and full ceremony/speeches archival edits across Saigon, Da Nang, Da Lat & Phu Quoc.
 - [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/vi/services/): Transparent starting packages in USD and VND with zero hidden fees.

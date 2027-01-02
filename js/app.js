@@ -89,6 +89,7 @@ const validPaths = [
   "/clients/",
   "/international/",
   "/ho-chi-minh-city-couple-photographer/",
+  "/vietnam-surprise-proposal-photographer/",
   "/blog/",
   "/info/",
   "/about-us/",
@@ -145,6 +146,10 @@ const pageTitles = {
   "/ho-chi-minh-city-couple-photographer/": {
     en: "Ho Chi Minh City Couple & Engagement Photographer | SINX PHOTO",
     vi: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
+  },
+  "/vietnam-surprise-proposal-photographer/": {
+    en: "Vietnam Surprise Proposal Photographer | SINX PHOTO Saigon",
+    vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc) | SINX PHOTO",
   },
   "/blog/": {
     en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
@@ -4793,6 +4798,7 @@ function renderInternationalPage() {
       </div>
       <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
         <a class="btn" href="/ho-chi-minh-city-couple-photographer/">${lang === "vi" ? "Chụp cặp đôi & đính hôn TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
+        <a class="btn" href="/vietnam-surprise-proposal-photographer/">${lang === "vi" ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal Photographer"}</a>
         <a class="btn light" href="/portfolio/photography/?category=couple">${lang === "vi" ? "Xem album Cặp đôi & Cầu hôn" : "View Couple & Proposal Galleries"}</a>
         <a class="btn light" href="/services/">${lang === "vi" ? "Xem gói chụp (VND / USD)" : "View Packages in USD"}</a>
       </div>
@@ -5171,8 +5177,8 @@ function renderHcmcCouplePage() {
         .join("")}
       <div class="faq-cta-row">
         <a class="btn" href="/contact/?service=Couple%20Session">${isVi ? "Kiểm tra lịch trống" : "Check Your Dates"}</a>
+        <a class="btn light" href="/vietnam-surprise-proposal-photographer/">${isVi ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal Photographer"}</a>
         <a class="btn light" href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">${isVi ? "Đọc cẩm nang 8 điểm chụp Sài Gòn" : "Read Our 8 Saigon Spots Guide"}</a>
-        <a class="btn light" href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">${isVi ? "Hướng dẫn cầu hôn bất ngờ" : "Surprise Proposal Guide"}</a>
       </div>
     </section>
 
@@ -5192,6 +5198,380 @@ function renderHcmcCouplePage() {
 
   bindInquiryButtons();
   renderTestimonialsGrid("hcmc-couple-testimonials");
+}
+
+/* ==========================================================================
+   Dedicated SEO Landing Page: Vietnam Surprise Proposal Photographer
+   ========================================================================== */
+
+function renderVietnamProposalPage() {
+  const isVi = lang === "vi";
+  const c = CFG.contact || {};
+  const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
+  const waText = isVi
+    ? "Chào SINX PHOTO, mình muốn lên kế hoạch chụp cầu hôn bất ngờ tại Việt Nam (giữ bí mật giúp mình nhé)."
+    : "Hi SINX PHOTO, I'm secretly planning a surprise proposal in Vietnam and would love to check your availability.";
+  const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : "/contact/?service=Couple%20Session";
+
+  const featuredSlugs = [
+    "bruno-nhung-saigon",
+    "michael-ivana-saigon",
+    "irfan-atikah-danang-hoian",
+    "david-thao-ho-tram",
+    "binh-ha-dalat",
+    "huy-diu-dak-nong",
+  ];
+  const allStories = CFG.stories || [];
+  const featuredStories = featuredSlugs.map((slug) => allStories.find((s) => s.slug === slug)).filter(Boolean);
+
+  const destinations = [
+    {
+      photo: "bruno-nhung-proposal-saigon-01",
+      tagEn: "HO CHI MINH CITY (SAIGON) · ZERO TRAVEL FEE",
+      tagVi: "TP.HCM (SÀI GÒN) · KHÔNG PHÍ DI CHUYỂN",
+      titleEn: "Saigon Riverfront, Rooftops & Heritage Courtyards",
+      titleVi: "Bờ sông Thủ Thiêm, Rooftop Quận 1 & Kiến trúc cổ",
+      descEn:
+        "Golden hour beside Ba Son Bridge and Thu Thiem Riverfront Park, intimate District 1 private rooftops overlooking the skyline, or quiet French-Indochine heritage corners.",
+      descVi:
+        "Hoàng hôn bên Cầu Ba Son và Công viên bờ sông Thủ Thiêm, rooftop riêng tư ngắm skyline Quận 1 hoặc góc sân kiến trúc Đông Dương yên tĩnh giữa lòng thành phố.",
+    },
+    {
+      photo: "irfan-atikah-90",
+      tagEn: "DA NANG & HOI AN · COAST & LANTERNS",
+      tagVi: "ĐÀ NẴNG & HỘI AN · BIỂN & PHỐ CỔ",
+      titleEn: "Son Tra Cliffs, Private Resorts & Quiet Hoi An Corners",
+      titleVi: "Bán đảo Sơn Trà, Biển Resort & Góc yên bình Hội An",
+      descEn:
+        "Sweeping ocean views on Son Tra Peninsula, secluded beachfronts along InterContinental & My Khe, and romantic riverside streets away from the peak lantern crowds.",
+      descVi:
+        "Tầm nhìn đại dương trên bán đảo Sơn Trà, bãi biển riêng tư dọc resort cao cấp Đà Nẵng và những góc sông Hội An lãng mạn, tránh xa đám đông du lịch.",
+    },
+    {
+      photo: "david-thao-melia-ho-tram-002",
+      tagEn: "PHU QUOC & HO TRAM · SUNSET BEACHES",
+      tagVi: "PHÚ QUỐC & HỒ TRÀM · BIỂN HOÀNG HÔN",
+      titleEn: "West-Facing Sunset Sands & Resort Jetties",
+      titleVi: "Bãi biển hoàng hôn hướng Tây & Cầu gỗ Resort",
+      descEn:
+        "Glowing west-coast sunsets, palm-lined private villas, and tranquil coastal jetties where you can drop to one knee with only the sound of waves.",
+      descVi:
+        "Hoàng hôn rực rỡ hướng Tây, biệt thự biển rợp bóng dừa và cầu gỗ yên tĩnh — nơi bạn có thể ngỏ lời trong không gian chỉ có tiếng sóng và hai người.",
+    },
+    {
+      photo: "binh-ha-06",
+      tagEn: "DA LAT & CENTRAL HIGHLANDS · MIST & PINES",
+      tagVi: "ĐÀ LẠT & CAO NGUYÊN · SƯƠNG SỚM & ĐỒI THÔNG",
+      titleEn: "Misty Pine Hills & Lakeside Golden Hour",
+      titleVi: "Đồi thông sương sớm & Bờ hồ chiều tà",
+      descEn:
+        "Cool mountain air, quiet sunrise pine clearings, and golden-hour lakeside docks — crafted for couples who love cinematic nature and total privacy.",
+      descVi:
+        "Không khí se lạnh, đồi thông ngập nắng sớm và cầu gỗ bên hồ lúc chiều buông — dành riêng cho những cặp đôi yêu thiên nhiên điện ảnh và sự riêng tư tuyệt đối.",
+    },
+  ];
+
+  const playbook = [
+    {
+      num: "01",
+      titleEn: "Secret WhatsApp Planning & Exact Pin",
+      titleVi: "Lên kịch bản bí mật & Gửi định vị",
+      descEn:
+        "We coordinate discreetly over WhatsApp — sending Google Maps pins, reference photos of the exact spot and sunlight angle, plus a natural positioning cue.",
+      descVi:
+        "Phối hợp kín đáo qua WhatsApp/Zalo — gửi định vị Google Maps, ảnh mẫu góc đứng, hướng nắng và ám hiệu tự nhiên để nửa kia không chút nghi ngờ.",
+    },
+    {
+      num: "02",
+      titleEn: "100% Undercover & Zero Harsh Flash",
+      titleVi: "Ẩn mình hoàn toàn & Không đánh Flash",
+      descEn:
+        "We arrive 30 minutes early dressed like casual travelers using silent-shutter cameras, telephoto glass, and fast low-light lenses — blending into the background.",
+      descVi:
+        "Ekip có mặt trước 30 phút, ăn mặc như khách dạo phố, dùng màn trập im lặng, ống kính tele tầm xa và ống kính khẩu lớn chụp tối không flash.",
+    },
+    {
+      num: "03",
+      titleEn: "The Unrehearsed “Yes!” Moment",
+      titleVi: "Bắt trọn khoảnh khắc “Đồng ý” chân thật",
+      descEn:
+        "Every raw heartbeat — the deep breath, dropping to one knee, the gasp, happy tears, and embrace — captured candidly without interrupting your privacy.",
+      descVi:
+        "Từng nhịp cảm xúc thật — ánh mắt bất ngờ, cái quỳ gối, giọt nước mắt vỡ òa và cái ôm chặt — được lưu giữ trọn vẹn mà không làm gián đoạn không gian riêng.",
+    },
+    {
+      num: "04",
+      titleEn: "Post-Yes Engagement Walk & 48h Previews",
+      titleVi: "Dạo phố chụp đính hôn & Preview 48h",
+      descEn:
+        "After giving you quiet minutes to celebrate, we step over for a relaxed 45–60 minute engagement walk and send 15–20 hand-edited previews within 48 hours.",
+      descVi:
+        "Sau vài phút để hai bạn tận hưởng niềm vui, ekip bước tới chào hỏi, chụp thêm 45–60 phút ảnh đính hôn tự nhiên và giao trước 15–20 ảnh đẹp trong 48 giờ.",
+    },
+  ];
+
+  const proposalFaqs = [
+    {
+      qEn: "How much does a surprise proposal photographer in Vietnam cost?",
+      aEn: "Our Ho Chi Minh City (Saigon) surprise proposal packages start from $250 USD (6,500,000 VND) for up to 2 hours — covering secret WhatsApp planning, undercover photography of the proposal moment, a relaxed post-Yes engagement portrait walk, curated unedited photos + 35–50 edited high-resolution images, and 48-hour preview highlights. Destination proposals in Da Nang, Hoi An, Phu Quoc, Ho Tram, or Da Lat start from $650 USD. Indicative starting prices; final quotes depend on concept, dates, and location.",
+      qVi: "Chi phí thuê nhiếp ảnh gia chụp cầu hôn bất ngờ tại Việt Nam là bao nhiêu?",
+      aVi: "Gói chụp cầu hôn bất ngờ tại TP.HCM (Sài Gòn) khởi điểm từ 6.500.000đ ($250 USD) cho tối đa 2 giờ — gồm lên kịch bản bí mật qua WhatsApp/Zalo, chụp kín đáo khoảnh khắc ngỏ lời, dạo phố chụp ảnh đính hôn ngay sau đó, toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ và ảnh preview trong 48 giờ. Gói cầu hôn điểm đến tại Đà Nẵng, Hội An, Phú Quốc, Hồ Tràm, Đà Lạt khởi điểm từ 15.000.000đ ($650 USD). Mức giá khởi điểm mang tính tham khảo, báo giá chính thức tùy concept, ngày chụp và địa điểm.",
+    },
+    {
+      qEn: "How do you stay completely hidden so my partner doesn't suspect anything?",
+      aEn: "Before the big day, we send you exact Google Maps pins, reference photos of the angle and light, and a natural positioning cue. On the day, we arrive 30 minutes early dressed like casual tourists or cafe guests using silent-shutter cameras and telephoto lenses — no giant gear bags, no assistant crowding the scene, and zero eye contact until after you drop to one knee.",
+      qVi: "Ekip làm sao để ẩn mình hoàn toàn mà nửa kia không nghi ngờ?",
+      aVi: "Trước ngày cầu hôn, SINX PHOTO gửi sẵn định vị Google Maps, ảnh góc đứng và ám hiệu tự nhiên. Đến ngày chụp, ekip có mặt sớm 30 phút, ăn mặc bình thường như du khách hoặc khách quán cà phê, dùng máy ảnh màn trập im lặng và ống kính tele tầm xa — không mang đồ nghề cồng kềnh, không nhìn về phía bạn cho đến khi bạn quỳ xuống ngỏ lời.",
+    },
+    {
+      qEn: "Can you shoot evening, sunset, or rooftop proposals without ruining the mood with flash?",
+      aEn: "Yes. We specialize in low-light documentary photography using fast prime lenses (f/1.2–f/1.8) and high-ISO full-frame cameras, capturing candlelight dinners, Saigon rooftop skylines, lantern-lit Hoi An alleys, and beach twilight completely without harsh camera flash so the moment stays intimate and real.",
+      qVi: "Ekip có chụp được cầu hôn buổi tối, hoàng hôn hay rooftop mà không đánh đèn flash chói mắt không?",
+      aVi: "Có. Tụi mình chuyên chụp phóng sự thiếu sáng bằng ống kính khẩu độ lớn (f/1.2–f/1.8) và thân máy full-frame chịu ISO cao, bắt trọn khoảnh khắc bên ánh nến, rooftop Sài Gòn, phố đèn lồng Hội An hay biển lúc chạng vạng mà không cần đánh đèn flash làm mất tự nhiên.",
+    },
+    {
+      qEn: "Where are the best places to propose in Vietnam (Saigon, Da Nang, Phu Quoc, Hoi An, Da Lat)?",
+      aEn: "Favorite proposal spots include Ho Chi Minh City (Saigon riverfront & Ba Son Bridge at golden hour, Landmark 81 / District 1 private rooftops, hidden heritage courtyards), Da Nang & Hoi An (Son Tra Peninsula, InterContinental / private beachfronts, quiet riverside corners away from lantern crowds), Phu Quoc & Ho Tram (west-facing sunset beaches and resort jetties), and Da Lat (misty pine hills and lakeside golden hour). We match the spot to your partner's personality — public energy or total privacy.",
+      qVi: "Những địa điểm cầu hôn đẹp và kín đáo nhất ở Việt Nam là ở đâu?",
+      aVi: "Các tọa độ được chọn nhiều nhất gồm TP.HCM (bờ sông Thủ Thiêm & Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1, khu vườn/kiến trúc Đông Dương yên tĩnh), Đà Nẵng & Hội An (bán đảo Sơn Trà, bãi biển resort riêng, góc sông thanh bình tránh đông), Phú Quốc & Hồ Tràm (bãi biển ngắm hoàng hôn, cầu gỗ hướng biển) và Đà Lạt (đồi thông sương sớm, hồ nước lúc chiều tà). Tụi mình sẽ gợi ý bối cảnh đúng tính cách của nửa kia.",
+    },
+    {
+      qEn: "Do we get engagement portraits right after the proposal, and how fast are previews delivered?",
+      aEn: "Yes! After giving you a few quiet minutes to breathe, cry, and celebrate, we step over to introduce ourselves and guide a relaxed 45–60 minute celebratory engagement walk around the area. You receive 15–20 hand-edited preview highlights within 48 hours so you can announce your engagement to family and friends immediately, followed by the full gallery in 7–10 days.",
+      qVi: "Sau khi cầu hôn xong có chụp thêm ảnh đính hôn không và bao lâu có ảnh?",
+      aVi: "Có! Sau khi để hai bạn có vài phút riêng tư tận hưởng cảm xúc vỡ òa, tụi mình sẽ bước tới chào hỏi và cùng hai bạn đi dạo chụp thêm 45–60 phút ảnh đính hôn tự nhiên ngay khu vực đó. Hai bạn nhận 15–20 ảnh preview chỉnh kỹ trong vòng 48 giờ để kịp báo tin vui cho gia đình, và nhận trọn bộ ảnh sau 7–10 ngày.",
+    },
+    {
+      qEn: "Can you help with flowers, dinner setup, ring-box timing, or 35mm film add-ons?",
+      aEn: "Yes. While we focus on discreet photography and optional documentary highlight video, we regularly coordinate with local Saigon, Da Nang, and Phu Quoc florists, hotel concierges, and private rooftop venues — plus share simple tips on hiding the ring box and syncing your live location via WhatsApp. Optional 35mm analog film rolls can also be added.",
+      qVi: "SINX PHOTO có hỗ trợ kết nối hoa tươi, setup bàn tiệc hay chụp kèm film 35mm không?",
+      aVi: "Có. Bên cạnh chụp ảnh kín đáo và tùy chọn quay clip highlight, ekip thường xuyên phối hợp cùng tiệm hoa địa phương, quản lý nhà hàng/rooftop và khách sạn tại Sài Gòn, Đà Nẵng, Phú Quốc — đồng thời chia sẻ mẹo giấu hộp nhẫn và chia sẻ định vị trực tiếp qua WhatsApp. Bạn cũng có thể yêu cầu chụp thêm cuộn film 35mm.",
+    },
+    {
+      qEn: "What if it rains or our flight/dinner schedule shifts last minute?",
+      aEn: "We watch the tropical weather radar hour-by-hour and always lock in a covered Plan B (private balcony, heritage colonnade, or atmospheric lounge) alongside your outdoor Plan A. If a sudden Saigon shower or flight delay happens, we stay flexible on the timing window so you never feel rushed before asking the biggest question of your life.",
+      qVi: "Nếu trời bất ngờ mưa hoặc lịch bay/ăn tối thay đổi phút chót thì sao?",
+      aVi: "Ekip luôn theo dõi radar thời tiết từng giờ và chuẩn bị sẵn Phương án B có mái che đẹp (ban công riêng, hành lang kiến trúc cổ hoặc lounge ấm cúng) song song với Phương án A ngoài trời. Nếu gặp mưa bất chợt hay trễ chuyến bay, tụi mình linh hoạt điều chỉnh khung giờ để bạn luôn bình tĩnh cho khoảnh khắc quan trọng nhất.",
+    },
+  ];
+
+  const proposalPkgs = (CFG.packages || []).filter((p) => p.id === "Couple Session" || p.id === "Pre-wedding");
+  const pkgCardsHtml = proposalPkgs
+    .map((pkg) => {
+      const tag = isVi ? pkg.tagVi : pkg.tagEn;
+      const title = isVi ? pkg.titleVi : pkg.titleEn;
+      const price = isVi ? pkg.priceVi : pkg.priceEn;
+      const duration = isVi ? pkg.durationVi : pkg.durationEn;
+      const desc = isVi ? pkg.descVi : pkg.descEn;
+      const inc = isVi ? pkg.includesVi : pkg.includesEn;
+      const cta = isVi ? "Nhắn tin bí mật tư vấn gói này" : "Inquire secretly about this package";
+      return `<article class="service">
+        <div class="service-head">
+          <span class="eyebrow">${escHtml(tag)}</span>
+          <span class="service-price">${escHtml(price)}</span>
+        </div>
+        <h3>${escHtml(title)}</h3>
+        <div class="service-duration">${escHtml(duration)}</div>
+        <p>${escHtml(desc)}</p>
+        <ul class="service-list">${inc.map((item) => `<li>${escHtml(item)}</li>`).join("")}</ul>
+        <button type="button" class="btn light inquiry" data-service="${escHtml(pkg.id)}">${cta}</button>
+      </article>`;
+    })
+    .join("");
+
+  const storiesHtml = featuredStories
+    .map((s, idx) => {
+      const photos = s.photos || [];
+      const coverItem = photos.find((p) => p.highlight) || photos[0];
+      const coverKey = coverItem ? coverItem.photo : "bruno-nhung-proposal-saigon-01";
+      const sTitle = isVi ? s.vi || s.en : s.en;
+      const sMeta = isVi ? s.metaVi || s.dateVi || "Việt Nam" : s.metaEn || s.dateEn || "Vietnam";
+      const href = pageUrl(`/portfolio/${s.slug}/`);
+      return `<a class="story" href="${escHtml(href)}">
+        <div class="story-media">
+          ${pictureMarkup(coverKey, sTitle, {
+            sizes: "(max-width:560px) 100vw, (max-width:900px) 50vw, 420px",
+            loading: idx < 2 ? "eager" : "lazy",
+            priority: idx === 0,
+          })}
+        </div>
+        <div class="story-meta">
+          <span class="eyebrow">${escHtml(sMeta)}</span>
+          <h3>${escHtml(sTitle)}</h3>
+        </div>
+      </a>`;
+    })
+    .join("");
+
+  $("main").innerHTML = `
+    <section class="section">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">${isVi ? "Trang chủ" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <span>${isVi ? "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam" : "Vietnam Surprise Proposal Photographer"}</span>
+      </nav>
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CẦU HÔN BẤT NGỜ · SÀI GÒN, ĐÀ NẴNG, HỘI AN & PHÚ QUỐC" : "VIETNAM SURPRISE PROPOSAL · SAIGON, DA NANG, HOI AN & PHU QUOC"}</span>
+        <h1>${isVi ? "Chụp Ảnh Cầu Hôn Bất Ngờ & Kín Đáo Tại Việt Nam" : "Vietnam Surprise Proposal Photographer — Undercover & Unposed"}</h1>
+        <p class="muted">${
+          isVi
+            ? "Bạn đang ấp ủ màn cầu hôn bất ngờ tại Sài Gòn, Đà Nẵng, Hội An, Phú Quốc hay Đà Lạt? SINX PHOTO đồng hành bí mật từ bước chọn tọa độ, canh hướng nắng và ám hiệu tự nhiên — ẩn mình hoàn toàn, chụp tối không flash chói mắt và gửi trước ảnh preview trong vòng 48 giờ."
+            : "Planning to pop the question in Vietnam? Based in Ho Chi Minh City (Saigon) and available across Da Nang, Hoi An, Phu Quoc, Ho Tram, and Da Lat, we secretly map your spot, light, and cue over WhatsApp, stay 100% undercover with silent-shutter cameras and zero flash, capture the raw “Yes!”, and deliver curated sneak peeks within 48 hours."
+        }</p>
+        <div class="lp-cta-row">
+          <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp lên kịch bản bí mật" : "Message Secretly on WhatsApp"}</a>
+          <a class="btn light" href="/contact/?service=Couple%20Session">${isVi ? "Kiểm tra lịch & nhận báo giá" : "Check Availability & Rates"}</a>
+        </div>
+        <div class="lp-trust-strip" aria-label="Highlights">
+          <span class="lp-trust-pill">${isVi ? "Ẩn mình 100% kín đáo" : "100% Undercover & Discreet"}</span>
+          <span class="lp-trust-pill">${isVi ? "Chụp tối không đánh Flash" : "Zero-Flash Night Ready"}</span>
+          <span class="lp-trust-pill">${isVi ? "Ảnh preview sau 48 giờ" : "48h Sneak Peeks"}</span>
+          <span class="lp-trust-pill">${isVi ? "Sài Gòn · Đà Nẵng · Phú Quốc · Hội An" : "Saigon · Da Nang · Phu Quoc · Hoi An"}</span>
+        </div>
+      </div>
+
+      <div class="section-top" style="margin-top:42px">
+        <div>
+          <span class="eyebrow">${isVi ? "KHOẢNH KHẮC THỰC TẾ" : "REAL PROPOSALS & COUPLE STORIES"}</span>
+          <h2>${isVi ? "Những câu chuyện cầu hôn & đính hôn khắp Việt Nam." : "Real surprise proposals & romantic galleries in Vietnam."}</h2>
+        </div>
+        <a class="section-link" href="/portfolio/photography/?category=couple">${isVi ? "Xem tất cả album cặp đôi & cầu hôn →" : "View all couple & proposal galleries →"}</a>
+      </div>
+      <div class="stories">${storiesHtml}</div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "QUY TRÌNH 4 BƯỚC KÍN ĐÁO" : "THE 4-STEP UNDERCOVER PLAYBOOK"}</span>
+          <h2>${isVi ? "Cách chúng tôi giữ trọn bất ngờ 100% cho khoảnh khắc của bạn." : "How we keep your proposal 100% secret from first message to “Yes!”"}</h2>
+          <p class="muted">${
+            isVi
+              ? "Bạn chỉ cần tập trung vào lời ngỏ chân thành nhất — mọi chi tiết từ định vị, hướng ánh sáng, góc ẩn mình cho đến phương án dự phòng trời mưa đều do ekip chuẩn bị sẵn."
+              : "You focus completely on the words you want to say — we handle the scouting, pin drops, crowd timing, silent undercover positioning, and weather backup behind the scenes."
+          }</p>
+        </div>
+        <div class="steps-grid">
+          ${playbook
+            .map(
+              (st) => `<article class="step-card">
+                <span class="eyebrow">${escHtml(st.num)}</span>
+                <h3>${escHtml(isVi ? st.titleVi : st.titleEn)}</h3>
+                <p class="muted">${escHtml(isVi ? st.descVi : st.descEn)}</p>
+              </article>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:24px">
+        <span class="eyebrow">${isVi ? "4 TỌA ĐỘ CẦU HÔN LÝ TƯỞNG" : "TOP VIETNAM PROPOSAL DESTINATIONS"}</span>
+        <h2>${isVi ? "Những bối cảnh cầu hôn đẹp & tinh tế nhất Việt Nam." : "Where to propose in Vietnam — matched to your partner’s vibe."}</h2>
+        <p class="muted">${
+          isVi
+            ? "Dù nửa kia thích ánh đèn thành phố Sài Gòn, bãi biển hoàng hôn riêng tư ở Phú Quốc – Đà Nẵng hay rừng thông yên tĩnh tại Đà Lạt, tụi mình đều có sẵn góc máy ít đông và ánh sáng đẹp nhất."
+            : "Whether your partner dreams of glowing Saigon skyline views, a quiet sunset beach in Phu Quoc or Da Nang, or misty Da Lat pines, we tailor the location to your exact vibe."
+        }</p>
+      </div>
+      <div class="dest-grid">
+        ${destinations
+          .map(
+            (d) => `<article class="dest-card">
+              ${pictureMarkup(d.photo, isVi ? d.titleVi : d.titleEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+              <div class="dest-card-body">
+                <span class="eyebrow">${escHtml(isVi ? d.tagVi : d.tagEn)}</span>
+                <h3 style="margin-top:8px">${escHtml(isVi ? d.titleVi : d.titleEn)}</h3>
+                <p class="muted" style="margin:0">${escHtml(isVi ? d.descVi : d.descEn)}</p>
+              </div>
+            </article>`,
+          )
+          .join("")}
+      </div>
+
+      <div class="lp-fit-grid">
+        <div class="lp-fit-card">
+          <span class="eyebrow">${isVi ? "CHUẨN BỊ KÍN ĐÁO & CHUYÊN NGHIỆP" : "BUILT FOR REAL-LIFE SURPRISES"}</span>
+          <h3>${isVi ? "Chụp thiếu sáng không flash & Kế hoạch B khi mưa" : "Zero-flash night mastery & Rain Plan B"}</h3>
+          <ul>
+            <li>${isVi ? "Ống kính khẩu độ lớn f/1.2–f/1.8 giúp bắt trọn ánh nến, rooftop buổi tối và hoàng hôn biển sắc nét mà không làm chói mắt hay lộ vị trí." : "Fast f/1.2–f/1.8 prime lenses capture candlelight dinners, rooftop skylines, and beach twilight cleanly with zero disruptive flash."}</li>
+            <li>${isVi ? "Luôn có sẵn Phương án B có mái che đẹp (hành lang kiến trúc cổ, ban công riêng, lounge ấm cúng) nếu gặp mưa Sài Gòn bất chợt." : "Every outdoor proposal comes with a curated covered Plan B (private balcony, heritage colonnade, or intimate lounge) if tropical rain rolls in."}</li>
+            <li>${isVi ? "Hỗ trợ kết nối hoa tươi, bàn tiệc riêng, gợi ý cách giấu hộp nhẫn và chia sẻ định vị trực tiếp qua WhatsApp." : "We help coordinate local florists, private dinner/rooftop tables, ring-box hiding tips, and live WhatsApp pin sharing."}</li>
+          </ul>
+        </div>
+        <div class="lp-fit-card is-muted">
+          <span class="eyebrow">${isVi ? "MINH BẠCH TRƯỚC KHI ĐẶT LỊCH" : "HONEST EXPECTATIONS"}</span>
+          <h3>${isVi ? "Phong cách chân thật — không dựng kịch bản giả" : "Documentary emotion over staged theatrics"}</h3>
+          <ul>
+            <li>${isVi ? "Chúng tôi ưu tiên cảm xúc thật không lặp lại; không bắt bạn phải 'quỳ lại lần hai' chỉ để căn lại góc máy." : "We capture the real moment as it unfolds — you will never be asked to 're-enact dropping to one knee' for the camera."}</li>
+            <li>${isVi ? "Góc chụp giữ màu sắc tự nhiên, tinh tế và có thể kết hợp thêm cuộn film 35mm hoài niệm theo yêu cầu." : "Timeless, true-to-life color and emotive monochrome edits, with optional 35mm analog film rolls available."}</li>
+            <li>${isVi ? "Với các điểm đến ngoài TP.HCM (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt), nên nhắn trước 2–4 tuần để tối ưu lịch trình và chi phí di chuyển." : "For destination proposals outside Saigon (Da Nang, Phu Quoc, Hoi An, Da Lat), messaging 2–4 weeks ahead helps lock smooth travel logistics."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "GÓI CHỤP CẦU HÔN THAM KHẢO" : "INDICATIVE STARTING RATES"}</span>
+          <h2>${isVi ? "Các gói chụp cầu hôn bất ngờ & đính hôn tại Việt Nam." : "Vietnam surprise proposal & engagement packages."}</h2>
+          <p class="muted">${
+            isVi
+              ? "* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết."
+              : "* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details."
+          }</p>
+        </div>
+        <div class="services-grid">${pkgCardsHtml}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CẢM NHẬN TỪ CÁC CẶP ĐÔI" : "COUPLE REVIEWS"}</span>
+        <h2>${isVi ? "Lời chia sẻ từ các cặp đôi đã tin chọn SINX PHOTO." : "Kind words from couples we photographed across Vietnam."}</h2>
+      </div>
+      <div class="testimonials-grid" id="vn-proposal-testimonials"></div>
+    </section>
+
+    <section class="section faq" id="vn-proposal-faq">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CÂU HỎI THƯỜNG GẶP · CẦU HÔN" : "VIETNAM PROPOSAL FAQ"}</span>
+        <h2>${isVi ? "Mọi điều bạn cần biết trước khi lên kế hoạch cầu hôn." : "Questions partners ask before planning a Vietnam surprise proposal."}</h2>
+      </div>
+      ${proposalFaqs
+        .map(
+          (f) => `<details>
+            <summary>${escHtml(isVi ? f.qVi : f.qEn)}</summary>
+            <p>${escHtml(isVi ? f.aVi : f.aEn)}</p>
+          </details>`,
+        )
+        .join("")}
+      <div class="faq-cta-row">
+        <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp bí mật" : "Message Secretly on WhatsApp"}</a>
+        <a class="btn light" href="/ho-chi-minh-city-couple-photographer/">${isVi ? "Chụp cặp đôi TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
+        <a class="btn light" href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">${isVi ? "Đọc cẩm nang cầu hôn Việt Nam" : "Read Proposal Planning Guide"}</a>
+        <a class="btn light" href="/blog/saigon-proposal-35mm-film-guide/">${isVi ? "Cầu hôn & Film 35mm" : "Saigon Proposal 35mm Guide"}</a>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span class="eyebrow">${isVi ? "BÍ MẬT ĐƯỢC BẢO MẬT 100%" : "YOUR SECRET IS SAFE WITH US"}</span>
+      <h2>${isVi ? "Sẵn sàng lên kịch bản cho câu hỏi quan trọng nhất chưa?" : "Ready to plan the moment they say “Yes!” in Vietnam?"}</h2>
+      <p>${
+        isVi
+          ? "Nhắn ngày dự kiến và thành phố bạn chọn qua WhatsApp hoặc form — chúng tôi phản hồi trong vòng 24 giờ kèm gợi ý địa điểm ít đông, góc ẩn mình và báo giá chính xác."
+          : "Share your target dates and city over WhatsApp or our quick form — we reply within 24 hours with discreet location ideas, sunset timing, and exact rates."
+      }</p>
+      <div class="lp-cta-row" style="justify-content:center">
+        <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp bí mật ngay" : "Start Secret WhatsApp Chat"}</a>
+        <a class="btn light" href="/contact/?service=Couple%20Session">${isVi ? "Gửi yêu cầu qua Form" : "Inquire via Form"}</a>
+      </div>
+    </section>`;
+
+  bindInquiryButtons();
+  renderTestimonialsGrid("vn-proposal-testimonials");
 }
 
 /* ==========================================================================
@@ -5294,24 +5674,30 @@ function renderInfoPage() {
         </article>
         <article class="service">
           <span class="eyebrow">03</span>
+          <h3 data-en="Vietnam Surprise Proposal Photographer" data-vi="Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam">Vietnam Surprise Proposal Photographer</h3>
+          <p data-en="Discreet undercover proposal photography in Saigon, Da Nang, Hoi An, Phu Quoc &amp; Da Lat — secret planning playbook, zero-flash coverage, and FAQ." data-vi="Dịch vụ chụp ảnh cầu hôn bất ngờ, ẩn mình kín đáo tại Sài Gòn, Đà Nẵng, Hội An, Phú Quốc &amp; Đà Lạt — quy trình 4 bước bí mật, chụp tối không flash.">Discreet undercover proposal photography in Saigon, Da Nang, Hoi An, Phu Quoc &amp; Da Lat — secret planning playbook, zero-flash coverage, and FAQ.</p>
+          <a class="btn light" href="/vietnam-surprise-proposal-photographer/" data-en="Plan a Surprise Proposal" data-vi="Xem hướng dẫn cầu hôn">Plan a Surprise Proposal</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">04</span>
           <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
           <p data-en="Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days." data-vi="Các gói chụp couple, pre-wedding, elopement và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days.</p>
           <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
         </article>
         <article class="service">
-          <span class="eyebrow">04</span>
+          <span class="eyebrow">05</span>
           <h3 data-en="International Couples" data-vi="Khách quốc tế">International Couples</h3>
           <p data-en="Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking." data-vi="Hướng dẫn chi tiết dành cho các cặp đôi từ nước ngoài về Việt Nam chụp ảnh.">Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking.</p>
           <a class="btn light" href="/international/" data-en="Open Guide" data-vi="Xem cẩm nang">Open Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">05</span>
+          <span class="eyebrow">06</span>
           <h3 data-en="FAQ" data-vi="Câu hỏi thường gặp">FAQ</h3>
           <p data-en="Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery." data-vi="Giải đáp chi tiết về phóng sự cưới, quay phim &amp; SDE, báo giá minh bạch, phương án trời mưa và thời gian trả ảnh.">Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery.</p>
           <a class="btn light" href="/faq/" data-en="Read FAQ" data-vi="Xem câu hỏi thường gặp">Read FAQ</a>
         </article>
         <article class="service">
-          <span class="eyebrow">06</span>
+          <span class="eyebrow">07</span>
           <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
           <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
           <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
@@ -6039,7 +6425,8 @@ function updateActiveNav() {
         p === "/services/" ||
         p === "/clients/" ||
         p === "/international/" ||
-        p === "/ho-chi-minh-city-couple-photographer/");
+        p === "/ho-chi-minh-city-couple-photographer/" ||
+        p === "/vietnam-surprise-proposal-photographer/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -6085,6 +6472,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/clients/") renderClientPage();
   else if (p === "/international/") renderInternationalPage();
   else if (p === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
+  else if (p === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
   else if (p === "/blog/") renderBlogPage();
   else if (p === "/info/") renderInfoPage();
   else if (p === "/about-us/") renderAboutPage();
@@ -6158,6 +6546,7 @@ function renderLanguageContent() {
   if (currentRoute.pathname === "/clients/") renderClientPage();
   if (currentRoute.pathname === "/international/") renderInternationalPage();
   if (currentRoute.pathname === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
+  if (currentRoute.pathname === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
   if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();
   if (activeStorySlug && currentRoute.pathname === "/portfolio/story/") renderStoryPage();
   if ($("gallery") && $("gallery").open) showGallery();
@@ -6631,6 +7020,7 @@ document.addEventListener("keydown", (e) => {
 // Search Engine
 const searchPages = [
   { en: "Ho Chi Minh City Couple & Engagement Photographer", vi: "Chụp Ảnh Cặp Đôi & Đính Hôn TP.HCM (Sài Gòn)", path: "/ho-chi-minh-city-couple-photographer/", terms: "ho chi minh city couple photographer saigon engagement photoshoot honeymoon vacation ao dai surprise proposal routes chụp ảnh cặp đôi sài gòn đính hôn" },
+  { en: "Vietnam Surprise Proposal Photographer", vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam", path: "/vietnam-surprise-proposal-photographer/", terms: "vietnam surprise proposal photographer secret undercover proposal saigon ho chi minh city da nang hoi an phu quoc da lat rooftop beach chụp ảnh cầu hôn bất ngờ kín đáo sài gòn đà nẵng phú quốc" },
   { en: "Client Gallery (Access Code)", vi: "Thư viện ảnh khách hàng (Nhập mã)", path: "/clients/", terms: "client gallery album download password access code ảnh khách hàng tải ảnh" },
   { en: "For International Couples", vi: "Dành cho Khách Quốc Tế", path: "/international/", terms: "international foreign overseas travel vietnam ao dai saigon hoi an da lat phu quoc khách quốc tế" },
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
