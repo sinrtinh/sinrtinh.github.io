@@ -5006,7 +5006,7 @@ function renderServicesPage() {
       <div class="section">
         <div class="page-lead">
           <span class="eyebrow" data-en="SERVICES &amp; PRICING" data-vi="DỊCH VỤ &amp; BẢNG GIÁ">SERVICES &amp; PRICING</span>
-          <h2 data-en="Every love has its own story." data-vi="Mỗi tình yêu, một cách kể.">Every love has its own story.</h2>
+          <h1 data-en="Every love has its own story." data-vi="Mỗi tình yêu, một cách kể.">Every love has its own story.</h1>
           <p class="muted" data-en="* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details." data-vi="* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.">* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
         </div>
         <div class="services-grid" id="services-packages-grid"></div>
@@ -5105,7 +5105,7 @@ function renderContactPage() {
       <div class="section">
         <div class="page-lead">
           <span class="eyebrow" data-en="SERVICES &amp; PRICING" data-vi="DỊCH VỤ &amp; BẢNG GIÁ">SERVICES &amp; PRICING</span>
-          <h1 data-en="Indicative Starting Packages" data-vi="Các Gói Chụp Tham Khảo">Indicative Starting Packages</h1>
+          <h2 data-en="Indicative Starting Packages" data-vi="Các Gói Chụp Tham Khảo">Indicative Starting Packages</h2>
           <p class="muted" data-en="* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details." data-vi="* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.">* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
         </div>
         <div class="services-grid" id="contact-packages-grid"></div>
@@ -5114,7 +5114,7 @@ function renderContactPage() {
     <section id="contact" class="section contact">
       <div>
         <span class="eyebrow" data-en="IT STARTS WITH HELLO" data-vi="BẮT ĐẦU TỪ MỘT LỜI CHÀO">IT STARTS WITH HELLO</span>
-        <h2 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h2>
+        <h1 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h1>
         <p data-en="Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours." data-vi="Hãy kể một chút về hai bạn, ngày dự kiến và không gian mà hai bạn mong chờ. Chúng tôi phản hồi song ngữ trong vòng 24 giờ.">Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours.</p>
         <div class="contact-links" id="page-contact-channels"></div>
       </div>
