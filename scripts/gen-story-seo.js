@@ -619,6 +619,99 @@ const aoDaiStoriesListHtmlVi = aoDaiStorySlugs
   .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
   .join("");
 
+const saigonWeddingFaqItems = [
+  {
+    qEn: "How much does a documentary wedding photographer in Saigon (Ho Chi Minh City) cost?",
+    aEn: "Our Ho Chi Minh City documentary wedding day photography packages start from $1,000 USD (20,000,000 VND) for full-day coverage (Tea Ceremony / Lễ Gia Tiên, getting ready, ceremony & evening reception), and intimate weddings/elopements start from $750 USD (18,000,000 VND). Unified Photo + Documentary Film + Same Day Edit (SDE) combos are custom quoted with zero hidden fees. Indicative starting prices; final quotes depend on concept, dates, and location.",
+    qVi: "Chi phí chụp ảnh phóng sự cưới tại Sài Gòn (TP.HCM) là bao nhiêu?",
+    aVi: "Gói chụp phóng sự cưới trọn ngày tại TP.HCM (Lễ Gia Tiên, chuẩn bị, nghi thức & tiệc tối) khởi điểm từ 20.000.000đ ($1.000 USD), và tiệc cưới thân mật / elopement từ 18.000.000đ ($750 USD). Combo Chụp + Quay Phim Phóng Sự và dựng nhanh SDE chiếu tiệc được báo giá trọn gói minh bạch, không phí ẩn. Mức giá khởi điểm mang tính tham khảo và tùy concept, ngày cưới, địa điểm.",
+  },
+  {
+    qEn: "What is the difference between documentary wedding photography (phóng sự cưới) and traditional Vietnamese wedding photography?",
+    aEn: "Traditional photography asks everyone to pause, line up, and smile at the camera repeatedly. Documentary wedding reportage observes quietly from two complementary angles — capturing your parents' proud tears during Lễ Gia Tiên, real laughter during tea pouring, unscripted vows, and energetic dancefloor moments while still taking a concise, graceful set of formal family portraits.",
+    qVi: "Chụp phóng sự cưới khác gì so với chụp ảnh cưới truyền thống?",
+    aVi: "Chụp truyền thống thường yêu cầu cô dâu chú rể và hai họ dừng lại xếp hàng nhìn thẳng ống kính. Phóng sự cưới tại SINX PHOTO quan sát tinh tế từ 2 góc máy song song — bắt trọn giọt nước mắt của ba mẹ trong Lễ Gia Tiên, nụ cười tự nhiên khi rót trà, lời thề nguyện và không khí tiệc tối sôi động, đồng thời vẫn chụp gọn gàng, chỉn chu các khung hình gia đình hai bên.",
+  },
+  {
+    qEn: "Do you photograph Vietnamese Tea Ceremonies (Lễ Gia Tiên) and cross-cultural / Viet Kieu weddings in Saigon?",
+    aEn: "Yes — Tea Ceremonies and cross-cultural Vietnamese–international weddings are our specialty. Because our team is fluent in both English and Vietnamese, we smoothly bridge both families, respect every ancestral altar and incense protocol, explain cues gently to overseas guests, and move seamlessly between both family homes and the evening venue.",
+    qVi: "SINX PHOTO có kinh nghiệm chụp Lễ Gia Tiên và đám cưới Việt kiều / đa văn hóa tại TP.HCM không?",
+    aVi: "Có — Lễ Gia Tiên và đám cưới Việt kiều / cô dâu chú rể quốc tế là thế mạnh lớn nhất của tụi mình. Nhờ giao tiếp song ngữ Anh – Việt tự nhiên, ekip kết nối nhịp nhàng cả hai gia đình, nắm rõ từng nghi thức bàn thờ gia tiên – dâng trà – trao sính lễ, đồng thời hướng dẫn nhẹ nhàng cho khách nước ngoài hiểu và hòa nhịp.",
+  },
+  {
+    qEn: "Which Ho Chi Minh City wedding venues have you photographed before?",
+    aEn: "We have photographed real weddings across Saigon's premier venues including GEM Center, Chloe Gallery, The Myst Dong Khoi, Rex Hotel Saigon, White Palace, Asiana Plaza, SOFÉ Coffee riverside garden, Park Hyatt, and private Thao Dien villas — meaning we already know each ballroom's lighting color temperature, bridal suite spots, and best portrait corners.",
+    qVi: "SINX PHOTO từng chụp thực tế tại những địa điểm cưới nào ở TP.HCM?",
+    aVi: "Ekip đã thực hiện nhiều bộ ảnh phóng sự cưới thực tế tại GEM Center, Chloe Gallery, The Myst Đồng Khởi, Rex Hotel, White Palace, Asiana Plaza, SOFÉ Coffee ven sông và các biệt thự Thảo Điền — nên rất quen thuộc với hệ thống ánh sáng sảnh tiệc, góc phòng cô dâu và khu vực chụp chân dung đẹp nhất của từng nơi.",
+  },
+  {
+    qEn: "Can we book both photography and documentary wedding videography (including Same Day Edit / SDE) with one unified team?",
+    aEn: "Yes! Booking our unified Photo + Film team keeps color grading, storytelling pace, and unobtrusive movement completely aligned — no photographers blocking videographers during emotional speeches. We record live vows and parent blessings, and offer Same Day Edit (SDE) highlight films screened right at your evening reception.",
+    qVi: "Chúng tôi có thể đặt trọn gói Combo Chụp + Quay Phim Phóng Sự và SDE chiếu tiệc cùng một ekip không?",
+    aVi: "Có! Đặt combo Chụp & Quay cùng một ekip giúp đồng nhất hoàn toàn màu sắc, nhịp kể chuyện và cách di chuyển tinh tế không che góc máy của nhau. Tụi mình thu âm trực tiếp lời chúc phúc của ba mẹ, lời thề nguyện và cung cấp tùy chọn dựng nhanh SDE (Same Day Edit) chiếu ngay trong tiệc tối.",
+  },
+  {
+    qEn: "How do you protect our wedding photos and how fast do we receive previews & the full gallery?",
+    aEn: "Every camera shoots simultaneously to dual memory cards throughout your wedding day, followed by triple-redundancy backup (local RAID + offsite SSD + cloud) the very same night. You receive 30–50 curated preview highlights within 48 hours so you can share with family right away, and your complete high-resolution online gallery within 3–4 weeks.",
+    qVi: "Ekip sao lưu dữ liệu ảnh cưới như thế nào và bao lâu thì nhận ảnh?",
+    aVi: "Mọi máy ảnh đều ghi song song trên 2 thẻ nhớ trong suốt ngày cưới và được sao lưu 3 lớp (ổ cứng RAID + SSD rời + đám mây) ngay trong đêm tiệc. Hai bạn nhận trước 30–50 ảnh preview chọn lọc trong vòng 48 giờ để kịp chia sẻ với gia đình, và nhận trọn bộ ảnh hoàn chỉnh độ phân giải cao sau 3–4 tuần.",
+  },
+  {
+    qEn: "How far in advance should we reserve our Saigon wedding date, and how does remote booking work?",
+    aEn: "For peak Saigon wedding season (October through April and auspicious weekend dates), we recommend inquiring 4–9 months in advance. Everything — video call consultation, bilingual contract, timeline review, and deposit — can be completed smoothly online from Vietnam or overseas.",
+    qVi: "Nên đặt lịch chụp phóng sự cưới Sài Gòn trước bao lâu và khách ở xa đặt lịch thế nào?",
+    aVi: "Với mùa cưới cao điểm tại Sài Gòn (tháng 10 đến tháng 4 và các ngày cuối tuần đẹp), hai bạn nên liên hệ trước 4–9 tháng để giữ lịch ekip chính. Toàn bộ quy trình từ tư vấn video call, hợp đồng song ngữ, rà soát timeline đến đặt cọc đều thực hiện online nhanh gọn cho cả cặp đôi ở TP.HCM lẫn nước ngoài.",
+  },
+];
+
+const saigonWeddingFaqSchemaEn = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: saigonWeddingFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qEn,
+    acceptedAnswer: { "@type": "Answer", text: f.aEn },
+  })),
+};
+
+const saigonWeddingFaqSchemaVi = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "vi",
+  mainEntity: saigonWeddingFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qVi,
+    acceptedAnswer: { "@type": "Answer", text: f.aVi },
+  })),
+};
+
+const saigonWeddingFaqHtmlEn = saigonWeddingFaqItems
+  .map((f) => `<article><h3>${esc(f.qEn)}</h3><p>${esc(f.aEn)}</p></article>`)
+  .join("");
+const saigonWeddingFaqHtmlVi = saigonWeddingFaqItems
+  .map((f) => `<article><h3>${esc(f.qVi)}</h3><p>${esc(f.aVi)}</p></article>`)
+  .join("");
+
+const saigonWeddingStorySlugs = [
+  "phong-thanh-saigon",
+  "henry-kathy-saigon",
+  "ngoc-nguyet-saigon",
+  "minh-uyen-saigon",
+  "binh-ha-saigon",
+  "quan-thuy-saigon",
+];
+const saigonWeddingStoriesListHtmlEn = saigonWeddingStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/portfolio/${esc(s.slug)}/">${esc(s.en)}</a> — ${esc(s.de || "")}</li>`)
+  .join("");
+const saigonWeddingStoriesListHtmlVi = saigonWeddingStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
+  .join("");
+
 const routeSeoVi = {
   "/": {
     title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
@@ -626,7 +719,7 @@ const routeSeoVi = {
       "SINX PHOTO — Chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a> · <a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn (TP.HCM)</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
   },
   "/ho-chi-minh-city-couple-photographer/": {
     title: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
@@ -634,7 +727,7 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh cặp đôi, đính hôn, cầu hôn, trăng mật & Áo Dài tự nhiên tại TP.HCM (Sài Gòn) cùng SINX PHOTO. Lộ trình 2 giờ gọn nhẹ, trả ảnh preview sau 48h.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a></p></section>`,
     faqJsonLd: hcmcCoupleFaqSchemaVi,
   },
   "/vietnam-surprise-proposal-photographer/": {
@@ -643,7 +736,7 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh cầu hôn bất ngờ, kín đáo tại TP.HCM (Sài Gòn), Đà Nẵng, Hội An, Phú Quốc & Đà Lạt. Lên kịch bản bí mật, chụp tối không flash, ảnh preview sau 48h.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam</span></nav><h1>Chụp Ảnh Cầu Hôn Bất Ngờ &amp; Kín Đáo Tại Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc)</h1><p>SINX PHOTO đồng hành bí mật từ bước chọn địa điểm, canh ánh sáng, gửi định vị và ám hiệu tự nhiên cho đến khoảnh khắc bạn quỳ gối ngỏ lời — hoàn toàn ẩn mình, không đánh đèn flash chói mắt và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Những Câu Chuyện Cầu Hôn &amp; Cặp Đôi Thực Tế Tại Việt Nam</h2><ul>${vnProposalStoriesListHtmlVi}</ul><h2>Quy Trình 4 Bước Giữ Trọn Bí Mật 100%</h2><ol><li><strong>Lên kịch bản bí mật qua WhatsApp/Zalo:</strong> Thống nhất thời điểm, định vị Google Maps chính xác, hướng nắng và ám hiệu tự nhiên.</li><li><strong>Ẩn mình hoàn toàn &amp; không flash:</strong> Ekip có mặt trước 30 phút, ăn mặc như khách tham quan, dùng màn trập im lặng và ống kính tele tầm xa.</li><li><strong>Bắt trọn giây phút "Đồng ý":</strong> Ghi lại ánh mắt bất ngờ, nụ cười, giọt nước mắt vỡ òa và chiếc nhẫn một cách chân thật nhất.</li><li><strong>Dạo phố chụp đính hôn &amp; Preview 48 giờ:</strong> Sau vài phút riêng tư, ekip cùng hai bạn chụp thêm 45–60 phút ảnh đính hôn và giao ảnh preview trong 48 giờ.</li></ol><h2>4 Điểm Đến Cầu Hôn Đẹp Nhất Việt Nam</h2><ul><li><strong>TP.HCM (Sài Gòn):</strong> Bờ sông Thủ Thiêm, Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1 và không gian kiến trúc Đông Dương.</li><li><strong>Đà Nẵng &amp; Hội An:</strong> Bán đảo Sơn Trà, bãi biển riêng tư và góc phố cổ yên bình tránh đám đông.</li><li><strong>Phú Quốc &amp; Hồ Tràm:</strong> Bãi biển ngắm hoàng hôn hướng Tây và cầu gỗ resort lãng mạn.</li><li><strong>Đà Lạt &amp; Tây Nguyên:</strong> Đồi thông sương sớm, bờ hồ hoàng hôn và không khí se lạnh riêng tư.</li></ul><h2>Gói Chụp Cầu Hôn Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Cầu Hôn Sài Gòn (tối đa 2 giờ):</strong> Từ 6.500.000đ ($250 USD) · lên kịch bản bí mật + chụp cầu hôn + chụp đính hôn sau đó + preview 48 giờ. <strong>Gói Cầu Hôn Điểm Đến (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Về Chụp Ảnh Cầu Hôn Bất Ngờ Tại Việt Nam</h2>${vnProposalFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Nhắn tin bí mật lên kịch bản cầu hôn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam</span></nav><h1>Chụp Ảnh Cầu Hôn Bất Ngờ &amp; Kín Đáo Tại Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc)</h1><p>SINX PHOTO đồng hành bí mật từ bước chọn địa điểm, canh ánh sáng, gửi định vị và ám hiệu tự nhiên cho đến khoảnh khắc bạn quỳ gối ngỏ lời — hoàn toàn ẩn mình, không đánh đèn flash chói mắt và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Những Câu Chuyện Cầu Hôn &amp; Cặp Đôi Thực Tế Tại Việt Nam</h2><ul>${vnProposalStoriesListHtmlVi}</ul><h2>Quy Trình 4 Bước Giữ Trọn Bí Mật 100%</h2><ol><li><strong>Lên kịch bản bí mật qua WhatsApp/Zalo:</strong> Thống nhất thời điểm, định vị Google Maps chính xác, hướng nắng và ám hiệu tự nhiên.</li><li><strong>Ẩn mình hoàn toàn &amp; không flash:</strong> Ekip có mặt trước 30 phút, ăn mặc như khách tham quan, dùng màn trập im lặng và ống kính tele tầm xa.</li><li><strong>Bắt trọn giây phút "Đồng ý":</strong> Ghi lại ánh mắt bất ngờ, nụ cười, giọt nước mắt vỡ òa và chiếc nhẫn một cách chân thật nhất.</li><li><strong>Dạo phố chụp đính hôn &amp; Preview 48 giờ:</strong> Sau vài phút riêng tư, ekip cùng hai bạn chụp thêm 45–60 phút ảnh đính hôn và giao ảnh preview trong 48 giờ.</li></ol><h2>4 Điểm Đến Cầu Hôn Đẹp Nhất Việt Nam</h2><ul><li><strong>TP.HCM (Sài Gòn):</strong> Bờ sông Thủ Thiêm, Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1 và không gian kiến trúc Đông Dương.</li><li><strong>Đà Nẵng &amp; Hội An:</strong> Bán đảo Sơn Trà, bãi biển riêng tư và góc phố cổ yên bình tránh đám đông.</li><li><strong>Phú Quốc &amp; Hồ Tràm:</strong> Bãi biển ngắm hoàng hôn hướng Tây và cầu gỗ resort lãng mạn.</li><li><strong>Đà Lạt &amp; Tây Nguyên:</strong> Đồi thông sương sớm, bờ hồ hoàng hôn và không khí se lạnh riêng tư.</li></ul><h2>Gói Chụp Cầu Hôn Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Cầu Hôn Sài Gòn (tối đa 2 giờ):</strong> Từ 6.500.000đ ($250 USD) · lên kịch bản bí mật + chụp cầu hôn + chụp đính hôn sau đó + preview 48 giờ. <strong>Gói Cầu Hôn Điểm Đến (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Về Chụp Ảnh Cầu Hôn Bất Ngờ Tại Việt Nam</h2>${vnProposalFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Nhắn tin bí mật lên kịch bản cầu hôn</a> · <a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a></p></section>`,
     faqJsonLd: vnProposalFaqSchemaVi,
   },
   "/ao-dai-photoshoot-saigon/": {
@@ -652,8 +745,17 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh Áo Dài tự nhiên tại Sài Gòn (TP.HCM) cho cặp đôi, Việt kiều và du khách. Gợi ý thuê Áo Dài & makeup, lộ trình di sản sáng sớm, preview sau 48h.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Áo Dài Sài Gòn</span></nav><h1>Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Tự Nhiên, Tinh Tế &amp; Giàu Chất Di Sản</h1><p>Lưu giữ vẻ đẹp thanh lịch của tà Áo Dài giữa kiến trúc Đông Dương, những con phố rợp bóng cây và buổi sáng yên bình của Sài Gòn. SINX PHOTO đồng hành song ngữ Anh – Việt, gợi ý tiệm thuê/may Áo Dài uy tín (đủ size quốc tế), kết nối makeup tận khách sạn và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Áo Dài &amp; Di Sản Sài Gòn Thực Tế</h2><ul>${aoDaiStoriesListHtmlVi}</ul><h2>4 Cung Đường Chụp Ảnh Áo Dài Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bảo tàng Mỹ thuật TP.HCM:</strong> Tường vàng Đông Dương, cửa chớp gỗ và hành lang gạch bông cổ điển — tuyệt đẹp cho Áo Dài lụa màu trắng, đỏ đô hoặc pastel.</li><li><strong>Bảo tàng TP.HCM (Dinh Gia Long):</strong> Cầu thang uốn lượn, mái vòm tân cổ điển và sân vườn râm mát.</li><li><strong>Bình minh Nhà hát Thành phố &amp; Bưu điện (06:15 – 08:15):</strong> Ánh nắng sớm dịu nhẹ, phố vắng người và cà phê sữa đá Sài Gòn.</li><li><strong>Con đường hoa, chung cư cũ &amp; chùa cổ Quận 1 – Quận 5:</strong> Chất Sài Gòn xưa hoài niệm, cực hợp chụp cùng máy film 35mm.</li></ul><h2>Gói Chụp Áo Dài Tham Khảo &amp; Chuẩn Bị Trọn Gói</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Chụp Áo Dài Cặp Đôi / Cá Nhân (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm di sản · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ · preview 48 giờ. <strong>Gói Pre-Wedding Áo Dài &amp; Hiện Đại (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Áo Dài Tại Sài Gòn</h2>${aoDaiFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp Áo Dài Sài Gòn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a> · <a href="/vi/blog/ao-dai-saigon-guide/">Xem Top 10 địa điểm chụp Áo Dài Sài Gòn</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Áo Dài Sài Gòn</span></nav><h1>Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Tự Nhiên, Tinh Tế &amp; Giàu Chất Di Sản</h1><p>Lưu giữ vẻ đẹp thanh lịch của tà Áo Dài giữa kiến trúc Đông Dương, những con phố rợp bóng cây và buổi sáng yên bình của Sài Gòn. SINX PHOTO đồng hành song ngữ Anh – Việt, gợi ý tiệm thuê/may Áo Dài uy tín (đủ size quốc tế), kết nối makeup tận khách sạn và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Áo Dài &amp; Di Sản Sài Gòn Thực Tế</h2><ul>${aoDaiStoriesListHtmlVi}</ul><h2>4 Cung Đường Chụp Ảnh Áo Dài Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bảo tàng Mỹ thuật TP.HCM:</strong> Tường vàng Đông Dương, cửa chớp gỗ và hành lang gạch bông cổ điển — tuyệt đẹp cho Áo Dài lụa màu trắng, đỏ đô hoặc pastel.</li><li><strong>Bảo tàng TP.HCM (Dinh Gia Long):</strong> Cầu thang uốn lượn, mái vòm tân cổ điển và sân vườn râm mát.</li><li><strong>Bình minh Nhà hát Thành phố &amp; Bưu điện (06:15 – 08:15):</strong> Ánh nắng sớm dịu nhẹ, phố vắng người và cà phê sữa đá Sài Gòn.</li><li><strong>Con đường hoa, chung cư cũ &amp; chùa cổ Quận 1 – Quận 5:</strong> Chất Sài Gòn xưa hoài niệm, cực hợp chụp cùng máy film 35mm.</li></ul><h2>Gói Chụp Áo Dài Tham Khảo &amp; Chuẩn Bị Trọn Gói</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Chụp Áo Dài Cặp Đôi / Cá Nhân (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm di sản · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ · preview 48 giờ. <strong>Gói Pre-Wedding Áo Dài &amp; Hiện Đại (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Áo Dài Tại Sài Gòn</h2>${aoDaiFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp Áo Dài Sài Gòn</a> · <a href="/vi/saigon-wedding-photographer/">Chụp phóng sự cưới Sài Gòn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a></p></section>`,
     faqJsonLd: aoDaiFaqSchemaVi,
+  },
+  "/saigon-wedding-photographer/": {
+    title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) — Lễ Gia Tiên, Tiệc Cưới & SDE | SINX PHOTO",
+    desc: trimMetaDesc(
+      "Dịch vụ chụp ảnh & quay phim phóng sự cưới tự nhiên tại Sài Gòn (TP.HCM): Lễ Gia Tiên, tiệc thân mật, sảnh lớn (GEM Center, Chloe Gallery, The Myst) & SDE.",
+      158
+    ),
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Phóng Sự Cưới Sài Gòn</span></nav><h1>Chụp &amp; Quay Phóng Sự Cưới Sài Gòn (TP.HCM) — Lễ Gia Tiên, Tiệc Thân Mật &amp; Sảnh Tiệc</h1><p>SINX PHOTO đồng hành lưu giữ trọn vẹn ngày trọng đại của hai bạn tại TP.HCM bằng ngôn ngữ phóng sự cưới tự nhiên, chân thật và không sắp đặt — từ những phút giây lắng đọng trong Lễ Gia Tiên sáng sớm, nghi thức trao nhẫn ngoài trời đến không khí bùng nổ của tiệc tối. Ekip song ngữ Anh – Việt, hỗ trợ combo Chụp + Quay đồng bộ &amp; dựng nhanh SDE chiếu tiệc, sao lưu 3 lớp và gửi ảnh preview trong 48 giờ.</p><h2>Các Bộ Ảnh Phóng Sự Cưới Thực Tế Tại TP.HCM</h2><ul>${saigonWeddingStoriesListHtmlVi}</ul><h2>4 Phong Cách &amp; Không Gian Cưới Tiêu Biểu Tại Sài Gòn</h2><ul><li><strong>Lễ Gia Tiên Truyền Thống &amp; Đa Văn Hóa:</strong> Bắt trọn từng nghi thức dâng hương, rót trà, trao sính lễ và giọt nước mắt của ba mẹ hai họ.</li><li><strong>Sảnh Tiệc Sang Trọng (GEM Center, White Palace, Rex Hotel, Asiana Plaza):</strong> Làm chủ ánh sáng sân khấu phức tạp, ghi lại trọn vẹn bài phát biểu và tương tác khách mời.</li><li><strong>Tiệc Cưới Thân Mật Boutique (The Myst Đồng Khởi, Park Hyatt, Villa Sông):</strong> Tinh tế, gần gũi, tôn trọng không gian riêng tư của những bữa tiệc 30–100 khách.</li><li><strong>Tiệc Cưới Sân Vườn &amp; Ven Sông (Chloe Gallery, SOFÉ Coffee, Thảo Điền):</strong> Ánh nắng hoàng hôn mềm mại, lời thề nguyện ngoài trời và điệu nhảy dưới ánh đèn dây.</li></ul><h2>Gói Chụp Phóng Sự Cưới Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Phóng Sự Ngày Cưới Trọn Ngày:</strong> Từ 20.000.000đ ($1.000 USD) · Lễ Gia Tiên + Chuẩn bị + Tiệc tối · 2 máy ghi song song 2 thẻ nhớ · preview 48 giờ. <strong>Gói Tiệc Cưới Thân Mật / Elopement:</strong> Từ 18.000.000đ ($750 USD). Tùy chọn <strong>Combo Chụp + Quay Phóng Sự &amp; SDE chiếu tiệc</strong>.</p><h2>Câu Hỏi Thường Gặp Khi Đặt Chụp Phóng Sự Cưới Tại Sài Gòn</h2>${saigonWeddingFaqHtmlVi}<p><a href="/vi/contact/?service=Wedding%20day">Kiểm tra lịch trống &amp; nhận báo giá ngày cưới</a> · <a href="/vi/portfolio/videography/">Xem phim phóng sự cưới &amp; SDE</a> · <a href="/vi/blog/vietnamese-tea-ceremony-guide/">Cẩm nang trình tự Lễ Gia Tiên</a></p></section>`,
+    faqJsonLd: saigonWeddingFaqSchemaVi,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -784,7 +886,7 @@ const routeStaticMain = {
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Saigon Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/saigon-wedding-photographer/">Saigon Wedding Photographer</a> · <a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
       </section>`,
 
   "ho-chi-minh-city-couple-photographer/index.html": `
@@ -821,10 +923,10 @@ const routeStaticMain = {
         ${hcmcCoupleFaqHtmlEn}
         <h2>Related Saigon Planning Guides</h2>
         <ul>
+          <li><a href="/saigon-wedding-photographer/">Saigon Wedding Photographer (Documentary, Tea Ceremony &amp; SDE)</a></li>
           <li><a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
           <li><a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon (Ho Chi Minh City Heritage &amp; Couple Guide)</a></li>
           <li><a href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Best Places for a Couple, Engagement or Honeymoon Photoshoot in Ho Chi Minh City (Saigon)</a></li>
-          <li><a href="/blog/ao-dai-saigon-guide/">Top 10 Saigon Photoshoot Locations for Couples &amp; Ao Dai</a></li>
         </ul>
         <p><a href="/contact/?service=Couple%20Session">Check Availability &amp; Book Your Saigon Session</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
@@ -907,10 +1009,52 @@ const routeStaticMain = {
         <ul>
           <li><a href="/blog/ao-dai-saigon-guide/">Top 10 Saigon Photoshoot Locations for Couples &amp; Ao Dai</a></li>
           <li><a href="/blog/vietnamese-tea-ceremony-guide/">Vietnamese Tea Ceremony (Lễ Gia Tiên) Photography Guide</a></li>
+          <li><a href="/saigon-wedding-photographer/">Saigon Documentary Wedding Photographer</a></li>
           <li><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple &amp; Engagement Photographer</a></li>
-          <li><a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a></li>
         </ul>
         <p><a href="/contact/?service=Couple%20Session">Book Your Saigon Ao Dai Photoshoot</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
+      </section>`,
+
+  "saigon-wedding-photographer/index.html": `
+      <section class="section">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Saigon Wedding Photographer</span></nav>
+        <span class="eyebrow">HO CHI MINH CITY (SAIGON) · DOCUMENTARY WEDDING PHOTOGRAPHY &amp; FILMS</span>
+        <h1>Saigon Wedding Photographer — Honest Documentary Reportage, Tea Ceremonies &amp; SDE Films</h1>
+        <p>Your wedding day in Ho Chi Minh City shouldn't feel like a rehearsed photoshoot. SINX PHOTO is an English-speaking Saigon wedding photographer and unified documentary film team specializing in Vietnamese Tea Ceremonies (Lễ Gia Tiên), intimate boutique hotel weddings, riverside garden vows, and grand ballroom celebrations at GEM Center, Chloe Gallery, The Myst Dong Khoi, Rex Hotel, White Palace, and Asiana Plaza — with dual-card redundancy, optional Same Day Edit (SDE), and 48-hour preview highlights.</p>
+        <h2>Real Saigon Documentary Wedding Galleries</h2>
+        <ul>
+          ${saigonWeddingStoriesListHtmlEn}
+        </ul>
+        <h2>4 Saigon Wedding Styles &amp; Premier Venues We Know Inside-Out</h2>
+        <ul>
+          <li><strong>Vietnamese Tea Ceremonies (Lễ Gia Tiên) &amp; Cross-Cultural Weddings:</strong> Bilingual English–Vietnamese guidance bridging both families with sensitivity to every ancestral ritual, tea pour, and proud parental tear.</li>
+          <li><strong>Grand Ballrooms &amp; Heritage Hotels (GEM Center, White Palace, Rex Hotel, Asiana Plaza):</strong> Confident mixed-lighting mastery for crisp speeches, entrance choreography, and authentic guest energy.</li>
+          <li><strong>Intimate Boutique Weddings (The Myst Dong Khoi, Park Hyatt, Villa Song):</strong> Quiet, unobtrusive presence designed for meaningful 30–100 guest gatherings.</li>
+          <li><strong>Garden &amp; Riverside Celebrations (Chloe Gallery, SOFÉ Coffee, Thao Dien):</strong> Golden-hour outdoor vows, string-light dinners, and joyful dancefloor storytelling.</li>
+        </ul>
+        <h2>How We Document Your Saigon Wedding Day</h2>
+        <ol>
+          <li><strong>Pre-Wedding Timeline &amp; Venue Consultation:</strong> We review your Lễ Gia Tiên timing, portrait window, and lighting flow ahead of time so the day breathes naturally.</li>
+          <li><strong>Two Complementary Documentary Angles:</strong> While one frame stays close to your vows and parents' hands, the second catches wide atmosphere and candid guest reactions.</li>
+          <li><strong>Unified Photo + Documentary Film &amp; SDE:</strong> Optional synchronized videography capturing live vows and parent blessings — plus Same Day Edit (SDE) screened at your reception.</li>
+          <li><strong>Triple-Backup Security &amp; 48h Previews:</strong> Dual-card recording on every camera, 3-layer same-night backup, 30–50 sneak peeks in 48 hours, and full high-resolution gallery in 3–4 weeks.</li>
+        </ol>
+        <h2>Indicative Starting Wedding Day Packages</h2>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        <ul>
+          <li><strong>Full Documentary Wedding Day (From $1,000 / 20,000,000 VND):</strong> Complete coverage from Tea Ceremony (Lễ Gia Tiên) &amp; getting ready through evening reception, dual-card backup, private online gallery, and 48-hour previews.</li>
+          <li><strong>Intimate Wedding &amp; Elopement (From $750 / 18,000,000 VND):</strong> Tailored for boutique celebrations, garden vows, and multi-cultural gatherings — with optional unified Photo + Film &amp; Same Day Edit (SDE).</li>
+        </ul>
+        <h2>Saigon Wedding Photography FAQ</h2>
+        ${saigonWeddingFaqHtmlEn}
+        <h2>Related Saigon Wedding Guides</h2>
+        <ul>
+          <li><a href="/blog/vietnamese-tea-ceremony-guide/">Vietnamese Tea Ceremony (Lễ Gia Tiên) Guide for Couples &amp; Viet Kieu</a></li>
+          <li><a href="/blog/phong-su-cuoi-vs-truyen-thong/">Documentary Wedding Photography vs. Traditional Photography in Vietnam</a></li>
+          <li><a href="/portfolio/videography/">Documentary Wedding Films &amp; Same Day Edit (SDE)</a></li>
+          <li><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple &amp; Engagement Photographer</a></li>
+        </ul>
+        <p><a href="/contact/?service=Wedding%20day">Check Availability for Your Wedding Date</a> · <a href="/portfolio/photography/?category=wedding">View All Wedding Day Galleries</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -1131,6 +1275,7 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
     "ho-chi-minh-city-couple-photographer/index.html": hcmcCoupleFaqSchemaEn,
     "vietnam-surprise-proposal-photographer/index.html": vnProposalFaqSchemaEn,
     "ao-dai-photoshoot-saigon/index.html": aoDaiFaqSchemaEn,
+    "saigon-wedding-photographer/index.html": saigonWeddingFaqSchemaEn,
   };
   if (faqSchemaMap[relPath]) {
     const schemaObj = faqSchemaMap[relPath];
@@ -1158,6 +1303,7 @@ const staticRoutes = [
   "https://sinxphoto.com/ho-chi-minh-city-couple-photographer/",
   "https://sinxphoto.com/vietnam-surprise-proposal-photographer/",
   "https://sinxphoto.com/ao-dai-photoshoot-saigon/",
+  "https://sinxphoto.com/saigon-wedding-photographer/",
   "https://sinxphoto.com/portfolio/",
   "https://sinxphoto.com/portfolio/photography/",
   "https://sinxphoto.com/portfolio/videography/",
@@ -1279,6 +1425,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Ho Chi Minh Cit
 
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
+- [Saigon Wedding Photographer](https://sinxphoto.com/saigon-wedding-photographer/) · [Chụp Phóng Sự Cưới Sài Gòn (VI)](https://sinxphoto.com/vi/saigon-wedding-photographer/): Candid documentary wedding photography, Vietnamese Tea Ceremonies (Lễ Gia Tiên), intimate & ballroom celebrations (GEM Center, Chloe Gallery, The Myst, Rex Hotel, White Palace), unified Photo + Film & SDE.
 - [Ho Chi Minh City Couple & Engagement Photographer](https://sinxphoto.com/ho-chi-minh-city-couple-photographer/) · [Chụp Ảnh Cặp Đôi TP.HCM (VI)](https://sinxphoto.com/vi/ho-chi-minh-city-couple-photographer/): Dedicated Saigon couple, engagement, honeymoon, surprise proposal & Ao Dai photoshoot guide, 2-hour routes, galleries, indicative starting rates, and FAQ.
 - [Vietnam Surprise Proposal Photographer](https://sinxphoto.com/vietnam-surprise-proposal-photographer/) · [Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (VI)](https://sinxphoto.com/vi/vietnam-surprise-proposal-photographer/): Discreet undercover surprise proposal photography across Saigon, Da Nang, Hoi An, Phu Quoc & Da Lat — 4-step secret playbook, zero-flash low-light coverage, indicative rates, and FAQ.
 - [Ao Dai Photoshoot Saigon](https://sinxphoto.com/ao-dai-photoshoot-saigon/) · [Chụp Ảnh Áo Dài Sài Gòn (VI)](https://sinxphoto.com/vi/ao-dai-photoshoot-saigon/): Authentic Saigon Ao Dai photography for couples, travelers & Viet Kieu — curated rental & hotel makeup referrals, 4 Indochine heritage routes, indicative rates, and FAQ.

@@ -91,6 +91,7 @@ const validPaths = [
   "/ho-chi-minh-city-couple-photographer/",
   "/vietnam-surprise-proposal-photographer/",
   "/ao-dai-photoshoot-saigon/",
+  "/saigon-wedding-photographer/",
   "/blog/",
   "/info/",
   "/about-us/",
@@ -155,6 +156,10 @@ const pageTitles = {
   "/ao-dai-photoshoot-saigon/": {
     en: "Ao Dai Photoshoot Saigon (Ho Chi Minh City) | SINX PHOTO",
     vi: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Cặp Đôi, Di Sản & Du Lịch | SINX PHOTO",
+  },
+  "/saigon-wedding-photographer/": {
+    en: "Saigon Wedding Photographer (Ho Chi Minh City) | SINX PHOTO",
+    vi: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) — Lễ Gia Tiên, Tiệc Cưới & SDE | SINX PHOTO",
   },
   "/blog/": {
     en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
@@ -4802,6 +4807,7 @@ function renderInternationalPage() {
           .join("")}
       </div>
       <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn" href="/saigon-wedding-photographer/">${lang === "vi" ? "Chụp phóng sự cưới Sài Gòn" : "Saigon Wedding Photographer"}</a>
         <a class="btn" href="/ho-chi-minh-city-couple-photographer/">${lang === "vi" ? "Chụp cặp đôi & đính hôn TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
         <a class="btn" href="/vietnam-surprise-proposal-photographer/">${lang === "vi" ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal Photographer"}</a>
         <a class="btn" href="/ao-dai-photoshoot-saigon/">${lang === "vi" ? "Chụp Áo Dài Sài Gòn" : "Ao Dai Photoshoot Saigon"}</a>
@@ -5925,8 +5931,8 @@ function renderAoDaiSaigonPage() {
         .join("")}
       <div class="faq-cta-row">
         <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp nhận danh sách tiệm Áo Dài" : "Message for Ao Dai Rental List"}</a>
+        <a class="btn light" href="/saigon-wedding-photographer/">${isVi ? "Chụp phóng sự cưới Sài Gòn" : "Saigon Wedding Photographer"}</a>
         <a class="btn light" href="/ho-chi-minh-city-couple-photographer/">${isVi ? "Chụp cặp đôi TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
-        <a class="btn light" href="/vietnam-surprise-proposal-photographer/">${isVi ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal"}</a>
         <a class="btn light" href="/blog/ao-dai-saigon-guide/">${isVi ? "Đọc Top 10 điểm chụp Áo Dài" : "Read Top 10 Saigon Ao Dai Spots"}</a>
       </div>
     </section>
@@ -5947,6 +5953,373 @@ function renderAoDaiSaigonPage() {
 
   bindInquiryButtons();
   renderTestimonialsGrid("ao-dai-testimonials");
+}
+
+/* ==========================================================================
+   Dedicated SEO Landing Page: Saigon Wedding Photographer (Ho Chi Minh City)
+   ========================================================================== */
+
+function renderSaigonWeddingPage() {
+  const isVi = lang === "vi";
+  const c = CFG.contact || {};
+  const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
+  const waText = isVi
+    ? "Chào SINX PHOTO, tụi mình muốn kiểm tra lịch trống và nhận tư vấn chụp/quay phóng sự cưới tại Sài Gòn (TP.HCM)."
+    : "Hi SINX PHOTO, we're planning our wedding in Ho Chi Minh City (Saigon) and would love to check your availability and packages.";
+  const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : "/contact/?service=Wedding%20day";
+
+  const featuredSlugs = [
+    "phong-thanh-saigon",
+    "henry-kathy-saigon",
+    "ngoc-nguyet-saigon",
+    "minh-uyen-saigon",
+    "binh-ha-saigon",
+    "quan-thuy-saigon",
+  ];
+  const allStories = CFG.stories || [];
+  const featuredStories = featuredSlugs.map((slug) => allStories.find((s) => s.slug === slug)).filter(Boolean);
+
+  const venueStyles = [
+    {
+      photo: "ngoc-nguyet-085",
+      tagEn: "TEA CEREMONY · LỄ GIA TIÊN",
+      tagVi: "LỄ GIA TIÊN · TRUYỀN THỐNG & VIỆT KIỀU",
+      titleEn: "Vietnamese Tea Ceremonies & Cross-Cultural Families",
+      titleVi: "Lễ Gia Tiên & Đám cưới Đa văn hóa",
+      descEn:
+        "Bilingual English–Vietnamese presence bridging both families smoothly — honoring every ancestral altar ritual, tea pour, jewelry gift, and proud parental tear.",
+      descVi:
+        "Ekip song ngữ Anh – Việt kết nối nhịp nhàng hai họ — nâng niu từng nghi thức dâng hương, rót trà, trao sính lễ và ánh mắt tự hào của ba mẹ.",
+    },
+    {
+      photo: "phong-thanh-50",
+      tagEn: "GRAND BALLROOMS · GEM CENTER · WHITE PALACE · REX",
+      tagVi: "SẢNH TIỆC SANG TRỌNG · GEM CENTER · WHITE PALACE · REX",
+      titleEn: "Luxury Ballroom & Heritage Hotel Weddings",
+      titleVi: "Tiệc cưới Sảnh lớn & Khách sạn Di sản",
+      descEn:
+        "Experienced across GEM Center, White Palace, Rex Hotel, and Asiana Plaza — mastering mixed stage lighting for crisp speeches, entrances, and candid guest joy.",
+      descVi:
+        "Am hiểu ánh sáng thực tế tại GEM Center, White Palace, Rex Hotel, Asiana Plaza — ghi lại trọn vẹn khoảnh khắc tiến lễ, bài phát biểu và không khí tiệc tối.",
+    },
+    {
+      photo: "minh-uyen-20",
+      tagEn: "INTIMATE BOUTIQUE · THE MYST · PARK HYATT",
+      tagVi: "TIỆC THÂN MẬT · THE MYST · PARK HYATT",
+      titleEn: "Intimate & Boutique Hotel Celebrations",
+      titleVi: "Tiệc cưới Thân mật (30–100 khách)",
+      descEn:
+        "Quiet, unobtrusive storytelling tailored for 30–100 guest celebrations at The Myst Dong Khoi, Park Hyatt, and Villa Song where closeness matters most.",
+      descVi:
+        "Phong cách tác nghiệp nhẹ nhàng, tôn trọng sự riêng tư cho những bữa tiệc ấm cúng tại The Myst Đồng Khởi, Park Hyatt hay Villa Sông.",
+    },
+    {
+      photo: "henry-kathy-chloe-gallery-049",
+      tagEn: "GARDEN & RIVERSIDE · CHLOE GALLERY · SOFÉ · THAO DIEN",
+      tagVi: "SÂN VƯỜN & VEN SÔNG · CHLOE GALLERY · SOFÉ · THẢO ĐIỀN",
+      titleEn: "Outdoor Garden & Riverside Vows",
+      titleVi: "Tiệc cưới Sân vườn & Ven sông",
+      descEn:
+        "Golden-hour vows at Chloe Gallery, SOFÉ Coffee, and private Thao Dien villas — transitioning seamlessly into warm string-light dinners and lively dancefloors.",
+      descVi:
+        "Lời thề nguyện dưới nắng hoàng hôn tại Chloe Gallery, SOFÉ Coffee và các biệt thự Thảo Điền — nối tiếp bằng bữa tiệc tối dưới ánh đèn dây rực rỡ.",
+    },
+  ];
+
+  const workflowSteps = [
+    {
+      num: "01",
+      titleEn: "Timeline & Lighting Consultation",
+      titleVi: "Tư vấn Timeline & Ánh sáng Ngày cưới",
+      descEn:
+        "Before your wedding, we review your Lễ Gia Tiên schedule, venue light, and 15-minute couple portrait window so the day flows without stress.",
+      descVi:
+        "Trước ngày cưới, ekip rà soát lịch trình Lễ Gia Tiên, ánh sáng sảnh tiệc và 15 phút chụp chân dung hai bạn để cả ngày diễn ra thật thong thả.",
+    },
+    {
+      num: "02",
+      titleEn: "Two Complementary Documentary Angles",
+      titleVi: "Hai góc máy Phóng sự Song song",
+      descEn:
+        "No stopping moments to re-pose. While one lens holds tight on vows and parents' hands, the second captures wide architecture and real guest reactions.",
+      descVi:
+        "Không cắt ngang cảm xúc để diễn lại. Một máy giữ trọn ánh mắt, giọt nước mắt cận cảnh — máy còn lại ôm trọn không gian và nụ cười khách mời.",
+    },
+    {
+      num: "03",
+      titleEn: "Unified Photo + Documentary Film & SDE",
+      titleVi: "Combo Chụp + Quay Đồng bộ & SDE",
+      descEn:
+        "Book Photo & Video under one roof for cohesive color, live vow/speech audio, zero crew clashes, and optional Same Day Edit (SDE) screened at dinner.",
+      descVi:
+        "Đặt trọn gói Chụp & Quay cùng một ekip để đồng nhất màu sắc, thu âm lời thề nguyện thật, không che góc máy và có thể dựng nhanh SDE chiếu ngay tiệc tối.",
+    },
+    {
+      num: "04",
+      titleEn: "3-Layer Backup & 48h Sneak Peeks",
+      titleVi: "Sao lưu 3 lớp & Preview sau 48h",
+      descEn:
+        "Dual-card recording on every camera, triple-redundancy backup the same night, 30–50 hand-edited highlights in 48 hours, and full gallery in 3–4 weeks.",
+      descVi:
+        "Ghi song song 2 thẻ nhớ trên mọi máy, sao lưu 3 lớp ngay đêm tiệc, giao trước 30–50 ảnh preview đẹp trong 48 giờ và trọn bộ album sau 3–4 tuần.",
+    },
+  ];
+
+  const weddingFaqs = [
+    {
+      qEn: "How much does a documentary wedding photographer in Saigon (Ho Chi Minh City) cost?",
+      aEn: "Our Ho Chi Minh City documentary wedding day photography packages start from $1,000 USD (20,000,000 VND) for full-day coverage (Tea Ceremony / Lễ Gia Tiên, getting ready, ceremony & evening reception), and intimate weddings/elopements start from $750 USD (18,000,000 VND). Unified Photo + Documentary Film + Same Day Edit (SDE) combos are custom quoted with zero hidden fees. Indicative starting prices; final quotes depend on concept, dates, and location.",
+      qVi: "Chi phí chụp ảnh phóng sự cưới tại Sài Gòn (TP.HCM) là bao nhiêu?",
+      aVi: "Gói chụp phóng sự cưới trọn ngày tại TP.HCM (Lễ Gia Tiên, chuẩn bị, nghi thức & tiệc tối) khởi điểm từ 20.000.000đ ($1.000 USD), và tiệc cưới thân mật / elopement từ 18.000.000đ ($750 USD). Combo Chụp + Quay Phim Phóng Sự và dựng nhanh SDE chiếu tiệc được báo giá trọn gói minh bạch, không phí ẩn. Mức giá khởi điểm mang tính tham khảo và tùy concept, ngày cưới, địa điểm.",
+    },
+    {
+      qEn: "What is the difference between documentary wedding photography (phóng sự cưới) and traditional Vietnamese wedding photography?",
+      aEn: "Traditional photography asks everyone to pause, line up, and smile at the camera repeatedly. Documentary wedding reportage observes quietly from two complementary angles — capturing your parents' proud tears during Lễ Gia Tiên, real laughter during tea pouring, unscripted vows, and energetic dancefloor moments while still taking a concise, graceful set of formal family portraits.",
+      qVi: "Chụp phóng sự cưới khác gì so với chụp ảnh cưới truyền thống?",
+      aVi: "Chụp truyền thống thường yêu cầu cô dâu chú rể và hai họ dừng lại xếp hàng nhìn thẳng ống kính. Phóng sự cưới tại SINX PHOTO quan sát tinh tế từ 2 góc máy song song — bắt trọn giọt nước mắt của ba mẹ trong Lễ Gia Tiên, nụ cười tự nhiên khi rót trà, lời thề nguyện và không khí tiệc tối sôi động, đồng thời vẫn chụp gọn gàng, chỉn chu các khung hình gia đình hai bên.",
+    },
+    {
+      qEn: "Do you photograph Vietnamese Tea Ceremonies (Lễ Gia Tiên) and cross-cultural / Viet Kieu weddings in Saigon?",
+      aEn: "Yes — Tea Ceremonies and cross-cultural Vietnamese–international weddings are our specialty. Because our team is fluent in both English and Vietnamese, we smoothly bridge both families, respect every ancestral altar and incense protocol, explain cues gently to overseas guests, and move seamlessly between both family homes and the evening venue.",
+      qVi: "SINX PHOTO có kinh nghiệm chụp Lễ Gia Tiên và đám cưới Việt kiều / đa văn hóa tại TP.HCM không?",
+      aVi: "Có — Lễ Gia Tiên và đám cưới Việt kiều / cô dâu chú rể quốc tế là thế mạnh lớn nhất của tụi mình. Nhờ giao tiếp song ngữ Anh – Việt tự nhiên, ekip kết nối nhịp nhàng cả hai gia đình, nắm rõ từng nghi thức bàn thờ gia tiên – dâng trà – trao sính lễ, đồng thời hướng dẫn nhẹ nhàng cho khách nước ngoài hiểu và hòa nhịp.",
+    },
+    {
+      qEn: "Which Ho Chi Minh City wedding venues have you photographed before?",
+      aEn: "We have photographed real weddings across Saigon's premier venues including GEM Center, Chloe Gallery, The Myst Dong Khoi, Rex Hotel Saigon, White Palace, Asiana Plaza, SOFÉ Coffee riverside garden, Park Hyatt, and private Thao Dien villas — meaning we already know each ballroom's lighting color temperature, bridal suite spots, and best portrait corners.",
+      qVi: "SINX PHOTO từng chụp thực tế tại những địa điểm cưới nào ở TP.HCM?",
+      aVi: "Ekip đã thực hiện nhiều bộ ảnh phóng sự cưới thực tế tại GEM Center, Chloe Gallery, The Myst Đồng Khởi, Rex Hotel, White Palace, Asiana Plaza, SOFÉ Coffee ven sông và các biệt thự Thảo Điền — nên rất quen thuộc với hệ thống ánh sáng sảnh tiệc, góc phòng cô dâu và khu vực chụp chân dung đẹp nhất của từng nơi.",
+    },
+    {
+      qEn: "Can we book both photography and documentary wedding videography (including Same Day Edit / SDE) with one unified team?",
+      aEn: "Yes! Booking our unified Photo + Film team keeps color grading, storytelling pace, and unobtrusive movement completely aligned — no photographers blocking videographers during emotional speeches. We record live vows and parent blessings, and offer Same Day Edit (SDE) highlight films screened right at your evening reception.",
+      qVi: "Chúng tôi có thể đặt trọn gói Combo Chụp + Quay Phim Phóng Sự và SDE chiếu tiệc cùng một ekip không?",
+      aVi: "Có! Đặt combo Chụp & Quay cùng một ekip giúp đồng nhất hoàn toàn màu sắc, nhịp kể chuyện và cách di chuyển tinh tế không che góc máy của nhau. Tụi mình thu âm trực tiếp lời chúc phúc của ba mẹ, lời thề nguyện và cung cấp tùy chọn dựng nhanh SDE (Same Day Edit) chiếu ngay trong tiệc tối.",
+    },
+    {
+      qEn: "How do you protect our wedding photos and how fast do we receive previews & the full gallery?",
+      aEn: "Every camera shoots simultaneously to dual memory cards throughout your wedding day, followed by triple-redundancy backup (local RAID + offsite SSD + cloud) the very same night. You receive 30–50 curated preview highlights within 48 hours so you can share with family right away, and your complete high-resolution online gallery within 3–4 weeks.",
+      qVi: "Ekip sao lưu dữ liệu ảnh cưới như thế nào và bao lâu thì nhận ảnh?",
+      aVi: "Mọi máy ảnh đều ghi song song trên 2 thẻ nhớ trong suốt ngày cưới và được sao lưu 3 lớp (ổ cứng RAID + SSD rời + đám mây) ngay trong đêm tiệc. Hai bạn nhận trước 30–50 ảnh preview chọn lọc trong vòng 48 giờ để kịp chia sẻ với gia đình, và nhận trọn bộ ảnh hoàn chỉnh độ phân giải cao sau 3–4 tuần.",
+    },
+    {
+      qEn: "How far in advance should we reserve our Saigon wedding date, and how does remote booking work?",
+      aEn: "For peak Saigon wedding season (October through April and auspicious weekend dates), we recommend inquiring 4–9 months in advance. Everything — video call consultation, bilingual contract, timeline review, and deposit — can be completed smoothly online from Vietnam or overseas.",
+      qVi: "Nên đặt lịch chụp phóng sự cưới Sài Gòn trước bao lâu và khách ở xa đặt lịch thế nào?",
+      aVi: "Với mùa cưới cao điểm tại Sài Gòn (tháng 10 đến tháng 4 và các ngày cuối tuần đẹp), hai bạn nên liên hệ trước 4–9 tháng để giữ lịch ekip chính. Toàn bộ quy trình từ tư vấn video call, hợp đồng song ngữ, rà soát timeline đến đặt cọc đều thực hiện online nhanh gọn cho cả cặp đôi ở TP.HCM lẫn nước ngoài.",
+    },
+  ];
+
+  const weddingPkgs = (CFG.packages || []).filter((p) => p.id === "Wedding day" || p.id === "Elopement");
+  const pkgCardsHtml = weddingPkgs
+    .map((pkg) => {
+      const tag = isVi ? pkg.tagVi : pkg.tagEn;
+      const title = isVi ? pkg.titleVi : pkg.titleEn;
+      const price = isVi ? pkg.priceVi : pkg.priceEn;
+      const duration = isVi ? pkg.durationVi : pkg.durationEn;
+      const desc = isVi ? pkg.descVi : pkg.descEn;
+      const inc = isVi ? pkg.includesVi : pkg.includesEn;
+      const cta = isVi ? "Nhận báo giá chi tiết ngày cưới" : "Inquire about this wedding package";
+      return `<article class="service">
+        <div class="service-head">
+          <span class="eyebrow">${escHtml(tag)}</span>
+          <span class="service-price">${escHtml(price)}</span>
+        </div>
+        <h3>${escHtml(title)}</h3>
+        <div class="service-duration">${escHtml(duration)}</div>
+        <p>${escHtml(desc)}</p>
+        <ul class="service-list">${inc.map((item) => `<li>${escHtml(item)}</li>`).join("")}</ul>
+        <button type="button" class="btn light inquiry" data-service="${escHtml(pkg.id)}">${cta}</button>
+      </article>`;
+    })
+    .join("");
+
+  const storiesHtml = featuredStories
+    .map((s, idx) => {
+      const coverKey = s.img || ((s.photos && s.photos[0] && s.photos[0].photo) || "phong-thanh-50");
+      const sTitle = isVi ? s.vi || s.en : s.en;
+      const sMeta = isVi ? s.metaVi || s.dateVi || "Sài Gòn, Việt Nam" : s.metaEn || s.dateEn || "Ho Chi Minh City, Vietnam";
+      const href = pageUrl(`/portfolio/${s.slug}/`);
+      return `<a class="story" href="${escHtml(href)}">
+        <div class="story-media">
+          ${pictureMarkup(coverKey, sTitle, {
+            sizes: "(max-width:560px) 100vw, (max-width:900px) 50vw, 420px",
+            loading: idx < 2 ? "eager" : "lazy",
+            priority: idx === 0,
+          })}
+        </div>
+        <div class="story-meta">
+          <span class="eyebrow">${escHtml(sMeta)}</span>
+          <h3>${escHtml(sTitle)}</h3>
+        </div>
+      </a>`;
+    })
+    .join("");
+
+  $("main").innerHTML = `
+    <section class="section">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">${isVi ? "Trang chủ" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <span>${isVi ? "Chụp Phóng Sự Cưới Sài Gòn" : "Saigon Wedding Photographer"}</span>
+      </nav>
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "TP.HCM (SÀI GÒN) · PHÓNG SỰ NGÀY CƯỚI, LỄ GIA TIÊN & SDE" : "HO CHI MINH CITY (SAIGON) · DOCUMENTARY WEDDING PHOTO & FILM"}</span>
+        <h1>${isVi ? "Chụp & Quay Phóng Sự Cưới Sài Gòn (TP.HCM) — Tự Nhiên & Chân Thật" : "Saigon Wedding Photographer — Honest Reportage, Tea Ceremonies & Films"}</h1>
+        <p class="muted">${
+          isVi
+            ? "Lưu giữ ngày cưới của hai bạn tại TP.HCM bằng cảm xúc nguyên bản không sắp đặt — từ Lễ Gia Tiên ấm áp buổi sáng, tiệc cưới thân mật đến đại tiệc tại GEM Center, Chloe Gallery, The Myst, Rex Hotel hay White Palace. Ekip song ngữ Anh – Việt, có combo Chụp + Quay đồng bộ & SDE chiếu tiệc, sao lưu 3 lớp và giao trước ảnh preview sau 48 giờ."
+            : "Your Ho Chi Minh City wedding day should feel lived-in, never staged. SINX PHOTO is an English-speaking Saigon wedding photographer and unified documentary film team experienced across Tea Ceremonies (Lễ Gia Tiên), intimate boutique hotels, garden vows, and grand ballrooms — backed by dual-card redundancy, optional Same Day Edit (SDE), and 48-hour previews."
+        }</p>
+        <div class="lp-cta-row">
+          <a class="btn" href="/contact/?service=Wedding%20day">${isVi ? "Kiểm tra lịch trống & nhận báo giá" : "Check Wedding Date & Rates"}</a>
+          <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp tư vấn trực tiếp" : "Chat on WhatsApp"}</a>
+        </div>
+        <div class="lp-trust-strip" aria-label="Highlights">
+          <span class="lp-trust-pill">${isVi ? "Song ngữ Anh – Việt" : "Bilingual EN / VI Team"}</span>
+          <span class="lp-trust-pill">${isVi ? "Combo Chụp + Quay & SDE" : "Unified Photo + Film & SDE"}</span>
+          <span class="lp-trust-pill">${isVi ? "Sao lưu 2 thẻ nhớ · 3 lớp" : "Dual-Card · 3x Backup"}</span>
+          <span class="lp-trust-pill">${isVi ? "30–50 ảnh Preview sau 48h" : "48h Wedding Previews"}</span>
+        </div>
+      </div>
+
+      <div class="section-top" style="margin-top:42px">
+        <div>
+          <span class="eyebrow">${isVi ? "ALBUM PHÓNG SỰ CƯỚI THỰC TẾ" : "REAL SAIGON WEDDING GALLERIES"}</span>
+          <h2>${isVi ? "Những ngày cưới trọn vẹn cảm xúc tại Sài Gòn." : "Featured documentary weddings across Ho Chi Minh City."}</h2>
+        </div>
+        <a class="section-link" href="/portfolio/photography/?category=wedding">${isVi ? "Xem tất cả album ngày cưới →" : "View all wedding galleries →"}</a>
+      </div>
+      <div class="stories">${storiesHtml}</div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "AM HIỂU MỌI KHÔNG GIAN CƯỚI SÀI GÒN" : "SAIGON VENUES & CEREMONIES WE KNOW BY HEART"}</span>
+          <h2>${isVi ? "Từ Lễ Gia Tiên truyền thống đến sảnh tiệc 5 sao & tiệc sân vườn." : "From Vietnamese Tea Ceremonies to luxury ballrooms & garden vows."}</h2>
+          <p class="muted">${
+            isVi
+              ? "Dù là ngôi nhà ấm cúng buổi sáng hay ánh đèn phức tạp của sảnh tiệc 400 khách buổi tối, chúng tôi luôn làm chủ ánh sáng và giữ nhịp tác nghiệp tinh tế, không làm gián đoạn cảm xúc."
+              : "Whether photographing candlelit ancestral altars at dawn or mixed stage lighting in a 400-guest ballroom, we anticipate key moments quietly and keep every color true."
+          }</p>
+        </div>
+        <div class="dest-grid">
+          ${venueStyles
+            .map(
+              (v) => `<article class="dest-card">
+                ${pictureMarkup(v.photo, isVi ? v.titleVi : v.titleEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+                <div class="dest-card-body">
+                  <span class="eyebrow">${escHtml(isVi ? v.tagVi : v.tagEn)}</span>
+                  <h3 style="margin-top:8px">${escHtml(isVi ? v.titleVi : v.titleEn)}</h3>
+                  <p class="muted" style="margin:0">${escHtml(isVi ? v.descVi : v.descEn)}</p>
+                </div>
+              </article>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:24px">
+        <span class="eyebrow">${isVi ? "QUY TRÌNH PHÓNG SỰ CHUYÊN NGHIỆP" : "HOW WE COVER YOUR WEDDING DAY"}</span>
+        <h2>${isVi ? "Yên tâm tận hưởng ngày cưới — mọi khoảnh khắc đã có ekip lo." : "Presence without intrusion, backed by pro-grade reliability."}</h2>
+      </div>
+      <div class="steps-grid">
+        ${workflowSteps
+          .map(
+            (st) => `<article class="step-card">
+              <span class="eyebrow">${escHtml(st.num)}</span>
+              <h3>${escHtml(isVi ? st.titleVi : st.titleEn)}</h3>
+              <p class="muted">${escHtml(isVi ? st.descVi : st.descEn)}</p>
+            </article>`,
+          )
+          .join("")}
+      </div>
+
+      <div class="lp-fit-grid">
+        <div class="lp-fit-card">
+          <span class="eyebrow">${isVi ? "VÌ SAO CÁC CẶP ĐÔI CHỌN SINX PHOTO" : "WHY SAIGON COUPLES TRUST US"}</span>
+          <h3>${isVi ? "Phóng sự chân thật + Ảnh gia đình vẫn chỉn chu" : "Unscripted emotion alongside graceful family portraits"}</h3>
+          <ul>
+            <li>${isVi ? "Cân bằng tinh tế: 85% thời gian bắt trọn cảm xúc tự nhiên, 15% hướng dẫn nhanh gọn các bức ảnh gia đình hai họ trang trọng để ông bà ba mẹ hài lòng." : "The best of both worlds: authentic unposed reportage all day plus a concise, stress-free family portrait session that parents treasure."}</li>
+            <li>${isVi ? "Màu sắc trung thực, bền vững theo thời gian — không chạy theo preset gắt hay chỉnh da mất tự nhiên." : "Timeless, true-to-life color grading and classic black-and-white frames that still look editorial decades from now."}</li>
+            <li>${isVi ? "Báo giá minh bạch ngay từ đầu, hợp đồng song ngữ Anh – Việt rõ ràng, tuyệt đối không phát sinh phí ẩn." : "Clear upfront quotes, bilingual EN/VI contracts, and zero hidden fees for overtime surprises or travel within HCMC."}</li>
+          </ul>
+        </div>
+        <div class="lp-fit-card is-muted">
+          <span class="eyebrow">${isVi ? "COMBO CHỤP + QUAY PHIM PHÓNG SỰ" : "UNIFIED PHOTO + FILM & SDE"}</span>
+          <h3>${isVi ? "Lưu giữ cả ánh nhìn lẫn giọng nói thật của ngày cưới" : "Preserve both the look and real voices of your day"}</h3>
+          <ul>
+            <li>${isVi ? "Thu âm trực tiếp lời dặn dò của cha mẹ trong Lễ Gia Tiên, lời thề nguyện và bài phát biểu trong tiệc tối." : "Clean wireless audio capturing parent blessings during Lễ Gia Tiên, personal vows, and evening toasts."}</li>
+            <li>${isVi ? "Tùy chọn dựng phim nhanh SDE (Same Day Edit) chiếu ngay trên màn hình LED tối tiệc khiến cả khán phòng vỡ òa." : "Optional Same Day Edit (SDE) film edited on-site and screened during your evening reception."}</li>
+            <li>${isVi ? "Xem ngay các phim cưới thực tế tại mục Quay Phim để cảm nhận nhịp dựng và màu sắc đồng bộ." : "Watch real Saigon & destination wedding films in our Videography showcase to hear our storytelling style."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "GÓI CHỤP PHÓNG SỰ CƯỚI THAM KHẢO" : "INDICATIVE STARTING RATES"}</span>
+          <h2>${isVi ? "Các gói chụp phóng sự cưới tại Sài Gòn (TP.HCM)." : "Ho Chi Minh City documentary wedding packages."}</h2>
+          <p class="muted">${
+            isVi
+              ? "* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết."
+              : "* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details."
+          }</p>
+        </div>
+        <div class="services-grid">${pkgCardsHtml}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CẢM NHẬN TỪ CÔ DÂU CHÚ RỂ" : "COUPLE REVIEWS"}</span>
+        <h2>${isVi ? "Chia sẻ từ các cặp đôi đã tin gửi ngày cưới cho SINX PHOTO." : "Kind words from couples whose weddings we documented."}</h2>
+      </div>
+      <div class="testimonials-grid" id="saigon-wedding-testimonials"></div>
+    </section>
+
+    <section class="section faq" id="saigon-wedding-faq">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CÂU HỎI THƯỜNG GẶP · PHÓNG SỰ CƯỚI" : "SAIGON WEDDING PHOTOGRAPHY FAQ"}</span>
+        <h2>${isVi ? "Giải đáp mọi thắc mắc trước khi đặt lịch chụp ngày cưới." : "Questions couples ask before booking their Saigon wedding team."}</h2>
+      </div>
+      ${weddingFaqs
+        .map(
+          (f) => `<details>
+            <summary>${escHtml(isVi ? f.qVi : f.qEn)}</summary>
+            <p>${escHtml(isVi ? f.aVi : f.aEn)}</p>
+          </details>`,
+        )
+        .join("")}
+      <div class="faq-cta-row">
+        <a class="btn" href="/contact/?service=Wedding%20day">${isVi ? "Kiểm tra lịch trống ngày cưới" : "Check Your Wedding Date"}</a>
+        <a class="btn light" href="/portfolio/videography/">${isVi ? "Xem Phim Phóng Sự Cưới & SDE" : "Watch Wedding Films & SDE"}</a>
+        <a class="btn light" href="/blog/vietnamese-tea-ceremony-guide/">${isVi ? "Cẩm nang Lễ Gia Tiên" : "Tea Ceremony Guide"}</a>
+        <a class="btn light" href="/blog/phong-su-cuoi-vs-truyen-thong/">${isVi ? "Phóng sự vs Truyền thống" : "Documentary vs Traditional"}</a>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span class="eyebrow">${isVi ? "GIỮ LỊCH EKIP CHÍNH CHO NGÀY TRỌNG ĐẠI" : "BOOKING SAIGON & VIETNAM WEDDINGS"}</span>
+      <h2>${isVi ? "Kể cho chúng tôi nghe về ngày cưới của hai bạn." : "Tell us about your Ho Chi Minh City wedding day."}</h2>
+      <p>${
+        isVi
+          ? "Gửi ngày cưới dự kiến, địa điểm tổ chức và nhu cầu Chụp / Combo Chụp + Quay SDE — SINX PHOTO sẽ phản hồi trong vòng 24 giờ kèm lịch trống và báo giá chi tiết."
+          : "Share your wedding date, venue, and whether you’d like Photo or unified Photo + Film — we reply within 24 hours with availability and a transparent quote."
+      }</p>
+      <div class="lp-cta-row" style="justify-content:center">
+        <a class="btn light" href="/contact/?service=Wedding%20day">${isVi ? "Gửi yêu cầu đặt lịch" : "Check Availability via Form"}</a>
+        <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp ngay" : "Chat on WhatsApp"}</a>
+      </div>
+    </section>`;
+
+  bindInquiryButtons();
+  renderTestimonialsGrid("saigon-wedding-testimonials");
 }
 
 /* ==========================================================================
@@ -6043,42 +6416,48 @@ function renderInfoPage() {
         </article>
         <article class="service">
           <span class="eyebrow">02</span>
+          <h3 data-en="Saigon Wedding Photographer" data-vi="Chụp Phóng Sự Cưới Sài Gòn">Saigon Wedding Photographer</h3>
+          <p data-en="Documentary wedding day coverage, Vietnamese Tea Ceremonies (Lễ Gia Tiên), intimate &amp; ballroom celebrations, plus unified Photo + Film &amp; SDE." data-vi="Chụp &amp; quay phóng sự cưới tự nhiên tại TP.HCM — Lễ Gia Tiên, tiệc thân mật, sảnh lớn (GEM Center, Chloe Gallery, The Myst) và SDE chiếu tiệc.">Documentary wedding day coverage, Vietnamese Tea Ceremonies (Lễ Gia Tiên), intimate &amp; ballroom celebrations, plus unified Photo + Film &amp; SDE.</p>
+          <a class="btn light" href="/saigon-wedding-photographer/" data-en="Explore Wedding Guide" data-vi="Xem chi tiết ngày cưới">Explore Wedding Guide</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">03</span>
           <h3 data-en="Ho Chi Minh City Couple Photographer" data-vi="Chụp Ảnh Cặp Đôi TP.HCM">Ho Chi Minh City Couple Photographer</h3>
           <p data-en="Dedicated guide for Saigon couple, engagement, honeymoon, surprise proposal &amp; Ao Dai shoots — 2-hour routes, real galleries, and FAQ." data-vi="Trang chuyên biệt cho chụp cặp đôi, đính hôn, trăng mật, cầu hôn &amp; Áo Dài tại Sài Gòn — lộ trình 2 giờ, album thật và hỏi đáp.">Dedicated guide for Saigon couple, engagement, honeymoon, surprise proposal &amp; Ao Dai shoots — 2-hour routes, real galleries, and FAQ.</p>
           <a class="btn light" href="/ho-chi-minh-city-couple-photographer/" data-en="Explore Saigon Couple Guide" data-vi="Xem chi tiết">Explore Saigon Couple Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">03</span>
+          <span class="eyebrow">04</span>
           <h3 data-en="Vietnam Surprise Proposal Photographer" data-vi="Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam">Vietnam Surprise Proposal Photographer</h3>
           <p data-en="Discreet undercover proposal photography in Saigon, Da Nang, Hoi An, Phu Quoc &amp; Da Lat — secret planning playbook, zero-flash coverage, and FAQ." data-vi="Dịch vụ chụp ảnh cầu hôn bất ngờ, ẩn mình kín đáo tại Sài Gòn, Đà Nẵng, Hội An, Phú Quốc &amp; Đà Lạt — quy trình 4 bước bí mật, chụp tối không flash.">Discreet undercover proposal photography in Saigon, Da Nang, Hoi An, Phu Quoc &amp; Da Lat — secret planning playbook, zero-flash coverage, and FAQ.</p>
           <a class="btn light" href="/vietnam-surprise-proposal-photographer/" data-en="Plan a Surprise Proposal" data-vi="Xem hướng dẫn cầu hôn">Plan a Surprise Proposal</a>
         </article>
         <article class="service">
-          <span class="eyebrow">04</span>
+          <span class="eyebrow">05</span>
           <h3 data-en="Ao Dai Photoshoot Saigon" data-vi="Chụp Ảnh Áo Dài Sài Gòn">Ao Dai Photoshoot Saigon</h3>
           <p data-en="Editorial, unposed Ao Dai photography in Ho Chi Minh City — trusted rental &amp; makeup referrals, 4 Indochine heritage routes, and 48h sneak peeks." data-vi="Chụp ảnh Áo Dài tự nhiên, tinh tế tại TP.HCM — gợi ý tiệm thuê Áo Dài &amp; makeup, 4 cung đường di sản Đông Dương và ảnh preview 48h.">Editorial, unposed Ao Dai photography in Ho Chi Minh City — trusted rental &amp; makeup referrals, 4 Indochine heritage routes, and 48h sneak peeks.</p>
           <a class="btn light" href="/ao-dai-photoshoot-saigon/" data-en="Explore Ao Dai Guide" data-vi="Xem hướng dẫn Áo Dài">Explore Ao Dai Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">05</span>
+          <span class="eyebrow">06</span>
           <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
           <p data-en="Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days." data-vi="Các gói chụp couple, pre-wedding, elopement và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days.</p>
           <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
         </article>
         <article class="service">
-          <span class="eyebrow">06</span>
+          <span class="eyebrow">07</span>
           <h3 data-en="International Couples" data-vi="Khách quốc tế">International Couples</h3>
           <p data-en="Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking." data-vi="Hướng dẫn chi tiết dành cho các cặp đôi từ nước ngoài về Việt Nam chụp ảnh.">Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking.</p>
           <a class="btn light" href="/international/" data-en="Open Guide" data-vi="Xem cẩm nang">Open Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">07</span>
+          <span class="eyebrow">08</span>
           <h3 data-en="FAQ" data-vi="Câu hỏi thường gặp">FAQ</h3>
           <p data-en="Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery." data-vi="Giải đáp chi tiết về phóng sự cưới, quay phim &amp; SDE, báo giá minh bạch, phương án trời mưa và thời gian trả ảnh.">Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery.</p>
           <a class="btn light" href="/faq/" data-en="Read FAQ" data-vi="Xem câu hỏi thường gặp">Read FAQ</a>
         </article>
         <article class="service">
-          <span class="eyebrow">08</span>
+          <span class="eyebrow">09</span>
           <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
           <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
           <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
@@ -6808,7 +7187,8 @@ function updateActiveNav() {
         p === "/international/" ||
         p === "/ho-chi-minh-city-couple-photographer/" ||
         p === "/vietnam-surprise-proposal-photographer/" ||
-        p === "/ao-dai-photoshoot-saigon/");
+        p === "/ao-dai-photoshoot-saigon/" ||
+        p === "/saigon-wedding-photographer/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -6856,6 +7236,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
   else if (p === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
   else if (p === "/ao-dai-photoshoot-saigon/") renderAoDaiSaigonPage();
+  else if (p === "/saigon-wedding-photographer/") renderSaigonWeddingPage();
   else if (p === "/blog/") renderBlogPage();
   else if (p === "/info/") renderInfoPage();
   else if (p === "/about-us/") renderAboutPage();
@@ -6931,6 +7312,7 @@ function renderLanguageContent() {
   if (currentRoute.pathname === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
   if (currentRoute.pathname === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
   if (currentRoute.pathname === "/ao-dai-photoshoot-saigon/") renderAoDaiSaigonPage();
+  if (currentRoute.pathname === "/saigon-wedding-photographer/") renderSaigonWeddingPage();
   if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();
   if (activeStorySlug && currentRoute.pathname === "/portfolio/story/") renderStoryPage();
   if ($("gallery") && $("gallery").open) showGallery();
@@ -7403,6 +7785,7 @@ document.addEventListener("keydown", (e) => {
 
 // Search Engine
 const searchPages = [
+  { en: "Saigon Wedding Photographer (Documentary & Tea Ceremony)", vi: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Lễ Gia Tiên", path: "/saigon-wedding-photographer/", terms: "saigon wedding photographer ho chi minh city documentary wedding tea ceremony le gia tien gem center chloe gallery the myst rex hotel white palace sde photo video chụp phóng sự cưới sài gòn tp hcm lễ gia tiên tiệc cưới" },
   { en: "Ho Chi Minh City Couple & Engagement Photographer", vi: "Chụp Ảnh Cặp Đôi & Đính Hôn TP.HCM (Sài Gòn)", path: "/ho-chi-minh-city-couple-photographer/", terms: "ho chi minh city couple photographer saigon engagement photoshoot honeymoon vacation ao dai surprise proposal routes chụp ảnh cặp đôi sài gòn đính hôn" },
   { en: "Vietnam Surprise Proposal Photographer", vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam", path: "/vietnam-surprise-proposal-photographer/", terms: "vietnam surprise proposal photographer secret undercover proposal saigon ho chi minh city da nang hoi an phu quoc da lat rooftop beach chụp ảnh cầu hôn bất ngờ kín đáo sài gòn đà nẵng phú quốc" },
   { en: "Ao Dai Photoshoot Saigon (Ho Chi Minh City)", vi: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM)", path: "/ao-dai-photoshoot-saigon/", terms: "ao dai photoshoot saigon ho chi minh city traditional vietnamese dress rental makeup fine arts museum heritage couple portrait chụp ảnh áo dài sài gòn tp hcm thuê áo dài bảo tàng mỹ thuật" },
