@@ -6353,17 +6353,12 @@ function getBlogCategoryMeta(catId) {
 
 function blogListUrl(cat = activeBlogCategory, page = activeBlogPage) {
   const params = {};
-  if (cat && cat !== "all" && BLOG_CATEGORY_IDS.has(cat)) params.category = cat;
   if (page > 1) params.page = String(page);
   return pageUrl("/blog/", params);
 }
 
 function syncBlogUrlParams(cat, page) {
-  if (cat && cat !== "all" && BLOG_CATEGORY_IDS.has(cat)) {
-    currentRoute.searchParams.set("category", cat);
-  } else {
-    currentRoute.searchParams.delete("category");
-  }
+  currentRoute.searchParams.delete("category");
   if (page > 1) {
     currentRoute.searchParams.set("page", String(page));
   } else {
@@ -6438,7 +6433,12 @@ function renderBlogPage() {
   }
 
   const catParam = String(currentRoute.searchParams.get("category") || "").trim().toLowerCase();
-  activeBlogCategory = BLOG_CATEGORY_IDS.has(catParam) ? catParam : "all";
+  if (catParam) {
+    activeBlogCategory = BLOG_CATEGORY_IDS.has(catParam) ? catParam : "all";
+    syncBlogUrlParams(activeBlogCategory, activeBlogPage);
+  } else if (!BLOG_CATEGORY_IDS.has(activeBlogCategory)) {
+    activeBlogCategory = "all";
+  }
   const pageParam = parseInt(currentRoute.searchParams.get("page") || "1", 10);
   activeBlogPage = Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1;
 
