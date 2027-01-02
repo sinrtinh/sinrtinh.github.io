@@ -5276,8 +5276,8 @@ function renderInfoPage() {
     <section class="section">
       <div class="page-lead">
         <span class="eyebrow" data-en="INFORMATION" data-vi="THÔNG TIN">INFORMATION</span>
-        <h2 data-en="Everything you need to know." data-vi="Mọi điều bạn cần biết về SINX PHOTO.">Everything you need to know.</h2>
-        <p class="muted" data-en="Learn more about our documentary approach, packages &amp; pricing, international travel guide, and common questions." data-vi="Tìm hiểu thêm về phong cách phóng sự cưới, các gói dịch vụ, cẩm nang khách quốc tế và giải đáp thắc mắc.">Learn more about our documentary approach, packages &amp; pricing, international travel guide, and common questions.</p>
+        <h1 data-en="Everything you need to know." data-vi="Mọi điều bạn cần biết về SINX PHOTO.">Everything you need to know.</h1>
+        <p class="muted" data-en="Learn more about our documentary approach, packages &amp; pricing, Saigon couple sessions, international travel guide, and common questions." data-vi="Tìm hiểu thêm về phong cách phóng sự cưới, các gói dịch vụ, chụp cặp đôi Sài Gòn, cẩm nang khách quốc tế và giải đáp thắc mắc.">Learn more about our documentary approach, packages &amp; pricing, Saigon couple sessions, international travel guide, and common questions.</p>
       </div>
       <div class="services-grid">
         <article class="service">
@@ -5288,18 +5288,30 @@ function renderInfoPage() {
         </article>
         <article class="service">
           <span class="eyebrow">02</span>
-          <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
-          <p data-en="Transparent starting packages in USD / VND for Saigon couple shoots, pre-weddings, and full wedding days." data-vi="Các gói chụp couple, pre-wedding và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Transparent starting packages in USD / VND for Saigon couple shoots, pre-weddings, and full wedding days.</p>
-          <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
+          <h3 data-en="Ho Chi Minh City Couple Photographer" data-vi="Chụp Ảnh Cặp Đôi TP.HCM">Ho Chi Minh City Couple Photographer</h3>
+          <p data-en="Dedicated guide for Saigon couple, engagement, honeymoon, surprise proposal &amp; Ao Dai shoots — 2-hour routes, real galleries, and FAQ." data-vi="Trang chuyên biệt cho chụp cặp đôi, đính hôn, trăng mật, cầu hôn &amp; Áo Dài tại Sài Gòn — lộ trình 2 giờ, album thật và hỏi đáp.">Dedicated guide for Saigon couple, engagement, honeymoon, surprise proposal &amp; Ao Dai shoots — 2-hour routes, real galleries, and FAQ.</p>
+          <a class="btn light" href="/ho-chi-minh-city-couple-photographer/" data-en="Explore Saigon Couple Guide" data-vi="Xem chi tiết">Explore Saigon Couple Guide</a>
         </article>
         <article class="service">
           <span class="eyebrow">03</span>
+          <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
+          <p data-en="Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days." data-vi="Các gói chụp couple, pre-wedding, elopement và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days.</p>
+          <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">04</span>
           <h3 data-en="International Couples" data-vi="Khách quốc tế">International Couples</h3>
           <p data-en="Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking." data-vi="Hướng dẫn chi tiết dành cho các cặp đôi từ nước ngoài về Việt Nam chụp ảnh.">Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking.</p>
           <a class="btn light" href="/international/" data-en="Open Guide" data-vi="Xem cẩm nang">Open Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">04</span>
+          <span class="eyebrow">05</span>
+          <h3 data-en="FAQ" data-vi="Câu hỏi thường gặp">FAQ</h3>
+          <p data-en="Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery." data-vi="Giải đáp chi tiết về phóng sự cưới, quay phim &amp; SDE, báo giá minh bạch, phương án trời mưa và thời gian trả ảnh.">Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery.</p>
+          <a class="btn light" href="/faq/" data-en="Read FAQ" data-vi="Xem câu hỏi thường gặp">Read FAQ</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">06</span>
           <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
           <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
           <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
