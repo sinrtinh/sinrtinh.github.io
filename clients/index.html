@@ -277,10 +277,23 @@
             </div>
           </div>
           <div class="mobile-nav-group">
-            <a href="/international/"><span data-en="International Couples" data-vi="Khách quốc tế">International Couples</span></a>
             <a href="/blog/"><span data-en="Blog" data-vi="Blog">Blog</span></a>
             <a href="/about-us/"><span data-en="About Us" data-vi="Về chúng tôi">About Us</span></a>
-            <a href="/faq/"><span data-en="FAQ" data-vi="FAQ">FAQ</span></a>
+            <button
+              type="button"
+              id="mobile-info-toggle"
+              class="mobile-info-trigger"
+              aria-expanded="false"
+              aria-controls="mobile-info-sub"
+            >
+              <span class="mobile-info-label" data-en="Info" data-vi="Thông tin">Info</span>
+              <span class="chevron" aria-hidden="true"></span>
+            </button>
+            <div id="mobile-info-sub" class="mobile-portfolio-sub" hidden>
+              <a class="mobile-sub-item" href="/international/"><span data-en="International" data-vi="Khách quốc tế">International</span></a>
+              <a class="mobile-sub-item" href="/faq/"><span data-en="FAQ" data-vi="FAQ">FAQ</span></a>
+              <a class="mobile-sub-item" href="/services/"><span data-en="Pricing" data-vi="Bảng giá">Pricing</span></a>
+            </div>
           </div>
           <div class="mobile-nav-group">
             <a href="/contact/">
@@ -682,6 +695,6 @@
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
     <script src="/js/config.js?v=20270102a"></script>
-    <script src="/js/app.js?v=20270102c"></script>
+    <script src="/js/app.js?v=20270102d"></script>
   </body>
 </html>

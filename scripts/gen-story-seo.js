@@ -419,7 +419,7 @@ const routeSeoVi = {
       "Giải đáp chi tiết về chụp ảnh & quay phim phóng sự cưới Sài Gòn, combo Chụp + Quay, không phí ẩn, thuê Áo Dài, cầu hôn, film 35mm, sao lưu và bàn giao ảnh.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp Về Chụp Ảnh &amp; Quay Phim Cưới — SINX PHOTO</h1><p>Mọi giải đáp rõ ràng về phong cách phóng sự tự nhiên, combo Chụp + Quay &amp; SDE, chụp Áo Dài &amp; cầu hôn Sài Gòn, đám cưới điểm đến, chính sách không phí ẩn, sao lưu dữ liệu và thời gian nhận ảnh/phim.</p>${faqHtmlVi}<p><a href="/vi/contact/#contact-pricing">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/contact/">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp Về Chụp Ảnh &amp; Quay Phim Cưới — SINX PHOTO</h1><p>Mọi giải đáp rõ ràng về phong cách phóng sự tự nhiên, combo Chụp + Quay &amp; SDE, chụp Áo Dài &amp; cầu hôn Sài Gòn, đám cưới điểm đến, chính sách không phí ẩn, sao lưu dữ liệu và thời gian nhận ảnh/phim.</p>${faqHtmlVi}<p><a href="/vi/services/">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/contact/">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
     faqJsonLd: faqSchemaVi,
   },
   "/contact/": {

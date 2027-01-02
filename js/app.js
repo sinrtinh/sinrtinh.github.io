@@ -27,6 +27,8 @@ const menuButton = $("menu");
 const mobileMedia = matchMedia("(max-width:767px)");
 const mobilePortfolioToggle = $("mobile-portfolio-toggle");
 const mobilePortfolioSub = $("mobile-portfolio-sub");
+const mobileInfoToggle = $("mobile-info-toggle");
+const mobileInfoSub = $("mobile-info-sub");
 const searchDialog = $("site-search");
 const searchInput = $("search-input");
 const searchResults = $("search-results");
@@ -5092,7 +5094,7 @@ function renderFaqPage() {
       ${sectionsHtml}
       <div class="faq-cta-row">
         <a class="btn" href="/contact/" data-en="Ask us directly" data-vi="Đặt câu hỏi riêng cho chúng tôi">Ask us directly</a>
-        <a class="btn light" href="/contact/#contact-pricing" data-en="View Services &amp; Pricing" data-vi="Xem Dịch vụ &amp; Bảng giá">View Services &amp; Pricing</a>
+        <a class="btn light" href="/services/" data-en="View Services &amp; Pricing" data-vi="Xem Dịch vụ &amp; Bảng giá">View Services &amp; Pricing</a>
       </div>
     </section>`;
 }
@@ -5944,6 +5946,15 @@ if (mobilePortfolioToggle) {
   mobilePortfolioToggle.onclick = () => setMobilePortfolio(mobilePortfolioSub.hidden);
 }
 
+function setMobileInfo(open) {
+  if (!mobileInfoToggle || !mobileInfoSub) return;
+  mobileInfoToggle.setAttribute("aria-expanded", String(open));
+  mobileInfoSub.hidden = !open;
+}
+if (mobileInfoToggle) {
+  mobileInfoToggle.onclick = () => setMobileInfo(mobileInfoSub.hidden);
+}
+
 function setInertState(el, state) {
   if (!el) return;
   el.inert = state;
@@ -5964,6 +5975,7 @@ function setMobileMenu(open) {
   if (!open) {
     togglePortfolio(false);
     setMobilePortfolio(false);
+    setMobileInfo(false);
   }
 }
 
