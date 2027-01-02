@@ -387,7 +387,7 @@ const routeSeoVi = {
       "Bảng giá tham khảo rõ ràng cho dịch vụ chụp ảnh phóng sự cưới, tiệc cưới thân mật, chụp cặp đôi Áo Dài Sài Gòn, pre-wedding và elopement của SINX PHOTO.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Dịch Vụ &amp; Bảng Giá Chụp Ảnh Cưới, Cặp Đôi &amp; Elopement</h1><p>Mức giá khởi điểm minh bạch bằng VND và USD cho các gói phóng sự ngày cưới, chụp cặp đôi Áo Dài Sài Gòn, pre-wedding và đám cưới điểm đến khắp Việt Nam.</p>${packagesHtmlVi}<p><a href="/vi/contact/">Nhận báo giá chi tiết theo lịch trình</a> · <a href="/vi/faq/">Câu hỏi thường gặp</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Dịch Vụ &amp; Bảng Giá Chụp Ảnh Cưới, Cặp Đôi &amp; Elopement</h1><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p>${packagesHtmlVi}<p><a href="/vi/contact/">Nhận báo giá chi tiết theo lịch trình</a> · <a href="/vi/faq/">Câu hỏi thường gặp</a></p></section>`,
   },
   "/blog/": {
     title: "Nhật Ký & Cẩm Nang Chụp Ảnh Cưới | SINX PHOTO",
@@ -419,7 +419,7 @@ const routeSeoVi = {
       "Giải đáp chi tiết về chụp ảnh & quay phim phóng sự cưới Sài Gòn, combo Chụp + Quay, không phí ẩn, thuê Áo Dài, cầu hôn, film 35mm, sao lưu và bàn giao ảnh.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp Về Chụp Ảnh &amp; Quay Phim Cưới — SINX PHOTO</h1><p>Mọi giải đáp rõ ràng về phong cách phóng sự tự nhiên, combo Chụp + Quay &amp; SDE, chụp Áo Dài &amp; cầu hôn Sài Gòn, đám cưới điểm đến, chính sách không phí ẩn, sao lưu dữ liệu và thời gian nhận ảnh/phim.</p>${faqHtmlVi}<p><a href="/vi/services/">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/contact/">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Câu Hỏi Thường Gặp Về Chụp Ảnh &amp; Quay Phim Cưới — SINX PHOTO</h1><p>Mọi giải đáp rõ ràng về phong cách phóng sự tự nhiên, combo Chụp + Quay &amp; SDE, chụp Áo Dài &amp; cầu hôn Sài Gòn, đám cưới điểm đến, chính sách không phí ẩn, sao lưu dữ liệu và thời gian nhận ảnh/phim.</p>${faqHtmlVi}<p><a href="/vi/contact/#contact-pricing">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/contact/">Còn câu hỏi khác? Nhắn ngay cho SINX PHOTO</a></p></section>`,
     faqJsonLd: faqSchemaVi,
   },
   "/contact/": {
@@ -428,7 +428,7 @@ const routeSeoVi = {
       "Liên hệ SINX PHOTO để kiểm tra lịch trống và nhận tư vấn chụp phóng sự cưới, tiệc cưới thân mật, cặp đôi Áo Dài, pre-wedding tại Sài Gòn và khắp Việt Nam.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li><li>Thời gian phản hồi: ${esc(contact.responseTimeVi)}</li></ul><p><a href="/vi/services/">Xem dịch vụ &amp; bảng giá</a> · <a href="/vi/portfolio/photography/">Xem album ảnh</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li><li>Thời gian phản hồi: ${esc(contact.responseTimeVi)}</li></ul><h2>Các Gói Chụp Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p>${packagesHtmlVi}<p><a href="/vi/portfolio/photography/">Xem album ảnh</a> · <a href="/vi/faq/">Câu hỏi thường gặp</a></p></section>`,
   },
   "/follow/": {
     title: "Theo Dõi SINX PHOTO — Album Cưới Mới Nhất",
@@ -511,14 +511,17 @@ const routeStaticMain = {
           <li>Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide &amp; worldwide</li>
           <li>Response time: ${esc(contact.responseTimeEn)} (${esc(contact.responseTimeVi)})</li>
         </ul>
-        <p><a href="/services/">View Services &amp; Starting Rates</a> · <a href="/portfolio/photography/">View Photography Stories</a> · <a href="/faq/">Read FAQ</a></p>
+        <h2>Indicative Starting Packages</h2>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        ${packagesHtmlEn}
+        <p><a href="/portfolio/photography/">View Photography Stories</a> · <a href="/faq/">Read FAQ</a></p>
       </section>`,
 
   "services/index.html": `
       <section class="section">
         <span class="eyebrow">SERVICES &amp; PRICING · VIETNAM WEDDING PHOTOGRAPHER</span>
         <h1>Wedding, Couple, Ao Dai &amp; Elopement Photography Packages</h1>
-        <p>Transparent starting rates in USD and VND for documentary wedding photography, pre-wedding shoots, Saigon Ao Dai couple sessions, and destination elopements across Vietnam.</p>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
         ${packagesHtmlEn}
         <p><a href="/contact/">Inquire for availability &amp; custom quotes</a> · <a href="/international/">Guide for International Couples</a></p>
       </section>`,

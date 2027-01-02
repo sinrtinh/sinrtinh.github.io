@@ -2586,6 +2586,7 @@ function bindContactForm() {
   if (!form) return;
   const rawSvc = (currentRoute.searchParams.get("service") || "").trim();
   const serviceAliasMap = {
+    "Couple Session": "Couple & Proposal",
     "Couple / Ao Dai Session": "Couple & Proposal",
     Couple: "Couple & Proposal",
     couple: "Couple & Proposal",
@@ -2597,6 +2598,7 @@ function bindContactForm() {
     wedding: "Wedding Day",
     "Pre-wedding": "Pre-Wedding & Elopement",
     Elopement: "Pre-Wedding & Elopement",
+    elopement: "Pre-Wedding & Elopement",
     pre: "Pre-Wedding & Elopement",
     film: "Analog Film",
     Videography: "Other",
@@ -5003,7 +5005,7 @@ function renderServicesPage() {
         <div class="page-lead">
           <span class="eyebrow" data-en="SERVICES &amp; PRICING" data-vi="DỊCH VỤ &amp; BẢNG GIÁ">SERVICES &amp; PRICING</span>
           <h2 data-en="Every love has its own story." data-vi="Mỗi tình yêu, một cách kể.">Every love has its own story.</h2>
-          <p class="muted" data-en="Transparent starting rates shown in USD (switch to VI in the header for VND rates). Every package includes a private Client Gallery." data-vi="Bảng giá tham khảo tính bằng VND (chuyển sang EN trên thanh menu để xem giá USD). Tất cả các gói đều tặng kèm Thư viện ảnh khách hàng riêng.">Transparent starting rates shown in USD (switch to VI in the header for VND rates). Every package includes a private Client Gallery.</p>
+          <p class="muted" data-en="* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details." data-vi="* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.">* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
         </div>
         <div class="services-grid" id="services-packages-grid"></div>
       </div>
@@ -5090,7 +5092,7 @@ function renderFaqPage() {
       ${sectionsHtml}
       <div class="faq-cta-row">
         <a class="btn" href="/contact/" data-en="Ask us directly" data-vi="Đặt câu hỏi riêng cho chúng tôi">Ask us directly</a>
-        <a class="btn light" href="/services/" data-en="View Services &amp; Pricing" data-vi="Xem Dịch vụ &amp; Bảng giá">View Services &amp; Pricing</a>
+        <a class="btn light" href="/contact/#contact-pricing" data-en="View Services &amp; Pricing" data-vi="Xem Dịch vụ &amp; Bảng giá">View Services &amp; Pricing</a>
       </div>
     </section>`;
 }
@@ -5100,15 +5102,29 @@ function renderContactPage() {
     <section id="contact" class="section contact">
       <div>
         <span class="eyebrow" data-en="IT STARTS WITH HELLO" data-vi="BẮT ĐẦU TỪ MỘT LỜI CHÀO">IT STARTS WITH HELLO</span>
-        <h2 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h2>
+        <h1 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h1>
         <p data-en="Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours." data-vi="Hãy kể một chút về hai bạn, ngày dự kiến và không gian mà hai bạn mong chờ. Chúng tôi phản hồi song ngữ trong vòng 24 giờ.">Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours.</p>
         <div class="contact-links" id="page-contact-channels"></div>
+        <p style="margin-top:20px">
+          <a class="section-link" href="#contact-pricing" data-en="View indicative starting prices ↓" data-vi="Xem bảng giá tham khảo ↓">View indicative starting prices ↓</a>
+        </p>
       </div>
       <div id="page-contact-form-wrap"></div>
+    </section>
+    <section id="contact-pricing" class="services">
+      <div class="section">
+        <div class="page-lead">
+          <span class="eyebrow" data-en="SERVICES &amp; PRICING" data-vi="DỊCH VỤ &amp; BẢNG GIÁ">SERVICES &amp; PRICING</span>
+          <h2 data-en="Indicative Starting Packages" data-vi="Các Gói Chụp Tham Khảo">Indicative Starting Packages</h2>
+          <p class="muted" data-en="* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details." data-vi="* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.">* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        </div>
+        <div class="services-grid" id="contact-packages-grid"></div>
+      </div>
     </section>`;
   renderContactChannels("page-contact-channels");
   $("page-contact-form-wrap").innerHTML = contactFormHtml();
   bindContactForm();
+  renderPackagesGrid("contact-packages-grid");
 }
 
 function renderFollowPage() {
@@ -5208,7 +5224,20 @@ function bindPortfolioControls() {
 
 function bindInquiryButtons() {
   document.querySelectorAll(".inquiry").forEach((b) => {
-    b.onclick = () => navigateTo(pageUrl("/contact/", { service: b.dataset.service }));
+    b.onclick = () => {
+      const targetHref = pageUrl("/contact/", { service: b.dataset.service });
+      if (currentRoute.pathname === "/contact/" && $("contactform")) {
+        if (isHttp) history.replaceState(null, "", targetHref);
+        currentRoute = parseInternalUrl(targetHref);
+        bindContactForm();
+        const formEl = $("contact");
+        if (formEl) formEl.scrollIntoView({ behavior: "smooth", block: "start" });
+        const nameInput = $("names");
+        if (nameInput) setTimeout(() => nameInput.focus({ preventScroll: true }), 350);
+        return;
+      }
+      navigateTo(targetHref);
+    };
   });
 }
 
@@ -5582,7 +5611,7 @@ function updateActiveNav() {
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
     const isInfoChild =
       parsed.pathname === "/info/" &&
-      (p === "/about-us/" || p === "/faq/" || p === "/clients/" || p === "/international/");
+      (p === "/about-us/" || p === "/faq/" || p === "/services/" || p === "/clients/" || p === "/international/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -5682,6 +5711,7 @@ function renderLanguageContent() {
   if ($("blog-grid")) renderBlogCards();
   if ($("film-grid")) renderVideographyList();
   if ($("services-packages-grid")) renderPackagesGrid("services-packages-grid");
+  if ($("contact-packages-grid")) renderPackagesGrid("contact-packages-grid");
   if ($("home-testimonials-grid")) renderTestimonialsGrid("home-testimonials-grid");
   if ($("services-testimonials-grid")) renderTestimonialsGrid("services-testimonials-grid");
   if ($("home-contact-channels")) renderContactChannels("home-contact-channels");
