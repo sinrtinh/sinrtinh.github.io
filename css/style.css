@@ -4005,27 +4005,182 @@ footer {
   display: none;
 }
 
-/* Floating Quick Message Button */
-.mobile-message {
-  display: grid;
-  place-items: center;
+/* Floating Quick Chat Speed-Dial (Instagram + WhatsApp inside main chat toggle) */
+.floating-chat {
   position: fixed;
   z-index: 35;
-  right: 22px;
-  bottom: 22px;
-  width: 52px;
-  height: 52px;
-  background: var(--ink);
-  color: #fff;
-  border: 1px solid rgba(248, 246, 240, 0.45);
-  border-radius: 50%;
-  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.25);
-  transition: background-color 0.2s, transform 0.2s;
+  right: 24px;
+  bottom: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 12px;
 }
 
-.mobile-message:hover {
-  background: var(--olive);
+.floating-chat-menu {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 11px;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition:
+    opacity 0.2s ease,
+    visibility 0.2s ease;
+}
+
+.floating-chat.is-open .floating-chat-menu {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.floating-chat-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  opacity: 0;
+  transition: opacity 0.22s var(--ease);
+}
+
+.floating-chat.is-open .floating-chat-item {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .floating-chat-item {
+    transform: translateY(10px) scale(0.92);
+    transition:
+      opacity 0.24s var(--ease),
+      transform 0.28s var(--ease);
+  }
+  .floating-chat.is-open .floating-chat-item {
+    transform: translateY(0) scale(1);
+  }
+  .floating-chat.is-open .floating-chat-item:first-child {
+    transition-delay: 45ms;
+  }
+}
+
+.floating-chat-label {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(248, 246, 240, 0.96);
+  color: var(--ink);
+  border: 1px solid rgba(37, 43, 36, 0.14);
+  box-shadow: 0 4px 14px rgba(27, 33, 26, 0.14);
+  font-family: var(--heading);
+  font-size: 10.5px;
+  font-weight: 600;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+}
+
+.floating-chat-icon {
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid rgba(37, 43, 36, 0.16);
+  box-shadow: 0 6px 18px rgba(27, 33, 26, 0.18);
+  transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+}
+
+.floating-chat-item:hover .floating-chat-icon,
+.floating-chat-item:focus-visible .floating-chat-icon {
   transform: translateY(-2px);
+}
+
+.floating-chat-item[data-channel="whatsapp"]:hover .floating-chat-icon,
+.floating-chat-item[data-channel="whatsapp"]:focus-visible .floating-chat-icon {
+  background: var(--olive);
+  color: #fff;
+  border-color: var(--olive);
+}
+
+.floating-chat-item[data-channel="instagram"]:hover .floating-chat-icon,
+.floating-chat-item[data-channel="instagram"]:focus-visible .floating-chat-icon {
+  background: var(--ink);
+  color: #fff;
+  border-color: var(--ink);
+}
+
+.floating-chat-item:hover .floating-chat-label,
+.floating-chat-item:focus-visible .floating-chat-label {
+  background: var(--ink);
+  color: var(--paper);
+  border-color: var(--ink);
+}
+
+.floating-chat-toggle {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border-radius: 50%;
+  background: var(--ink);
+  color: #fff;
+  border: 1px solid rgba(248, 246, 240, 0.42);
+  box-shadow:
+    0 0 0 5px rgba(89, 98, 80, 0.24),
+    0 8px 22px rgba(27, 33, 26, 0.26);
+  cursor: pointer;
+  transition: background-color 0.22s ease, box-shadow 0.22s ease, transform 0.22s ease;
+}
+
+.floating-chat-toggle:hover {
+  background: var(--olive);
+  box-shadow:
+    0 0 0 6px rgba(89, 98, 80, 0.3),
+    0 10px 24px rgba(27, 33, 26, 0.28);
+  transform: translateY(-2px);
+}
+
+.floating-chat.is-open .floating-chat-toggle {
+  background: var(--olive);
+}
+
+.floating-chat-toggle .fc-ico-chat,
+.floating-chat-toggle .fc-ico-close {
+  grid-area: 1 / 1;
+  transition: opacity 0.2s ease, transform 0.22s var(--ease);
+}
+
+.floating-chat-toggle .fc-ico-close {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.75);
+}
+
+.floating-chat.is-open .floating-chat-toggle .fc-ico-chat {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.75);
+}
+
+.floating-chat.is-open .floating-chat-toggle .fc-ico-close {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-chat-menu,
+  .floating-chat-item,
+  .floating-chat-toggle,
+  .floating-chat-toggle .fc-ico-chat,
+  .floating-chat-toggle .fc-ico-close {
+    transition-duration: 0.1s;
+    transform: none !important;
+  }
 }
 
 /* Toast Notification */
@@ -4631,7 +4786,7 @@ footer {
     overflow: hidden;
   }
 
-  body.mobile-menu-active .mobile-message {
+  body.mobile-menu-active .floating-chat {
     visibility: hidden;
   }
 
@@ -4738,11 +4893,20 @@ footer {
     font-size: calc(30px * var(--about-title-scale, 1));
   }
 
-  .mobile-message {
+  .floating-chat {
     right: 16px;
     bottom: calc(18px + env(safe-area-inset-bottom, 0px));
+    gap: 10px;
+  }
+
+  .floating-chat-toggle {
     width: 48px;
     height: 48px;
+  }
+
+  .floating-chat-icon {
+    width: 44px;
+    height: 44px;
   }
 
   footer {

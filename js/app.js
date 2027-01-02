@@ -334,19 +334,43 @@ function syncGlobalChromeFromConfig() {
   const waUrl = waNum ? `https://wa.me/${waNum}` : "";
   const waDisp = c.whatsappDisplay || (waNum ? `+${waNum}` : "");
 
-  // Floating message button (WhatsApp-first with EN/VI prefilled greeting; IG fallback)
+  // Floating chat speed-dial (Instagram + WhatsApp tucked inside main chat button)
   const floatBtn = $("floating-msg");
+  const floatWa = $("floating-chat-wa");
+  const floatIg = $("floating-chat-ig");
   if (floatBtn) {
+    const isOpen = $("floating-chat") && $("floating-chat").classList.contains("is-open");
+    const label =
+      lang === "vi"
+        ? isOpen
+          ? "Đóng kênh nhắn tin"
+          : "Nhắn tin cho SINX PHOTO"
+        : isOpen
+          ? "Close messaging options"
+          : "Message SINX PHOTO";
+    floatBtn.setAttribute("aria-label", label);
+    floatBtn.setAttribute("title", lang === "vi" ? "Nhắn tin · SINX PHOTO" : "Message · SINX PHOTO");
+  }
+  if (floatWa) {
     if (waUrl) {
       const waText =
         lang === "vi"
           ? "Chào SINX PHOTO, mình muốn tư vấn lịch chụp & báo giá."
           : "Hi SINX PHOTO, I'd love to inquire about a wedding or couple photoshoot in Vietnam.";
-      floatBtn.href = `${waUrl}?text=${encodeURIComponent(waText)}`;
-      floatBtn.setAttribute("aria-label", lang === "vi" ? "Nhắn WhatsApp cho SINX PHOTO" : "Chat on WhatsApp with SINX PHOTO");
-      floatBtn.setAttribute("title", lang === "vi" ? "Nhắn WhatsApp · SINX PHOTO" : "Chat on WhatsApp · SINX PHOTO");
-    } else if (igUrl) {
-      floatBtn.href = igUrl;
+      floatWa.href = `${waUrl}?text=${encodeURIComponent(waText)}`;
+      floatWa.setAttribute("aria-label", lang === "vi" ? "Nhắn WhatsApp cho SINX PHOTO" : "Chat on WhatsApp with SINX PHOTO");
+      floatWa.hidden = false;
+    } else {
+      floatWa.hidden = true;
+    }
+  }
+  if (floatIg) {
+    if (igUrl) {
+      floatIg.href = igUrl;
+      floatIg.setAttribute("aria-label", lang === "vi" ? "Nhắn Instagram cho SINX PHOTO" : "Message SINX PHOTO on Instagram");
+      floatIg.hidden = false;
+    } else {
+      floatIg.hidden = true;
     }
   }
 
@@ -5962,6 +5986,51 @@ function setInertState(el, state) {
   else el.removeAttribute("inert");
 }
 
+function setFloatingChat(open, returnFocus = false) {
+  const wrap = $("floating-chat");
+  const btn = $("floating-msg");
+  const menu = $("floating-chat-menu");
+  if (!wrap || !btn || !menu) return;
+  open = Boolean(open);
+  wrap.classList.toggle("is-open", open);
+  btn.setAttribute("aria-expanded", String(open));
+  btn.setAttribute(
+    "aria-label",
+    lang === "vi"
+      ? open
+        ? "Đóng kênh nhắn tin"
+        : "Nhắn tin cho SINX PHOTO"
+      : open
+        ? "Close messaging options"
+        : "Message SINX PHOTO",
+  );
+  setInertState(menu, !open);
+  menu.setAttribute("aria-hidden", String(!open));
+  if (!open && returnFocus) btn.focus();
+}
+
+const floatingChatBtn = $("floating-msg");
+const floatingChatWrap = $("floating-chat");
+if (floatingChatBtn && floatingChatWrap) {
+  floatingChatBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    setFloatingChat(!floatingChatWrap.classList.contains("is-open"));
+  });
+  floatingChatWrap.querySelectorAll(".floating-chat-item").forEach((item) => {
+    item.addEventListener("click", () => setFloatingChat(false));
+  });
+  document.addEventListener("click", (e) => {
+    if (floatingChatWrap.classList.contains("is-open") && !floatingChatWrap.contains(e.target)) {
+      setFloatingChat(false);
+    }
+  });
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && floatingChatWrap.classList.contains("is-open")) {
+      setFloatingChat(false, true);
+    }
+  });
+}
+
 function setMobileMenu(open) {
   const isMobileVisible = mobileMedia.matches || getComputedStyle(menuButton).display !== "none";
   open = Boolean(open && isMobileVisible);
@@ -5969,7 +6038,8 @@ function setMobileMenu(open) {
   document.body.classList.toggle("mobile-menu-active", open);
   setInertState(mobileNav, !open);
   menuButton.setAttribute("aria-expanded", String(open));
-  for (const el of [document.querySelector("main"), document.querySelector("footer"), document.querySelector(".mobile-message")]) {
+  if (open) setFloatingChat(false);
+  for (const el of [document.querySelector("main"), document.querySelector("footer"), document.querySelector(".floating-chat")]) {
     setInertState(el, open);
   }
   if (!open) {
