@@ -88,6 +88,7 @@ const validPaths = [
   "/portfolio/videography/",
   "/clients/",
   "/international/",
+  "/ho-chi-minh-city-couple-photographer/",
   "/blog/",
   "/info/",
   "/about-us/",
