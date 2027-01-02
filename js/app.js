@@ -141,6 +141,10 @@ const pageTitles = {
     en: "Vietnam Couple, Proposal & Destination Wedding Photographer | SINX PHOTO",
     vi: "Chụp Ảnh Cưới, Cặp Đôi & Cầu Hôn Tại Việt Nam Cho Khách Quốc Tế | SINX PHOTO",
   },
+  "/ho-chi-minh-city-couple-photographer/": {
+    en: "Ho Chi Minh City Couple & Engagement Photographer | SINX PHOTO",
+    vi: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
+  },
   "/blog/": {
     en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
     vi: "Nhật Ký & Cẩm Nang Chụp Ảnh Cưới | SINX PHOTO",
@@ -4787,6 +4791,7 @@ function renderInternationalPage() {
           .join("")}
       </div>
       <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
+        <a class="btn" href="/ho-chi-minh-city-couple-photographer/">${lang === "vi" ? "Chụp cặp đôi & đính hôn TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
         <a class="btn light" href="/portfolio/photography/?category=couple">${lang === "vi" ? "Xem album Cặp đôi & Cầu hôn" : "View Couple & Proposal Galleries"}</a>
         <a class="btn light" href="/services/">${lang === "vi" ? "Xem gói chụp (VND / USD)" : "View Packages in USD"}</a>
       </div>
@@ -4804,6 +4809,388 @@ function renderInternationalPage() {
         lang === "vi" ? "Nhắn tin ngay" : "Plan your Vietnam shoot"
       }</a>
     </section>`;
+}
+
+/* ==========================================================================
+   Dedicated SEO Landing Page: Ho Chi Minh City Couple Photographer
+   ========================================================================== */
+
+function renderHcmcCouplePage() {
+  const isVi = lang === "vi";
+  const c = CFG.contact || {};
+  const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
+  const waText = isVi
+    ? "Chào SINX PHOTO, mình muốn tư vấn chụp ảnh cặp đôi / đính hôn tại TP.HCM."
+    : "Hi SINX PHOTO, I'd love to inquire about a Ho Chi Minh City couple photoshoot.";
+  const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : "/contact/?service=Couple%20Session";
+
+  const featuredSlugs = [
+    "michael-ivana-saigon",
+    "harmuqri-erza-saigon",
+    "bruno-nhung-saigon",
+    "ben-lily-saigon",
+    "bhuvan-chetna-saigon",
+    "thanh-thao-saigon",
+  ];
+  const allStories = CFG.stories || [];
+  const featuredStories = featuredSlugs.map((slug) => allStories.find((s) => s.slug === slug)).filter(Boolean);
+
+  const routes = [
+    {
+      photo: "saigon-couple-michael-ivana-01",
+      tagEn: "ROUTE 01 · 06:15 – 08:15",
+      tagVi: "LỘ TRÌNH 01 · 06:15 – 08:15",
+      titleEn: "Heritage District 1 Sunrise Walk",
+      titleVi: "Bình minh Di sản Quận 1",
+      descEn:
+        "Saigon Opera House → Central Post Office → Book Street → authentic iced coffee stop. Soft morning light and quiet sidewalks before city traffic wakes up.",
+      descVi:
+        "Nhà hát Thành phố → Bưu điện Trung tâm → Đường sách → quán cà phê vỉa hè. Ánh sáng sớm dịu nhẹ và phố vắng người trước giờ cao điểm.",
+    },
+    {
+      photo: "harmuqri-erza-couple-saigon-01",
+      tagEn: "ROUTE 02 · MORNING OR AFTERNOON",
+      tagVi: "LỘ TRÌNH 02 · SÁNG HOẶC CHIỀU",
+      titleEn: "Indochine Museums & Colonial Arches",
+      titleVi: "Kiến trúc Đông Dương & Bảo tàng",
+      descEn:
+        "Ho Chi Minh City Museum of Fine Arts yellow arches and spiral staircase paired with the neoclassical domed rotunda of the Ho Chi Minh City Museum.",
+      descVi:
+        "Khung vòm vàng và cầu thang xoắn Bảo tàng Mỹ thuật TP.HCM kết hợp không gian tân cổ điển tại Bảo tàng TP.HCM — sang trọng, mát mẻ cả khi nắng gắt.",
+    },
+    {
+      photo: "thanh-thao-saigon-prewedding-02",
+      tagEn: "ROUTE 03 · 16:15 – 18:15",
+      tagVi: "LỘ TRÌNH 03 · 16:15 – 18:15",
+      titleEn: "Ba Son Bridge & Saigon Riverfront Sunset",
+      titleVi: "Hoàng hôn Cầu Ba Son & Bờ sông Thủ Thiêm",
+      descEn:
+        "Breezy golden-hour movement along Ba Son Bridge and Thu Thiem Riverfront Park, finishing with twilight portraits against the glowing Landmark 81 skyline.",
+      descVi:
+        "Đón nắng hoàng hôn thoáng đãng bên Cầu Ba Son và Công viên bờ sông Thủ Thiêm, kết thúc bằng khung hình xanh chạng vạng cùng ánh đèn Landmark 81.",
+    },
+    {
+      photo: "ben-lily-01",
+      tagEn: "ROUTE 04 · AO DAI & OLD SAIGON",
+      tagVi: "LỘ TRÌNH 04 · ÁO DÀI & PHỐ CŨ",
+      titleEn: "Old Saigon Apartments & Ao Dai Heritage",
+      titleVi: "Phố cũ Sài Gòn & Áo Dài truyền thống",
+      descEn:
+        "Blossom-lined riverside paths, nostalgic vintage apartments, vibrant flower markets, and quiet temple courtyards — crafted for heritage Ao Dai or 35mm film sessions.",
+      descVi:
+        "Con đường hoa ven sông, chung cư xưa hoài niệm, chợ hoa rực rỡ và sân chùa yên tĩnh — sinh ra để dành cho bộ ảnh Áo Dài hoặc ảnh film 35mm.",
+    },
+  ];
+
+  const occasions = [
+    {
+      num: "01",
+      titleEn: "Visiting & Honeymoon Couples",
+      titleVi: "Cặp đôi du lịch & Trăng mật",
+      descEn: "Effortless 2-hour walks built around your District 1 hotel and travel schedule, with zero local travel fees.",
+      descVi: "Buổi chụp 2 giờ gọn nhẹ, xếp lịch linh hoạt theo khách sạn trung tâm Quận 1, không phụ phí di chuyển nội thành.",
+    },
+    {
+      num: "02",
+      titleEn: "Saigon Engagement & Pre-Wedding",
+      titleVi: "Đính hôn & Pre-Wedding Sài Gòn",
+      descEn: "Editorial yet honest portraits blending French-Indochine heritage, quiet cafes, and golden-hour riverfront views.",
+      descVi: "Khung hình đậm chất điện ảnh mà vẫn tự nhiên giữa kiến trúc Đông Dương, quán cà phê xưa và hoàng hôn bờ sông.",
+    },
+    {
+      num: "03",
+      titleEn: "Discreet Surprise Proposals",
+      titleVi: "Cầu hôn bất ngờ kín đáo",
+      descEn: "Secret planning over WhatsApp with exact coordinates, light cues, undercover long-lens coverage, and post-Yes portraits.",
+      descVi: "Phối hợp bí mật qua WhatsApp/Zalo với tọa độ chính xác, ám hiệu tự nhiên, chụp kín đáo và dạo phố lưu ảnh đính hôn ngay sau đó.",
+    },
+    {
+      num: "04",
+      titleEn: "Ao Dai & 35mm Analog Film",
+      titleVi: "Áo Dài & Ảnh Film 35mm",
+      descEn: "Trusted Saigon Ao Dai rental referrals, hotel hair & makeup recommendations, and optional 35mm color or B&W film rolls.",
+      descVi: "Gợi ý tiệm thuê/may Áo Dài uy tín tại Sài Gòn, makeup đến tận khách sạn và tùy chọn chụp kèm cuộn film 35mm màu hoặc đen trắng.",
+    },
+  ];
+
+  const coupleFaqs = [
+    {
+      qEn: "How much does a couple or engagement photoshoot in Ho Chi Minh City cost?",
+      aEn: "Our Saigon Couple & Engagement sessions start from $250 USD (6,500,000 VND) for 2 hours across 1–2 iconic Ho Chi Minh City locations, including all curated unedited photos, 35–50 hand-edited high-resolution images, a private online gallery, and 48-hour preview highlights. Extended half-day or full-day pre-wedding sessions start from $650 USD. Indicative starting prices; final quotes depend on concept, dates, and location.",
+      qVi: "Chi phí chụp ảnh cặp đôi hoặc đính hôn tại TP.HCM (Sài Gòn) là bao nhiêu?",
+      aVi: "Gói chụp Cặp đôi & Đính hôn Sài Gòn khởi điểm từ 6.500.000đ ($250 USD) cho 2 giờ chụp tại 1–2 địa điểm nổi bật ở TP.HCM, gồm toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ, thư viện ảnh riêng online và ảnh preview trong 48 giờ. Gói Pre-Wedding nửa ngày/trọn ngày từ 15.000.000đ ($650 USD). Mức giá khởi điểm mang tính tham khảo và tùy concept, ngày chụp, địa điểm.",
+    },
+    {
+      qEn: "Where are the best places for couple photos in Ho Chi Minh City (Saigon)?",
+      aEn: "Top Ho Chi Minh City couple photoshoot locations include the Saigon Opera House, Ho Chi Minh City Museum of Fine Arts, Ho Chi Minh City Museum neoclassical staircase, Ba Son Bridge and Thu Thiem Riverfront Park for skyline sunsets, Saigon Central Post Office, Book Street, and nostalgic old apartments or hidden cafes in District 1 and District 5. We customize a crowd-free 2-hour route to match your outfits and mood.",
+      qVi: "Những địa điểm chụp ảnh cặp đôi đẹp nhất ở Sài Gòn (TP.HCM) là ở đâu?",
+      aVi: "Các bối cảnh được yêu thích nhất gồm Nhà hát Thành phố, Bảo tàng Mỹ thuật TP.HCM, Bảo tàng TP.HCM, Cầu Ba Son & Công viên bờ sông Thủ Thiêm đón hoàng hôn, Bưu điện Thành phố, Đường sách và các chung cư xưa, góc cà phê hoài niệm tại Quận 1 – Quận 5. SINX PHOTO sẽ lên lộ trình 2 giờ gọn nhẹ, ít đông phù hợp trang phục của hai bạn.",
+    },
+    {
+      qEn: "When is the best time of day and season for a Saigon couple photoshoot?",
+      aEn: "For the softest light and quietest streets in Ho Chi Minh City, sunrise (06:15–08:15) is ideal for District 1 landmarks and Ao Dai sessions, while late afternoon golden hour (16:00–18:15) works beautifully along Ba Son Bridge, Thu Thiem riverfront, and glowing city lights at dusk. November through April brings dry, sunny weather; during the May–October rainy season, morning shoots usually stay clear with lush green foliage.",
+      qVi: "Nên chụp ảnh cặp đôi ở Sài Gòn vào khung giờ và mùa nào đẹp nhất?",
+      aVi: "Khung giờ lý tưởng nhất là bình minh 6:15–8:15 sáng (ánh nắng dịu, phố vắng người — rất hợp chụp Quận 1 và Áo Dài) hoặc hoàng hôn 16:00–18:15 chiều (đẹp nhất cho Cầu Ba Son, bờ sông Thủ Thiêm và ánh đèn phố lên). Mùa khô từ tháng 11 đến tháng 4 nắng đẹp; mùa mưa tháng 5–10 buổi sáng thường tạnh ráo và cây cối xanh mát.",
+    },
+    {
+      qEn: "We are not models and feel shy in front of the camera — do you guide us?",
+      aEn: "Yes — most of our couples have never done a professional photoshoot before. Instead of stiff poses, we give light, natural prompts (walking, talking, laughing, grabbing a Saigon iced coffee) and let real chemistry lead. Because our team is fluent in English and Vietnamese, communication feels effortless from the first message to the final frame.",
+      qVi: "Hai đứa ít chụp ảnh, sợ bị đơ trước ống kính thì ekip có hướng dẫn không?",
+      aVi: "Có — phần lớn cặp đôi chụp cùng SINX PHOTO đều là lần đầu chụp chuyên nghiệp. Thay vì bắt tạo dáng gượng gạo, tụi mình gợi ý những tương tác nhẹ nhàng (đi dạo, trò chuyện, uống cà phê vỉa hè) để cảm xúc tự nhiên dẫn dắt khung hình. Đội ngũ giao tiếp song ngữ Anh – Việt thoải mái cho cả khách Việt và khách quốc tế.",
+    },
+    {
+      qEn: "Can you help with Ao Dai rentals, hair & makeup, or a surprise proposal in Saigon?",
+      aEn: "Absolutely. We recommend trusted Saigon Ao Dai rental boutiques (for both local and international sizes), coordinate bilingual hair & makeup artists who come to your hotel, and help secretly plan surprise proposals in Ho Chi Minh City with exact pin locations, timing cues, and discreet undercover coverage.",
+      qVi: "SINX PHOTO có hỗ trợ thuê Áo Dài, trang điểm hoặc lên kịch bản cầu hôn bất ngờ không?",
+      aVi: "Có. Chúng tôi giới thiệu các tiệm thuê/may Áo Dài uy tín tại Sài Gòn (đủ size cho cả khách quốc tế), kết nối makeup artist song ngữ đến tận khách sạn, và hỗ trợ lên kế hoạch cầu hôn bí mật với tọa độ, khung giờ và ám hiệu kín đáo để giữ trọn bất ngờ.",
+    },
+    {
+      qEn: "How fast will we receive our edited photos, and can we add 35mm analog film?",
+      aEn: "You receive curated preview highlights within 48 hours so you can share your Saigon memories while still on your trip. Your full high-resolution private online gallery is delivered within 7–10 days. Optional 35mm color or black-and-white analog film rolls can also be added to any Ho Chi Minh City couple session.",
+      qVi: "Bao lâu thì nhận được ảnh chỉnh sửa và có thể chụp kèm máy film 35mm không?",
+      aVi: "Hai bạn nhận trước bộ ảnh preview chọn lọc trong vòng 48 giờ để kịp chia sẻ ngay trong chuyến đi, và nhận trọn bộ ảnh hoàn chỉnh độ phân giải cao qua thư viện online riêng sau 7–10 ngày. Bạn cũng có thể yêu cầu chụp thêm cuộn film 35mm màu hoặc đen trắng.",
+    },
+    {
+      qEn: "What happens if it rains on our Ho Chi Minh City photoshoot day?",
+      aEn: "Tropical showers in Saigon are usually brief (20–40 minutes). We monitor the forecast closely, keep a flexible morning/afternoon backup window when your itinerary allows, and know gorgeous covered heritage spots — such as museum colonnades, historic corridors, and atmospheric vintage cafes — so your session stays relaxed and memorable rain or shine.",
+      qVi: "Nếu trời mưa đúng ngày chụp tại TP.HCM thì xử lý thế nào?",
+      aVi: "Mưa Sài Gòn thường chỉ kéo dài 20–40 phút. Ekip luôn theo dõi thời tiết, linh hoạt dời khung giờ sáng/chiều theo lịch trình của bạn và luôn có sẵn phương án các bối cảnh có mái che cực đẹp như hành lang bảo tàng, kiến trúc Đông Dương và quán cà phê cổ.",
+    },
+  ];
+
+  const couplePkgs = (CFG.packages || []).filter((p) => p.id === "Couple Session" || p.id === "Pre-wedding");
+  const pkgCardsHtml = couplePkgs
+    .map((pkg) => {
+      const tag = isVi ? pkg.tagVi : pkg.tagEn;
+      const title = isVi ? pkg.titleVi : pkg.titleEn;
+      const price = isVi ? pkg.priceVi : pkg.priceEn;
+      const duration = isVi ? pkg.durationVi : pkg.durationEn;
+      const desc = isVi ? pkg.descVi : pkg.descEn;
+      const inc = isVi ? pkg.includesVi : pkg.includesEn;
+      const cta = isVi ? "Tư vấn gói này" : "Inquire about this package";
+      return `<article class="service">
+        <div class="service-head">
+          <span class="eyebrow">${escHtml(tag)}</span>
+          <span class="service-price">${escHtml(price)}</span>
+        </div>
+        <h3>${escHtml(title)}</h3>
+        <div class="service-duration">${escHtml(duration)}</div>
+        <p>${escHtml(desc)}</p>
+        <ul class="service-list">${inc.map((item) => `<li>${escHtml(item)}</li>`).join("")}</ul>
+        <button type="button" class="btn light inquiry" data-service="${escHtml(pkg.id)}">${cta}</button>
+      </article>`;
+    })
+    .join("");
+
+  const storiesHtml = featuredStories
+    .map((s, idx) => {
+      const photos = s.photos || [];
+      const coverItem = photos.find((p) => p.highlight) || photos[0];
+      const coverKey = coverItem ? coverItem.photo : "saigon-couple-michael-ivana-01";
+      const sTitle = isVi ? s.vi || s.en : s.en;
+      const sMeta = isVi ? s.metaVi || s.dateVi || "Sài Gòn, Việt Nam" : s.metaEn || s.dateEn || "Ho Chi Minh City, Vietnam";
+      const href = pageUrl(`/portfolio/${s.slug}/`);
+      return `<a class="story" href="${escHtml(href)}">
+        <div class="story-media">
+          ${pictureMarkup(coverKey, sTitle, {
+            sizes: "(max-width:560px) 100vw, (max-width:900px) 50vw, 420px",
+            loading: idx < 2 ? "eager" : "lazy",
+            priority: idx === 0,
+          })}
+        </div>
+        <div class="story-meta">
+          <span class="eyebrow">${escHtml(sMeta)}</span>
+          <h3>${escHtml(sTitle)}</h3>
+        </div>
+      </a>`;
+    })
+    .join("");
+
+  const intlSteps = (CFG.international && CFG.international.steps) || [];
+
+  $("main").innerHTML = `
+    <section class="section">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">${isVi ? "Trang chủ" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <span>${isVi ? "Chụp Ảnh Cặp Đôi TP.HCM" : "Ho Chi Minh City Couple Photographer"}</span>
+      </nav>
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "TP. HỒ CHÍ MINH (SÀI GÒN) · CẶP ĐÔI, ĐÍNH HÔN & CẦU HÔN" : "HO CHI MINH CITY (SAIGON) · COUPLE, ENGAGEMENT & HONEYMOON"}</span>
+        <h1>${isVi ? "Chụp Ảnh Cặp Đôi, Đính Hôn & Cầu Hôn Tại TP.HCM (Sài Gòn)" : "Ho Chi Minh City Couple & Engagement Photographer"}</h1>
+        <p class="muted">${
+          isVi
+            ? "Chụp ảnh cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay giữa lòng Sài Gòn. Ekip song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước bộ ảnh preview trong vòng 48 giờ."
+            : "Looking for an English-speaking Ho Chi Minh City couple photographer who captures honest, unposed moments instead of stiff poses? Based in Saigon with zero local travel fees, we photograph visiting couples, engagements, honeymoons, secret surprise proposals, and heritage Ao Dai walks — with curated previews delivered within 48 hours."
+        }</p>
+        <div class="lp-cta-row">
+          <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp kiểm tra lịch" : "Message on WhatsApp"}</a>
+          <a class="btn light" href="/contact/?service=Couple%20Session">${isVi ? "Gửi yêu cầu & nhận báo giá" : "Check Availability & Rates"}</a>
+        </div>
+        <div class="lp-trust-strip" aria-label="Highlights">
+          <span class="lp-trust-pill">${isVi ? "Song ngữ Anh – Việt" : "English & Vietnamese"}</span>
+          <span class="lp-trust-pill">${isVi ? "Ảnh preview sau 48 giờ" : "48h Sneak Peeks"}</span>
+          <span class="lp-trust-pill">${isVi ? "Không phí di chuyển TP.HCM" : "Zero HCMC Travel Fee"}</span>
+          <span class="lp-trust-pill">${isVi ? "Tùy chọn Film 35mm" : "Optional 35mm Film"}</span>
+        </div>
+      </div>
+
+      <div class="section-top" style="margin-top:42px">
+        <div>
+          <span class="eyebrow">${isVi ? "BỘ ẢNH THỰC TẾ TẠI SÀI GÒN" : "REAL SAIGON GALLERIES"}</span>
+          <h2>${isVi ? "Các bộ ảnh cặp đôi & đính hôn tại TP.HCM." : "Featured Ho Chi Minh City couple & engagement stories."}</h2>
+        </div>
+        <a class="section-link" href="/portfolio/photography/?category=couple">${isVi ? "Xem tất cả album cặp đôi →" : "View all couple galleries →"}</a>
+      </div>
+      <div class="stories">${storiesHtml}</div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "LỘ TRÌNH 2 GIỜ TỐI ƯU ÁNH SÁNG" : "SIGNATURE 2-HOUR SAIGON ROUTES"}</span>
+          <h2>${isVi ? "4 cung đường chụp ảnh cặp đôi đẹp nhất Sài Gòn." : "Best places for couple & engagement photos in Ho Chi Minh City."}</h2>
+          <p class="muted">${
+            isVi
+              ? "Mỗi lộ trình được thiết kế gọn trong 2 giờ di chuyển nhẹ nhàng giữa 1–2 điểm gần nhau để hai bạn luôn thoải mái, đón đúng giờ nắng đẹp và tránh đám đông."
+              : "Every route is curated for an easy 2-hour pace between 1–2 nearby neighborhoods — timed for soft light, minimal crowds, and effortless movement."
+          }</p>
+        </div>
+        <div class="dest-grid">
+          ${routes
+            .map(
+              (r) => `<article class="dest-card">
+                ${pictureMarkup(r.photo, isVi ? r.titleVi : r.titleEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+                <div class="dest-card-body">
+                  <span class="eyebrow">${escHtml(isVi ? r.tagVi : r.tagEn)}</span>
+                  <h3 style="margin-top:8px">${escHtml(isVi ? r.titleVi : r.titleEn)}</h3>
+                  <p class="muted" style="margin:0">${escHtml(isVi ? r.descVi : r.descEn)}</p>
+                </div>
+              </article>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:24px">
+        <span class="eyebrow">${isVi ? "PHONG CÁCH TỰ NHIÊN · KHÔNG GƯỢNG GẠO" : "UNPOSED DOCUMENTARY DIRECTION"}</span>
+        <h2>${isVi ? "Dành cho mọi khoảnh khắc của hai bạn tại Sài Gòn." : "Relaxed couple photography for non-models."}</h2>
+      </div>
+      <div class="steps-grid">
+        ${occasions
+          .map(
+            (o) => `<article class="step-card">
+              <span class="eyebrow">${escHtml(o.num)}</span>
+              <h3>${escHtml(isVi ? o.titleVi : o.titleEn)}</h3>
+              <p class="muted">${escHtml(isVi ? o.descVi : o.descEn)}</p>
+            </article>`,
+          )
+          .join("")}
+      </div>
+      <div class="lp-fit-grid">
+        <div class="lp-fit-card">
+          <span class="eyebrow">${isVi ? "PHÙ HỢP NHẤT NẾU" : "A GREAT FIT IF"}</span>
+          <h3>${isVi ? "Hai bạn yêu sự chân thật & nhịp điệu tự nhiên" : "You want honest, unscripted Saigon memories"}</h3>
+          <ul>
+            <li>${isVi ? "Muốn dạo phố tự nhiên, trò chuyện và tận hưởng thời gian bên nhau thay vì đứng tạo dáng cứng nhắc." : "You prefer walking, laughing, and enjoying the city together rather than stiff, rehearsed poses."}</li>
+            <li>${isVi ? "Cần nhiếp ảnh gia địa phương giao tiếp tiếng Anh/Việt trôi chảy, lo gọn lộ trình, giờ nắng và gợi ý Áo Dài." : "You want an English-speaking local photographer who handles timing, crowd-free spots, and Ao Dai/makeup referrals."}</li>
+            <li>${isVi ? "Yêu màu sắc chân thực, tinh tế, vượt thời gian (cùng tùy chọn ảnh trắng đen hoặc film 35mm)." : "You love timeless, true-to-life color and emotive monochrome frames (plus optional 35mm analog film)."}</li>
+          </ul>
+        </div>
+        <div class="lp-fit-card is-muted">
+          <span class="eyebrow">${isVi ? "CÓ THỂ CHƯA PHÙ HỢP NẾU" : "PROBABLY NOT THE RIGHT FIT IF"}</span>
+          <h3>${isVi ? "Sự minh bạch giúp hai bạn chọn đúng ekip" : "Clear expectations before you book"}</h3>
+          <ul>
+            <li>${isVi ? "Bạn tìm gói chụp phim trường đông người, thay 4–5 bộ trang phục cầu kỳ trong thời gian ngắn." : "You are looking for a scripted studio-set shoot with heavy props or 4–5 rapid outfit changes."}</li>
+            <li>${isVi ? "Bạn thích chỉnh sửa da mịn quá đà hoặc hiệu ứng màu ảo khác xa thực tế." : "You prefer heavily airbrushed retouching or overly saturated trendy filters over natural skin tones."}</li>
+            <li>${isVi ? "Bạn cần ảnh chụp gấp trong 15 phút mà không có thời gian thả lỏng để bắt cảm xúc." : "You only want quick 15-minute posed tourist snapshots rather than a relaxed storytelling walk."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "GÓI CHỤP & QUY TRÌNH ĐẶT LỊCH" : "INDICATIVE STARTING RATES"}</span>
+          <h2>${isVi ? "Các gói chụp cặp đôi & đính hôn tại TP.HCM." : "Ho Chi Minh City couple & engagement packages."}</h2>
+          <p class="muted">${
+            isVi
+              ? "* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết."
+              : "* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details."
+          }</p>
+        </div>
+        <div class="services-grid">${pkgCardsHtml}</div>
+        ${
+          intlSteps.length
+            ? `<div style="margin-top:44px">
+                <div class="page-lead" style="margin-bottom:18px">
+                  <span class="eyebrow">${isVi ? "ĐẶT LỊCH TỪ XA DỄ DÀNG" : "HOW BOOKING WORKS"}</span>
+                  <h2>${isVi ? "4 bước gọn nhẹ trước chuyến đi Sài Gòn." : "Simple 4-step planning from abroad or locally."}</h2>
+                </div>
+                <div class="steps-grid">
+                  ${intlSteps
+                    .map(
+                      (st) => `<article class="step-card">
+                        <span class="eyebrow">${escHtml(st.num)}</span>
+                        <h3>${escHtml(isVi ? st.titleVi : st.titleEn)}</h3>
+                        <p class="muted">${escHtml(isVi ? st.descVi : st.descEn)}</p>
+                      </article>`,
+                    )
+                    .join("")}
+                </div>
+              </div>`
+            : ""
+        }
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CẢM NHẬN TỪ CÁC CẶP ĐÔI" : "COUPLE REVIEWS"}</span>
+        <h2>${isVi ? "Chia sẻ từ những cặp đôi đã chụp tại Sài Gòn." : "Kind words from couples who shot with us in Saigon."}</h2>
+      </div>
+      <div class="testimonials-grid" id="hcmc-couple-testimonials"></div>
+    </section>
+
+    <section class="section faq" id="hcmc-couple-faq">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CÂU HỎI THƯỜNG GẶP · TP.HCM" : "HO CHI MINH CITY COUPLE FAQ"}</span>
+        <h2>${isVi ? "Giải đáp trước khi đặt lịch chụp cặp đôi Sài Gòn." : "Questions couples ask before booking in Ho Chi Minh City."}</h2>
+      </div>
+      ${coupleFaqs
+        .map(
+          (f) => `<details>
+            <summary>${escHtml(isVi ? f.qVi : f.qEn)}</summary>
+            <p>${escHtml(isVi ? f.aVi : f.aEn)}</p>
+          </details>`,
+        )
+        .join("")}
+      <div class="faq-cta-row">
+        <a class="btn" href="/contact/?service=Couple%20Session">${isVi ? "Kiểm tra lịch trống" : "Check Your Dates"}</a>
+        <a class="btn light" href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">${isVi ? "Đọc cẩm nang 8 điểm chụp Sài Gòn" : "Read Our 8 Saigon Spots Guide"}</a>
+        <a class="btn light" href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">${isVi ? "Hướng dẫn cầu hôn bất ngờ" : "Surprise Proposal Guide"}</a>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span class="eyebrow">${isVi ? "NHIẾP ẢNH GIA CẶP ĐÔI SÀI GÒN" : "VISITING HO CHI MINH CITY SOON?"}</span>
+      <h2>${isVi ? "Hãy kể chúng tôi nghe lịch trình Sài Gòn của hai bạn." : "Let's plan a relaxed Saigon walk just for the two of you."}</h2>
+      <p>${
+        isVi
+          ? "Gửi ngày bạn ở TP.HCM qua WhatsApp hoặc form liên hệ — SINX PHOTO sẽ phản hồi trong vòng 24 giờ kèm lịch trống và gợi ý cung đường ánh sáng đẹp nhất."
+          : "Share your Ho Chi Minh City dates over WhatsApp or our quick form — we reply within 24 hours with availability, custom 2-hour route ideas, and exact pricing."
+      }</p>
+      <div class="lp-cta-row" style="justify-content:center">
+        <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp ngay" : "Chat on WhatsApp"}</a>
+        <a class="btn light" href="/contact/?service=Couple%20Session">${isVi ? "Đặt lịch qua Form" : "Inquire via Form"}</a>
+      </div>
+    </section>`;
+
+  bindInquiryButtons();
+  renderTestimonialsGrid("hcmc-couple-testimonials");
 }
 
 /* ==========================================================================
@@ -5634,7 +6021,12 @@ function updateActiveNav() {
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
     const isInfoChild =
       parsed.pathname === "/info/" &&
-      (p === "/about-us/" || p === "/faq/" || p === "/services/" || p === "/clients/" || p === "/international/");
+      (p === "/about-us/" ||
+        p === "/faq/" ||
+        p === "/services/" ||
+        p === "/clients/" ||
+        p === "/international/" ||
+        p === "/ho-chi-minh-city-couple-photographer/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -5679,6 +6071,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/portfolio/videography/") renderVideographyPage();
   else if (p === "/clients/") renderClientPage();
   else if (p === "/international/") renderInternationalPage();
+  else if (p === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
   else if (p === "/blog/") renderBlogPage();
   else if (p === "/info/") renderInfoPage();
   else if (p === "/about-us/") renderAboutPage();
@@ -5751,6 +6144,7 @@ function renderLanguageContent() {
   if ($("home-instagram")) renderHomeInstagram();
   if (currentRoute.pathname === "/clients/") renderClientPage();
   if (currentRoute.pathname === "/international/") renderInternationalPage();
+  if (currentRoute.pathname === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
   if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();
   if (activeStorySlug && currentRoute.pathname === "/portfolio/story/") renderStoryPage();
   if ($("gallery") && $("gallery").open) showGallery();
@@ -6223,6 +6617,7 @@ document.addEventListener("keydown", (e) => {
 
 // Search Engine
 const searchPages = [
+  { en: "Ho Chi Minh City Couple & Engagement Photographer", vi: "Chụp Ảnh Cặp Đôi & Đính Hôn TP.HCM (Sài Gòn)", path: "/ho-chi-minh-city-couple-photographer/", terms: "ho chi minh city couple photographer saigon engagement photoshoot honeymoon vacation ao dai surprise proposal routes chụp ảnh cặp đôi sài gòn đính hôn" },
   { en: "Client Gallery (Access Code)", vi: "Thư viện ảnh khách hàng (Nhập mã)", path: "/clients/", terms: "client gallery album download password access code ảnh khách hàng tải ảnh" },
   { en: "For International Couples", vi: "Dành cho Khách Quốc Tế", path: "/international/", terms: "international foreign overseas travel vietnam ao dai saigon hoi an da lat phu quoc khách quốc tế" },
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },

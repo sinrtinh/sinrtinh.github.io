@@ -340,6 +340,99 @@ const faqSchemaVi = {
   })),
 };
 
+const hcmcCoupleFaqItems = [
+  {
+    qEn: "How much does a couple or engagement photoshoot in Ho Chi Minh City cost?",
+    aEn: "Our Saigon Couple & Engagement sessions start from $250 USD (6,500,000 VND) for 2 hours across 1–2 iconic Ho Chi Minh City locations, including all curated unedited photos, 35–50 hand-edited high-resolution images, a private online gallery, and 48-hour preview highlights. Extended half-day or full-day pre-wedding sessions start from $650 USD. Indicative starting prices; final quotes depend on concept, dates, and location.",
+    qVi: "Chi phí chụp ảnh cặp đôi hoặc đính hôn tại TP.HCM (Sài Gòn) là bao nhiêu?",
+    aVi: "Gói chụp Cặp đôi & Đính hôn Sài Gòn khởi điểm từ 6.500.000đ ($250 USD) cho 2 giờ chụp tại 1–2 địa điểm nổi bật ở TP.HCM, gồm toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ, thư viện ảnh riêng online và ảnh preview trong 48 giờ. Gói Pre-Wedding nửa ngày/trọn ngày từ 15.000.000đ ($650 USD). Mức giá khởi điểm mang tính tham khảo và tùy concept, ngày chụp, địa điểm.",
+  },
+  {
+    qEn: "Where are the best places for couple photos in Ho Chi Minh City (Saigon)?",
+    aEn: "Top Ho Chi Minh City couple photoshoot locations include the Saigon Opera House, Ho Chi Minh City Museum of Fine Arts, Ho Chi Minh City Museum neoclassical staircase, Ba Son Bridge and Thu Thiem Riverfront Park for skyline sunsets, Saigon Central Post Office, Book Street, and nostalgic old apartments or hidden cafes in District 1 and District 5. We customize a crowd-free 2-hour route to match your outfits and mood.",
+    qVi: "Những địa điểm chụp ảnh cặp đôi đẹp nhất ở Sài Gòn (TP.HCM) là ở đâu?",
+    aVi: "Các bối cảnh được yêu thích nhất gồm Nhà hát Thành phố, Bảo tàng Mỹ thuật TP.HCM, Bảo tàng TP.HCM, Cầu Ba Son & Công viên bờ sông Thủ Thiêm đón hoàng hôn, Bưu điện Thành phố, Đường sách và các chung cư xưa, góc cà phê hoài niệm tại Quận 1 – Quận 5. SINX PHOTO sẽ lên lộ trình 2 giờ gọn nhẹ, ít đông phù hợp trang phục của hai bạn.",
+  },
+  {
+    qEn: "When is the best time of day and season for a Saigon couple photoshoot?",
+    aEn: "For the softest light and quietest streets in Ho Chi Minh City, sunrise (06:15–08:15) is ideal for District 1 landmarks and Ao Dai sessions, while late afternoon golden hour (16:00–18:15) works beautifully along Ba Son Bridge, Thu Thiem riverfront, and glowing city lights at dusk. November through April brings dry, sunny weather; during the May–October rainy season, morning shoots usually stay clear with lush green foliage.",
+    qVi: "Nên chụp ảnh cặp đôi ở Sài Gòn vào khung giờ và mùa nào đẹp nhất?",
+    aVi: "Khung giờ lý tưởng nhất là bình minh 6:15–8:15 sáng (ánh nắng dịu, phố vắng người — rất hợp chụp Quận 1 và Áo Dài) hoặc hoàng hôn 16:00–18:15 chiều (đẹp nhất cho Cầu Ba Son, bờ sông Thủ Thiêm và ánh đèn phố lên). Mùa khô từ tháng 11 đến tháng 4 nắng đẹp; mùa mưa tháng 5–10 buổi sáng thường tạnh ráo và cây cối xanh mát.",
+  },
+  {
+    qEn: "We are not models and feel shy in front of the camera — do you guide us?",
+    aEn: "Yes — most of our couples have never done a professional photoshoot before. Instead of stiff poses, we give light, natural prompts (walking, talking, laughing, grabbing a Saigon iced coffee) and let real chemistry lead. Because our team is fluent in English and Vietnamese, communication feels effortless from the first message to the final frame.",
+    qVi: "Hai đứa ít chụp ảnh, sợ bị đơ trước ống kính thì ekip có hướng dẫn không?",
+    aVi: "Có — phần lớn cặp đôi chụp cùng SINX PHOTO đều là lần đầu chụp chuyên nghiệp. Thay vì bắt tạo dáng gượng gạo, tụi mình gợi ý những tương tác nhẹ nhàng (đi dạo, trò chuyện, uống cà phê vỉa hè) để cảm xúc tự nhiên dẫn dắt khung hình. Đội ngũ giao tiếp song ngữ Anh – Việt thoải mái cho cả khách Việt và khách quốc tế.",
+  },
+  {
+    qEn: "Can you help with Ao Dai rentals, hair & makeup, or a surprise proposal in Saigon?",
+    aEn: "Absolutely. We recommend trusted Saigon Ao Dai rental boutiques (for both local and international sizes), coordinate bilingual hair & makeup artists who come to your hotel, and help secretly plan surprise proposals in Ho Chi Minh City with exact pin locations, timing cues, and discreet undercover coverage.",
+    qVi: "SINX PHOTO có hỗ trợ thuê Áo Dài, trang điểm hoặc lên kịch bản cầu hôn bất ngờ không?",
+    aVi: "Có. Chúng tôi giới thiệu các tiệm thuê/may Áo Dài uy tín tại Sài Gòn (đủ size cho cả khách quốc tế), kết nối makeup artist song ngữ đến tận khách sạn, và hỗ trợ lên kế hoạch cầu hôn bí mật với tọa độ, khung giờ và ám hiệu kín đáo để giữ trọn bất ngờ.",
+  },
+  {
+    qEn: "How fast will we receive our edited photos, and can we add 35mm analog film?",
+    aEn: "You receive curated preview highlights within 48 hours so you can share your Saigon memories while still on your trip. Your full high-resolution private online gallery is delivered within 7–10 days. Optional 35mm color or black-and-white analog film rolls can also be added to any Ho Chi Minh City couple session.",
+    qVi: "Bao lâu thì nhận được ảnh chỉnh sửa và có thể chụp kèm máy film 35mm không?",
+    aVi: "Hai bạn nhận trước bộ ảnh preview chọn lọc trong vòng 48 giờ để kịp chia sẻ ngay trong chuyến đi, và nhận trọn bộ ảnh hoàn chỉnh độ phân giải cao qua thư viện online riêng sau 7–10 ngày. Bạn cũng có thể yêu cầu chụp thêm cuộn film 35mm màu hoặc đen trắng.",
+  },
+  {
+    qEn: "What happens if it rains on our Ho Chi Minh City photoshoot day?",
+    aEn: "Tropical showers in Saigon are usually brief (20–40 minutes). We monitor the forecast closely, keep a flexible morning/afternoon backup window when your itinerary allows, and know gorgeous covered heritage spots — such as museum colonnades, historic corridors, and atmospheric vintage cafes — so your session stays relaxed and memorable rain or shine.",
+    qVi: "Nếu trời mưa đúng ngày chụp tại TP.HCM thì xử lý thế nào?",
+    aVi: "Mưa Sài Gòn thường chỉ kéo dài 20–40 phút. Ekip luôn theo dõi thời tiết, linh hoạt dời khung giờ sáng/chiều theo lịch trình của bạn và luôn có sẵn phương án các bối cảnh có mái che cực đẹp như hành lang bảo tàng, kiến trúc Đông Dương và quán cà phê cổ.",
+  },
+];
+
+const hcmcCoupleFaqSchemaEn = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: hcmcCoupleFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qEn,
+    acceptedAnswer: { "@type": "Answer", text: f.aEn },
+  })),
+};
+
+const hcmcCoupleFaqSchemaVi = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "vi",
+  mainEntity: hcmcCoupleFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qVi,
+    acceptedAnswer: { "@type": "Answer", text: f.aVi },
+  })),
+};
+
+const hcmcCoupleFaqHtmlEn = hcmcCoupleFaqItems
+  .map((f) => `<article><h3>${esc(f.qEn)}</h3><p>${esc(f.aEn)}</p></article>`)
+  .join("");
+const hcmcCoupleFaqHtmlVi = hcmcCoupleFaqItems
+  .map((f) => `<article><h3>${esc(f.qVi)}</h3><p>${esc(f.aVi)}</p></article>`)
+  .join("");
+
+const hcmcStorySlugs = [
+  "michael-ivana-saigon",
+  "harmuqri-erza-saigon",
+  "bruno-nhung-saigon",
+  "ben-lily-saigon",
+  "bhuvan-chetna-saigon",
+  "thanh-thao-saigon",
+];
+const hcmcStoriesListHtmlEn = hcmcStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/portfolio/${esc(s.slug)}/">${esc(s.en)}</a> — ${esc(s.de || "")}</li>`)
+  .join("");
+const hcmcStoriesListHtmlVi = hcmcStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
+  .join("");
+
 const routeSeoVi = {
   "/": {
     title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
@@ -347,7 +440,16 @@ const routeSeoVi = {
       "SINX PHOTO — Chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/portfolio/photography/?category=couple">Album Cặp đôi &amp; Cầu hôn</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+  },
+  "/ho-chi-minh-city-couple-photographer/": {
+    title: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
+    desc: trimMetaDesc(
+      "Dịch vụ chụp ảnh cặp đôi, đính hôn, cầu hôn, trăng mật & Áo Dài tự nhiên tại TP.HCM (Sài Gòn) cùng SINX PHOTO. Lộ trình 2 giờ gọn nhẹ, trả ảnh preview sau 48h.",
+      158
+    ),
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Xem cẩm nang 8 địa điểm chụp cặp đôi TP.HCM</a> · <a href="/vi/international/">Dành cho khách quốc tế &amp; Việt kiều</a></p></section>`,
+    faqJsonLd: hcmcCoupleFaqSchemaVi,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -478,7 +580,48 @@ const routeStaticMain = {
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Ho Chi Minh City Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Saigon Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+      </section>`,
+
+  "ho-chi-minh-city-couple-photographer/index.html": `
+      <section class="section">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Ho Chi Minh City Couple Photographer</span></nav>
+        <span class="eyebrow">HO CHI MINH CITY (SAIGON) · COUPLE, ENGAGEMENT &amp; HONEYMOON</span>
+        <h1>Ho Chi Minh City Couple &amp; Engagement Photographer</h1>
+        <p>Looking for an English-speaking Ho Chi Minh City couple photographer who captures honest, unposed moments instead of stiff studio poses? Based right in Saigon with zero local travel fees, SINX PHOTO photographs visiting couples, engagements, honeymoons, secret surprise proposals, heritage Ao Dai portraits, and 35mm analog film walks across Ho Chi Minh City — with curated previews delivered within 48 hours.</p>
+        <h2>Featured Ho Chi Minh City Couple &amp; Engagement Stories</h2>
+        <ul>
+          ${hcmcStoriesListHtmlEn}
+        </ul>
+        <h2>Who Our Saigon Couple Sessions Are Designed For</h2>
+        <ul>
+          <li><strong>Visiting &amp; Honeymoon Couples:</strong> Relaxed 2-hour walks across District 1 and the riverfront that fit smoothly into your Vietnam travel itinerary.</li>
+          <li><strong>Saigon Engagement &amp; Pre-Wedding Shoots:</strong> Story-led frames blending French-Indochine architecture, historic museums, and skyline sunset views.</li>
+          <li><strong>Secret Surprise Proposals in Ho Chi Minh City:</strong> Discreet undercover planning via WhatsApp with exact coordinates, light cues, and immediate celebratory portraits.</li>
+          <li><strong>Heritage Ao Dai &amp; 35mm Analog Film:</strong> Curated Ao Dai rental recommendations, hotel hair &amp; makeup referrals, and optional 35mm color or monochrome film rolls.</li>
+        </ul>
+        <h2>4 Signature 2-Hour Couple Photoshoot Routes in Ho Chi Minh City</h2>
+        <ul>
+          <li><strong>Heritage District 1 Sunrise Walk (06:15 – 08:15):</strong> Saigon Opera House → Central Post Office → Book Street → authentic morning iced coffee before the traffic arrives.</li>
+          <li><strong>Indochine Architecture &amp; Museums (08:00 – 10:00 or 14:30 – 16:30):</strong> Ho Chi Minh City Museum of Fine Arts yellow arches &amp; spiral staircase → Ho Chi Minh City Museum domed rotunda.</li>
+          <li><strong>Ba Son Bridge &amp; Saigon Riverfront Sunset (16:15 – 18:15):</strong> Golden-hour breezes beside Ba Son Bridge, Thu Thiem Riverfront Park, and glowing Landmark 81 skyline at blue hour.</li>
+          <li><strong>Old Saigon &amp; Ao Dai Heritage Walk:</strong> Vintage apartment courtyards, blossom-lined riverside paths, lantern alleys, and quiet temple architecture.</li>
+        </ul>
+        <h2>Indicative Starting Packages &amp; Remote Booking</h2>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        <ul>
+          <li><strong>Saigon Couple &amp; Engagement Session (2 hours · From $250 / 6,500,000 VND):</strong> 1–2 iconic Ho Chi Minh City spots, all curated unedited photos + 35–50 hand-edited high-resolution images, private online gallery, and 48-hour preview highlights.</li>
+          <li><strong>Before the Vows Pre-Wedding (Half-day or full-day · From $650 / 15,000,000 VND):</strong> Multiple Saigon neighborhoods or destination route, 250+ edited color &amp; monochrome photographs, full lighting and outfit timeline guidance.</li>
+        </ul>
+        <h2>Ho Chi Minh City Couple Photoshoot FAQ</h2>
+        ${hcmcCoupleFaqHtmlEn}
+        <h2>Related Saigon Planning Guides</h2>
+        <ul>
+          <li><a href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Best Places for a Couple, Engagement or Honeymoon Photoshoot in Ho Chi Minh City (Saigon)</a></li>
+          <li><a href="/blog/ao-dai-saigon-guide/">Top 10 Saigon Photoshoot Locations for Couples &amp; Ao Dai</a></li>
+          <li><a href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">How to Plan a Surprise Proposal in Vietnam (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
+        </ul>
+        <p><a href="/contact/?service=Couple%20Session">Check Availability &amp; Book Your Saigon Session</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -694,10 +837,11 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
     html = html.replace(/<main id="main">[\s\S]*?<\/main>/, mainContent);
   }
 
-  if (relPath === "faq/index.html") {
+  if (relPath === "faq/index.html" || relPath === "ho-chi-minh-city-couple-photographer/index.html") {
+    const schemaObj = relPath === "faq/index.html" ? faqSchemaEn : hcmcCoupleFaqSchemaEn;
     const faqScript =
       `<!-- FAQ_SCHEMA:BEGIN -->\n    <script id="faq-jsonld" type="application/ld+json">\n${JSON.stringify(
-        faqSchemaEn,
+        schemaObj,
         null,
         2
       ).replace(/</g, "\\u003c")}\n    </script>\n    <!-- FAQ_SCHEMA:END -->`;
@@ -716,6 +860,7 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
 const today = new Date().toISOString().slice(0, 10);
 const staticRoutes = [
   "https://sinxphoto.com/",
+  "https://sinxphoto.com/ho-chi-minh-city-couple-photographer/",
   "https://sinxphoto.com/portfolio/",
   "https://sinxphoto.com/portfolio/photography/",
   "https://sinxphoto.com/portfolio/videography/",
@@ -837,6 +982,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Ho Chi Minh Cit
 
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
+- [Ho Chi Minh City Couple & Engagement Photographer](https://sinxphoto.com/ho-chi-minh-city-couple-photographer/) · [Chụp Ảnh Cặp Đôi TP.HCM (VI)](https://sinxphoto.com/vi/ho-chi-minh-city-couple-photographer/): Dedicated Saigon couple, engagement, honeymoon, surprise proposal & Ao Dai photoshoot guide, 2-hour routes, galleries, indicative starting rates, and FAQ.
 - [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All ${(C.stories || []).length} curated wedding, couple, proposal, engagement, Ao Dai, pre-wedding, elopement & 35mm film galleries.
 - [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/vi/portfolio/videography/): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and full ceremony/speeches archival edits across Saigon, Da Nang, Da Lat & Phu Quoc.
 - [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/vi/services/): Transparent starting packages in USD and VND with zero hidden fees.
