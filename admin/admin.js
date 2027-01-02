@@ -4409,6 +4409,26 @@
 
   /* --- 5. BLOG ARTICLES --- */
 
+  const BLOG_CATEGORY_OPTIONS = [
+    { value: "guides", label: "Guides · Cẩm nang" },
+    { value: "wedding-stories", label: "Wedding Stories · Chuyện ngày cưới" },
+    { value: "elopements", label: "Elopements · Elopement" },
+    { value: "couple-stories", label: "Couple Stories · Chuyện cặp đôi" },
+  ];
+
+  function normalizeBlogCat(cat) {
+    const val = String(cat || "").trim().toLowerCase();
+    return BLOG_CATEGORY_OPTIONS.some((o) => o.value === val) ? val : "guides";
+  }
+
+  function blogCategoryShortLabel(cat) {
+    const norm = normalizeBlogCat(cat);
+    if (norm === "wedding-stories") return "Wedding Stories";
+    if (norm === "elopements") return "Elopements";
+    if (norm === "couple-stories") return "Couple Stories";
+    return "Guides";
+  }
+
   function renderBlogTab(root) {
     const posts = state.blogPosts || [];
     state.blogPosts = posts;
@@ -4441,7 +4461,7 @@
           <article class="album-card">
             <div class="album-card-cover" data-open-blog="${esc(p.id)}">
               <img src="${esc(thumbUrl(p.img || "saigon-apartment"))}" onerror="this.onerror=null;this.src='${esc(fallbackThumbUrl(p.img || "saigon-apartment"))}'" alt="${esc(p.en)}" loading="lazy" />
-              <span class="album-card-cat">${esc(p.date || "Blog")}</span>
+              <span class="album-card-cat">${esc(blogCategoryShortLabel(p.category))} · ${esc(p.date || "Blog")}</span>
             </div>
             <div class="album-card-body">
               <h2 class="album-card-title">${esc(p.vi || p.en || "Untitled")}</h2>
@@ -4463,8 +4483,9 @@
       const id = `post-${Date.now().toString(36)}`;
       posts.unshift({
         id,
+        category: "guides",
         img: Object.keys(state.photos || {})[0] || "saigon-apartment",
-        date: "2026 · Saigon",
+        date: "2027 · Saigon",
         en: "New Journal Entry",
         vi: "Bài viết mới",
         de: "Short summary shown on the blog listing page.",
@@ -4539,14 +4560,24 @@
           <div class="stack-list">
             <div class="grid-2">
               <label class="field">
-                <span>Ngày &amp; Chuyên mục (hiển thị trên ảnh)</span>
-                <input type="text" id="bl-date" value="${esc(post.date || "")}" placeholder="2026 · Saigon" />
+                <span>Tab phân loại Blog</span>
+                <select id="bl-category">
+                  ${BLOG_CATEGORY_OPTIONS.map(
+                    (o) =>
+                      `<option value="${esc(o.value)}" ${normalizeBlogCat(post.category) === o.value ? "selected" : ""}>${esc(o.label)}</option>`,
+                  ).join("")}
+                </select>
               </label>
               <label class="field">
-                <span>Mã bài viết (Slug)</span>
-                <input type="text" id="bl-id" value="${esc(post.id || "")}" />
+                <span>Ngày &amp; Nhãn hiển thị trên thẻ bài</span>
+                <input type="text" id="bl-date" value="${esc(post.date || "")}" placeholder="2027 · Guide" />
               </label>
             </div>
+
+            <label class="field">
+              <span>Mã bài viết (Slug)</span>
+              <input type="text" id="bl-id" value="${esc(post.id || "")}" />
+            </label>
 
             <div class="grid-2">
               <label class="field">
@@ -4623,6 +4654,11 @@
         },
       );
       e.target.value = "";
+    };
+
+    $("bl-category").onchange = (e) => {
+      post.category = normalizeBlogCat(e.target.value);
+      markDirty(true);
     };
 
     $("bl-id").onchange = (e) => {

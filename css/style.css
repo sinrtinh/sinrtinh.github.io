@@ -2643,11 +2643,205 @@ details[open] summary::after {
   color: var(--muted);
 }
 
+.blog-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 12px 14px;
+  max-width: 920px;
+  margin: 0 auto 44px;
+}
+
+.blog-tab {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 12px 24px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 43, 36, 0.22);
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 1;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition:
+    background-color 0.22s var(--ease),
+    border-color 0.22s var(--ease),
+    color 0.22s var(--ease);
+}
+
+.blog-tab:hover {
+  border-color: var(--ink-deep);
+  color: var(--ink-deep);
+  background: rgba(27, 33, 26, 0.035);
+}
+
+.blog-tab[aria-pressed="true"] {
+  background: var(--ink-deep);
+  border-color: var(--ink-deep);
+  color: #ffffff;
+}
+
+.blog-tab:focus-visible,
+.blog-page-btn:focus-visible {
+  outline: 2px solid var(--ink-deep);
+  outline-offset: 3px;
+}
+
+@media (forced-colors: active) {
+  .blog-tab[aria-pressed="true"],
+  .blog-page-btn[aria-current="page"] {
+    outline: 2px solid Highlight;
+    outline-offset: 2px;
+  }
+}
+
 .blog-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 36px 28px;
   align-items: stretch;
+}
+
+.blog-grid.is-empty {
+  display: block;
+}
+
+.blog-empty {
+  max-width: 620px;
+  margin: 12px auto 0;
+  padding: 48px 28px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.62);
+  text-align: center;
+}
+
+.blog-empty .eyebrow {
+  display: block;
+  margin-bottom: 12px;
+  color: var(--olive);
+}
+
+.blog-empty h2 {
+  margin: 0 0 12px;
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: clamp(20px, 2.2vw, 26px);
+  line-height: 1.35;
+  color: var(--ink-deep);
+}
+
+.blog-empty p {
+  margin: 0 auto 26px;
+  max-width: 480px;
+  font-size: 15px;
+  line-height: 1.72;
+}
+
+.blog-empty-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+.blog-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 52px;
+}
+
+.blog-page-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 44px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(37, 43, 36, 0.22);
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--heading);
+  font-weight: 500;
+  font-size: 13px;
+  line-height: 1;
+  letter-spacing: 0.06em;
+  cursor: pointer;
+  transition:
+    background-color 0.2s var(--ease),
+    border-color 0.2s var(--ease),
+    color 0.2s var(--ease),
+    opacity 0.2s var(--ease);
+}
+
+.blog-page-btn:hover:not(:disabled) {
+  border-color: var(--ink-deep);
+  background: rgba(27, 33, 26, 0.05);
+  color: var(--ink-deep);
+}
+
+.blog-page-btn[aria-current="page"] {
+  background: var(--ink-deep);
+  border-color: var(--ink-deep);
+  color: #ffffff;
+}
+
+.blog-page-btn:disabled {
+  opacity: 0.34;
+  cursor: default;
+}
+
+.blog-page-ellipsis {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 44px;
+  color: var(--muted);
+  font-family: var(--heading);
+  font-size: 14px;
+  user-select: none;
+}
+
+@media (max-width: 767px) {
+  .blog-tabs {
+    gap: 10px 10px;
+    margin-bottom: 34px;
+  }
+
+  .blog-tab {
+    min-height: 42px;
+    padding: 10px 18px;
+    font-size: 11px;
+    letter-spacing: 0.14em;
+  }
+
+  .blog-empty {
+    padding: 36px 20px;
+  }
+
+  .blog-pagination {
+    gap: 8px;
+    margin-top: 40px;
+  }
+
+  .blog-page-btn {
+    min-width: 42px;
+    min-height: 42px;
+    font-size: 12.5px;
+  }
 }
 
 .blog-card {
@@ -4376,7 +4570,7 @@ footer {
 
 .sinx-loader-logo {
   display: block;
-  width: clamp(84px, 19vw, 114px);
+  width: clamp(144px, 36vw, 184px);
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
@@ -4405,9 +4599,9 @@ footer {
 .sinx-loader-bar {
   position: relative;
   display: block;
-  width: 68px;
+  width: 84px;
   height: 1.5px;
-  margin-top: 18px;
+  margin-top: 20px;
   background: var(--line);
   overflow: hidden;
   transition: opacity 0.2s ease;

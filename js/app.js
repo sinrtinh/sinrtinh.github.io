@@ -37,6 +37,8 @@ let lang = "en",
   filter = "all",
   inquiryText = "",
   activeBlogId = null,
+  activeBlogCategory = "all",
+  activeBlogPage = 1,
   activeStorySlug = null,
   activeStorySet = "all",
   storyShowOnlyFavs = false,
@@ -6738,6 +6740,7 @@ const BLOG_HUB_CATALOG = {
 };
 
 const BLOG_HUB_MAP = {
+  "bruno-nhung-saigon-surprise-proposal": ["proposal", "couple"],
   "how-to-plan-a-surprise-proposal-in-vietnam": ["proposal", "couple"],
   "saigon-proposal-35mm-film-guide": ["proposal", "couple"],
   "ho-chi-minh-city-couple-engagement-photoshoot": ["couple", "aodai"],
@@ -6749,6 +6752,72 @@ const BLOG_HUB_MAP = {
   "da-nang-beach-wedding-experience": ["destination", "wedding"],
   "intimate-elopement": ["destination", "wedding"],
 };
+
+const BLOG_PAGE_SIZE = 8;
+const BLOG_CATEGORIES = [
+  { id: "all", en: "All", vi: "Tất cả" },
+  { id: "wedding-stories", en: "Wedding Stories", vi: "Chuyện ngày cưới", portfolioCat: "wedding" },
+  { id: "elopements", en: "Elopements", vi: "Elopement", portfolioCat: "pre" },
+  { id: "couple-stories", en: "Couple Stories", vi: "Chuyện cặp đôi", portfolioCat: "couple" },
+  { id: "guides", en: "Guides", vi: "Cẩm nang" },
+];
+const BLOG_CATEGORY_IDS = new Set(BLOG_CATEGORIES.map((c) => c.id));
+
+function normalizeBlogCategory(postOrCat) {
+  const raw = typeof postOrCat === "string" ? postOrCat : postOrCat && postOrCat.category;
+  const val = String(raw || "").trim().toLowerCase();
+  if (val === "wedding-stories" || val === "elopements" || val === "couple-stories" || val === "guides") {
+    return val;
+  }
+  return "guides";
+}
+
+function getBlogCategoryMeta(catId) {
+  return BLOG_CATEGORIES.find((c) => c.id === catId) || BLOG_CATEGORIES[0];
+}
+
+function blogListUrl(cat = activeBlogCategory, page = activeBlogPage) {
+  const params = {};
+  if (page > 1) params.page = String(page);
+  return pageUrl("/blog/", params);
+}
+
+function syncBlogUrlParams(cat, page) {
+  currentRoute.searchParams.delete("category");
+  if (page > 1) {
+    currentRoute.searchParams.set("page", String(page));
+  } else {
+    currentRoute.searchParams.delete("page");
+  }
+  const targetUrl = blogListUrl(cat, page);
+  try {
+    history.replaceState({}, "", targetUrl);
+    lastAppliedUrl = targetUrl;
+  } catch {}
+}
+
+function getPaginationItems(current, total) {
+  if (total <= 7) {
+    return Array.from({ length: total }, (_, i) => i + 1);
+  }
+  const items = [1];
+  const start = Math.max(2, current - 1);
+  const end = Math.min(total - 1, current + 1);
+  if (start > 2) items.push("...");
+  for (let p = start; p <= end; p++) items.push(p);
+  if (end < total - 1) items.push("...");
+  items.push(total);
+  return items;
+}
+
+function scrollToBlogListTop() {
+  const anchor = $("blog-tabs") || $("blog-grid");
+  if (!anchor) return;
+  const headerH = masthead ? masthead.offsetHeight : 82;
+  const top = Math.max(0, anchor.getBoundingClientRect().top + window.scrollY - headerH - 20);
+  const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top, behavior: reduceMotion ? "auto" : "smooth" });
+}
 
 function renderBlogPage() {
   const posts = CFG.blogPosts || [];
@@ -6799,9 +6868,26 @@ function renderBlogPage() {
           </div>
         </article>
       </section>`;
-    $("blog-back").onclick = () => navigateTo("/blog/");
+    $("blog-back").onclick = () => navigateTo(blogListUrl(activeBlogCategory, activeBlogPage));
     return;
   }
+
+  const catParam = String(currentRoute.searchParams.get("category") || "").trim().toLowerCase();
+  if (catParam) {
+    activeBlogCategory = BLOG_CATEGORY_IDS.has(catParam) ? catParam : "all";
+    syncBlogUrlParams(activeBlogCategory, activeBlogPage);
+  } else if (!BLOG_CATEGORY_IDS.has(activeBlogCategory)) {
+    activeBlogCategory = "all";
+  }
+  const pageParam = parseInt(currentRoute.searchParams.get("page") || "1", 10);
+  activeBlogPage = Number.isFinite(pageParam) && pageParam >= 1 ? pageParam : 1;
+
+  const tabsHtml = BLOG_CATEGORIES.map(
+    (c) =>
+      `<button type="button" class="blog-tab" data-blog-cat="${escHtml(c.id)}" aria-pressed="${String(
+        c.id === activeBlogCategory,
+      )}" data-en="${escHtml(c.en)}" data-vi="${escHtml(c.vi)}">${escHtml(c[lang] || c.en)}</button>`,
+  ).join("");
 
   $("main").innerHTML = `
     <section class="section">
@@ -6810,17 +6896,100 @@ function renderBlogPage() {
         <h1 data-en="Journal &amp; Guides" data-vi="Nhật ký &amp; Cẩm nang">Journal &amp; Guides</h1>
         <p class="muted" data-en="Personal stories from our couples and heartfelt guides on Saigon Ao Dai walks, Da Nang beach weddings, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, and documentary storytelling across Vietnam." data-vi="Nơi chia sẻ kinh nghiệm thực tế và những câu chuyện riêng của từng cặp đôi — từ chụp &amp; quay phóng sự cưới Sài Gòn, đám cưới biển Đà Nẵng, Lễ Gia Tiên, cầu hôn – film 35mm đến Áo Dài và elopement khắp Việt Nam.">Personal stories from our couples and heartfelt guides on Saigon Ao Dai walks, Da Nang beach weddings, surprise proposals &amp; 35mm film, Vietnamese tea ceremonies, and documentary storytelling across Vietnam.</p>
       </div>
+      <div class="blog-tabs" id="blog-tabs" role="group" aria-label="${lang === "vi" ? "Chuyên mục bài viết" : "Journal categories"}">
+        ${tabsHtml}
+      </div>
       <div class="blog-grid" id="blog-grid"></div>
+      <nav class="blog-pagination" id="blog-pagination" aria-label="${lang === "vi" ? "Phân trang bài viết" : "Journal pages"}" hidden></nav>
     </section>`;
+
+  const tabsEl = $("blog-tabs");
+  if (tabsEl) {
+    tabsEl.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-blog-cat]");
+      if (!btn) return;
+      const nextCat = btn.dataset.blogCat;
+      if (!BLOG_CATEGORY_IDS.has(nextCat)) return;
+      if (nextCat === activeBlogCategory && activeBlogPage === 1) return;
+      activeBlogCategory = nextCat;
+      activeBlogPage = 1;
+      syncBlogUrlParams(activeBlogCategory, activeBlogPage);
+      renderBlogCards();
+    });
+  }
+
   renderBlogCards();
 }
 
 function renderBlogCards() {
   const grid = $("blog-grid");
-  const posts = CFG.blogPosts || [];
+  const tabsEl = $("blog-tabs");
+  const paginationEl = $("blog-pagination");
+  const allPosts = CFG.blogPosts || [];
   if (!grid) return;
+
+  if (tabsEl) {
+    tabsEl.setAttribute("aria-label", lang === "vi" ? "Chuyên mục bài viết" : "Journal categories");
+    tabsEl.querySelectorAll("[data-blog-cat]").forEach((btn) => {
+      btn.setAttribute("aria-pressed", String(btn.dataset.blogCat === activeBlogCategory));
+    });
+  }
+
+  const filtered =
+    activeBlogCategory === "all"
+      ? allPosts
+      : allPosts.filter((p) => normalizeBlogCategory(p) === activeBlogCategory);
+
+  const totalPages = Math.max(1, Math.ceil(filtered.length / BLOG_PAGE_SIZE));
+  if (activeBlogPage > totalPages) {
+    activeBlogPage = totalPages;
+    if (currentRoute.pathname === "/blog/" && !activeBlogId) {
+      syncBlogUrlParams(activeBlogCategory, activeBlogPage);
+    }
+  }
+
+  if (!filtered.length) {
+    const meta = getBlogCategoryMeta(activeBlogCategory);
+    const portfolioHref = meta.portfolioCat
+      ? pageUrl("/portfolio/photography/", { category: meta.portfolioCat })
+      : pageUrl("/portfolio/photography/");
+    grid.classList.add("is-empty");
+    grid.innerHTML = `
+      <div class="blog-empty">
+        <span class="eyebrow">${escHtml(meta[lang] || meta.en)}</span>
+        <h2>${lang === "vi" ? "Những câu chuyện mới đang được biên tập" : "New stories coming soon"}</h2>
+        <p class="muted">${
+          lang === "vi"
+            ? "Chúng tôi đang hoàn thiện các bài viết mới cho chuyên mục này. Trong lúc chờ đợi, bạn có thể xem các bộ ảnh thực tế trong Portfolio hoặc khám phá phần Cẩm nang."
+            : "We’re curating new journal entries for this category. In the meantime, explore our real photography galleries or browse our planning guides."
+        }</p>
+        <div class="blog-empty-actions">
+          <a class="btn" href="${escHtml(portfolioHref)}">${lang === "vi" ? "Xem bộ ảnh Portfolio" : "Explore Portfolio"}</a>
+          <button type="button" class="btn light" id="blog-empty-guides">${lang === "vi" ? "Xem Cẩm nang" : "Browse Guides"}</button>
+        </div>
+      </div>`;
+    const guidesBtn = $("blog-empty-guides");
+    if (guidesBtn) {
+      guidesBtn.onclick = () => {
+        activeBlogCategory = "guides";
+        activeBlogPage = 1;
+        syncBlogUrlParams(activeBlogCategory, activeBlogPage);
+        renderBlogCards();
+      };
+    }
+    if (paginationEl) {
+      paginationEl.hidden = true;
+      paginationEl.replaceChildren();
+    }
+    return;
+  }
+
+  grid.classList.remove("is-empty");
+  const startIdx = (activeBlogPage - 1) * BLOG_PAGE_SIZE;
+  const pagePosts = filtered.slice(startIdx, startIdx + BLOG_PAGE_SIZE);
+
   grid.replaceChildren(
-    ...posts.map((post) => {
+    ...pagePosts.map((post) => {
       const b = document.createElement("button");
       b.type = "button";
       b.className = "blog-card";
@@ -6836,6 +7005,77 @@ function renderBlogCards() {
       return b;
     }),
   );
+
+  if (!paginationEl) return;
+  if (totalPages <= 1) {
+    paginationEl.hidden = true;
+    paginationEl.replaceChildren();
+    return;
+  }
+
+  paginationEl.hidden = false;
+  paginationEl.setAttribute("aria-label", lang === "vi" ? "Phân trang bài viết" : "Journal pages");
+
+  const items = getPaginationItems(activeBlogPage, totalPages);
+  const frag = document.createDocumentFragment();
+
+  const makePageBtn = (labelHtml, targetPage, opts = {}) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "blog-page-btn" + (opts.nav ? " is-nav" : "");
+    btn.innerHTML = labelHtml;
+    if (opts.ariaLabel) btn.setAttribute("aria-label", opts.ariaLabel);
+    if (opts.current) btn.setAttribute("aria-current", "page");
+    if (opts.disabled) {
+      btn.disabled = true;
+    } else {
+      btn.onclick = () => {
+        if (targetPage === activeBlogPage) return;
+        activeBlogPage = targetPage;
+        syncBlogUrlParams(activeBlogCategory, activeBlogPage);
+        renderBlogCards();
+        scrollToBlogListTop();
+      };
+    }
+    return btn;
+  };
+
+  frag.appendChild(
+    makePageBtn(`<span aria-hidden="true">←</span>`, Math.max(1, activeBlogPage - 1), {
+      nav: true,
+      disabled: activeBlogPage <= 1,
+      ariaLabel: lang === "vi" ? "Trang trước" : "Previous page",
+    }),
+  );
+
+  items.forEach((item) => {
+    if (item === "...") {
+      const span = document.createElement("span");
+      span.className = "blog-page-ellipsis";
+      span.setAttribute("aria-hidden", "true");
+      span.textContent = "…";
+      frag.appendChild(span);
+    } else {
+      const isCurrent = item === activeBlogPage;
+      frag.appendChild(
+        makePageBtn(
+          `<span class="sr-only">${lang === "vi" ? "Trang " : "Page "}</span>${item}`,
+          item,
+          { current: isCurrent },
+        ),
+      );
+    }
+  });
+
+  frag.appendChild(
+    makePageBtn(`<span aria-hidden="true">→</span>`, Math.min(totalPages, activeBlogPage + 1), {
+      nav: true,
+      disabled: activeBlogPage >= totalPages,
+      ariaLabel: lang === "vi" ? "Trang sau" : "Next page",
+    }),
+  );
+
+  paginationEl.replaceChildren(frag);
 }
 
 function renderInfoPage() {
