@@ -526,6 +526,99 @@ const vnProposalStoriesListHtmlVi = vnProposalStorySlugs
   .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
   .join("");
 
+const aoDaiFaqItems = [
+  {
+    qEn: "How much does an Ao Dai photoshoot in Saigon (Ho Chi Minh City) cost?",
+    aEn: "Our Saigon Ao Dai photoshoot sessions start from $250 USD (6,500,000 VND) for 2 hours across 1–2 heritage locations in Ho Chi Minh City, including all curated unedited photos, 35–50 hand-edited high-resolution images, a private online gallery, and 48-hour preview highlights. Extended half-day or full-day sessions (combining Ao Dai with contemporary outfits) start from $650 USD. Indicative starting prices; final quotes depend on concept, dates, and location.",
+    qVi: "Chi phí chụp ảnh Áo Dài tại Sài Gòn (TP.HCM) là bao nhiêu?",
+    aVi: "Gói chụp Áo Dài Sài Gòn khởi điểm từ 6.500.000đ ($250 USD) cho 2 giờ chụp tại 1–2 địa điểm di sản ở TP.HCM, gồm toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ, thư viện ảnh riêng online và ảnh preview sau 48 giờ. Gói nửa ngày/trọn ngày (kết hợp Áo Dài và trang phục hiện đại) khởi điểm từ 15.000.000đ ($650 USD). Mức giá khởi điểm mang tính tham khảo, báo giá chính thức tùy concept, ngày chụp và địa điểm.",
+  },
+  {
+    qEn: "Where can we rent or buy an Ao Dai in Ho Chi Minh City for international sizes?",
+    aEn: "We share our curated shortlist of trusted Saigon Ao Dai rental boutiques and express tailors (24–48 hour turnaround) in District 1 and District 3 that stock matching couples' sets and international sizes — from traditional silk and lace to modern minimalist linen silhouettes. We also advise on colors that complement Saigon's yellow colonial walls and greenery.",
+    qVi: "Thuê hoặc may Áo Dài ở đâu tại TP.HCM đẹp và có đủ size cho cả khách quốc tế?",
+    aVi: "SINX PHOTO gửi sẵn danh sách các tiệm thuê Áo Dài uy tín và tiệm may nhanh (24–48 giờ) tại Quận 1 – Quận 3 với đầy đủ phom dáng từ lụa truyền thống, gấm đến linen tối giản, có đủ size cho khách quốc tế và Áo Dài đôi. Ekip cũng tư vấn bảng màu ăn khớp nhất với tường vàng Đông Dương và cây xanh Sài Gòn.",
+  },
+  {
+    qEn: "What are the best places for an Ao Dai photoshoot in Ho Chi Minh City?",
+    aEn: "Our favorite Saigon heritage locations for Ao Dai photography include the Ho Chi Minh City Museum of Fine Arts (yellow Indochine arches and tiled corridors), Ho Chi Minh City Museum (neoclassical rotunda and grand staircase), Saigon Opera House and Central Post Office at sunrise, quiet vintage apartment courtyards in District 1, blossom-lined riverside paths, and serene traditional temples in District 5.",
+    qVi: "Những địa điểm chụp ảnh Áo Dài đẹp nhất tại TP.HCM (Sài Gòn) là ở đâu?",
+    aVi: "Những bối cảnh tôn dáng Áo Dài đẹp nhất Sài Gòn gồm Bảo tàng Mỹ thuật TP.HCM (vòm vàng và hành lang gạch bông Đông Dương), Bảo tàng TP.HCM (cầu thang và mái vòm tân cổ điển), Nhà hát Thành phố & Bưu điện lúc sáng sớm, chung cư cổ Quận 1, con đường hoa ven sông và các ngôi chùa cổ kính Quận 5.",
+  },
+  {
+    qEn: "What time of day is best for an Ao Dai photoshoot in Saigon?",
+    aEn: "Sunrise (06:15–08:15) is the absolute best window for outdoor District 1 Ao Dai shoots — cooler temperatures, gentle golden sunlight, and empty heritage sidewalks. For museums like the Fine Arts Museum or Ho Chi Minh City Museum (open from 08:00), 08:00–10:00 or 14:30–16:30 delivers soft window light and comfortable shade.",
+    qVi: "Chụp ảnh Áo Dài ở Sài Gòn khung giờ nào đẹp và mát mẻ nhất?",
+    aVi: "Khung giờ vàng đẹp nhất cho phố cổ Quận 1 là bình minh 6:15–8:15 sáng — trời mát dịu, nắng xiên nhẹ và vỉa hè vắng người. Với Bảo tàng Mỹ thuật hay Bảo tàng TP.HCM (mở cửa từ 8:00), khung 8:00–10:00 sáng hoặc 14:30–16:30 chiều có ánh sáng cửa sổ cực mềm và râm mát.",
+  },
+  {
+    qEn: "Can you arrange bilingual hair & makeup at our hotel and a conical hat (Non La) or fresh lotus flowers?",
+    aEn: "Yes. We connect you with vetted English-speaking hair & makeup artists who arrive right at your hotel before sunrise (ideal for classic sleek buns or soft romantic waves with Ao Dai), and we can help source fresh seasonal lotus bouquets, white lilies, or traditional conical hats (Nón Lá) to keep the styling authentic and effortless.",
+    qVi: "SINX PHOTO có hỗ trợ kết nối trang điểm tận khách sạn và chuẩn bị hoa sen/nón lá không?",
+    aVi: "Có. Tụi mình kết nối các chuyên viên trang điểm (giao tiếp Anh – Việt) đến tận khách sạn từ sáng sớm — rất rành kiểu tóc búi gọn thanh lịch hoặc uốn lơi hợp Áo Dài — đồng thời gợi ý chỗ đặt bó hoa sen tươi, hoa loa kèn hoặc nón lá truyền thống tinh tế.",
+  },
+  {
+    qEn: "Is it respectful for foreign travelers and overseas couples to wear Ao Dai for photos?",
+    aEn: "Yes — Vietnamese locals warmly appreciate seeing visitors wear Ao Dai with respect and care. Whether you are a visiting couple, honeymooners, Viet Kieu reconnecting with heritage, or celebrating an engagement or tea ceremony, we guide natural, graceful movement so the portraits feel timeless rather than costume-like.",
+    qVi: "Khách nước ngoài hoặc cặp đôi Việt kiều mặc Áo Dài chụp ảnh tại Sài Gòn có phù hợp không?",
+    aVi: "Rất được yêu thích và trân trọng! Người Sài Gòn luôn vui khi thấy du khách quốc tế và các cặp đôi Việt kiều diện Áo Dài một cách tinh tế. Ekip sẽ hướng dẫn từng bước di chuyển và tương tác tự nhiên để bộ ảnh mang vẻ đẹp văn hóa trang nhã, hoàn toàn không bị cảm giác 'hóa trang'.",
+  },
+  {
+    qEn: "Can we shoot Ao Dai on 35mm analog film and how fast do we get our photos?",
+    aEn: "Definitely! Classic Indochine heritage and flowing silk Ao Dai pair beautifully with Kodak Portra or black-and-white 35mm analog film (available as an add-on). You receive 15–20 curated digital preview highlights within 48 hours and your complete high-resolution online gallery within 7–10 days.",
+    qVi: "Có thể chụp Áo Dài kèm máy film 35mm không và bao lâu thì nhận ảnh?",
+    aVi: "Hoàn toàn được! Kiến trúc Đông Dương và tà Áo Dài lụa cực kỳ hợp chất màu hoài niệm của film 35mm (Kodak Portra hoặc đen trắng). Hai bạn nhận trước 15–20 ảnh digital preview trong vòng 48 giờ và nhận trọn bộ thư viện ảnh độ phân giải cao sau 7–10 ngày.",
+  },
+];
+
+const aoDaiFaqSchemaEn = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "en",
+  mainEntity: aoDaiFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qEn,
+    acceptedAnswer: { "@type": "Answer", text: f.aEn },
+  })),
+};
+
+const aoDaiFaqSchemaVi = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  inLanguage: "vi",
+  mainEntity: aoDaiFaqItems.map((f) => ({
+    "@type": "Question",
+    name: f.qVi,
+    acceptedAnswer: { "@type": "Answer", text: f.aVi },
+  })),
+};
+
+const aoDaiFaqHtmlEn = aoDaiFaqItems
+  .map((f) => `<article><h3>${esc(f.qEn)}</h3><p>${esc(f.aEn)}</p></article>`)
+  .join("");
+const aoDaiFaqHtmlVi = aoDaiFaqItems
+  .map((f) => `<article><h3>${esc(f.qVi)}</h3><p>${esc(f.aVi)}</p></article>`)
+  .join("");
+
+const aoDaiStorySlugs = [
+  "ben-lily-saigon",
+  "ngoc-nguyet-saigon",
+  "thanh-nhi-saigon",
+  "harmuqri-erza-saigon",
+  "michael-ivana-saigon",
+  "viet-trinh-saigon",
+];
+const aoDaiStoriesListHtmlEn = aoDaiStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/portfolio/${esc(s.slug)}/">${esc(s.en)}</a> — ${esc(s.de || "")}</li>`)
+  .join("");
+const aoDaiStoriesListHtmlVi = aoDaiStorySlugs
+  .map((slug) => (C.stories || []).find((s) => s.slug === slug))
+  .filter(Boolean)
+  .map((s) => `<li><a href="/vi/portfolio/${esc(s.slug)}/">${esc(s.vi || s.en)}</a> — ${esc(s.dv || s.de || "")}</li>`)
+  .join("");
+
 const routeSeoVi = {
   "/": {
     title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
@@ -533,7 +626,7 @@ const routeSeoVi = {
       "SINX PHOTO — Chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi &amp; đính hôn TP.HCM</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a> · <a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
   },
   "/ho-chi-minh-city-couple-photographer/": {
     title: "Chụp Ảnh Cặp Đôi, Đính Hôn & Áo Dài TP.HCM (Sài Gòn) | SINX PHOTO",
@@ -541,7 +634,7 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh cặp đôi, đính hôn, cầu hôn, trăng mật & Áo Dài tự nhiên tại TP.HCM (Sài Gòn) cùng SINX PHOTO. Lộ trình 2 giờ gọn nhẹ, trả ảnh preview sau 48h.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Xem cẩm nang 8 địa điểm chụp cặp đôi TP.HCM</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cặp Đôi TP.HCM</span></nav><h1>Chụp Ảnh Cặp Đôi, Đính Hôn &amp; Cầu Hôn Tại TP.HCM (Sài Gòn)</h1><p>SINX PHOTO mang đến các buổi chụp cặp đôi, đính hôn, trăng mật, cầu hôn bất ngờ và Áo Dài theo phong cách tự nhiên, không sắp đặt ngay tại TP.HCM (Sài Gòn). Giao tiếp song ngữ Anh – Việt, không phụ phí di chuyển nội thành và gửi trước ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Cặp Đôi &amp; Đính Hôn Thực Tế Tại Sài Gòn</h2><ul>${hcmcStoriesListHtmlVi}</ul><h2>4 Lộ Trình 2 Giờ Chụp Ảnh Cặp Đôi Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bình minh Quận 1 (06:15 – 08:15):</strong> Nhà hát Thành phố → Bưu điện → Đường sách → Cà phê sáng vắng người.</li><li><strong>Kiến trúc Đông Dương &amp; Bảo tàng (08:00 – 10:00 / 14:30 – 16:30):</strong> Bảo tàng Mỹ thuật TP.HCM → Bảo tàng TP.HCM cầu thang cổ điển.</li><li><strong>Hoàng hôn bờ sông &amp; Skyline (16:15 – 18:15):</strong> Cầu Ba Son → Công viên bờ sông Thủ Thiêm → Landmark 81 lúc lên đèn.</li><li><strong>Phố cũ &amp; Áo Dài Sài Gòn:</strong> Chung cư xưa, hẻm nhỏ, chợ hoa và góc chùa cổ kính.</li></ul><h2>Gói Chụp Tham Khảo &amp; Quy Trình Đặt Lịch</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Couple Sài Gòn (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa · preview 48 giờ. <strong>Gói Pre-Wedding (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD) · 250+ ảnh hoàn chỉnh.</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Cặp Đôi Tại TP.HCM</h2>${hcmcCoupleFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp cặp đôi Sài Gòn</a> · <a href="/vi/vietnam-surprise-proposal-photographer/">Chụp ảnh cầu hôn bất ngờ Việt Nam</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a></p></section>`,
     faqJsonLd: hcmcCoupleFaqSchemaVi,
   },
   "/vietnam-surprise-proposal-photographer/": {
@@ -550,8 +643,17 @@ const routeSeoVi = {
       "Dịch vụ chụp ảnh cầu hôn bất ngờ, kín đáo tại TP.HCM (Sài Gòn), Đà Nẵng, Hội An, Phú Quốc & Đà Lạt. Lên kịch bản bí mật, chụp tối không flash, ảnh preview sau 48h.",
       158
     ),
-    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam</span></nav><h1>Chụp Ảnh Cầu Hôn Bất Ngờ &amp; Kín Đáo Tại Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc)</h1><p>SINX PHOTO đồng hành bí mật từ bước chọn địa điểm, canh ánh sáng, gửi định vị và ám hiệu tự nhiên cho đến khoảnh khắc bạn quỳ gối ngỏ lời — hoàn toàn ẩn mình, không đánh đèn flash chói mắt và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Những Câu Chuyện Cầu Hôn &amp; Cặp Đôi Thực Tế Tại Việt Nam</h2><ul>${vnProposalStoriesListHtmlVi}</ul><h2>Quy Trình 4 Bước Giữ Trọn Bí Mật 100%</h2><ol><li><strong>Lên kịch bản bí mật qua WhatsApp/Zalo:</strong> Thống nhất thời điểm, định vị Google Maps chính xác, hướng nắng và ám hiệu tự nhiên.</li><li><strong>Ẩn mình hoàn toàn &amp; không flash:</strong> Ekip có mặt trước 30 phút, ăn mặc như khách tham quan, dùng màn trập im lặng và ống kính tele tầm xa.</li><li><strong>Bắt trọn giây phút "Đồng ý":</strong> Ghi lại ánh mắt bất ngờ, nụ cười, giọt nước mắt vỡ òa và chiếc nhẫn một cách chân thật nhất.</li><li><strong>Dạo phố chụp đính hôn &amp; Preview 48 giờ:</strong> Sau vài phút riêng tư, ekip cùng hai bạn chụp thêm 45–60 phút ảnh đính hôn và giao ảnh preview trong 48 giờ.</li></ol><h2>4 Điểm Đến Cầu Hôn Đẹp Nhất Việt Nam</h2><ul><li><strong>TP.HCM (Sài Gòn):</strong> Bờ sông Thủ Thiêm, Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1 và không gian kiến trúc Đông Dương.</li><li><strong>Đà Nẵng &amp; Hội An:</strong> Bán đảo Sơn Trà, bãi biển riêng tư và góc phố cổ yên bình tránh đám đông.</li><li><strong>Phú Quốc &amp; Hồ Tràm:</strong> Bãi biển ngắm hoàng hôn hướng Tây và cầu gỗ resort lãng mạn.</li><li><strong>Đà Lạt &amp; Tây Nguyên:</strong> Đồi thông sương sớm, bờ hồ hoàng hôn và không khí se lạnh riêng tư.</li></ul><h2>Gói Chụp Cầu Hôn Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Cầu Hôn Sài Gòn (tối đa 2 giờ):</strong> Từ 6.500.000đ ($250 USD) · lên kịch bản bí mật + chụp cầu hôn + chụp đính hôn sau đó + preview 48 giờ. <strong>Gói Cầu Hôn Điểm Đến (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Về Chụp Ảnh Cầu Hôn Bất Ngờ Tại Việt Nam</h2>${vnProposalFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Nhắn tin bí mật lên kịch bản cầu hôn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a> · <a href="/vi/blog/how-to-plan-a-surprise-proposal-in-vietnam/">Cẩm nang lên kế hoạch cầu hôn tại Việt Nam</a></p></section>`,
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam</span></nav><h1>Chụp Ảnh Cầu Hôn Bất Ngờ &amp; Kín Đáo Tại Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc)</h1><p>SINX PHOTO đồng hành bí mật từ bước chọn địa điểm, canh ánh sáng, gửi định vị và ám hiệu tự nhiên cho đến khoảnh khắc bạn quỳ gối ngỏ lời — hoàn toàn ẩn mình, không đánh đèn flash chói mắt và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Những Câu Chuyện Cầu Hôn &amp; Cặp Đôi Thực Tế Tại Việt Nam</h2><ul>${vnProposalStoriesListHtmlVi}</ul><h2>Quy Trình 4 Bước Giữ Trọn Bí Mật 100%</h2><ol><li><strong>Lên kịch bản bí mật qua WhatsApp/Zalo:</strong> Thống nhất thời điểm, định vị Google Maps chính xác, hướng nắng và ám hiệu tự nhiên.</li><li><strong>Ẩn mình hoàn toàn &amp; không flash:</strong> Ekip có mặt trước 30 phút, ăn mặc như khách tham quan, dùng màn trập im lặng và ống kính tele tầm xa.</li><li><strong>Bắt trọn giây phút "Đồng ý":</strong> Ghi lại ánh mắt bất ngờ, nụ cười, giọt nước mắt vỡ òa và chiếc nhẫn một cách chân thật nhất.</li><li><strong>Dạo phố chụp đính hôn &amp; Preview 48 giờ:</strong> Sau vài phút riêng tư, ekip cùng hai bạn chụp thêm 45–60 phút ảnh đính hôn và giao ảnh preview trong 48 giờ.</li></ol><h2>4 Điểm Đến Cầu Hôn Đẹp Nhất Việt Nam</h2><ul><li><strong>TP.HCM (Sài Gòn):</strong> Bờ sông Thủ Thiêm, Cầu Ba Son lúc hoàng hôn, rooftop riêng Quận 1 và không gian kiến trúc Đông Dương.</li><li><strong>Đà Nẵng &amp; Hội An:</strong> Bán đảo Sơn Trà, bãi biển riêng tư và góc phố cổ yên bình tránh đám đông.</li><li><strong>Phú Quốc &amp; Hồ Tràm:</strong> Bãi biển ngắm hoàng hôn hướng Tây và cầu gỗ resort lãng mạn.</li><li><strong>Đà Lạt &amp; Tây Nguyên:</strong> Đồi thông sương sớm, bờ hồ hoàng hôn và không khí se lạnh riêng tư.</li></ul><h2>Gói Chụp Cầu Hôn Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Cầu Hôn Sài Gòn (tối đa 2 giờ):</strong> Từ 6.500.000đ ($250 USD) · lên kịch bản bí mật + chụp cầu hôn + chụp đính hôn sau đó + preview 48 giờ. <strong>Gói Cầu Hôn Điểm Đến (Đà Nẵng, Phú Quốc, Hội An, Đà Lạt):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Về Chụp Ảnh Cầu Hôn Bất Ngờ Tại Việt Nam</h2>${vnProposalFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Nhắn tin bí mật lên kịch bản cầu hôn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a> · <a href="/vi/ao-dai-photoshoot-saigon/">Chụp ảnh Áo Dài Sài Gòn</a></p></section>`,
     faqJsonLd: vnProposalFaqSchemaVi,
+  },
+  "/ao-dai-photoshoot-saigon/": {
+    title: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Cặp Đôi, Di Sản & Du Lịch | SINX PHOTO",
+    desc: trimMetaDesc(
+      "Dịch vụ chụp ảnh Áo Dài tự nhiên tại Sài Gòn (TP.HCM) cho cặp đôi, Việt kiều và du khách. Gợi ý thuê Áo Dài & makeup, lộ trình di sản sáng sớm, preview sau 48h.",
+      158
+    ),
+    mainHtml: `<section class="section"><nav aria-label="Breadcrumb"><a href="/vi/">Trang chủ</a> / <span>Chụp Ảnh Áo Dài Sài Gòn</span></nav><h1>Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Tự Nhiên, Tinh Tế &amp; Giàu Chất Di Sản</h1><p>Lưu giữ vẻ đẹp thanh lịch của tà Áo Dài giữa kiến trúc Đông Dương, những con phố rợp bóng cây và buổi sáng yên bình của Sài Gòn. SINX PHOTO đồng hành song ngữ Anh – Việt, gợi ý tiệm thuê/may Áo Dài uy tín (đủ size quốc tế), kết nối makeup tận khách sạn và gửi trước bộ ảnh preview trong vòng 48 giờ.</p><h2>Các Bộ Ảnh Áo Dài &amp; Di Sản Sài Gòn Thực Tế</h2><ul>${aoDaiStoriesListHtmlVi}</ul><h2>4 Cung Đường Chụp Ảnh Áo Dài Đẹp Nhất Sài Gòn</h2><ul><li><strong>Bảo tàng Mỹ thuật TP.HCM:</strong> Tường vàng Đông Dương, cửa chớp gỗ và hành lang gạch bông cổ điển — tuyệt đẹp cho Áo Dài lụa màu trắng, đỏ đô hoặc pastel.</li><li><strong>Bảo tàng TP.HCM (Dinh Gia Long):</strong> Cầu thang uốn lượn, mái vòm tân cổ điển và sân vườn râm mát.</li><li><strong>Bình minh Nhà hát Thành phố &amp; Bưu điện (06:15 – 08:15):</strong> Ánh nắng sớm dịu nhẹ, phố vắng người và cà phê sữa đá Sài Gòn.</li><li><strong>Con đường hoa, chung cư cũ &amp; chùa cổ Quận 1 – Quận 5:</strong> Chất Sài Gòn xưa hoài niệm, cực hợp chụp cùng máy film 35mm.</li></ul><h2>Gói Chụp Áo Dài Tham Khảo &amp; Chuẩn Bị Trọn Gói</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p><p><strong>Gói Chụp Áo Dài Cặp Đôi / Cá Nhân (2 giờ):</strong> Từ 6.500.000đ ($250 USD) · 1–2 địa điểm di sản · toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ · preview 48 giờ. <strong>Gói Pre-Wedding Áo Dài &amp; Hiện Đại (nửa ngày / trọn ngày):</strong> Từ 15.000.000đ ($650 USD).</p><h2>Câu Hỏi Thường Gặp Khi Chụp Ảnh Áo Dài Tại Sài Gòn</h2>${aoDaiFaqHtmlVi}<p><a href="/vi/contact/?service=Couple%20Session">Đặt lịch chụp Áo Dài Sài Gòn</a> · <a href="/vi/ho-chi-minh-city-couple-photographer/">Chụp ảnh cặp đôi TP.HCM</a> · <a href="/vi/blog/ao-dai-saigon-guide/">Xem Top 10 địa điểm chụp Áo Dài Sài Gòn</a></p></section>`,
+    faqJsonLd: aoDaiFaqSchemaVi,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -682,7 +784,7 @@ const routeStaticMain = {
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Saigon Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple Photographer</a> · <a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a> · <a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon</a> · <a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Saigon Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
       </section>`,
 
   "ho-chi-minh-city-couple-photographer/index.html": `
@@ -720,9 +822,9 @@ const routeStaticMain = {
         <h2>Related Saigon Planning Guides</h2>
         <ul>
           <li><a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
+          <li><a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon (Ho Chi Minh City Heritage &amp; Couple Guide)</a></li>
           <li><a href="/blog/ho-chi-minh-city-couple-engagement-photoshoot/">Best Places for a Couple, Engagement or Honeymoon Photoshoot in Ho Chi Minh City (Saigon)</a></li>
           <li><a href="/blog/ao-dai-saigon-guide/">Top 10 Saigon Photoshoot Locations for Couples &amp; Ao Dai</a></li>
-          <li><a href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">How to Plan a Surprise Proposal in Vietnam (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
         </ul>
         <p><a href="/contact/?service=Couple%20Session">Check Availability &amp; Book Your Saigon Session</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
@@ -764,8 +866,51 @@ const routeStaticMain = {
           <li><a href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">How to Plan a Surprise Proposal in Vietnam (Saigon, Da Nang, Phu Quoc &amp; Hoi An)</a></li>
           <li><a href="/blog/saigon-proposal-35mm-film-guide/">Saigon Surprise Proposal &amp; 35mm Analog Film Guide</a></li>
           <li><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple &amp; Engagement Photographer</a></li>
+          <li><a href="/ao-dai-photoshoot-saigon/">Ao Dai Photoshoot Saigon (Ho Chi Minh City)</a></li>
         </ul>
         <p><a href="/contact/?service=Couple%20Session">Message Secretly to Plan Your Proposal</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
+      </section>`,
+
+  "ao-dai-photoshoot-saigon/index.html": `
+      <section class="section">
+        <nav aria-label="Breadcrumb"><a href="/">Home</a> / <span>Ao Dai Photoshoot Saigon</span></nav>
+        <span class="eyebrow">SAIGON (HO CHI MINH CITY) · AO DAI HERITAGE &amp; COUPLE PORTRAITS</span>
+        <h1>Ao Dai Photoshoot Saigon (Ho Chi Minh City) — Editorial, Authentic &amp; Unposed</h1>
+        <p>Celebrate Vietnamese elegance in Ho Chi Minh City with a relaxed, documentary-style Ao Dai photoshoot. Whether you are a visiting couple, Viet Kieu reconnecting with family roots, celebrating an engagement or tea ceremony, or traveling solo, SINX PHOTO guides you through trusted Saigon Ao Dai rentals (including international sizes), bilingual hotel hair &amp; makeup referrals, crowd-free sunrise Indochine routes, and curated preview highlights delivered within 48 hours.</p>
+        <h2>Real Saigon Ao Dai &amp; Heritage Stories</h2>
+        <ul>
+          ${aoDaiStoriesListHtmlEn}
+        </ul>
+        <h2>4 Iconic Saigon Ao Dai Photoshoot Locations &amp; Routes</h2>
+        <ul>
+          <li><strong>Ho Chi Minh City Museum of Fine Arts (08:00 – 10:00):</strong> Yellow French-Indochine colonnades, louvered timber shutters, spiral staircase, and vintage floor tiles — flattering white, crimson, and pastel silk Ao Dai.</li>
+          <li><strong>Ho Chi Minh City Museum / Gia Long Palace (08:00 – 10:00 or 14:30 – 16:30):</strong> Sweeping neoclassical marble staircase, domed rotunda, and shaded garden paths.</li>
+          <li><strong>Saigon Opera House &amp; Central Post Office Sunrise (06:15 – 08:15):</strong> Soft golden morning light, peaceful District 1 boulevards, and a candid iced coffee stop.</li>
+          <li><strong>Blossom Paths, Old Saigon Apartments &amp; District 5 Temples:</strong> Nostalgic wooden balconies, riverside flowers, and tranquil incense-lit courtyards — ideal for optional 35mm analog film.</li>
+        </ul>
+        <h2>Effortless Preparation — Rentals, Styling &amp; 35mm Film</h2>
+        <ol>
+          <li><strong>Curated Ao Dai Rental &amp; Tailor List:</strong> Vetted District 1 &amp; District 3 boutiques carrying matching couple sets and international sizing, plus color advice for Saigon architecture.</li>
+          <li><strong>Hotel Hair &amp; Makeup Referrals:</strong> Bilingual artists who arrive right at your hotel before sunrise for timeless buns or soft waves.</li>
+          <li><strong>Graceful, Unposed Direction:</strong> Natural walking, conversation, and gentle prompts so your Ao Dai flows authentically — never stiff or costume-like.</li>
+          <li><strong>48-Hour Preview Highlights:</strong> Receive 15–20 hand-edited digital highlights within 48 hours (plus optional 35mm film rolls) and full gallery in 7–10 days.</li>
+        </ol>
+        <h2>Indicative Starting Ao Dai Photoshoot Packages</h2>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        <ul>
+          <li><strong>Saigon Ao Dai Couple or Portrait Session (2 hours · From $250 / 6,500,000 VND):</strong> 1–2 heritage locations in Ho Chi Minh City, all curated unedited photos + 35–50 hand-edited high-resolution images, private online gallery, rental referrals, and 48-hour previews.</li>
+          <li><strong>Extended Ao Dai &amp; Contemporary Pre-Wedding (Half-day / full-day · From $650 / 15,000,000 VND):</strong> Pair classic Ao Dai heritage stops with modern outfits at Ba Son Bridge and Thu Thiem sunset, 250+ edited photos.</li>
+        </ul>
+        <h2>Ao Dai Photoshoot Saigon FAQ</h2>
+        ${aoDaiFaqHtmlEn}
+        <h2>Related Saigon Heritage &amp; Couple Guides</h2>
+        <ul>
+          <li><a href="/blog/ao-dai-saigon-guide/">Top 10 Saigon Photoshoot Locations for Couples &amp; Ao Dai</a></li>
+          <li><a href="/blog/vietnamese-tea-ceremony-guide/">Vietnamese Tea Ceremony (Lễ Gia Tiên) Photography Guide</a></li>
+          <li><a href="/ho-chi-minh-city-couple-photographer/">Ho Chi Minh City Couple &amp; Engagement Photographer</a></li>
+          <li><a href="/vietnam-surprise-proposal-photographer/">Vietnam Surprise Proposal Photographer</a></li>
+        </ul>
+        <p><a href="/contact/?service=Couple%20Session">Book Your Saigon Ao Dai Photoshoot</a> · <a href="/international/">Guide for International Couples Visiting Vietnam</a> · <a href="/services/">View All Services &amp; Pricing</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -981,17 +1126,14 @@ for (const [relPath, staticInner] of Object.entries(routeStaticMain)) {
     html = html.replace(/<main id="main">[\s\S]*?<\/main>/, mainContent);
   }
 
-  if (
-    relPath === "faq/index.html" ||
-    relPath === "ho-chi-minh-city-couple-photographer/index.html" ||
-    relPath === "vietnam-surprise-proposal-photographer/index.html"
-  ) {
-    const schemaObj =
-      relPath === "faq/index.html"
-        ? faqSchemaEn
-        : relPath === "ho-chi-minh-city-couple-photographer/index.html"
-          ? hcmcCoupleFaqSchemaEn
-          : vnProposalFaqSchemaEn;
+  const faqSchemaMap = {
+    "faq/index.html": faqSchemaEn,
+    "ho-chi-minh-city-couple-photographer/index.html": hcmcCoupleFaqSchemaEn,
+    "vietnam-surprise-proposal-photographer/index.html": vnProposalFaqSchemaEn,
+    "ao-dai-photoshoot-saigon/index.html": aoDaiFaqSchemaEn,
+  };
+  if (faqSchemaMap[relPath]) {
+    const schemaObj = faqSchemaMap[relPath];
     const faqScript =
       `<!-- FAQ_SCHEMA:BEGIN -->\n    <script id="faq-jsonld" type="application/ld+json">\n${JSON.stringify(
         schemaObj,
@@ -1015,6 +1157,7 @@ const staticRoutes = [
   "https://sinxphoto.com/",
   "https://sinxphoto.com/ho-chi-minh-city-couple-photographer/",
   "https://sinxphoto.com/vietnam-surprise-proposal-photographer/",
+  "https://sinxphoto.com/ao-dai-photoshoot-saigon/",
   "https://sinxphoto.com/portfolio/",
   "https://sinxphoto.com/portfolio/photography/",
   "https://sinxphoto.com/portfolio/videography/",
@@ -1138,6 +1281,7 @@ const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Ho Chi Minh Cit
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.
 - [Ho Chi Minh City Couple & Engagement Photographer](https://sinxphoto.com/ho-chi-minh-city-couple-photographer/) · [Chụp Ảnh Cặp Đôi TP.HCM (VI)](https://sinxphoto.com/vi/ho-chi-minh-city-couple-photographer/): Dedicated Saigon couple, engagement, honeymoon, surprise proposal & Ao Dai photoshoot guide, 2-hour routes, galleries, indicative starting rates, and FAQ.
 - [Vietnam Surprise Proposal Photographer](https://sinxphoto.com/vietnam-surprise-proposal-photographer/) · [Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (VI)](https://sinxphoto.com/vi/vietnam-surprise-proposal-photographer/): Discreet undercover surprise proposal photography across Saigon, Da Nang, Hoi An, Phu Quoc & Da Lat — 4-step secret playbook, zero-flash low-light coverage, indicative rates, and FAQ.
+- [Ao Dai Photoshoot Saigon](https://sinxphoto.com/ao-dai-photoshoot-saigon/) · [Chụp Ảnh Áo Dài Sài Gòn (VI)](https://sinxphoto.com/vi/ao-dai-photoshoot-saigon/): Authentic Saigon Ao Dai photography for couples, travelers & Viet Kieu — curated rental & hotel makeup referrals, 4 Indochine heritage routes, indicative rates, and FAQ.
 - [Photography Portfolio](https://sinxphoto.com/portfolio/photography/) · [Album Ảnh (VI)](https://sinxphoto.com/vi/portfolio/photography/): All ${(C.stories || []).length} curated wedding, couple, proposal, engagement, Ao Dai, pre-wedding, elopement & 35mm film galleries.
 - [Documentary Wedding Films (Videography)](https://sinxphoto.com/portfolio/videography/) · [Quay Phim Phóng Sự Cưới (VI)](https://sinxphoto.com/vi/portfolio/videography/): Story-led wedding & elopement films with real voices/vows, unified Photo + Film teams, Same Day Edit (SDE), and full ceremony/speeches archival edits across Saigon, Da Nang, Da Lat & Phu Quoc.
 - [Services & Pricing](https://sinxphoto.com/services/) · [Dịch vụ & Bảng giá (VI)](https://sinxphoto.com/vi/services/): Transparent starting packages in USD and VND with zero hidden fees.

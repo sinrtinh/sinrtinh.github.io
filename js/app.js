@@ -90,6 +90,7 @@ const validPaths = [
   "/international/",
   "/ho-chi-minh-city-couple-photographer/",
   "/vietnam-surprise-proposal-photographer/",
+  "/ao-dai-photoshoot-saigon/",
   "/blog/",
   "/info/",
   "/about-us/",
@@ -150,6 +151,10 @@ const pageTitles = {
   "/vietnam-surprise-proposal-photographer/": {
     en: "Vietnam Surprise Proposal Photographer | SINX PHOTO Saigon",
     vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam (Sài Gòn, Đà Nẵng, Phú Quốc) | SINX PHOTO",
+  },
+  "/ao-dai-photoshoot-saigon/": {
+    en: "Ao Dai Photoshoot Saigon (Ho Chi Minh City) | SINX PHOTO",
+    vi: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Cặp Đôi, Di Sản & Du Lịch | SINX PHOTO",
   },
   "/blog/": {
     en: "Journal & Wedding Guides | SINX PHOTO Vietnam",
@@ -4799,6 +4804,7 @@ function renderInternationalPage() {
       <div style="margin-top:26px;display:flex;flex-wrap:wrap;gap:12px">
         <a class="btn" href="/ho-chi-minh-city-couple-photographer/">${lang === "vi" ? "Chụp cặp đôi & đính hôn TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
         <a class="btn" href="/vietnam-surprise-proposal-photographer/">${lang === "vi" ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal Photographer"}</a>
+        <a class="btn" href="/ao-dai-photoshoot-saigon/">${lang === "vi" ? "Chụp Áo Dài Sài Gòn" : "Ao Dai Photoshoot Saigon"}</a>
         <a class="btn light" href="/portfolio/photography/?category=couple">${lang === "vi" ? "Xem album Cặp đôi & Cầu hôn" : "View Couple & Proposal Galleries"}</a>
         <a class="btn light" href="/services/">${lang === "vi" ? "Xem gói chụp (VND / USD)" : "View Packages in USD"}</a>
       </div>
@@ -5551,8 +5557,8 @@ function renderVietnamProposalPage() {
       <div class="faq-cta-row">
         <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp bí mật" : "Message Secretly on WhatsApp"}</a>
         <a class="btn light" href="/ho-chi-minh-city-couple-photographer/">${isVi ? "Chụp cặp đôi TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
+        <a class="btn light" href="/ao-dai-photoshoot-saigon/">${isVi ? "Chụp Áo Dài Sài Gòn" : "Ao Dai Photoshoot Saigon"}</a>
         <a class="btn light" href="/blog/how-to-plan-a-surprise-proposal-in-vietnam/">${isVi ? "Đọc cẩm nang cầu hôn Việt Nam" : "Read Proposal Planning Guide"}</a>
-        <a class="btn light" href="/blog/saigon-proposal-35mm-film-guide/">${isVi ? "Cầu hôn & Film 35mm" : "Saigon Proposal 35mm Guide"}</a>
       </div>
     </section>
 
@@ -5572,6 +5578,375 @@ function renderVietnamProposalPage() {
 
   bindInquiryButtons();
   renderTestimonialsGrid("vn-proposal-testimonials");
+}
+
+/* ==========================================================================
+   Dedicated SEO Landing Page: Ao Dai Photoshoot Saigon (Ho Chi Minh City)
+   ========================================================================== */
+
+function renderAoDaiSaigonPage() {
+  const isVi = lang === "vi";
+  const c = CFG.contact || {};
+  const waNum = String(c.whatsapp || "84358969306").replace(/[^0-9]/g, "");
+  const waText = isVi
+    ? "Chào SINX PHOTO, mình muốn tư vấn chụp ảnh Áo Dài tại Sài Gòn (TP.HCM)."
+    : "Hi SINX PHOTO, I'd love to inquire about an Ao Dai photoshoot in Saigon (Ho Chi Minh City).";
+  const waHref = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(waText)}` : "/contact/?service=Couple%20Session";
+
+  const featuredSlugs = [
+    "ben-lily-saigon",
+    "ngoc-nguyet-saigon",
+    "thanh-nhi-saigon",
+    "harmuqri-erza-saigon",
+    "michael-ivana-saigon",
+    "viet-trinh-saigon",
+  ];
+  const allStories = CFG.stories || [];
+  const featuredStories = featuredSlugs.map((slug) => allStories.find((s) => s.slug === slug)).filter(Boolean);
+
+  const heritageSpots = [
+    {
+      photo: "thanh-nhi-prewedding-saigon-03",
+      tagEn: "SPOT 01 · 08:00 – 10:00",
+      tagVi: "ĐỊA ĐIỂM 01 · 08:00 – 10:00",
+      titleEn: "Ho Chi Minh City Museum of Fine Arts",
+      titleVi: "Bảo tàng Mỹ thuật TP.HCM",
+      descEn:
+        "Yellow French-Indochine colonnades, louvered green shutters, patterned vintage tiles, and a grand spiral staircase — flattering white, crimson, and pastel silk Ao Dai.",
+      descVi:
+        "Hành lang tường vàng Đông Dương, cửa chớp xanh, gạch bông cổ điển và cầu thang xoắn ấn tượng — cực kỳ tôn dáng Áo Dài lụa trắng, đỏ đô hay màu pastel.",
+    },
+    {
+      photo: "harmuqri-erza-couple-saigon-01",
+      tagEn: "SPOT 02 · MORNING OR AFTERNOON",
+      tagVi: "ĐỊA ĐIỂM 02 · SÁNG HOẶC CHIỀU",
+      titleEn: "Ho Chi Minh City Museum (Gia Long Palace)",
+      titleVi: "Bảo tàng TP.HCM (Dinh Gia Long)",
+      descEn:
+        "Sweeping neoclassical marble stairs, high arched windows, and shaded heritage courtyards — comfortable even on warm Saigon days.",
+      descVi:
+        "Cầu thang đá cổ điển, ô cửa vòm cao đón nắng dịu và sân vườn rợp bóng cây — thoáng mát dễ chịu ngay cả những trưa Sài Gòn nắng ấm.",
+    },
+    {
+      photo: "saigon-couple-michael-ivana-01",
+      tagEn: "SPOT 03 · 06:15 – 08:15 SUNRISE",
+      tagVi: "ĐỊA ĐIỂM 03 · BÌNH MINH 06:15 – 08:15",
+      titleEn: "Saigon Opera House & Central Post Office",
+      titleVi: "Nhà hát Thành phố & Bưu điện Trung tâm",
+      descEn:
+        "Peaceful early-morning boulevards bathed in soft golden light before traffic arrives, finished with a candid Saigon iced coffee stop on a quiet sidewalk.",
+      descVi:
+        "Đại lộ trung tâm Quận 1 ngập nắng sớm tinh khôi khi phố còn vắng người, kết thúc bằng vài khung hình cà phê sữa đá Sài Gòn đầy tự nhiên.",
+    },
+    {
+      photo: "saigon-blossoms",
+      tagEn: "SPOT 04 · OLD SAIGON & 35MM FILM",
+      tagVi: "ĐỊA ĐIỂM 04 · PHỐ CŨ & FILM 35MM",
+      titleEn: "Blossom Paths, Old Apartments & District 5 Temples",
+      titleVi: "Đường hoa ven sông, Chung cư cũ & Chùa cổ",
+      descEn:
+        "Flowering riverfront walkways, nostalgic wooden apartment staircases, and tranquil incense-lit temple courtyards — made for timeless color or 35mm analog film.",
+      descVi:
+        "Con đường hoa ven sông, cầu thang chung cư xưa hoài niệm và sân chùa cổ yên bình — sinh ra để lưu giữ trên ảnh màu trong trẻo hoặc cuộn film 35mm.",
+    },
+  ];
+
+  const prepSteps = [
+    {
+      num: "01",
+      titleEn: "Ao Dai Rentals & Express Tailors",
+      titleVi: "Gợi ý tiệm thuê & may nhanh Áo Dài",
+      descEn:
+        "We share our curated District 1 & 3 boutique shortlist carrying matching couple sets and international sizes — plus color tips that pop against Saigon's heritage walls.",
+      descVi:
+        "Gửi sẵn danh sách các tiệm thuê Áo Dài uy tín và tiệm may nhanh 24–48h tại Quận 1 – Quận 3 (đủ size quốc tế, có đồ đôi) kèm tư vấn màu sắc ăn khớp bối cảnh.",
+    },
+    {
+      num: "02",
+      titleEn: "Bilingual Hotel Hair & Makeup",
+      titleVi: "Kết nối Makeup tận khách sạn",
+      descEn:
+        "Optional vetted English-speaking hair & makeup artists who come to your hotel before sunrise for classic sleek buns, soft waves, and humidity-proof natural makeup.",
+      descVi:
+        "Kết nối chuyên viên trang điểm song ngữ đến tận khách sạn từ sáng sớm — tinh tế với tóc búi gọn thanh lịch hoặc uốn lơi tự nhiên hợp khí hậu Sài Gòn.",
+    },
+    {
+      num: "03",
+      titleEn: "Graceful, Unposed Direction",
+      titleVi: "Hướng dẫn di chuyển tự nhiên",
+      descEn:
+        "No stiff hands or awkward pageant poses — we guide effortless walking, gentle movement so the silk flows naturally, and real moments between the two of you.",
+      descVi:
+        "Không tạo dáng gượng gạo — tụi mình gợi ý bước đi nhẹ nhàng để tà lụa bay tự nhiên, giữ trọn thần thái trang nhã và tương tác chân thật của hai bạn.",
+    },
+    {
+      num: "04",
+      titleEn: "48h Sneak Peeks & Optional 35mm Film",
+      titleVi: "Ảnh Preview 48h & Tùy chọn Film 35mm",
+      descEn:
+        "Receive 15–20 hand-edited digital highlights within 48 hours to share on your trip, full gallery in 7–10 days, plus optional Kodak Portra or B&W 35mm film rolls.",
+      descVi:
+        "Nhận trước 15–20 ảnh chỉnh kỹ trong vòng 48 giờ để kịp chia sẻ ngay trong chuyến đi, trọn bộ sau 7–10 ngày — tùy chọn chụp kèm cuộn film 35mm.",
+    },
+  ];
+
+  const aoDaiFaqs = [
+    {
+      qEn: "How much does an Ao Dai photoshoot in Saigon (Ho Chi Minh City) cost?",
+      aEn: "Our Saigon Ao Dai photoshoot sessions start from $250 USD (6,500,000 VND) for 2 hours across 1–2 heritage locations in Ho Chi Minh City, including all curated unedited photos, 35–50 hand-edited high-resolution images, a private online gallery, and 48-hour preview highlights. Extended half-day or full-day sessions (combining Ao Dai with contemporary outfits) start from $650 USD. Indicative starting prices; final quotes depend on concept, dates, and location.",
+      qVi: "Chi phí chụp ảnh Áo Dài tại Sài Gòn (TP.HCM) là bao nhiêu?",
+      aVi: "Gói chụp Áo Dài Sài Gòn khởi điểm từ 6.500.000đ ($250 USD) cho 2 giờ chụp tại 1–2 địa điểm di sản ở TP.HCM, gồm toàn bộ ảnh gốc chọn lọc + 35–50 ảnh chỉnh sửa kỹ, thư viện ảnh riêng online và ảnh preview sau 48 giờ. Gói nửa ngày/trọn ngày (kết hợp Áo Dài và trang phục hiện đại) khởi điểm từ 15.000.000đ ($650 USD). Mức giá khởi điểm mang tính tham khảo, báo giá chính thức tùy concept, ngày chụp và địa điểm.",
+    },
+    {
+      qEn: "Where can we rent or buy an Ao Dai in Ho Chi Minh City for international sizes?",
+      aEn: "We share our curated shortlist of trusted Saigon Ao Dai rental boutiques and express tailors (24–48 hour turnaround) in District 1 and District 3 that stock matching couples' sets and international sizes — from traditional silk and lace to modern minimalist linen silhouettes. We also advise on colors that complement Saigon's yellow colonial walls and greenery.",
+      qVi: "Thuê hoặc may Áo Dài ở đâu tại TP.HCM đẹp và có đủ size cho cả khách quốc tế?",
+      aVi: "SINX PHOTO gửi sẵn danh sách các tiệm thuê Áo Dài uy tín và tiệm may nhanh (24–48 giờ) tại Quận 1 – Quận 3 với đầy đủ phom dáng từ lụa truyền thống, gấm đến linen tối giản, có đủ size cho khách quốc tế và Áo Dài đôi. Ekip cũng tư vấn bảng màu ăn khớp nhất với tường vàng Đông Dương và cây xanh Sài Gòn.",
+    },
+    {
+      qEn: "What are the best places for an Ao Dai photoshoot in Ho Chi Minh City?",
+      aEn: "Our favorite Saigon heritage locations for Ao Dai photography include the Ho Chi Minh City Museum of Fine Arts (yellow Indochine arches and tiled corridors), Ho Chi Minh City Museum (neoclassical rotunda and grand staircase), Saigon Opera House and Central Post Office at sunrise, quiet vintage apartment courtyards in District 1, blossom-lined riverside paths, and serene traditional temples in District 5.",
+      qVi: "Những địa điểm chụp ảnh Áo Dài đẹp nhất tại TP.HCM (Sài Gòn) là ở đâu?",
+      aVi: "Những bối cảnh tôn dáng Áo Dài đẹp nhất Sài Gòn gồm Bảo tàng Mỹ thuật TP.HCM (vòm vàng và hành lang gạch bông Đông Dương), Bảo tàng TP.HCM (cầu thang và mái vòm tân cổ điển), Nhà hát Thành phố & Bưu điện lúc sáng sớm, chung cư cổ Quận 1, con đường hoa ven sông và các ngôi chùa cổ kính Quận 5.",
+    },
+    {
+      qEn: "What time of day is best for an Ao Dai photoshoot in Saigon?",
+      aEn: "Sunrise (06:15–08:15) is the absolute best window for outdoor District 1 Ao Dai shoots — cooler temperatures, gentle golden sunlight, and empty heritage sidewalks. For museums like the Fine Arts Museum or Ho Chi Minh City Museum (open from 08:00), 08:00–10:00 or 14:30–16:30 delivers soft window light and comfortable shade.",
+      qVi: "Chụp ảnh Áo Dài ở Sài Gòn khung giờ nào đẹp và mát mẻ nhất?",
+      aVi: "Khung giờ vàng đẹp nhất cho phố cổ Quận 1 là bình minh 6:15–8:15 sáng — trời mát dịu, nắng xiên nhẹ và vỉa hè vắng người. Với Bảo tàng Mỹ thuật hay Bảo tàng TP.HCM (mở cửa từ 8:00), khung 8:00–10:00 sáng hoặc 14:30–16:30 chiều có ánh sáng cửa sổ cực mềm và râm mát.",
+    },
+    {
+      qEn: "Can you arrange bilingual hair & makeup at our hotel and a conical hat (Non La) or fresh lotus flowers?",
+      aEn: "Yes. We connect you with vetted English-speaking hair & makeup artists who arrive right at your hotel before sunrise (ideal for classic sleek buns or soft romantic waves with Ao Dai), and we can help source fresh seasonal lotus bouquets, white lilies, or traditional conical hats (Nón Lá) to keep the styling authentic and effortless.",
+      qVi: "SINX PHOTO có hỗ trợ kết nối trang điểm tận khách sạn và chuẩn bị hoa sen/nón lá không?",
+      aVi: "Có. Tụi mình kết nối các chuyên viên trang điểm (giao tiếp Anh – Việt) đến tận khách sạn từ sáng sớm — rất rành kiểu tóc búi gọn thanh lịch hoặc uốn lơi hợp Áo Dài — đồng thời gợi ý chỗ đặt bó hoa sen tươi, hoa loa kèn hoặc nón lá truyền thống tinh tế.",
+    },
+    {
+      qEn: "Is it respectful for foreign travelers and overseas couples to wear Ao Dai for photos?",
+      aEn: "Yes — Vietnamese locals warmly appreciate seeing visitors wear Ao Dai with respect and care. Whether you are a visiting couple, honeymooners, Viet Kieu reconnecting with heritage, or celebrating an engagement or tea ceremony, we guide natural, graceful movement so the portraits feel timeless rather than costume-like.",
+      qVi: "Khách nước ngoài hoặc cặp đôi Việt kiều mặc Áo Dài chụp ảnh tại Sài Gòn có phù hợp không?",
+      aVi: "Rất được yêu thích và trân trọng! Người Sài Gòn luôn vui khi thấy du khách quốc tế và các cặp đôi Việt kiều diện Áo Dài một cách tinh tế. Ekip sẽ hướng dẫn từng bước di chuyển và tương tác tự nhiên để bộ ảnh mang vẻ đẹp văn hóa trang nhã, hoàn toàn không bị cảm giác 'hóa trang'.",
+    },
+    {
+      qEn: "Can we shoot Ao Dai on 35mm analog film and how fast do we get our photos?",
+      aEn: "Definitely! Classic Indochine heritage and flowing silk Ao Dai pair beautifully with Kodak Portra or black-and-white 35mm analog film (available as an add-on). You receive 15–20 curated digital preview highlights within 48 hours and your complete high-resolution online gallery within 7–10 days.",
+      qVi: "Có thể chụp Áo Dài kèm máy film 35mm không và bao lâu thì nhận ảnh?",
+      aVi: "Hoàn toàn được! Kiến trúc Đông Dương và tà Áo Dài lụa cực kỳ hợp chất màu hoài niệm của film 35mm (Kodak Portra hoặc đen trắng). Hai bạn nhận trước 15–20 ảnh digital preview trong vòng 48 giờ và nhận trọn bộ thư viện ảnh độ phân giải cao sau 7–10 ngày.",
+    },
+  ];
+
+  const aoDaiPkgs = (CFG.packages || []).filter((p) => p.id === "Couple Session" || p.id === "Pre-wedding");
+  const pkgCardsHtml = aoDaiPkgs
+    .map((pkg) => {
+      const tag = isVi ? pkg.tagVi : pkg.tagEn;
+      const title = isVi ? pkg.titleVi : pkg.titleEn;
+      const price = isVi ? pkg.priceVi : pkg.priceEn;
+      const duration = isVi ? pkg.durationVi : pkg.durationEn;
+      const desc = isVi ? pkg.descVi : pkg.descEn;
+      const inc = isVi ? pkg.includesVi : pkg.includesEn;
+      const cta = isVi ? "Tư vấn gói chụp Áo Dài" : "Inquire about this package";
+      return `<article class="service">
+        <div class="service-head">
+          <span class="eyebrow">${escHtml(tag)}</span>
+          <span class="service-price">${escHtml(price)}</span>
+        </div>
+        <h3>${escHtml(title)}</h3>
+        <div class="service-duration">${escHtml(duration)}</div>
+        <p>${escHtml(desc)}</p>
+        <ul class="service-list">${inc.map((item) => `<li>${escHtml(item)}</li>`).join("")}</ul>
+        <button type="button" class="btn light inquiry" data-service="${escHtml(pkg.id)}">${cta}</button>
+      </article>`;
+    })
+    .join("");
+
+  const storiesHtml = featuredStories
+    .map((s, idx) => {
+      const photos = s.photos || [];
+      const coverItem = photos.find((p) => p.highlight) || photos[0];
+      const coverKey = coverItem ? coverItem.photo : "ben-lily-03";
+      const sTitle = isVi ? s.vi || s.en : s.en;
+      const sMeta = isVi ? s.metaVi || s.dateVi || "Sài Gòn, Việt Nam" : s.metaEn || s.dateEn || "Ho Chi Minh City, Vietnam";
+      const href = pageUrl(`/portfolio/${s.slug}/`);
+      return `<a class="story" href="${escHtml(href)}">
+        <div class="story-media">
+          ${pictureMarkup(coverKey, sTitle, {
+            sizes: "(max-width:560px) 100vw, (max-width:900px) 50vw, 420px",
+            loading: idx < 2 ? "eager" : "lazy",
+            priority: idx === 0,
+          })}
+        </div>
+        <div class="story-meta">
+          <span class="eyebrow">${escHtml(sMeta)}</span>
+          <h3>${escHtml(sTitle)}</h3>
+        </div>
+      </a>`;
+    })
+    .join("");
+
+  $("main").innerHTML = `
+    <section class="section">
+      <nav class="lp-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">${isVi ? "Trang chủ" : "Home"}</a>
+        <span aria-hidden="true">/</span>
+        <span>${isVi ? "Chụp Ảnh Áo Dài Sài Gòn" : "Ao Dai Photoshoot Saigon"}</span>
+      </nav>
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "SÀI GÒN (TP.HCM) · ÁO DÀI CẶP ĐÔI, DI SẢN & DU LỊCH" : "SAIGON (HO CHI MINH CITY) · AO DAI HERITAGE & COUPLE PORTRAITS"}</span>
+        <h1>${isVi ? "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM) — Tự Nhiên & Tinh Tế" : "Ao Dai Photoshoot Saigon — Editorial, Authentic & Unposed"}</h1>
+        <p class="muted">${
+          isVi
+            ? "Lưu giữ vẻ đẹp thanh lịch của tà Áo Dài giữa kiến trúc Đông Dương, những con phố ngập nắng sớm và không khí yên bình của Sài Gòn. Ekip song ngữ Anh – Việt, hỗ trợ gợi ý tiệm thuê/may Áo Dài uy tín (đủ size quốc tế), kết nối makeup tận khách sạn và gửi trước ảnh preview trong vòng 48 giờ."
+            : "Celebrate Vietnamese heritage in Ho Chi Minh City with a relaxed, documentary-style Ao Dai photoshoot. Whether you are visiting couples, Viet Kieu reconnecting with family roots, or celebrating an engagement, we share vetted Saigon Ao Dai rental & hotel makeup referrals, guide crowd-free sunrise Indochine routes, and deliver sneak peeks within 48 hours."
+        }</p>
+        <div class="lp-cta-row">
+          <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp tư vấn & thuê Áo Dài" : "Chat on WhatsApp (Rentals & Dates)"}</a>
+          <a class="btn light" href="/contact/?service=Couple%20Session">${isVi ? "Kiểm tra lịch & nhận báo giá" : "Check Availability & Rates"}</a>
+        </div>
+        <div class="lp-trust-strip" aria-label="Highlights">
+          <span class="lp-trust-pill">${isVi ? "Gợi ý tiệm thuê Áo Dài Q.1–Q.3" : "Curated Ao Dai Rental Guide"}</span>
+          <span class="lp-trust-pill">${isVi ? "Song ngữ Anh – Việt" : "English & Vietnamese"}</span>
+          <span class="lp-trust-pill">${isVi ? "Ảnh preview sau 48 giờ" : "48h Sneak Peeks"}</span>
+          <span class="lp-trust-pill">${isVi ? "Tùy chọn Film 35mm" : "Optional 35mm Film"}</span>
+        </div>
+      </div>
+
+      <div class="section-top" style="margin-top:42px">
+        <div>
+          <span class="eyebrow">${isVi ? "ALBUM ÁO DÀI & DI SẢN THỰC TẾ" : "REAL SAIGON AO DAI & HERITAGE GALLERIES"}</span>
+          <h2>${isVi ? "Những bộ ảnh Áo Dài & kiến trúc Sài Gòn đã thực hiện." : "Featured Ao Dai, tea ceremony & Saigon heritage stories."}</h2>
+        </div>
+        <a class="section-link" href="/portfolio/photography/?category=couple">${isVi ? "Xem tất cả album cặp đôi →" : "View all couple galleries →"}</a>
+      </div>
+      <div class="stories">${storiesHtml}</div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "4 BỐI CẢNH ĐẸP NHẤT CHO ÁO DÀI" : "4 ICONIC SAIGON HERITAGE LOCATIONS"}</span>
+          <h2>${isVi ? "Những địa điểm chụp ảnh Áo Dài đậm chất Sài Gòn nhất." : "Best places for an Ao Dai photoshoot in Ho Chi Minh City."}</h2>
+          <p class="muted">${
+            isVi
+              ? "Mỗi cung đường được chọn lọc để tôn lên đường nét thanh lịch của tà Áo Dài — kết hợp ánh sáng dịu buổi sớm và không gian kiến trúc Đông Dương ít đông người."
+              : "Every stop is chosen to flatter flowing silk Ao Dai — pairing soft morning or window light with Saigon's most photogenic Indochine heritage spots."
+          }</p>
+        </div>
+        <div class="dest-grid">
+          ${heritageSpots
+            .map(
+              (sp) => `<article class="dest-card">
+                ${pictureMarkup(sp.photo, isVi ? sp.titleVi : sp.titleEn, { sizes: "(max-width:900px) 100vw, 600px" })}
+                <div class="dest-card-body">
+                  <span class="eyebrow">${escHtml(isVi ? sp.tagVi : sp.tagEn)}</span>
+                  <h3 style="margin-top:8px">${escHtml(isVi ? sp.titleVi : sp.titleEn)}</h3>
+                  <p class="muted" style="margin:0">${escHtml(isVi ? sp.descVi : sp.descEn)}</p>
+                </div>
+              </article>`,
+            )
+            .join("")}
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead" style="margin-bottom:24px">
+        <span class="eyebrow">${isVi ? "CHUẨN BỊ GỌN NHẸ TỪ A–Z" : "STRESS-FREE STYLING & PREPARATION"}</span>
+        <h2>${isVi ? "Mọi thứ đều đơn giản — ngay cả khi bạn lần đầu mặc Áo Dài." : "Everything you need for an effortless Saigon Ao Dai shoot."}</h2>
+      </div>
+      <div class="steps-grid">
+        ${prepSteps
+          .map(
+            (st) => `<article class="step-card">
+              <span class="eyebrow">${escHtml(st.num)}</span>
+              <h3>${escHtml(isVi ? st.titleVi : st.titleEn)}</h3>
+              <p class="muted">${escHtml(isVi ? st.descVi : st.descEn)}</p>
+            </article>`,
+          )
+          .join("")}
+      </div>
+
+      <div class="lp-fit-grid">
+        <div class="lp-fit-card">
+          <span class="eyebrow">${isVi ? "MẸO CHỌN MÀU & CHẤT LIỆU" : "SAIGON AO DAI COLOR & FABRIC TIPS"}</span>
+          <h3>${isVi ? "Chọn bảng màu Áo Dài để ảnh vượt thời gian" : "What photographs best against Saigon’s heritage backdrop"}</h3>
+          <ul>
+            <li>${isVi ? "Trắng ngà, kem, đỏ đô, xanh cổ vịt hoặc pastel dịu cực kỳ nổi bật trên nền tường vàng Bảo tàng Mỹ thuật và hàng cây xanh Quận 1." : "Ivory white, deep crimson, emerald, or muted pastel silk pops effortlessly against Saigon’s yellow Indochine walls and tropical greenery."}</li>
+            <li>${isVi ? "Chất liệu lụa tơ tằm, organza hoặc linen thoáng mát giúp di chuyển thoải mái trong khí hậu Sài Gòn và tạo độ bay mềm mại khi dạo phố." : "Breathable silk, organza, or linen keeps you cool in Saigon’s tropical warmth while giving graceful movement as you walk."}</li>
+            <li>${isVi ? "Một bó hoa sen tươi, hoa loa kèn trắng hoặc chiếc nón lá mộc là điểm nhấn tinh tế mà không cần phụ kiện rườm rà." : "A simple bunch of fresh lotus flowers, white lilies, or a classic conical hat (Non La) adds authentic charm without feeling over-styled."}</li>
+          </ul>
+        </div>
+        <div class="lp-fit-card is-muted">
+          <span class="eyebrow">${isVi ? "PHONG CÁCH SINX PHOTO" : "THE SINX PHOTO APPROACH"}</span>
+          <h3>${isVi ? "Thanh lịch, văn hóa — tuyệt đối không 'hóa trang'" : "Timeless cultural storytelling, never stiff tourist clichés"}</h3>
+          <ul>
+            <li>${isVi ? "Thay vì đứng nghiêm nhìn thẳng máy ảnh, hai bạn trò chuyện, nắm tay dạo bước và thưởng thức nhịp sống sáng sớm Sài Gòn." : "Instead of rigid pageant poses, we capture candid laughter, quiet glances, and natural movement through real Saigon streets."}</li>
+            <li>${isVi ? "Giữ nguyên tông da tự nhiên và màu vải lụa chân thực — kết hợp hài hòa giữa ảnh màu trong trẻo và khung hình đen trắng cổ điển." : "True-to-life skin tones and accurate silk colors — balanced between luminous color portraits and classic black-and-white frames."}</li>
+            <li>${isVi ? "Không phụ phí di chuyển nội thành TP.HCM; có thể kết hợp thêm 1 bộ trang phục hiện đại nếu đặt gói nửa ngày." : "Zero local Ho Chi Minh City travel fees; easily pair Ao Dai with a contemporary sunset outfit on our half-day pre-wedding option."}</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="services">
+      <div class="section">
+        <div class="page-lead" style="margin-bottom:24px">
+          <span class="eyebrow">${isVi ? "GÓI CHỤP ÁO DÀI THAM KHẢO" : "INDICATIVE STARTING RATES"}</span>
+          <h2>${isVi ? "Các gói chụp ảnh Áo Dài tại Sài Gòn (TP.HCM)." : "Saigon Ao Dai & heritage photoshoot packages."}</h2>
+          <p class="muted">${
+            isVi
+              ? "* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết."
+              : "* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details."
+          }</p>
+        </div>
+        <div class="services-grid">${pkgCardsHtml}</div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CẢM NHẬN TỪ KHÁCH HÀNG" : "COUPLE REVIEWS"}</span>
+        <h2>${isVi ? "Chia sẻ từ các cặp đôi đã chụp Áo Dài cùng SINX PHOTO." : "Kind words from couples who shot with us in Saigon."}</h2>
+      </div>
+      <div class="testimonials-grid" id="ao-dai-testimonials"></div>
+    </section>
+
+    <section class="section faq" id="ao-dai-faq">
+      <div class="page-lead">
+        <span class="eyebrow">${isVi ? "CÂU HỎI THƯỜNG GẶP · ÁO DÀI SÀI GÒN" : "AO DAI PHOTOSHOOT SAIGON FAQ"}</span>
+        <h2>${isVi ? "Giải đáp về thuê Áo Dài, giờ chụp, makeup & chi phí." : "Questions travelers & couples ask before an Ao Dai shoot in Saigon."}</h2>
+      </div>
+      ${aoDaiFaqs
+        .map(
+          (f) => `<details>
+            <summary>${escHtml(isVi ? f.qVi : f.qEn)}</summary>
+            <p>${escHtml(isVi ? f.aVi : f.aEn)}</p>
+          </details>`,
+        )
+        .join("")}
+      <div class="faq-cta-row">
+        <a class="btn" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp nhận danh sách tiệm Áo Dài" : "Message for Ao Dai Rental List"}</a>
+        <a class="btn light" href="/ho-chi-minh-city-couple-photographer/">${isVi ? "Chụp cặp đôi TP.HCM" : "Ho Chi Minh City Couple Photographer"}</a>
+        <a class="btn light" href="/vietnam-surprise-proposal-photographer/">${isVi ? "Chụp cầu hôn bất ngờ Việt Nam" : "Vietnam Surprise Proposal"}</a>
+        <a class="btn light" href="/blog/ao-dai-saigon-guide/">${isVi ? "Đọc Top 10 điểm chụp Áo Dài" : "Read Top 10 Saigon Ao Dai Spots"}</a>
+      </div>
+    </section>
+
+    <section class="banner">
+      <span class="eyebrow">${isVi ? "LƯU GIỮ NÉT ĐẸP SÀI GÒN" : "TIMELESS SAIGON HERITAGE"}</span>
+      <h2>${isVi ? "Cùng lên lịch buổi sáng chụp Áo Dài thật nhẹ nhàng tại Sài Gòn." : "Let’s plan your sunrise Ao Dai walk in Ho Chi Minh City."}</h2>
+      <p>${
+        isVi
+          ? "Gửi ngày bạn ở TP.HCM qua WhatsApp hoặc form — SINX PHOTO sẽ gửi ngay lịch trống, gợi ý tiệm thuê Áo Dài uy tín và lộ trình ánh sáng đẹp nhất."
+          : "Send us your Ho Chi Minh City dates over WhatsApp or our quick form — we reply within 24 hours with availability, trusted Ao Dai rental shops, and a custom 2-hour route."
+      }</p>
+      <div class="lp-cta-row" style="justify-content:center">
+        <a class="btn light" href="${escHtml(waHref)}" target="_blank" rel="noopener noreferrer">${isVi ? "Nhắn WhatsApp ngay" : "Chat on WhatsApp"}</a>
+        <a class="btn light" href="/contact/?service=Couple%20Session">${isVi ? "Đặt lịch qua Form" : "Inquire via Form"}</a>
+      </div>
+    </section>`;
+
+  bindInquiryButtons();
+  renderTestimonialsGrid("ao-dai-testimonials");
 }
 
 /* ==========================================================================
@@ -5680,24 +6055,30 @@ function renderInfoPage() {
         </article>
         <article class="service">
           <span class="eyebrow">04</span>
+          <h3 data-en="Ao Dai Photoshoot Saigon" data-vi="Chụp Ảnh Áo Dài Sài Gòn">Ao Dai Photoshoot Saigon</h3>
+          <p data-en="Editorial, unposed Ao Dai photography in Ho Chi Minh City — trusted rental &amp; makeup referrals, 4 Indochine heritage routes, and 48h sneak peeks." data-vi="Chụp ảnh Áo Dài tự nhiên, tinh tế tại TP.HCM — gợi ý tiệm thuê Áo Dài &amp; makeup, 4 cung đường di sản Đông Dương và ảnh preview 48h.">Editorial, unposed Ao Dai photography in Ho Chi Minh City — trusted rental &amp; makeup referrals, 4 Indochine heritage routes, and 48h sneak peeks.</p>
+          <a class="btn light" href="/ao-dai-photoshoot-saigon/" data-en="Explore Ao Dai Guide" data-vi="Xem hướng dẫn Áo Dài">Explore Ao Dai Guide</a>
+        </article>
+        <article class="service">
+          <span class="eyebrow">05</span>
           <h3 data-en="Services &amp; Pricing" data-vi="Dịch vụ &amp; Bảng giá">Services &amp; Pricing</h3>
           <p data-en="Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days." data-vi="Các gói chụp couple, pre-wedding, elopement và phóng sự ngày cưới cùng mức giá tham khảo rõ ràng.">Indicative starting packages in USD / VND for Saigon couple shoots, pre-weddings, elopements, and full wedding days.</p>
           <a class="btn light" href="/services/" data-en="View Pricing" data-vi="Xem bảng giá">View Pricing</a>
         </article>
         <article class="service">
-          <span class="eyebrow">05</span>
+          <span class="eyebrow">06</span>
           <h3 data-en="International Couples" data-vi="Khách quốc tế">International Couples</h3>
           <p data-en="Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking." data-vi="Hướng dẫn chi tiết dành cho các cặp đôi từ nước ngoài về Việt Nam chụp ảnh.">Dedicated guide for overseas couples visiting Vietnam — destinations, Ao Dai rentals, and remote booking.</p>
           <a class="btn light" href="/international/" data-en="Open Guide" data-vi="Xem cẩm nang">Open Guide</a>
         </article>
         <article class="service">
-          <span class="eyebrow">06</span>
+          <span class="eyebrow">07</span>
           <h3 data-en="FAQ" data-vi="Câu hỏi thường gặp">FAQ</h3>
           <p data-en="Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery." data-vi="Giải đáp chi tiết về phóng sự cưới, quay phim &amp; SDE, báo giá minh bạch, phương án trời mưa và thời gian trả ảnh.">Answers on documentary coverage, wedding films &amp; SDE, transparent pricing, rain plans, and gallery delivery.</p>
           <a class="btn light" href="/faq/" data-en="Read FAQ" data-vi="Xem câu hỏi thường gặp">Read FAQ</a>
         </article>
         <article class="service">
-          <span class="eyebrow">07</span>
+          <span class="eyebrow">08</span>
           <h3 data-en="Client Gallery" data-vi="Ảnh khách hàng">Client Gallery</h3>
           <p data-en="Already shot with us? Enter your access code to view, favorite, and download your finished photographs." data-vi="Bạn đã chụp cùng SINX PHOTO? Nhập mã riêng để xem, chọn ảnh in và tải file gốc.">Already shot with us? Enter your access code to view, favorite, and download your finished photographs.</p>
           <a class="btn light" href="/clients/" data-en="Enter Access Code" data-vi="Mở thư viện ảnh">Enter Access Code</a>
@@ -6426,7 +6807,8 @@ function updateActiveNav() {
         p === "/clients/" ||
         p === "/international/" ||
         p === "/ho-chi-minh-city-couple-photographer/" ||
-        p === "/vietnam-surprise-proposal-photographer/");
+        p === "/vietnam-surprise-proposal-photographer/" ||
+        p === "/ao-dai-photoshoot-saigon/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -6473,6 +6855,7 @@ function renderRoute(scrollTop = true) {
   else if (p === "/international/") renderInternationalPage();
   else if (p === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
   else if (p === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
+  else if (p === "/ao-dai-photoshoot-saigon/") renderAoDaiSaigonPage();
   else if (p === "/blog/") renderBlogPage();
   else if (p === "/info/") renderInfoPage();
   else if (p === "/about-us/") renderAboutPage();
@@ -6547,6 +6930,7 @@ function renderLanguageContent() {
   if (currentRoute.pathname === "/international/") renderInternationalPage();
   if (currentRoute.pathname === "/ho-chi-minh-city-couple-photographer/") renderHcmcCouplePage();
   if (currentRoute.pathname === "/vietnam-surprise-proposal-photographer/") renderVietnamProposalPage();
+  if (currentRoute.pathname === "/ao-dai-photoshoot-saigon/") renderAoDaiSaigonPage();
   if (activeBlogId && currentRoute.pathname === "/blog/") renderBlogPage();
   if (activeStorySlug && currentRoute.pathname === "/portfolio/story/") renderStoryPage();
   if ($("gallery") && $("gallery").open) showGallery();
@@ -7021,6 +7405,7 @@ document.addEventListener("keydown", (e) => {
 const searchPages = [
   { en: "Ho Chi Minh City Couple & Engagement Photographer", vi: "Chụp Ảnh Cặp Đôi & Đính Hôn TP.HCM (Sài Gòn)", path: "/ho-chi-minh-city-couple-photographer/", terms: "ho chi minh city couple photographer saigon engagement photoshoot honeymoon vacation ao dai surprise proposal routes chụp ảnh cặp đôi sài gòn đính hôn" },
   { en: "Vietnam Surprise Proposal Photographer", vi: "Chụp Ảnh Cầu Hôn Bất Ngờ Việt Nam", path: "/vietnam-surprise-proposal-photographer/", terms: "vietnam surprise proposal photographer secret undercover proposal saigon ho chi minh city da nang hoi an phu quoc da lat rooftop beach chụp ảnh cầu hôn bất ngờ kín đáo sài gòn đà nẵng phú quốc" },
+  { en: "Ao Dai Photoshoot Saigon (Ho Chi Minh City)", vi: "Chụp Ảnh Áo Dài Sài Gòn (TP.HCM)", path: "/ao-dai-photoshoot-saigon/", terms: "ao dai photoshoot saigon ho chi minh city traditional vietnamese dress rental makeup fine arts museum heritage couple portrait chụp ảnh áo dài sài gòn tp hcm thuê áo dài bảo tàng mỹ thuật" },
   { en: "Client Gallery (Access Code)", vi: "Thư viện ảnh khách hàng (Nhập mã)", path: "/clients/", terms: "client gallery album download password access code ảnh khách hàng tải ảnh" },
   { en: "For International Couples", vi: "Dành cho Khách Quốc Tế", path: "/international/", terms: "international foreign overseas travel vietnam ao dai saigon hoi an da lat phu quoc khách quốc tế" },
   { en: "Services & Pricing (USD / VND)", vi: "Dịch vụ & Bảng giá", path: "/services/", terms: "pricing price package quote usd vnd cost bảng giá gói chụp chi phí" },
