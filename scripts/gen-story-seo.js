@@ -1649,6 +1649,7 @@ ${llmsFaq}
 - Pinterest: ${contact.pinterestUrl || "https://www.pinterest.com/sinxphoto/"} (${contact.pinterestHandle || "@sinxphoto"})
 - YouTube: ${contact.youtubeUrl || "https://www.youtube.com/@sinxphoto"} (${contact.youtubeHandle || "@sinxphoto"})
 - MyWed: https://mywed.com/vi/photographer/sinxphotographer/ (SINX PHOTO official directory profile)
+- Google Business Profile (Maps): https://share.google/XdDh0ZQTr8DTIEKj3 (SINX PHOTO verified local business listing)
 - Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide & worldwide
 - Languages: English, Vietnamese
 - Response Time: ${contact.responseTimeEn || "Usually replies within 24 hours (ICT · GMT+7)"}
