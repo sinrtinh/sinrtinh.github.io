@@ -1648,6 +1648,7 @@ ${llmsFaq}
 - Facebook: ${contact.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr"}
 - Pinterest: ${contact.pinterestUrl || "https://www.pinterest.com/sinxphoto/"} (${contact.pinterestHandle || "@sinxphoto"})
 - YouTube: ${contact.youtubeUrl || "https://www.youtube.com/@sinxphoto"} (${contact.youtubeHandle || "@sinxphoto"})
+- MyWed: https://mywed.com/vi/photographer/sinxphotographer/ (SINX PHOTO official directory profile)
 - Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide & worldwide
 - Languages: English, Vietnamese
 - Response Time: ${contact.responseTimeEn || "Usually replies within 24 hours (ICT · GMT+7)"}

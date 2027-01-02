@@ -6514,6 +6514,7 @@ async function handleDynamicLlms(request, env) {
     `- Facebook: ${contact.facebookUrl || "https://www.facebook.com/share/1HGpPk5Zco/?mibextid=wwXIfr"}\n` +
     `- Pinterest: ${contact.pinterestUrl || "https://www.pinterest.com/sinxphoto/"} (${contact.pinterestHandle || "@sinxphoto"})\n` +
     `- YouTube: ${contact.youtubeUrl || "https://www.youtube.com/@sinxphoto"} (${contact.youtubeHandle || "@sinxphoto"})\n` +
+    `- MyWed: https://mywed.com/vi/photographer/sinxphotographer/ (SINX PHOTO official directory profile)\n` +
     `- Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide & worldwide\n` +
     `- Languages: English, Vietnamese\n` +
     `- Response Time: ${contact.responseTimeEn || "Usually replies within 24 hours (ICT · GMT+7)"}\n`;
