@@ -5099,32 +5099,29 @@ function renderFaqPage() {
 
 function renderContactPage() {
   $("main").innerHTML = `
-    <section id="contact" class="section contact">
-      <div>
-        <span class="eyebrow" data-en="IT STARTS WITH HELLO" data-vi="BẮT ĐẦU TỪ MỘT LỜI CHÀO">IT STARTS WITH HELLO</span>
-        <h1 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h1>
-        <p data-en="Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours." data-vi="Hãy kể một chút về hai bạn, ngày dự kiến và không gian mà hai bạn mong chờ. Chúng tôi phản hồi song ngữ trong vòng 24 giờ.">Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours.</p>
-        <div class="contact-links" id="page-contact-channels"></div>
-        <p style="margin-top:20px">
-          <a class="section-link" href="#contact-pricing" data-en="View indicative starting prices ↓" data-vi="Xem bảng giá tham khảo ↓">View indicative starting prices ↓</a>
-        </p>
-      </div>
-      <div id="page-contact-form-wrap"></div>
-    </section>
     <section id="contact-pricing" class="services">
       <div class="section">
         <div class="page-lead">
           <span class="eyebrow" data-en="SERVICES &amp; PRICING" data-vi="DỊCH VỤ &amp; BẢNG GIÁ">SERVICES &amp; PRICING</span>
-          <h2 data-en="Indicative Starting Packages" data-vi="Các Gói Chụp Tham Khảo">Indicative Starting Packages</h2>
+          <h1 data-en="Indicative Starting Packages" data-vi="Các Gói Chụp Tham Khảo">Indicative Starting Packages</h1>
           <p class="muted" data-en="* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details." data-vi="* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.">* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
         </div>
         <div class="services-grid" id="contact-packages-grid"></div>
       </div>
+    </section>
+    <section id="contact" class="section contact">
+      <div>
+        <span class="eyebrow" data-en="IT STARTS WITH HELLO" data-vi="BẮT ĐẦU TỪ MỘT LỜI CHÀO">IT STARTS WITH HELLO</span>
+        <h2 data-en="Your story begins here." data-vi="Câu chuyện của hai bạn bắt đầu ở đây.">Your story begins here.</h2>
+        <p data-en="Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours." data-vi="Hãy kể một chút về hai bạn, ngày dự kiến và không gian mà hai bạn mong chờ. Chúng tôi phản hồi song ngữ trong vòng 24 giờ.">Tell me a little about yourselves, your dates, and where you're dreaming of celebrating. We reply in English or Vietnamese within 24 hours.</p>
+        <div class="contact-links" id="page-contact-channels"></div>
+      </div>
+      <div id="page-contact-form-wrap"></div>
     </section>`;
+  renderPackagesGrid("contact-packages-grid");
   renderContactChannels("page-contact-channels");
   $("page-contact-form-wrap").innerHTML = contactFormHtml();
   bindContactForm();
-  renderPackagesGrid("contact-packages-grid");
 }
 
 function renderFollowPage() {

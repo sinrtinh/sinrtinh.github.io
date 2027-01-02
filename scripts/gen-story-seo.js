@@ -428,7 +428,7 @@ const routeSeoVi = {
       "Liên hệ SINX PHOTO để kiểm tra lịch trống và nhận tư vấn chụp phóng sự cưới, tiệc cưới thân mật, cặp đôi Áo Dài, pre-wedding tại Sài Gòn và khắp Việt Nam.",
       158
     ),
-    mainHtml: `<section class="section"><h1>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h1><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li><li>Thời gian phản hồi: ${esc(contact.responseTimeVi)}</li></ul><h2>Các Gói Chụp Tham Khảo</h2><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p>${packagesHtmlVi}<p><a href="/vi/portfolio/photography/">Xem album ảnh</a> · <a href="/vi/faq/">Câu hỏi thường gặp</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Các Gói Chụp Tham Khảo &amp; Đặt Lịch Chụp Ảnh Cưới — SINX PHOTO</h1><p>* Mức giá khởi điểm mang tính tham khảo. Báo giá chính thức phụ thuộc vào concept, ngày chụp và địa điểm, vui lòng liên hệ để nhận tư vấn chi tiết.</p>${packagesHtmlVi}<h2>Liên Hệ &amp; Đặt Lịch Chụp Ảnh Cưới Tại Sài Gòn &amp; Việt Nam</h2><p>Kể cho SINX PHOTO nghe về ngày cưới, buổi chụp cặp đôi Áo Dài, pre-wedding hoặc elopement của hai bạn tại Sài Gòn, Đà Lạt, Đà Nẵng, Hội An, Phú Quốc.</p><ul><li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li><li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li><li>Instagram: <a href="${esc(contact.instagramUrl)}">${esc(contact.instagramHandle)}</a></li><li>Facebook: <a href="${esc(contact.facebookUrl)}">${esc(contact.facebookHandle)}</a></li><li>Pinterest: <a href="${esc(contact.pinterestUrl)}">${esc(contact.pinterestHandle)}</a></li><li>YouTube: <a href="${esc(contact.youtubeUrl)}">${esc(contact.youtubeHandle)}</a></li><li>Thời gian phản hồi: ${esc(contact.responseTimeVi)}</li></ul><p><a href="/vi/portfolio/photography/">Xem album ảnh</a> · <a href="/vi/faq/">Câu hỏi thường gặp</a></p></section>`,
   },
   "/follow/": {
     title: "Theo Dõi SINX PHOTO — Album Cưới Mới Nhất",
@@ -496,11 +496,12 @@ const routeStaticMain = {
 
   "contact/index.html": `
       <section class="section">
-        <span class="eyebrow">CONTACT &amp; BOOKING · SAIGON, VIETNAM</span>
-        <h1>Book Your Wedding, Couple, or Elopement Photographer in Vietnam</h1>
-        <p>Tell us about your wedding day, Ao Dai couple session, pre-wedding shoot, or intimate elopement in Saigon, Da Lat, Hoi An, Da Nang, Phu Quoc, or anywhere worldwide. Bilingual English &amp; Vietnamese communication.</p>
-        <p>Liên hệ đặt lịch chụp phóng sự ngày cưới, pre-wedding, cặp đôi Áo Dài hoặc elopement tại Sài Gòn và khắp Việt Nam.</p>
+        <span class="eyebrow">SERVICES &amp; PRICING · CONTACT &amp; BOOKING</span>
+        <h1>Indicative Starting Packages &amp; Booking — SINX PHOTO Vietnam</h1>
+        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
+        ${packagesHtmlEn}
         <h2>Direct Contact Channels</h2>
+        <p>Tell us about your wedding day, Ao Dai couple session, pre-wedding shoot, or intimate elopement in Saigon, Da Lat, Hoi An, Da Nang, Phu Quoc, or anywhere worldwide. Bilingual English &amp; Vietnamese communication.</p>
         <ul>
           <li>Email: <a href="mailto:${esc(contact.email)}">${esc(contact.email)}</a></li>
           <li>WhatsApp: <a href="https://wa.me/${esc(contact.whatsapp)}">${esc(contact.whatsappDisplay)}</a></li>
@@ -511,9 +512,6 @@ const routeStaticMain = {
           <li>Location: Ho Chi Minh City (Saigon), Vietnam — available nationwide &amp; worldwide</li>
           <li>Response time: ${esc(contact.responseTimeEn)} (${esc(contact.responseTimeVi)})</li>
         </ul>
-        <h2>Indicative Starting Packages</h2>
-        <p>* Indicative starting prices. Final quotes depend on concept, dates and location, contact us for details.</p>
-        ${packagesHtmlEn}
         <p><a href="/portfolio/photography/">View Photography Stories</a> · <a href="/faq/">Read FAQ</a></p>
       </section>`,
 
