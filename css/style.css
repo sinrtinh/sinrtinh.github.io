@@ -4570,7 +4570,7 @@ footer {
 
 .sinx-loader-logo {
   display: block;
-  width: clamp(84px, 19vw, 114px);
+  width: clamp(144px, 36vw, 184px);
   height: auto;
   user-select: none;
   -webkit-user-drag: none;
@@ -4599,9 +4599,9 @@ footer {
 .sinx-loader-bar {
   position: relative;
   display: block;
-  width: 68px;
+  width: 84px;
   height: 1.5px;
-  margin-top: 18px;
+  margin-top: 20px;
   background: var(--line);
   overflow: hidden;
   transition: opacity 0.2s ease;
