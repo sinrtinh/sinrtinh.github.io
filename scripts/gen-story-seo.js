@@ -342,12 +342,12 @@ const faqSchemaVi = {
 
 const routeSeoVi = {
   "/": {
-    title: "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới, Cặp Đôi & Cầu Hôn Sài Gòn",
+    title: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
     desc: trimMetaDesc(
-      "SINX PHOTO — Nhiếp ảnh gia phóng sự cưới, cặp đôi, cầu hôn bất ngờ, Áo Dài, pre-wedding & elopement tại Sài Gòn (TP.HCM) và khắp Việt Nam. Song ngữ Anh – Việt.",
+      "SINX PHOTO — Chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc. Song ngữ Anh – Việt.",
       158
     ),
-    mainHtml: `<section class="section"><h1>SINX PHOTO — Chụp Ảnh Phóng Sự Cưới, Cặp Đôi &amp; Cầu Hôn Tại Sài Gòn</h1><p>Khoảnh khắc không kịch bản, cảm xúc chân thật. Chuyên chụp phóng sự ngày cưới, tiệc cưới thân mật, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding, elopement và quay phim cưới phóng sự tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Cưới</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/portfolio/photography/?category=couple">Album Cặp đôi &amp; Cầu hôn</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
+    mainHtml: `<section class="section"><h1>Chụp &amp; Quay Phóng Sự Cưới Tự Nhiên Tại Sài Gòn, Việt Nam — SINX PHOTO</h1><p>Ekip chụp ảnh và quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn bất ngờ, đính hôn, Áo Dài, pre-wedding &amp; elopement tại TP.HCM (Sài Gòn), Đà Lạt, Đà Nẵng, Hội An, Phú Quốc, Vũng Tàu và Hồ Tràm.</p><h2>Về Tịnh &amp; SINX PHOTO — Nhiếp Ảnh Gia Phóng Sự Cưới TP.HCM</h2><p>${esc(about.body1Vi)}</p><h2>Các Bộ Ảnh Phóng Sự Cưới &amp; Cặp Đôi Sài Gòn Tiêu Biểu</h2><ul>${storiesListHtmlVi}</ul><h2>Nhật Ký &amp; Cẩm Nang Chụp Phóng Sự Cưới Việt Nam</h2><ul>${blogsListHtmlVi}</ul><p><a href="/vi/portfolio/photography/?category=wedding">Album Phóng sự cưới</a> · <a href="/vi/portfolio/photography/?category=couple">Album Cặp đôi &amp; Cầu hôn</a> · <a href="/vi/services/">Dịch vụ &amp; Bảng giá</a> · <a href="/vi/international/">Cho Việt kiều &amp; Quốc tế</a> · <a href="/vi/contact/">Liên hệ đặt lịch</a></p></section>`,
   },
   "/portfolio/": {
     title: "Bộ Sưu Tập Ảnh & Phim Cưới Phóng Sự | SINX PHOTO",
@@ -465,20 +465,20 @@ fs.writeFileSync(wp, w);
 const routeStaticMain = {
   "index.html": `
       <section class="section">
-        <h1>SINX PHOTO — Documentary Wedding, Couple &amp; Proposal Photographer in Saigon, Vietnam</h1>
-        <p>Unscripted moments, honest emotions. English-speaking documentary wedding day, couple, surprise proposal, engagement, honeymoon, Ao Dai, pre-wedding, and intimate elopement photographer &amp; filmmaker based in Ho Chi Minh City (Saigon), available across Vietnam (Hoi An, Da Nang, Da Lat, Phu Quoc, Vung Tau, Ho Tram) and worldwide.</p>
-        <h2>About Tinh &amp; SINX PHOTO</h2>
+        <h1>Vietnam Wedding Photographer &amp; Ho Chi Minh City Couple Photographer — SINX PHOTO</h1>
+        <p>English-speaking Vietnam wedding photographer and Ho Chi Minh City couple photographer specializing in documentary wedding day reportage, Saigon engagement, surprise proposal, honeymoon, Ao Dai, pre-wedding, and destination elopement photography &amp; videography across Ho Chi Minh City (Saigon), Da Nang, Hoi An, Phu Quoc, Da Lat, Vung Tau, and Ho Tram.</p>
+        <h2>About Tinh &amp; SINX PHOTO — Vietnam Documentary Wedding Photographer</h2>
         <p>${esc(about.body1En)}</p>
         <p>${esc(about.body1Vi)}</p>
-        <h2>Selected Photography Stories</h2>
+        <h2>Vietnam Wedding &amp; Ho Chi Minh City Couple Photography Stories</h2>
         <ul>
           ${storiesListHtmlEn}
         </ul>
-        <h2>Journal &amp; Guides</h2>
+        <h2>Vietnam Wedding &amp; Ho Chi Minh City Photoshoot Guides</h2>
         <ul>
           ${blogsListHtmlEn}
         </ul>
-        <p><a href="/portfolio/photography/?category=couple">Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
+        <p><a href="/portfolio/photography/?category=wedding">Vietnam Wedding Day Galleries</a> · <a href="/portfolio/photography/?category=couple">Ho Chi Minh City Couple &amp; Proposal Galleries</a> · <a href="/international/">For International Couples Visiting Vietnam</a> · <a href="/services/">Services &amp; Pricing</a> · <a href="/contact/">Contact &amp; Booking</a></p>
       </section>`,
 
   "about-us/index.html": `
@@ -830,9 +830,9 @@ const llmsFaq = (C.faqItems || [])
   .map((f) => `- **${f.qEn}** ${f.aEn}`)
   .join("\n");
 
-const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Documentary Videographer
+const llmsTxt = `# SINX PHOTO — Vietnam Wedding Photographer & Ho Chi Minh City Couple Photographer
 
-> SINX PHOTO (founded by Tinh / Tịnh) is a documentary wedding photography & videography studio based in Ho Chi Minh City (Saigon), Vietnam. Specializing in candid wedding day reportage, Vietnamese Tea Ceremonies (Lễ Gia Tiên), destination beach & resort weddings (Da Nang, Phu Quoc, Hoi An, Da Lat, Dak Nong, Ha Long), Indian & cross-cultural weddings, Ao Dai couple shoots, surprise proposals, 35mm analog film photography, and sound-driven documentary wedding films (including Same Day Edit / SDE and unified Photo + Film teams). Fluent English & Vietnamese communication with transparent upfront pricing and zero hidden fees.
+> SINX PHOTO (founded by Tinh / Tịnh) is a Vietnam wedding photographer, Ho Chi Minh City couple photographer, and documentary videography studio based in Ho Chi Minh City (Saigon), Vietnam. Specializing in candid wedding day reportage, Vietnamese Tea Ceremonies (Lễ Gia Tiên), destination beach & resort weddings (Da Nang, Phu Quoc, Hoi An, Da Lat, Dak Nong, Ha Long), Indian & cross-cultural weddings, Ao Dai couple shoots, surprise proposals, 35mm analog film photography, and sound-driven documentary wedding films (including Same Day Edit / SDE and unified Photo + Film teams). Fluent English & Vietnamese communication with transparent upfront pricing and zero hidden fees.
 
 ## Core Pages (English & Vietnamese)
 - [Home](https://sinxphoto.com/) · [Trang chủ (Tiếng Việt)](https://sinxphoto.com/vi/): Overview of SINX PHOTO documentary wedding photography & films.

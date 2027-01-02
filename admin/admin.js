@@ -200,10 +200,10 @@
       ),
       homeCopy: clone(
         DEFAULT_CFG.homeCopy || {
-          heroEyebrowEn: "VIETNAM WEDDING PHOTOGRAPHY & VIDEOGRAPHY",
-          heroEyebrowVi: "NHIẾP ẢNH & PHIM PHÓNG SỰ CƯỚI VIỆT NAM",
-          heroTitleEn: "For all that remains.",
-          heroTitleVi: "Những điều còn mãi.",
+          heroEyebrowEn: "VIETNAM WEDDING PHOTOGRAPHER · HO CHI MINH CITY COUPLE PHOTOGRAPHER",
+          heroEyebrowVi: "CHỤP PHÓNG SỰ CƯỚI SÀI GÒN (TP.HCM) & VIỆT NAM",
+          heroTitleEn: "HONEST LOVE, TIMELESS MOMENTS",
+          heroTitleVi: "Cảm xúc chân thật,\nkhoảnh khắc vượt thời gian",
           heroDescEn: "",
           heroDescVi: "",
           bannerEyebrowEn: "A LITTLE LESS POSING, A LITTLE MORE LIVING.",
@@ -2654,7 +2654,7 @@
       ebEl.classList.toggle("is-nowrap", Boolean(hs.heroEyebrowNoWrap));
 
       const h1El = $("hero-stage-h1");
-      h1El.innerHTML = esc(titleText || (isVi ? "Những điều còn mãi." : "For all that remains.")).replace(/\r?\n/g, "<br>");
+      h1El.innerHTML = esc(titleText || (isVi ? "Cảm xúc chân thật,\nkhoảnh khắc vượt thời gian" : "HONEST LOVE, TIMELESS MOMENTS")).replace(/\r?\n/g, "<br>");
       const baseTitlePx = isMobile ? 16 : 22;
       h1El.style.fontSize = `${Math.round(baseTitlePx * ((hs.heroTitleScale || 100) / 100))}px`;
       h1El.style.fontWeight = hs.heroTitleBold ? "600" : "300";

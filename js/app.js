@@ -112,8 +112,8 @@ const routes = {
 
 const pageTitles = {
   "/": {
-    en: "SINX PHOTO | Vietnam Wedding Photographer",
-    vi: "SINX PHOTO | Chụp Ảnh Phóng Sự Cưới & Cặp Đôi Sài Gòn",
+    en: "Vietnam Wedding Photographer & Ho Chi Minh City Couple Photographer | SINX PHOTO",
+    vi: "Chụp Phóng Sự Cưới Sài Gòn (TP.HCM) & Việt Nam | SINX PHOTO",
   },
   "/portfolio/": {
     en: "Portfolio | SINX PHOTO",
@@ -332,9 +332,21 @@ function syncGlobalChromeFromConfig() {
   const waUrl = waNum ? `https://wa.me/${waNum}` : "";
   const waDisp = c.whatsappDisplay || (waNum ? `+${waNum}` : "");
 
-  // Floating message button
+  // Floating message button (WhatsApp-first with EN/VI prefilled greeting; IG fallback)
   const floatBtn = $("floating-msg");
-  if (floatBtn && igUrl) floatBtn.href = igUrl;
+  if (floatBtn) {
+    if (waUrl) {
+      const waText =
+        lang === "vi"
+          ? "Chào SINX PHOTO, mình muốn tư vấn lịch chụp & báo giá."
+          : "Hi SINX PHOTO, I'd love to inquire about a wedding or couple photoshoot in Vietnam.";
+      floatBtn.href = `${waUrl}?text=${encodeURIComponent(waText)}`;
+      floatBtn.setAttribute("aria-label", lang === "vi" ? "Nhắn WhatsApp cho SINX PHOTO" : "Chat on WhatsApp with SINX PHOTO");
+      floatBtn.setAttribute("title", lang === "vi" ? "Nhắn WhatsApp · SINX PHOTO" : "Chat on WhatsApp · SINX PHOTO");
+    } else if (igUrl) {
+      floatBtn.href = igUrl;
+    }
+  }
 
   // Desktop Follow Us dropdown
   const followOpts = $("follow-options");
@@ -779,7 +791,34 @@ function applySiteData(remote) {
     }
   }
   if (remote.homeCopy && typeof remote.homeCopy === "object") {
-    CFG.homeCopy = { ...DEFAULT_CFG_SNAPSHOT.homeCopy, ...remote.homeCopy };
+    const defHc = DEFAULT_CFG_SNAPSHOT.homeCopy || {};
+    const mergedHc = { ...defHc, ...remote.homeCopy };
+    const normStr = (v) => String(v || "").replace(/\s+/g, " ").trim().toLowerCase();
+    if (!mergedHc.heroEyebrowEn || normStr(mergedHc.heroEyebrowEn) === "vietnam wedding photography & videography") {
+      mergedHc.heroEyebrowEn = defHc.heroEyebrowEn;
+    }
+    if (!mergedHc.heroEyebrowVi || normStr(mergedHc.heroEyebrowVi) === "nhiếp ảnh & phim phóng sự cưới việt nam") {
+      mergedHc.heroEyebrowVi = defHc.heroEyebrowVi;
+    }
+    if (
+      !mergedHc.heroDescEn ||
+      normStr(mergedHc.heroDescEn) ===
+        "unscripted moments. honest emotions. english-speaking documentary wedding, couple, proposal & ao dai stories across saigon and vietnam." ||
+      normStr(mergedHc.heroDescEn) ===
+        "unscripted moments. honest emotions. documentary wedding & ao dai couple stories across saigon and vietnam."
+    ) {
+      mergedHc.heroDescEn = defHc.heroDescEn;
+    }
+    if (
+      !mergedHc.heroDescVi ||
+      normStr(mergedHc.heroDescVi) ===
+        "những khoảnh khắc không sắp đặt. những cảm xúc chân thật. phóng sự cưới, cặp đôi, cầu hôn & áo dài tại sài gòn cùng khắp việt nam." ||
+      normStr(mergedHc.heroDescVi) ===
+        "những khoảnh khắc không sắp đặt. những cảm xúc chân thật. lưu giữ câu chuyện cưới và cặp đôi tại sài gòn cùng khắp việt nam."
+    ) {
+      mergedHc.heroDescVi = defHc.heroDescVi;
+    }
+    CFG.homeCopy = mergedHc;
   }
   if (remote.homeStyle && typeof remote.homeStyle === "object") {
     CFG.homeStyle = { ...DEFAULT_CFG_SNAPSHOT.homeStyle, ...remote.homeStyle };
@@ -3365,17 +3404,17 @@ function renderHome() {
   const heroContent = document.querySelector("#home .hero-content");
   if (heroContent) {
     const eb = heroContent.querySelector(".eyebrow");
-    const h1 = heroContent.querySelector("h1");
-    const p = heroContent.querySelector("p");
+    const heroTitle = heroContent.querySelector(".hero-title, h1:not(.eyebrow)");
+    const p = heroContent.querySelector("p.hero-desc, p");
     if (eb) {
       eb.setAttribute("data-multiline", "1");
       if (hc.heroEyebrowEn !== undefined) eb.setAttribute("data-en", hc.heroEyebrowEn);
       if (hc.heroEyebrowVi !== undefined) eb.setAttribute("data-vi", hc.heroEyebrowVi);
     }
-    if (h1) {
-      h1.setAttribute("data-multiline", "1");
-      if (hc.heroTitleEn !== undefined) h1.setAttribute("data-en", hc.heroTitleEn);
-      if (hc.heroTitleVi !== undefined) h1.setAttribute("data-vi", hc.heroTitleVi);
+    if (heroTitle) {
+      heroTitle.setAttribute("data-multiline", "1");
+      if (hc.heroTitleEn !== undefined) heroTitle.setAttribute("data-en", hc.heroTitleEn);
+      if (hc.heroTitleVi !== undefined) heroTitle.setAttribute("data-vi", hc.heroTitleVi);
     }
     if (p) {
       p.setAttribute("data-rich", "1");
@@ -5543,7 +5582,7 @@ function updateActiveNav() {
       (p === "/portfolio/photography/" || p === "/portfolio/videography/" || p === "/portfolio/story/");
     const isInfoChild =
       parsed.pathname === "/info/" &&
-      (p === "/about-us/" || p === "/faq/" || p === "/services/" || p === "/clients/" || p === "/international/");
+      (p === "/about-us/" || p === "/faq/" || p === "/clients/" || p === "/international/");
     if (isExact || isPortfolioChild || isInfoChild) a.setAttribute("aria-current", "page");
   });
 }
@@ -5636,6 +5675,7 @@ function renderLanguageContent() {
   document.querySelectorAll("[data-language]").forEach((b) => {
     b.setAttribute("aria-pressed", String(b.dataset.language === lang));
   });
+  syncGlobalChromeFromConfig();
 
   updateFeaturedMeta();
   renderStoryGrid();

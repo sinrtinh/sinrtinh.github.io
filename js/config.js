@@ -8,7 +8,7 @@
 window.SINX_CONFIG = {
   brand: {
     name: "SINX PHOTO",
-    fullName: "SINX PHOTO | Vietnam Wedding Photographer",
+    fullName: "SINX PHOTO | Vietnam Wedding Photographer & Ho Chi Minh City Couple Photographer",
     city: "Saigon, Vietnam",
     domain: "https://sinxphoto.com",
     copyrightYear: "2026",
@@ -117,13 +117,14 @@ window.SINX_CONFIG = {
   },
 
   homeCopy: {
-    heroEyebrowEn: "VIETNAM WEDDING PHOTOGRAPHY & VIDEOGRAPHY",
-    heroEyebrowVi: "NHIẾP ẢNH & PHIM PHÓNG SỰ CƯỚI VIỆT NAM",
-    heroTitleEn: "For all that remains.",
-    heroTitleVi: "Những điều còn mãi.",
-    heroDescEn: "Unscripted moments. Honest emotions. English-speaking documentary wedding, couple, proposal & Ao Dai stories across Saigon and Vietnam.",
+    heroEyebrowEn: "VIETNAM WEDDING PHOTOGRAPHER · HO CHI MINH CITY COUPLE PHOTOGRAPHER",
+    heroEyebrowVi: "CHỤP PHÓNG SỰ CƯỚI SÀI GÒN (TP.HCM) & VIỆT NAM",
+    heroTitleEn: "HONEST LOVE, TIMELESS MOMENTS",
+    heroTitleVi: "Cảm xúc chân thật,\nkhoảnh khắc vượt thời gian",
+    heroDescEn:
+      "English-speaking Vietnam wedding photographer & Ho Chi Minh City couple photographer — documentary weddings, surprise proposals, engagement & Ao Dai stories across Saigon and Vietnam.",
     heroDescVi:
-      "Những khoảnh khắc không sắp đặt. Những cảm xúc chân thật. Phóng sự cưới, cặp đôi, cầu hôn & Áo Dài tại Sài Gòn cùng khắp Việt Nam.",
+      "Ekip chụp ảnh & quay phim phóng sự cưới tự nhiên, chụp cặp đôi, cầu hôn & Áo Dài tại Sài Gòn (TP.HCM), Đà Lạt, Đà Nẵng, Phú Quốc — lưu giữ cảm xúc chân thật, không sắp đặt.",
     bannerEyebrowEn: "A LITTLE LESS POSING, A LITTLE MORE LIVING.",
     bannerEyebrowVi: "ÍT TẠO DÁNG HƠN, TẬN HƯỞNG NHIỀU HƠN.",
     bannerTitleEn: "You live it. I'll remember it.",
